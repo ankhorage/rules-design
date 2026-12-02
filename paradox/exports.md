@@ -258,7 +258,7 @@ Selects planned catalog entries matching every supplied controlled facet.
 
 Kind: `function`
 Module: `src/features/recognition/recognizeWebsiteDesignProperties.ts`
-Source: `src/features/recognition/recognizeWebsiteDesignProperties.ts:18:1`
+Source: `src/features/recognition/recognizeWebsiteDesignProperties.ts:19:1`
 
 Recognizes exact design properties from validated website observations without evaluating them.
 
@@ -331,7 +331,7 @@ Configures explicit policies for the independently composable website assessment
 
 Kind: `type`
 Module: `src/types/websiteDesignRecognition.ts`
-Source: `src/types/websiteDesignRecognition.ts:37:1`
+Source: `src/types/websiteDesignRecognition.ts:38:1`
 
 Groups all factual design observations for one stable observed DOM node.
 
@@ -340,6 +340,7 @@ Groups all factual design observations for one stable observed DOM node.
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | accessibility | property | `readonly WebsiteDesignPropertyObservation[]` | yes |  |
+| animation | property | `readonly WebsiteDesignPropertyObservation[]` | yes |  |
 | colors | property | `readonly WebsiteDesignPropertyObservation[]` | yes |  |
 | layout | property | `readonly WebsiteDesignPropertyObservation[]` | yes |  |
 | media | property | `readonly WebsiteMediaReference[]` | yes |  |
@@ -373,7 +374,7 @@ Describes one exact observed design value without assigning a quality verdict.
 
 Kind: `type`
 Module: `src/types/websiteDesignRecognition.ts`
-Source: `src/types/websiteDesignRecognition.ts:61:1`
+Source: `src/types/websiteDesignRecognition.ts:63:1`
 
 Provides the factual design-property contribution for later website recognition assembly.
 
@@ -403,7 +404,7 @@ Identifies one observed DOM node within the page that owns its local source refe
 
 Kind: `type`
 Module: `src/types/websiteDesignRecognition.ts`
-Source: `src/types/websiteDesignRecognition.ts:50:1`
+Source: `src/types/websiteDesignRecognition.ts:52:1`
 
 Records a repeated observed value as a reusable token candidate without inventing a role.
 
@@ -431,12 +432,13 @@ Retains an unavailable observation instead of substituting or silently omitting 
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| kind | property | `"computed-css" \| "geometry"` | yes |  |
+| kind | property | `"animation-evidence" \| "computed-css" \| "geometry"` | yes |  |
 | missing | property | `WebsiteMissingValue` | yes |  |
 | pageId | property | `string` | yes |  |
 | provenance | property | `WebsiteObservationProvenance` | yes |  |
 | sourceRef | property | `string` | yes |  |
 | stateId | property | `string` | yes |  |
+| subject | property | `string \| undefined` | no |  |
 | viewportId | property | `string` | yes |  |
 
 ## WebsiteRecognitionRuleContext

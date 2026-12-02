@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.11.0
+
+### Minor Changes
+
+- 6e27c4b: Retain published website animation evidence in recognition output, including state-paired target CSS, pseudo-elements, availability, uncertainty, and provenance.
+
+### Patch Changes
+
+- 3be8856: Emit canonical ZORA UI nodes from website recognition.
+- b47638c: Refresh Devtools release synchronization to the published package-status contract.
+
 ## 0.10.2
 
 ### Patch Changes
