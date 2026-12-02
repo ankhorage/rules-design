@@ -11,8 +11,7 @@
                     { "props": { "level": 2, "text": "Welcome" }, "type": "Heading" },
                     {
                       "children": [{ "props": { "html": "red styled text" }, "type": "RichText" }],
-                      "props": { "html": "Our " },
-                      "type": "RichText"
+                      "type": "View"
                     }
                   ],
                   "type": "Card"
@@ -47,7 +46,6 @@
                   "type": "Card"
                 }
               ],
-              "props": { "cols": 3 },
               "type": "Grid"
             },
             { "type": "View" },

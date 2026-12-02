@@ -37,10 +37,12 @@ function createWebsiteStructureUiNode(
   componentType: string,
   children: readonly RecognizedTreeNode[],
 ): UiNode {
-  const type = canonicalComponentType(node, componentType);
-  const props = canonicalProps(node, type, children.length);
+  const childNodes = children.map((child) => child.uiNode);
+  const canonicalType = canonicalComponentType(node, componentType);
+  const type = acceptsChildren(canonicalType, childNodes) ? canonicalType : 'View';
+  const props = canonicalProps(node, type);
   return {
-    ...(children.length === 0 ? {} : { children: children.map((child) => child.uiNode) }),
+    ...(childNodes.length === 0 ? {} : { children: childNodes }),
     id: node.sourceRef,
     ...(Object.keys(props).length === 0 ? {} : { props }),
     type,
@@ -49,12 +51,26 @@ function createWebsiteStructureUiNode(
 
 /*** Translates observed structural semantics to the published ZORA component vocabulary. */
 function canonicalComponentType(node: WebsiteObservedNode, componentType: string): string {
-  if (componentType !== 'Media')
-    return canonicalZoraComponentTypes.has(componentType) ? componentType : 'View';
+  if (componentType === 'Media' || isMediaComponentType(componentType)) {
+    const mediaType = mediaComponentType(node);
+    return mediaType ?? 'View';
+  }
+  if (canonicalZoraComponentTypes.has(componentType)) return componentType;
+  return 'View';
+}
+
+/*** Maps homogeneous non-empty source media evidence to its supported renderable component. */
+function mediaComponentType(node: WebsiteObservedNode): string | null {
+  if (node.media.length === 0) return null;
   if (node.media.every((media) => media.kind === 'image')) return 'Image';
   if (node.media.every((media) => media.kind === 'audio')) return 'Audio';
   if (node.media.every((media) => media.kind === 'video')) return 'Video';
-  return 'View';
+  return null;
+}
+
+/*** Identifies component identities whose rendering requires compatible source media evidence. */
+function isMediaComponentType(componentType: string): boolean {
+  return componentType === 'Audio' || componentType === 'Image' || componentType === 'Video';
 }
 
 const canonicalZoraComponentTypes = new Set([
@@ -90,13 +106,22 @@ const canonicalZoraComponentTypes = new Set([
 function canonicalProps(
   node: WebsiteObservedNode,
   componentType: string,
-  childCount: number,
 ): Readonly<Record<string, SerializableValue>> {
-  const candidate = canonicalPropCandidate(node, componentType, childCount);
-  const allowed =
-    Object.entries(ZORA_COMPONENT_META).find(([name]) => name === componentType)?.[1].props ?? {};
+  const candidate = canonicalPropCandidate(node, componentType);
+  const component = zoraComponentMeta(componentType);
+  if (component === null) return {};
   return Object.fromEntries(
-    Object.entries(candidate).filter(([name]) => Object.hasOwn(allowed, name)),
+    Object.entries(candidate).flatMap(([name, value]) => {
+      const schema = Object.entries(component.props).find(([propName]) => propName === name)?.[1];
+      return schema !== undefined && matchesPropSchema(node, value, schema) ? [[name, value]] : [];
+    }),
+  );
+}
+
+/*** Retrieves one published ZORA component contract without trusting an arbitrary registry key. */
+function zoraComponentMeta(componentType: string) {
+  return (
+    Object.values(ZORA_COMPONENT_META).find((component) => component.name === componentType) ?? null
   );
 }
 
@@ -104,14 +129,47 @@ function canonicalProps(
 function canonicalPropCandidate(
   node: WebsiteObservedNode,
   componentType: string,
-  childCount: number,
 ): Readonly<Record<string, SerializableValue>> {
   const text = node.textRuns.map((run) => run.text).join('');
   if (componentType === 'Heading') return { level: Number(node.dom.tagName.slice(1)), text };
   if (componentType === 'RichText') return { html: text };
   if (componentType === 'Button') return { children: text };
-  if (componentType === 'Grid') return gridProps(node, childCount);
+  if (componentType === 'Grid') return gridProps(node);
   return linkedOrMediaProps(node, componentType);
+}
+
+/*** Validates emitted prop values against the published ZORA schema for the selected component. */
+function matchesPropSchema(
+  node: WebsiteObservedNode,
+  value: SerializableValue,
+  schema: (typeof ZORA_COMPONENT_META)[string]['props'][string],
+): boolean {
+  if (schema.type === 'string') return typeof value === 'string';
+  if (schema.type === 'number') return typeof value === 'number' && Number.isFinite(value);
+  if (schema.type === 'boolean') return typeof value === 'boolean';
+  if (schema.type === 'enum') return schema.enum?.includes(value as string | number) ?? false;
+  if (schema.type === 'media')
+    return (
+      isMediaReference(value) &&
+      node.media.some(
+        (media) =>
+          media.assetId === value.mediaId &&
+          (schema.mediaKinds?.some((kind) => kind === media.kind) ?? false),
+      )
+    );
+  return false;
+}
+
+/*** Tests the portable media-reference shape accepted by ZORA media props. */
+function isMediaReference(value: SerializableValue): value is { readonly mediaId: string } {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    Object.entries(value).some(
+      ([name, candidate]) => name === 'mediaId' && typeof candidate === 'string',
+    )
+  );
 }
 
 /*** Translates observed links and media only when a component accepts their portable content shape. */
@@ -130,16 +188,35 @@ function linkedOrMediaProps(
     : {};
 }
 
-/*** Emits grid columns only when the observed layout or rendered children establish a usable count. */
-function gridProps(
-  node: WebsiteObservedNode,
-  childCount: number,
-): Readonly<Record<string, SerializableValue>> {
-  const template = node.observations.find((observation) => observation.css !== null)?.css
-    .gridTemplateColumns;
+/*** Emits grid columns only when a measured CSS grid template establishes a fixed count. */
+function gridProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
+  const columns = node.observations
+    .filter(
+      (observation) =>
+        observation.availability.status === 'available' &&
+        (observation.css?.display.includes('grid') ?? false),
+    )
+    .flatMap((observation) =>
+      observation.css === null ? [] : [gridColumnCount(observation.css.gridTemplateColumns)],
+    )
+    .find((count): count is number => count !== null);
+  return columns !== undefined && columns > 0 ? { cols: columns } : {};
+}
+
+/*** Reads a fixed column count from an observed CSS template without using child cardinality. */
+function gridColumnCount(template: string | undefined): number | null {
+  if (template === undefined || template === 'none') return null;
   const repeat = /^repeat\(\s*(\d+)\s*,/.exec(template);
-  const columns = repeat === null ? childCount : Number(repeat[1]);
-  return columns > 0 ? { cols: columns } : {};
+  if (repeat !== null) return Number(repeat[1]);
+  return /^\S+$/.test(template) ? 1 : null;
+}
+
+/*** Ensures every emitted child is accepted by the selected published ZORA component metadata. */
+function acceptsChildren(componentType: string, children: readonly UiNode[]): boolean {
+  const component = zoraComponentMeta(componentType);
+  return (
+    component !== null && children.every((child) => component.allowedChildren.includes(child.type))
+  );
 }
 
 /*** Assigns bounded confidence from the evidence class rather than an aesthetic assessment. */
