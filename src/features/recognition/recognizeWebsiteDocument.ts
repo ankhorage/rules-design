@@ -75,11 +75,10 @@ function assemblePage(
       .map((node) => [node.sourceRef, node] as const),
   );
   const nodes = page.nodes.map((node) => assembleNode(node, observedPage, designBySourceRef));
-  const nodesById = new Map(nodes.map((node) => [node.id, node]));
   return {
     ...page,
     nodes,
-    root: assembleUiNode(page.root, page.id, nodesById),
+    root: assembleUiNode(page.root, page.id),
   };
 }
 
@@ -232,24 +231,13 @@ function uniqueSerializableValues(
 }
 
 /*** Rebuilds the canonical tree so node IDs and props agree with the assembled node mapping. */
-function assembleUiNode(
-  node: UiNode,
-  pageId: string,
-  nodesById: ReadonlyMap<string, WebsiteRecognizedNode>,
-): UiNode {
-  const recognized = nodesById.get(sourceIdentity(pageId, node.id));
+function assembleUiNode(node: UiNode, pageId: string): UiNode {
   return {
     ...(node.children === undefined
       ? {}
-      : { children: node.children.map((child) => assembleUiNode(child, pageId, nodesById)) }),
+      : { children: node.children.map((child) => assembleUiNode(child, pageId)) }),
     id: sourceIdentity(pageId, node.id),
-    ...(recognized === undefined || recognized.props.length === 0
-      ? {}
-      : {
-          props: Object.fromEntries(
-            recognized.props.map((property) => [property.name, property.value]),
-          ),
-        }),
+    ...(node.props === undefined ? {} : { props: node.props }),
     type: node.type,
   };
 }

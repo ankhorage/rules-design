@@ -1,0 +1,61 @@
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    { "props": { "level": 2, "text": "Welcome" }, "type": "Heading" },
+                    {
+                      "children": [{ "props": { "html": "red styled text" }, "type": "RichText" }],
+                      "type": "View"
+                    }
+                  ],
+                  "type": "Card"
+                },
+                {
+                  "children": [
+                    {
+                      "props": {
+                        "alt": "A team at work",
+                        "source": { "mediaId": "asset:team" }
+                      },
+                      "type": "Image"
+                    }
+                  ],
+                  "type": "Card"
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "props": {
+                            "children": "Contact us",
+                            "href": "https://example.test/contact"
+                          },
+                          "type": "Link"
+                        }
+                      ],
+                      "type": "View"
+                    }
+                  ],
+                  "type": "Card"
+                }
+              ],
+              "type": "Grid"
+            },
+            { "type": "View" },
+            { "type": "View" }
+          ],
+          "type": "View"
+        }
+      ],
+      "type": "View"
+    }
+  ],
+  "type": "View"
+}

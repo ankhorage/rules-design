@@ -2,6 +2,7 @@ import type { UiNode } from '@ankhorage/contracts';
 import type { WebsitePageRecognition } from '@ankhorage/contracts/website';
 import { expect, test } from 'bun:test';
 
+import expectedZoraTree from '../../../test/fixtures/website-recognition-zora.v1.json' with { type: 'json' };
 import {
   createCardAndDividerEvidenceDocument,
   createColoredColumnsDocument,
@@ -21,6 +22,7 @@ test('recognizes equivalent static, React-like, and Elementor-like DOM hierarchi
   const semanticTrees = pages.map((page) => normalizeTree(page.root));
 
   expect(semanticTrees).toEqual([expectedSemanticTree, expectedSemanticTree, expectedSemanticTree]);
+  expect(expectedZoraTree).toEqual(expectedSemanticTree);
   expect(sourceRefsFor(createDocument('static'))).not.toEqual(
     sourceRefsFor(createDocument('react')),
   );
@@ -103,7 +105,7 @@ test('retains wrappers and recognized children when CSS or layout evidence is un
   expect(wrapper.sourceRefs).toEqual(['incomplete-wrapper:wrapper']);
   expect(recognizedNode(page, 'incomplete-wrapper:heading').componentType).toBe('Heading');
   expect(
-    containsUiNode(page.root, 'incomplete-wrapper:wrapper', 'Unknown') &&
+    containsUiNode(page.root, 'incomplete-wrapper:wrapper', 'View') &&
       containsUiNode(page.root, 'incomplete-wrapper:heading', 'Heading'),
   ).toBe(true);
 });
@@ -180,12 +182,12 @@ test('recognizes ordered website regions and keeps four product cards inside Mai
   expect(recognizedNode(page, 'surface:divider').componentType).toBe('Divider');
 });
 
-test('groups pages without main as analysis-only Main while retaining local article landmarks', () => {
+test('groups pages without main as a renderable View while retaining local article landmarks', () => {
   const page = recognizedPage(createWebsiteRegionFallbackDocument());
   const fallbackMain = uiNode(page.root, 'page:main');
 
   expect(page.nodes.some((node) => node.componentType === 'Main')).toBe(false);
-  expect(fallbackMain.type).toBe('Main');
+  expect(fallbackMain.type).toBe('View');
   expect(fallbackMain.children?.map((node) => node.id)).toContain('surface:main');
   expect(recognizedNode(page, 'surface:primary-nav').componentType).toBe('Nav');
   expect(recognizedNode(page, 'surface:article-header').componentType).toBe('Header');
@@ -260,65 +262,57 @@ const expectedSemanticTree = {
             {
               children: [
                 {
-                  props: { level: 2, textRuns: [{ end: 7, start: 0, text: 'Welcome' }] },
-                  type: 'Heading',
+                  children: [
+                    {
+                      props: { level: 2, text: 'Welcome' },
+                      type: 'Heading',
+                    },
+                    {
+                      children: [
+                        {
+                          props: { html: 'red styled text' },
+                          type: 'RichText',
+                        },
+                      ],
+                      type: 'View',
+                    },
+                  ],
+                  type: 'Card',
                 },
                 {
                   children: [
                     {
-                      props: { textRuns: [{ end: 15, start: 0, text: 'red styled text' }] },
-                      type: 'RichText',
+                      props: { alt: 'A team at work', source: { mediaId: 'asset:team' } },
+                      type: 'Image',
                     },
                   ],
-                  props: { textRuns: [{ end: 4, start: 0, text: 'Our ' }] },
-                  type: 'RichText',
+                  type: 'Card',
                 },
-              ],
-              type: 'Card',
-            },
-            {
-              children: [
-                {
-                  props: {
-                    media: [
-                      {
-                        alt: 'A team at work',
-                        assetId: 'asset:team',
-                        kind: 'image',
-                        url: 'https://example.test/team.jpg',
-                      },
-                    ],
-                  },
-                  type: 'Image',
-                },
-              ],
-              type: 'Card',
-            },
-            {
-              children: [
                 {
                   children: [
                     {
-                      props: {
-                        links: [{ label: 'Contact us', url: 'https://example.test/contact' }],
-                        textRuns: [{ end: 10, start: 0, text: 'Contact us' }],
-                      },
-                      type: 'Link',
+                      children: [
+                        {
+                          props: { children: 'Contact us', href: 'https://example.test/contact' },
+                          type: 'Link',
+                        },
+                      ],
+                      type: 'View',
                     },
                   ],
-                  type: 'Form',
+                  type: 'Card',
                 },
               ],
-              type: 'Card',
+              type: 'Grid',
             },
+            { type: 'View' },
+            { type: 'View' },
           ],
-          type: 'Grid',
+          type: 'View',
         },
-        { type: 'Unknown' },
-        { type: 'Unknown' },
       ],
-      type: 'Main',
+      type: 'View',
     },
   ],
-  type: 'Container',
+  type: 'View',
 };

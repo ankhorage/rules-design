@@ -52,50 +52,20 @@ function recognizePage(page: WebsitePageObservation): WebsitePageRecognition {
     root: {
       children: pageRootChildren(allRecognitions),
       id: `${page.id}:root`,
-      type: 'Container',
+      type: 'View',
     },
     url: page.url,
   };
 }
 
-/*** Adds one analysis-only Main grouping when no observed main landmark owns page content. */
+/*** Adds one renderable View grouping without projecting observed landmarks as components. */
 function pageRootChildren(recognitions: readonly RecognizedTreeNode[]): UiNode[] {
-  if (recognitions.some((recognition) => containsComponentType(recognition.uiNode, 'Main')))
-    return recognitions.map((recognition) => recognition.uiNode);
-  return groupPageContentAsMain(recognitions.map((recognition) => recognition.uiNode));
+  return groupPageContentAsView(recognitions.map((recognition) => recognition.uiNode));
 }
 
-/*** Preserves DOM order while grouping non-chrome root content without introducing layout semantics. */
-function groupPageContentAsMain(nodes: readonly UiNode[]): UiNode[] {
-  return nodes.flatMap((node, index) => {
-    if (isPageChrome(node)) return [node];
-    if (index > 0 && !isPageChrome(nodes[index - 1])) return [];
-    const nextChromeOffset = nodes.slice(index).findIndex(isPageChrome);
-    const content = nodes.slice(
-      index,
-      nextChromeOffset === -1 ? undefined : index + nextChromeOffset,
-    );
-    return [
-      {
-        children: content,
-        id: 'page:main',
-        type: 'Main',
-      },
-    ];
-  });
-}
-
-/*** Limits synthetic page grouping to site-chrome siblings so local regions stay in their parents. */
-function isPageChrome(node: UiNode): boolean {
-  return node.type === 'Footer' || node.type === 'Header';
-}
-
-/*** Detects an observed main landmark anywhere in the preserved recursive source tree. */
-function containsComponentType(node: UiNode, componentType: string): boolean {
-  return (
-    node.type === componentType ||
-    (node.children ?? []).some((child) => containsComponentType(child, componentType))
-  );
+/*** Preserves root DOM order in one generic renderable container. */
+function groupPageContentAsView(nodes: readonly UiNode[]): UiNode[] {
+  return [{ children: [...nodes], id: 'page:main', type: 'View' }];
 }
 
 /*** Indexes observed children in DOM order for deterministic parent traversal. */
