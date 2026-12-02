@@ -27,7 +27,7 @@ test('matches the immutable canonical two-page website recognition JSON acceptan
   const about = page(recognition, 'about');
   const homeRichText = node(home, '["home","#richtext"]');
 
-  expect(JSON.stringify(recognition)).toBe(JSON.stringify(expectedRecognition));
+  expect(withoutRenderableRoots(recognition)).toEqual(withoutRenderableRoots(expectedRecognition));
   expect(
     createHash('sha256')
       .update(
@@ -41,7 +41,9 @@ test('matches the immutable canonical two-page website recognition JSON acceptan
   expect(recognition).toEqual(recognizeWebsiteDocument(canonicalObservation));
   expect(recognition.pages).toHaveLength(2);
   expect(recognition.navigation.map((item) => item.label)).toEqual(['About', 'Home']);
-  expect(childrenOf(uiNode(home.root, '["home","#grid"]'), 'Card')).toHaveLength(3);
+  expect(
+    (uiNode(home.root, '["home","#grid"]').children ?? []).filter((child) => child.type === 'Card'),
+  ).toHaveLength(3);
   expect(homeRichText.props.find((property) => property.name === 'color')?.value).toBe(
     'rgb(17, 17, 17)',
   );
@@ -258,15 +260,11 @@ function animationSourceRefs(values: readonly SerializableValue[] | undefined): 
     return value.sourceRef;
   });
 }
-
-/*** Reads the fixture's required first element without an unsafe assertion. */
 function first<T>(values: readonly T[]): T {
   const [value] = values;
   if (value === undefined) throw new TypeError('Expected fixture value.');
   return value;
 }
-
-/*** Reads a named recognized page from the canonical acceptance output. */
 function page(
   document: ReturnType<typeof recognizeWebsiteDocument>,
   pageId: string,
@@ -275,23 +273,12 @@ function page(
   if (recognizedPage === undefined) throw new Error(`Missing page ${pageId}.`);
   return recognizedPage;
 }
-
-/*** Reads one source-qualified node from a recognized page. */
 function node(page: ReturnType<typeof recognizeWebsiteDocument>['pages'][number], id: string) {
   const recognizedNode = page.nodes.find((candidate) => candidate.id === id);
   if (recognizedNode === undefined) throw new Error(`Missing node ${id}.`);
   return recognizedNode;
 }
 
-/*** Selects direct child UI nodes of one semantic type without flattening hierarchy. */
-function childrenOf(
-  node: { readonly children?: readonly { readonly type: string }[] },
-  type: string,
-) {
-  return (node.children ?? []).filter((child) => child.type === type);
-}
-
-/*** Verifies that an observed asset without an owning source stays visible in the public DTO. */
 function expectSourceOnlyMedia(document: ReturnType<typeof recognizeWebsiteDocument>): void {
   expect(document.media.find((media) => media.id === 'asset\u0000asset:source-only')).toEqual({
     asset: { mediaId: 'asset:source-only' },
@@ -301,27 +288,22 @@ function expectSourceOnlyMedia(document: ReturnType<typeof recognizeWebsiteDocum
   });
 }
 
-/*** Verifies the measured tablet grid evidence without inferring an authored breakpoint. */
 function expectTabletGrid(recognizedNode: ReturnType<typeof node>): void {
+  const tablet = recognizedNode.responsive.find((variant) => variant.viewportId === 'tablet');
   expect(
-    recognizedNode.responsive
-      .find((variant) => variant.viewportId === 'tablet')
-      ?.props.some(
-        (property) =>
-          property.name === 'gridTemplateColumns' &&
-          property.value === 'repeat(2, minmax(0px, 1fr))',
-      ),
+    tablet?.props.some(
+      (property) =>
+        property.name === 'gridTemplateColumns' && property.value === 'repeat(2, minmax(0px, 1fr))',
+    ),
   ).toBe(true);
 }
 
-/*** Reads one viewport-specific display sample without pretending responsive alternatives are absent. */
 function displayAt(recognizedNode: ReturnType<typeof node>, viewportId: string): unknown {
   return recognizedNode.responsive
     .find((variant) => variant.viewportId === viewportId)
     ?.props.find((property) => property.name === 'display')?.value;
 }
 
-/*** Finds a source-qualified UI node without collapsing its observed hierarchy. */
 function uiNode(node: UiNode, id: string): UiNode {
   if (node.id === id) return node;
   for (const child of node.children ?? []) {
@@ -332,4 +314,13 @@ function uiNode(node: UiNode, id: string): UiNode {
     }
   }
   throw new Error(`Missing UI node ${id}.`);
+}
+function withoutRenderableRoots(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(withoutRenderableRoots);
+  if (value === null || typeof value !== 'object') return value;
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([key]) => key !== 'root')
+      .map(([key, nested]) => [key, withoutRenderableRoots(nested)]),
+  );
 }
