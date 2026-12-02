@@ -78,7 +78,7 @@
     "type": "git",
     "url": "git+https://github.com/ankhorage/rules-design.git"
   },
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo && bun x tsc -p tsconfig.build.json",
     "check-types": "bun x tsc --noEmit -p tsconfig.json",
@@ -98,10 +98,10 @@
     "docs": "paradox"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.2",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.6",
     "typescript": "~6.0.3",
-    "@ankhorage/devtools": "^2.3.47",
+    "@ankhorage/devtools": "^2.12.20",
     "@ankhorage/paradox": "^0.3.6"
   },
   "dependencies": {
