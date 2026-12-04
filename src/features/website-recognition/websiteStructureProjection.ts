@@ -116,7 +116,7 @@ function textCandidates(node: WebsiteObservedNode): Readonly<Record<string, Seri
     accessibilityLabel:
       typeof semantic['aria-label'] === 'string'
         ? semantic['aria-label']
-        : (attributes['aria-label'] ?? text),
+        : attributes['aria-label'],
     children: text,
     description: text,
     html: text,
@@ -141,7 +141,7 @@ function mediaCandidates(
   const imageSource = mediaReference(image);
   return {
     ...(source === undefined ? {} : { source }),
-    ...(imageSource === undefined ? {} : { fallbackSource: imageSource, poster: imageSource }),
+    ...(imageSource === undefined ? {} : { poster: imageSource }),
     ...(firstMedia.alt === null ? {} : { alt: firstMedia.alt, imageAlt: firstMedia.alt }),
     imageUrl: firstMedia.url,
   };
@@ -161,7 +161,7 @@ function linkCandidates(node: WebsiteObservedNode): Readonly<Record<string, Seri
   const { attributes } = node.dom;
   return {
     children: link.label ?? nodeText(node),
-    download: attributes.download === '' || attributes.download === 'true',
+    ...(attributes.download === '' || attributes.download === 'true' ? { download: true } : {}),
     href: link.url,
     target: attributes.target,
   };
