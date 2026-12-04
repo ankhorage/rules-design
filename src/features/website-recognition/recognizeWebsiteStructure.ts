@@ -138,9 +138,26 @@ function recognizeTreeNode(
       childNodesByParent,
       nodesBySourceRef,
       inheritedSourceRefs,
+      sourceDescendants(node, childNodesByParent),
       childRecognitions,
     ),
   ];
+}
+
+/*** Retains the complete captured descendant hierarchy for composite prop projection. */
+function sourceDescendants(
+  node: WebsiteObservedNode,
+  childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
+  visited: ReadonlySet<string> = new Set([node.sourceRef]),
+): readonly WebsiteObservedNode[] {
+  return (childNodesByParent.get(node.sourceRef) ?? []).flatMap((child) =>
+    visited.has(child.sourceRef)
+      ? []
+      : [
+          child,
+          ...sourceDescendants(child, childNodesByParent, new Set([...visited, child.sourceRef])),
+        ],
+  );
 }
 
 /*** Combines component classification, source lineage, and child mappings into one canonical node. */
@@ -150,6 +167,7 @@ function createRecognizedTreeNode(
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
   nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
   inheritedSourceRefs: readonly string[],
+  sourceChildren: readonly WebsiteObservedNode[],
   children: readonly RecognizedTreeNode[],
 ): RecognizedTreeNode {
   const cyclic = isCyclicSourceRef(node, nodesBySourceRef);
@@ -163,6 +181,7 @@ function createRecognizedTreeNode(
     [...inheritedSourceRefs, node.sourceRef],
     props,
     children,
+    sourceChildren,
     cyclic
       ? 'Source hierarchy contains a cycle.'
       : websiteStructureEvidence(node).availableObservation === null
