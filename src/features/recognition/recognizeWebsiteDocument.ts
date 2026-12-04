@@ -111,7 +111,10 @@ function assembleNode(
       ...baseProperties(designProperties, baseViewportId, baseStateId),
       ...unresolvedProperties(design),
     ]),
-    responsive: responsiveVariants(designProperties, baseViewportId, baseStateId),
+    responsive: mergeResponsiveVariants(
+      node.responsive,
+      responsiveVariants(designProperties, baseViewportId, baseStateId),
+    ),
     sourceRefs: node.sourceRefs.map((sourceRef) => sourceIdentity(page.id, sourceRef)),
     unresolved:
       node.unresolved === null
@@ -157,6 +160,19 @@ function responsiveVariants(
       props: mergeProperties(
         properties.map((observation) => propertyFromObservation(observation, baseStateId)),
       ),
+      viewportId,
+    }))
+    .toSorted((left, right) => left.viewportId.localeCompare(right.viewportId));
+}
+
+/*** Retains raw responsive evidence alongside compatible canonical component projections. */
+function mergeResponsiveVariants(
+  structural: readonly WebsiteResponsiveVariant[],
+  design: readonly WebsiteResponsiveVariant[],
+): readonly WebsiteResponsiveVariant[] {
+  return [...Map.groupBy([...structural, ...design], (variant) => variant.viewportId)]
+    .map(([viewportId, variants]) => ({
+      props: mergeProperties(variants.flatMap((variant) => variant.props)),
       viewportId,
     }))
     .toSorted((left, right) => left.viewportId.localeCompare(right.viewportId));

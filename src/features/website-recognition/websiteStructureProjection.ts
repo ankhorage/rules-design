@@ -169,12 +169,12 @@ function textCandidates(
         ? semantic['aria-label']
         : attributes['aria-label'],
     children: text,
-    description: text,
+    ...(componentType === 'Card' ? {} : { description: text }),
     html: componentType === 'RichText' ? richTextHtml(node, sourceChildren) : text,
     label: text,
     name: text,
     text,
-    title: text,
+    ...(componentType === 'Card' ? {} : { title: text }),
     value: text,
   };
 }

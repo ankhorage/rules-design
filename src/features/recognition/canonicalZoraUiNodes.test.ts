@@ -39,12 +39,20 @@ test('projects fixed responsive grids and consumes leaf descendants into canonic
   const mobile = page.nodes
     .find((node) => node.id === '["home","#layout"]')
     ?.responsive.find((variant) => variant.viewportId === 'mobile');
-  expect(mobile).toEqual({
-    props: [
-      { name: 'cols', originalValues: [1], value: 1 },
-      { name: 'gap', originalValues: ['15.504px'], value: '15.504px' },
-    ],
-    viewportId: 'mobile',
+  expect(mobile?.props).toContainEqual({
+    name: 'cols',
+    originalValues: [1],
+    value: 1,
+  });
+  expect(mobile?.props).toContainEqual({
+    name: 'gap',
+    originalValues: ['15.504px'],
+    value: '15.504px',
+  });
+  expect(mobile?.props).toContainEqual({
+    name: 'gridTemplateColumns',
+    originalValues: ['1fr'],
+    value: '1fr',
   });
 });
 
