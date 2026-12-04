@@ -1,33 +1,44 @@
 import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
-/*** Collects complete evidence needed to classify an observed website structure node. */
+/*** Collects deterministic DOM, accessibility, CSS, media, and content evidence for classification. */
 export function websiteStructureEvidence(
   node: WebsiteObservedNode,
   children: readonly WebsiteObservedNode[] = [],
   parent: WebsiteObservedNode | null = null,
 ): WebsiteStructureEvidence {
+  const availableObservation = visibleObservation(node);
   const cardSurfaceReasons = cardSurfaceReasonsForNode(node, parent);
   return {
-    availableObservation: availableObservation(node),
+    accessibleName: accessibleName(node),
+    availableObservation,
     cardSurfaceReasons,
     hasCardSurface: cardSurfaceReasons.length > 0,
     hasDividerEvidence: hasDividerEvidence(node),
-    hasVisualRole: hasVisualRole(node),
+    hasOnlyMediaKind: (kind) =>
+      node.media.length > 0 && node.media.every((media) => media.kind === kind),
+    hasVisualRole: availableObservation !== null && hasVisualRole(availableObservation),
+    isCircular: availableObservation !== null && isCircular(availableObservation),
     isTransparentWrapper: isTransparentWrapper(node, children),
+    role: semanticRole(node),
   };
 }
 
-interface WebsiteStructureEvidence {
+/*** Represents only evidence captured by the published website-observation contract. */
+export interface WebsiteStructureEvidence {
+  readonly accessibleName: string | null;
   readonly availableObservation: WebsiteNodeObservation | null;
   readonly cardSurfaceReasons: readonly string[];
   readonly hasCardSurface: boolean;
   readonly hasDividerEvidence: boolean;
+  readonly hasOnlyMediaKind: (kind: 'audio' | 'image' | 'video') => boolean;
   readonly hasVisualRole: boolean;
+  readonly isCircular: boolean;
   readonly isTransparentWrapper: boolean;
+  readonly role: string | null;
 }
 
-/*** Selects a visible available observation deterministically without inventing a missing style. */
-function availableObservation(node: WebsiteObservedNode): WebsiteNodeObservation | null {
+/*** Selects one visible captured box without manufacturing CSS or geometry evidence. */
+function visibleObservation(node: WebsiteObservedNode): WebsiteNodeObservation | null {
   return (
     [...node.observations]
       .sort(
@@ -35,22 +46,11 @@ function availableObservation(node: WebsiteObservedNode): WebsiteNodeObservation
           left.viewportId.localeCompare(right.viewportId) ||
           left.stateId.localeCompare(right.stateId),
       )
-      .find(
-        (observation) =>
-          observation.availability.status === 'available' &&
-          observation.css !== null &&
-          observation.rect !== null &&
-          observation.rect.width > 0 &&
-          observation.rect.height > 0 &&
-          observation.css.display !== 'none' &&
-          observation.css.visibility !== 'hidden' &&
-          observation.css.visibility !== 'collapse' &&
-          observation.css.opacity !== '0',
-      ) ?? null
+      .find(isVisibleObservation) ?? null
   );
 }
 
-/*** Tests whether one observation proves a rendered, visible CSS box. */
+/*** Requires a rendered, non-hidden box before visual evidence can classify a component. */
 function isVisibleObservation(observation: WebsiteNodeObservation): boolean {
   return (
     observation.availability.status === 'available' &&
@@ -65,7 +65,25 @@ function isVisibleObservation(observation: WebsiteNodeObservation): boolean {
   );
 }
 
-/*** Finds all independently owned Card-surface signals across visible viewport observations. */
+/*** Retains the first explicitly observed ARIA role without inferring one from styling. */
+function semanticRole(node: WebsiteObservedNode): string | null {
+  const roles = [
+    node.dom.attributes.role,
+    ...node.observations.map((observation) => observation.semanticAttributes?.role),
+  ];
+  return roles.find((role): role is string => typeof role === 'string') ?? null;
+}
+
+/*** Retains the explicit accessible label used by a control, if one was captured. */
+function accessibleName(node: WebsiteObservedNode): string | null {
+  const names = [
+    node.dom.attributes['aria-label'],
+    ...node.observations.map((observation) => observation.semanticAttributes?.['aria-label']),
+  ];
+  return names.find((name): name is string => typeof name === 'string') ?? null;
+}
+
+/*** Requires a visibly distinct owned surface; borders and radius alone do not establish a Card. */
 function cardSurfaceReasonsForNode(
   node: WebsiteObservedNode,
   parent: WebsiteObservedNode | null,
@@ -84,43 +102,7 @@ function cardSurfaceReasonsForNode(
   ];
 }
 
-/*** Identifies a visible horizontal or vertical line with independent divider semantics or geometry. */
-function hasDividerEvidence(node: WebsiteObservedNode): boolean {
-  const tagName = node.dom.tagName.toLowerCase();
-  return node.observations.some(
-    (observation) =>
-      isVisibleObservation(observation) &&
-      observation.css !== null &&
-      observation.rect !== null &&
-      hasVisibleSurfaceBoundary(observation, null) &&
-      (tagName === 'hr' ||
-        observation.semanticAttributes?.role === 'separator' ||
-        hasDividerGeometry(observation.rect.width, observation.rect.height)),
-  );
-}
-
-/*** Finds the observation for the same viewport and rendered state without mixing responsive evidence. */
-function observationFor(
-  node: WebsiteObservedNode,
-  observation: WebsiteNodeObservation,
-): WebsiteNodeObservation | null {
-  return (
-    node.observations.find(
-      (candidate) =>
-        candidate.viewportId === observation.viewportId &&
-        candidate.stateId === observation.stateId,
-    ) ?? null
-  );
-}
-
-/*** Tests whether a measured rectangle has the proportions of a rendered separator line. */
-function hasDividerGeometry(width: number, height: number): boolean {
-  const shorterSide = Math.min(width, height);
-  const longerSide = Math.max(width, height);
-  return shorterSide <= 4 && longerSide >= 16 && longerSide / Math.max(shorterSide, 1) >= 8;
-}
-
-/*** Lists reusable visual-surface predicates; borders, radius and padding cannot match. */
+/*** Evaluates independent owned-surface signals in one matching viewport and state. */
 function cardSurfaceReasonsForObservation(
   observation: WebsiteNodeObservation,
   parentObservation: WebsiteNodeObservation | null,
@@ -136,132 +118,89 @@ function cardSurfaceReasonsForObservation(
   ];
 }
 
-/*** Shares the same owned-surface predicates with independent divider evidence. */
-function hasOwnedCardSurface(
+/*** Finds same-state parent evidence so responsive observations are never mixed. */
+function observationFor(
+  node: WebsiteObservedNode,
   observation: WebsiteNodeObservation,
-  parentObservation: WebsiteNodeObservation | null,
-): boolean {
-  return cardSurfaceReasonsForObservation(observation, parentObservation).length > 0;
+): WebsiteNodeObservation | null {
+  return (
+    node.observations.find(
+      (candidate) =>
+        candidate.viewportId === observation.viewportId &&
+        candidate.stateId === observation.stateId,
+    ) ?? null
+  );
 }
 
-/*** Retains visible border evidence for actual dividers, not card classification. */
-function hasVisibleSurfaceBoundary(
-  observation: WebsiteNodeObservation,
-  parentObservation: WebsiteNodeObservation | null,
-): boolean {
+/*** Identifies semantic or measured separator lines without treating ordinary borders as dividers. */
+function hasDividerEvidence(node: WebsiteObservedNode): boolean {
+  const tagName = node.dom.tagName.toLowerCase();
+  return node.observations.some(
+    (observation) =>
+      isVisibleObservation(observation) &&
+      observation.css !== null &&
+      observation.rect !== null &&
+      hasVisibleBoundary(observation) &&
+      (tagName === 'hr' ||
+        observation.semanticAttributes?.role === 'separator' ||
+        hasDividerGeometry(observation.rect.width, observation.rect.height)),
+  );
+}
+
+/*** Identifies line geometry with a minimum length and an intentionally narrow cross-axis. */
+function hasDividerGeometry(width: number, height: number): boolean {
+  const shorterSide = Math.min(width, height);
+  const longerSide = Math.max(width, height);
+  return shorterSide <= 4 && longerSide >= 16 && longerSide / Math.max(shorterSide, 1) >= 8;
+}
+
+/*** Requires a visible fill, shadow, or nontransparent border for a measured divider. */
+function hasVisibleBoundary(observation: WebsiteNodeObservation): boolean {
   const { css } = observation;
   return (
     css !== null &&
-    (hasOwnedCardSurface(observation, parentObservation) ||
+    (cardSurfaceReasonsForObservation(observation, null).length > 0 ||
       (hasNonZeroCssValue(css.borderWidth) && !isTransparentColor(css.borderColor)))
   );
 }
 
-/*** Compares composited CSS colors so transparent backgrounds remain surface evidence when visible. */
-function hasVisibleBackground(
-  backgroundColor: string,
-  parentBackgroundColor: string | null,
-): boolean {
-  const color = parseCssColor(backgroundColor);
-  if (color === null)
-    return !isTransparentColor(backgroundColor) && backgroundColor !== parentBackgroundColor;
-  if (color.alpha === 0) return false;
-  if (parentBackgroundColor === null) return true;
-  const parentColor = parseCssColor(parentBackgroundColor);
-  if (parentColor === null) return backgroundColor !== parentBackgroundColor;
-  return !sameColor(compositeColor(color, parentColor), parentColor);
+/*** Detects a rendered circular box only when width and height are approximately equal. */
+function isCircular(observation: WebsiteNodeObservation): boolean {
+  const { css, rect } = observation;
+  return (
+    css !== null &&
+    rect !== null &&
+    Math.abs(rect.width - rect.height) <= 1 &&
+    /(?:50%|9999px)/u.test(css.borderRadius)
+  );
 }
 
-/*** Parses browser-computed rgb and rgba color values without fabricating color tokens. */
-function parseCssColor(value: string): RgbaColor | null {
-  if (value === 'transparent') return { alpha: 0, blue: 0, green: 0, red: 0 };
-  const match =
-    /^rgba?\(\s*([\d.]+)[,\s]+\s*([\d.]+)[,\s]+\s*([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)$/.exec(
-      value,
-    );
-  if (match === null) return null;
-  const alpha = match.at(-1);
-  return {
-    alpha: alpha === undefined ? 1 : Number(alpha),
-    blue: Number(match[3]),
-    green: Number(match[2]),
-    red: Number(match[1]),
-  };
-}
-
-interface RgbaColor {
-  readonly alpha: number;
-  readonly blue: number;
-  readonly green: number;
-  readonly red: number;
-}
-
-/*** Composites a foreground color over its observed parent background. */
-function compositeColor(foreground: RgbaColor, background: RgbaColor): RgbaColor {
-  const alpha = foreground.alpha + background.alpha * (1 - foreground.alpha);
-  if (alpha === 0) return { alpha: 0, blue: 0, green: 0, red: 0 };
-  const compositeChannel = (foregroundChannel: number, backgroundChannel: number) =>
-    (foregroundChannel * foreground.alpha +
-      backgroundChannel * background.alpha * (1 - foreground.alpha)) /
-    alpha;
-  return {
-    alpha,
-    blue: compositeChannel(foreground.blue, background.blue),
-    green: compositeChannel(foreground.green, background.green),
-    red: compositeChannel(foreground.red, background.red),
-  };
-}
-
-/*** Compares parsed colors with a small tolerance for browser-computed floating point values. */
-function sameColor(left: RgbaColor, right: RgbaColor): boolean {
-  return [
-    left.red - right.red,
-    left.green - right.green,
-    left.blue - right.blue,
-    left.alpha - right.alpha,
-  ].every((difference) => Math.abs(difference) < 0.001);
-}
-
-/*** Excludes shadows whose entire computed color is transparent. */
-function hasVisibleBoxShadow(value: string): boolean {
-  return value !== 'none' && !/rgba\([^)]*,\s*0\s*\)/.test(value);
-}
-
-/*** Tests whether a visible observation gives a generic node a layout or surface role. */
-function hasVisualRole(node: WebsiteObservedNode): boolean {
-  const observation = availableObservation(node);
-  return observation !== null && (hasLayoutRole(observation) || hasSurfaceRole(observation));
-}
-
-/*** Identifies wrappers only when complete observations prove no independent role. */
+/*** Preserves meaningful wrappers and removes only boxless generic wrappers with complete evidence. */
 function isTransparentWrapper(
   node: WebsiteObservedNode,
   children: readonly WebsiteObservedNode[],
 ): boolean {
   const tagName = node.dom.tagName.toLowerCase();
   return (
-    children.length > 0 &&
+    children.length === 1 &&
     node.links.length === 0 &&
     node.media.length === 0 &&
     node.textRuns.length === 0 &&
+    semanticRole(node) === null &&
+    accessibleName(node) === null &&
     (tagName === 'div' || tagName === 'span') &&
     node.observations.length > 0 &&
-    node.observations.every(isTransparentObservation)
+    node.observations.every(
+      (observation) =>
+        observation.availability.status === 'available' &&
+        observation.css !== null &&
+        !hasVisualRole(observation),
+    )
   );
 }
 
-/*** Requires usable CSS evidence and excludes every measured layout or surface role. */
-function isTransparentObservation(observation: WebsiteNodeObservation): boolean {
-  return (
-    observation.availability.status === 'available' &&
-    observation.css !== null &&
-    !hasLayoutRole(observation) &&
-    !hasSurfaceRole(observation)
-  );
-}
-
-/*** Identifies layout evidence that gives an otherwise generic container a real component role. */
-function hasLayoutRole(observation: WebsiteNodeObservation): boolean {
+/*** Establishes generic View evidence from measured layout or visual surface ownership. */
+function hasVisualRole(observation: WebsiteNodeObservation): boolean {
   const { css } = observation;
   return (
     css !== null &&
@@ -269,23 +208,15 @@ function hasLayoutRole(observation: WebsiteNodeObservation): boolean {
       css.display.includes('flex') ||
       hasNonZeroEdge(css.padding) ||
       hasNonZeroEdge(css.margin) ||
-      hasNonZeroCssValue(css.gap))
-  );
-}
-
-/*** Identifies measured border, radius, background, or shadow evidence for a visual container. */
-function hasSurfaceRole(observation: WebsiteNodeObservation): boolean {
-  const { css } = observation;
-  return (
-    css !== null &&
-    (hasNonZeroCssValue(css.borderRadius) ||
+      hasNonZeroCssValue(css.gap) ||
+      hasNonZeroCssValue(css.borderRadius) ||
       hasNonZeroCssValue(css.borderWidth) ||
       css.boxShadow !== 'none' ||
       !isTransparentColor(css.backgroundColor))
   );
 }
 
-/*** Tests CSS box edges without parsing or normalizing their original literals. */
+/*** Checks whether any side of an observed box is nonzero. */
 function hasNonZeroEdge(edges: {
   readonly top: string;
   readonly right: string;
@@ -295,12 +226,25 @@ function hasNonZeroEdge(edges: {
   return [edges.top, edges.right, edges.bottom, edges.left].some(hasNonZeroCssValue);
 }
 
-/*** Detects non-zero CSS literals while preserving their exact source value elsewhere. */
+/*** Distinguishes known zero CSS literals from a measured nonzero value. */
 function hasNonZeroCssValue(value: string): boolean {
   return value !== '0' && value !== '0px' && value !== 'normal' && value !== 'auto';
 }
 
-/*** Recognizes transparent computed-color forms without assigning a color token. */
+/*** Recognizes transparent computed colors without converting or tokenizing colors. */
 function isTransparentColor(value: string): boolean {
-  return value === 'transparent' || parseCssColor(value)?.alpha === 0;
+  return value === 'transparent' || /^rgba\([^)]*,\s*0\s*\)$/u.test(value);
+}
+
+/*** Treats a color as owned only when it differs visibly from the matching parent background. */
+function hasVisibleBackground(
+  backgroundColor: string,
+  parentBackgroundColor: string | null,
+): boolean {
+  return !isTransparentColor(backgroundColor) && backgroundColor !== parentBackgroundColor;
+}
+
+/*** Excludes shadows whose only captured alpha is transparent. */
+function hasVisibleBoxShadow(value: string): boolean {
+  return value !== 'none' && !/rgba\([^)]*,\s*0\s*\)/u.test(value);
 }

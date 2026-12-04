@@ -6,12 +6,10 @@ import type {
   WebsitePageRecognition,
   WebsiteRecognizedNode,
 } from '@ankhorage/contracts/website';
-import { evaluateRules } from '@ankhorage/rules';
 
-import { createWebsiteRecognitionRuleSet } from './createWebsiteRecognitionRuleSet.js';
 import { recognizeWebsiteStructureProps } from './recognizeWebsiteStructureProps.js';
+import { recognizeWebsiteStructureComponentType } from './websiteStructureClassification.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
-import { recognizeWebsiteStructureSemanticComponentType } from './websiteStructureSemantics.js';
 import { createWebsiteStructureTreeNode } from './websiteStructureTreeNodes.js';
 /*** Recognizes source-linked canonical component trees from validated website observations. */
 export function recognizeWebsiteStructure(
@@ -140,9 +138,26 @@ function recognizeTreeNode(
       childNodesByParent,
       nodesBySourceRef,
       inheritedSourceRefs,
+      sourceDescendants(node, childNodesByParent),
       childRecognitions,
     ),
   ];
+}
+
+/*** Retains the complete captured descendant hierarchy for composite prop projection. */
+function sourceDescendants(
+  node: WebsiteObservedNode,
+  childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
+  visited: ReadonlySet<string> = new Set([node.sourceRef]),
+): readonly WebsiteObservedNode[] {
+  return (childNodesByParent.get(node.sourceRef) ?? []).flatMap((child) =>
+    visited.has(child.sourceRef)
+      ? []
+      : [
+          child,
+          ...sourceDescendants(child, childNodesByParent, new Set([...visited, child.sourceRef])),
+        ],
+  );
 }
 
 /*** Combines component classification, source lineage, and child mappings into one canonical node. */
@@ -152,12 +167,13 @@ function createRecognizedTreeNode(
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
   nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
   inheritedSourceRefs: readonly string[],
+  sourceChildren: readonly WebsiteObservedNode[],
   children: readonly RecognizedTreeNode[],
 ): RecognizedTreeNode {
   const cyclic = isCyclicSourceRef(node, nodesBySourceRef);
   const componentType = cyclic
     ? 'Unknown'
-    : recognizeComponentType(node, parent, childNodesByParent);
+    : recognizeWebsiteStructureComponentType(node, parent, childNodesByParent);
   const props = recognizeWebsiteStructureProps(node);
   return createWebsiteStructureTreeNode(
     node,
@@ -165,6 +181,7 @@ function createRecognizedTreeNode(
     [...inheritedSourceRefs, node.sourceRef],
     props,
     children,
+    sourceChildren,
     cyclic
       ? 'Source hierarchy contains a cycle.'
       : websiteStructureEvidence(node).availableObservation === null
@@ -196,41 +213,4 @@ function containsSourceRef(
   return recognitions.some((recognition) =>
     recognition.nodes.some((node) => node.sourceRefs.includes(sourceRef)),
   );
-}
-
-/*** Maps observed DOM semantics and measured layout traits to already representable UI components. */
-function recognizeComponentType(
-  node: WebsiteObservedNode,
-  parent: WebsiteObservedNode | null,
-  childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
-): string {
-  const observation = websiteStructureEvidence(node).availableObservation;
-  if (observation === null) return 'Unknown';
-  const semanticType = recognizeWebsiteStructureSemanticComponentType(node);
-  if (semanticType !== null) return semanticType;
-  const { css } = observation;
-  if (css === null) return 'Unknown';
-  if (websiteStructureEvidence(node).hasDividerEvidence) return 'Divider';
-  if (isCard(node, parent, childNodesByParent)) return 'Card';
-  if (css.display.includes('grid')) return 'Grid';
-  if (css.display.includes('flex')) return 'Flex';
-  if (node.media.length > 0)
-    return node.media.every((media) => media.kind === 'image') ? 'Image' : 'Media';
-  if (node.links.length > 0) return 'Link';
-  if (node.textRuns.length > 0) return 'RichText';
-  return websiteStructureEvidence(node).hasVisualRole ? 'Container' : 'Unknown';
-}
-
-/*** Evaluates the versioned canonical Card rule before committing a primary module type. */
-function isCard(
-  node: WebsiteObservedNode,
-  parent: WebsiteObservedNode | null,
-  childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
-): boolean {
-  const evaluation = evaluateRules(
-    { childNodesByParent, node, parent },
-    createWebsiteRecognitionRuleSet().rules,
-    { scope: { id: node.sourceRef, kind: 'website-node' } },
-  );
-  return evaluation.results.some((result) => result.status === 'PASS');
 }
