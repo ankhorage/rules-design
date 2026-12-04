@@ -136,6 +136,7 @@ function textFor(
   }[],
 ): string {
   if (part.kind === 'text') return part.text;
+  if (part.node.dom.tagName.toLowerCase() === 'br') return '\n';
   return childContent.find(({ node }) => node === part.node)?.content.text ?? '';
 }
 

@@ -82,8 +82,30 @@ function consumesDescendantContent(
       plainTextPreservesDescendants(sourceChildren)
     );
   if (componentType === 'Hero' || componentType === 'SectionHeader')
-    return sourceChildren.length === 0 && typeof props.title === 'string';
+    return typeof props.title === 'string' && compositeTextPreservesDescendants(sourceChildren);
+  if (componentType === 'Progress') return progressPreservesDescendants(sourceChildren);
   return false;
+}
+
+/*** Confirms that composite text props retain all descendant text without suppressing interaction or media. */
+function compositeTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
+  return descendants.every(
+    (descendant) =>
+      descendant.media.length === 0 &&
+      descendant.links.length === 0 &&
+      !isActionElement(descendant.dom.tagName),
+  );
+}
+
+/*** Confirms that Progress consumes only visual track descendants, retaining meaningful labels as siblings. */
+function progressPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
+  return descendants.every(
+    (descendant) =>
+      descendant.textRuns.every((run) => run.text.trim() === '') &&
+      descendant.media.length === 0 &&
+      descendant.links.length === 0 &&
+      !isActionElement(descendant.dom.tagName),
+  );
 }
 
 /*** Confirms that RichText HTML retains every descendant's captured textual content and no media or unrepresentable action. */
@@ -93,33 +115,19 @@ function richTextPreservesDescendants(descendants: readonly WebsiteObservedNode[
   );
 }
 
-/*** Confirms that a string-only component can retain descendants with no inline semantics or behavior. */
+/*** Confirms that a string-only component retains textual descendants without media or interaction. */
 function plainTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
   return descendants.every(
     (descendant) =>
       descendant.media.length === 0 &&
       descendant.links.length === 0 &&
-      !isActionElement(descendant.dom.tagName) &&
-      descendant.dom.tagName.toLowerCase() !== 'br' &&
-      !hasSupportedInlineFormatting(descendant),
+      !isActionElement(descendant.dom.tagName),
   );
 }
 
 /*** Identifies native elements whose behavior cannot be represented by the canonical text props. */
 function isActionElement(tagName: string): boolean {
   return new Set(['button', 'input', 'select', 'textarea']).has(tagName.toLowerCase());
-}
-
-/*** Detects inline semantics that require RichText HTML instead of a string-only component prop. */
-function hasSupportedInlineFormatting(node: WebsiteObservedNode): boolean {
-  const tagName = node.dom.tagName.toLowerCase();
-  const css = node.observations.find((item) => item.availability.status === 'available')?.css;
-  return (
-    ['b', 'em', 'i', 'strong', 'u'].includes(tagName) ||
-    css?.fontStyle === 'italic' ||
-    css?.fontWeight === 'bold' ||
-    css?.textDecoration.includes('underline') === true
-  );
 }
 
 /*** Maps source classifications and media evidence to a published component identity. */
@@ -236,8 +244,9 @@ function linkCandidates(
   if (node.links.length === 0) return {};
   const [link] = node.links;
   const { attributes } = node.dom;
+  const reconstructedLabel = websiteStructureMixedContent(node, sourceChildren).text;
   return {
-    children: link.label ?? websiteStructureMixedContent(node, sourceChildren).text,
+    children: link.label?.trim() === '' ? reconstructedLabel : link.label,
     ...(attributes.download === '' || attributes.download === 'true' ? { download: true } : {}),
     href: link.url,
     target: attributes.target,
