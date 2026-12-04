@@ -20,10 +20,8 @@ const canonicalObservation = observationDocument as unknown as WebsiteObservatio
 test('matches the immutable canonical two-page website recognition JSON acceptance fixture', async () => {
   const recognition = recognizeWebsiteDocument(canonicalObservation);
   const serialized = JSON.stringify(recognition);
-  const home = page(recognition, 'home');
-  const about = page(recognition, 'about');
+  const [home, about] = [page(recognition, 'home'), page(recognition, 'about')];
   const homeRichText = node(home, '["home","#richtext"]');
-
   expect(withoutRenderableRoots(recognition)).toEqual(withoutRenderableRoots(expectedRecognition));
   expect(
     createHash('sha256')
