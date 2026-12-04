@@ -200,12 +200,17 @@ export function websiteObservationDocumentFixture(): WebsiteObservationDocument 
     borderWidth: '1px',
     boxShadow: 'rgba(15, 23, 42, 0.12) 0px 8px 24px 0px',
     display: 'grid',
-    gap: '24px',
-    gridTemplateColumns: 'repeat(3, minmax(0px, 1fr))',
+    gap: '34px',
+    gridTemplateColumns: '377.328px 377.328px 377.344px',
     margin: edges('16px'),
     padding: edges('24px'),
   });
-  const mobileGrid = css({ ...desktopGrid, fontSize: '14px', gridTemplateColumns: '1fr' });
+  const mobileGrid = css({
+    ...desktopGrid,
+    fontSize: '14px',
+    gap: '15.504px',
+    gridTemplateColumns: '1fr',
+  });
   const inlineRed = css({ color: 'rgb(255, 0, 0)', fontWeight: '700' });
 
   return {

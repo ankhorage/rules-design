@@ -20,7 +20,7 @@ export function recognizeWebsiteStructure(
 export interface RecognizedTreeNode {
   readonly node: WebsiteRecognizedNode;
   readonly nodes: readonly WebsiteRecognizedNode[];
-  readonly uiNode: UiNode;
+  readonly uiNode: UiNode | null;
 }
 /*** Recognizes one page while retaining every source node in the canonical tree or node mapping. */
 function recognizePage(page: WebsitePageObservation): WebsitePageRecognition {
@@ -58,7 +58,11 @@ function recognizePage(page: WebsitePageObservation): WebsitePageRecognition {
 
 /*** Adds one renderable View grouping without projecting observed landmarks as components. */
 function pageRootChildren(recognitions: readonly RecognizedTreeNode[]): UiNode[] {
-  return groupPageContentAsView(recognitions.map((recognition) => recognition.uiNode));
+  return groupPageContentAsView(
+    recognitions.flatMap((recognition) =>
+      recognition.uiNode === null ? [] : [recognition.uiNode],
+    ),
+  );
 }
 
 /*** Preserves root DOM order in one generic renderable container. */
@@ -106,30 +110,57 @@ function recognizeTreeNode(
     return [];
   }
   const children = childNodesByParent.get(node.sourceRef) ?? [];
+  if (isNonRenderableTechnicalElement(node))
+    return recognizeTechnicalNode(
+      node,
+      children,
+      nodesBySourceRef,
+      childNodesByParent,
+      effectiveParentSourceRef,
+      inheritedSourceRefs,
+      ancestorSourceRefs,
+    );
+  return recognizeRenderableTreeNode(
+    node,
+    children,
+    nodesBySourceRef,
+    childNodesByParent,
+    effectiveParentSourceRef,
+    inheritedSourceRefs,
+    ancestorSourceRefs,
+  );
+}
+
+/*** Traverses a visible source node, folding only proven-transparent wrappers. */
+function recognizeRenderableTreeNode(
+  node: WebsiteObservedNode,
+  children: readonly WebsiteObservedNode[],
+  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
+  childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
+  effectiveParentSourceRef: string | null,
+  inheritedSourceRefs: readonly string[],
+  ancestorSourceRefs: readonly string[],
+): readonly RecognizedTreeNode[] {
   if (
     !isCyclicSourceRef(node, nodesBySourceRef) &&
     websiteStructureEvidence(node, children).isTransparentWrapper
   ) {
-    return children.flatMap((child) =>
-      recognizeTreeNode(
-        child,
-        nodesBySourceRef,
-        childNodesByParent,
-        effectiveParentSourceRef,
-        [...inheritedSourceRefs, node.sourceRef],
-        [...ancestorSourceRefs, node.sourceRef],
-      ),
-    );
-  }
-  const childRecognitions = children.flatMap((child) =>
-    recognizeTreeNode(
-      child,
+    return recognizeChildren(
+      children,
       nodesBySourceRef,
       childNodesByParent,
-      node.sourceRef,
-      [],
+      effectiveParentSourceRef,
+      [...inheritedSourceRefs, node.sourceRef],
       [...ancestorSourceRefs, node.sourceRef],
-    ),
+    );
+  }
+  const childRecognitions = recognizeChildren(
+    children,
+    nodesBySourceRef,
+    childNodesByParent,
+    node.sourceRef,
+    [],
+    [...ancestorSourceRefs, node.sourceRef],
   );
   return [
     createRecognizedTreeNode(
@@ -140,6 +171,63 @@ function recognizeTreeNode(
       inheritedSourceRefs,
       sourceDescendants(node, childNodesByParent),
       childRecognitions,
+    ),
+  ];
+}
+
+/*** Traverses source children through one explicit effective parent mapping. */
+function recognizeChildren(
+  children: readonly WebsiteObservedNode[],
+  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
+  childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
+  effectiveParentSourceRef: string | null,
+  inheritedSourceRefs: readonly string[],
+  ancestorSourceRefs: readonly string[],
+): readonly RecognizedTreeNode[] {
+  return children.flatMap((child) =>
+    recognizeTreeNode(
+      child,
+      nodesBySourceRef,
+      childNodesByParent,
+      effectiveParentSourceRef,
+      inheritedSourceRefs,
+      ancestorSourceRefs,
+    ),
+  );
+}
+
+/*** Preserves technical source diagnostics while promoting their renderable descendants. */
+function recognizeTechnicalNode(
+  node: WebsiteObservedNode,
+  children: readonly WebsiteObservedNode[],
+  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
+  childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
+  effectiveParentSourceRef: string | null,
+  inheritedSourceRefs: readonly string[],
+  ancestorSourceRefs: readonly string[],
+): readonly RecognizedTreeNode[] {
+  const childRecognitions = children.flatMap((child) =>
+    recognizeTreeNode(
+      child,
+      nodesBySourceRef,
+      childNodesByParent,
+      effectiveParentSourceRef,
+      inheritedSourceRefs,
+      [...ancestorSourceRefs, node.sourceRef],
+    ),
+  );
+  return [
+    ...childRecognitions,
+    createRecognizedTreeNode(
+      node,
+      nodesBySourceRef.get(effectiveParentSourceRef ?? '') ?? null,
+      childNodesByParent,
+      nodesBySourceRef,
+      inheritedSourceRefs,
+      sourceDescendants(node, childNodesByParent),
+      [],
+      'Technical DOM element is retained only as source diagnostics.',
+      false,
     ),
   ];
 }
@@ -169,6 +257,8 @@ function createRecognizedTreeNode(
   inheritedSourceRefs: readonly string[],
   sourceChildren: readonly WebsiteObservedNode[],
   children: readonly RecognizedTreeNode[],
+  reason?: string,
+  renderable = true,
 ): RecognizedTreeNode {
   const cyclic = isCyclicSourceRef(node, nodesBySourceRef);
   const componentType = cyclic
@@ -182,11 +272,20 @@ function createRecognizedTreeNode(
     props,
     children,
     sourceChildren,
-    cyclic
-      ? 'Source hierarchy contains a cycle.'
-      : websiteStructureEvidence(node).availableObservation === null
-        ? 'No available rendered observation exists for this source node.'
-        : 'Visible source node has no canonical component mapping.',
+    reason ??
+      (cyclic
+        ? 'Source hierarchy contains a cycle.'
+        : websiteStructureEvidence(node).availableObservation === null
+          ? 'No available rendered observation exists for this source node.'
+          : 'Visible source node has no canonical component mapping.'),
+    renderable,
+  );
+}
+
+/*** Excludes DOM nodes that never represent rendered page content from the UiNode tree. */
+function isNonRenderableTechnicalElement(node: WebsiteObservedNode): boolean {
+  return new Set(['base', 'link', 'meta', 'script', 'style', 'template', 'title']).has(
+    node.dom.tagName.toLowerCase(),
   );
 }
 

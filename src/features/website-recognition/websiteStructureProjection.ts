@@ -4,6 +4,7 @@ import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
 import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
 import { componentCandidates } from './websiteStructureCompositeProps.js';
+import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
 import { matchesCanonicalPropSchema } from './websiteStructureProjectionValidation.js';
 
 const canonicalTypes = new Set([
@@ -41,17 +42,36 @@ export function assembleWebsiteStructureUiNode(
   sourceChildren: readonly WebsiteObservedNode[],
   children: readonly RecognizedTreeNode[],
 ): UiNode {
-  const childNodes = children.map((child) => child.uiNode);
+  const childNodes = children.flatMap((child) => (child.uiNode === null ? [] : [child.uiNode]));
   const canonicalType = canonicalComponentType(node, componentType);
-  const type = acceptsChildren(canonicalType, childNodes) ? canonicalType : 'View';
-  const retainsChildren = acceptsChildren(type, childNodes);
-  const props = canonicalProps(node, type, sourceChildren);
+  const canonicalPropsForNode = canonicalProps(node, canonicalType, sourceChildren);
+  const consumesChildren = consumesDescendantContent(canonicalType, canonicalPropsForNode);
+  const type =
+    consumesChildren || acceptsChildren(canonicalType, childNodes) ? canonicalType : 'View';
+  const emittedChildren = consumesChildren ? [] : childNodes;
+  const retainsChildren = acceptsChildren(type, emittedChildren);
+  const props =
+    type === canonicalType ? canonicalPropsForNode : canonicalProps(node, type, sourceChildren);
   return {
-    ...(retainsChildren && childNodes.length > 0 ? { children: childNodes } : {}),
+    ...(retainsChildren && emittedChildren.length > 0 ? { children: emittedChildren } : {}),
     id: node.sourceRef,
     ...(Object.keys(props).length > 0 ? { props } : {}),
     type,
   };
+}
+
+/*** Keeps leaf component identities when their observed descendants are fully represented by props. */
+function consumesDescendantContent(
+  componentType: string,
+  props: Readonly<Record<string, SerializableValue>>,
+): boolean {
+  if (componentType === 'Heading') return typeof props.text === 'string';
+  if (componentType === 'RichText') return typeof props.html === 'string';
+  if (componentType === 'Link')
+    return typeof props.children === 'string' && typeof props.href === 'string';
+  if (componentType === 'Hero' || componentType === 'SectionHeader')
+    return typeof props.title === 'string';
+  return false;
 }
 
 /*** Maps source classifications and media evidence to a published component identity. */
@@ -98,17 +118,22 @@ function observedCandidates(
   sourceChildren: readonly WebsiteObservedNode[],
 ): Readonly<Record<string, SerializableValue>> {
   return {
-    ...textCandidates(node),
+    ...textCandidates(node, componentType, sourceChildren),
     ...mediaCandidates(node, sourceChildren),
-    ...linkCandidates(node),
+    ...linkCandidates(node, sourceChildren),
     ...progressCandidates(node),
+    ...websiteStructureLayoutProps(node),
     ...componentCandidates(node, componentType, sourceChildren),
   };
 }
 
 /*** Projects direct textual evidence without manufacturing defaults. */
-function textCandidates(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
-  const text = nodeText(node);
+function textCandidates(
+  node: WebsiteObservedNode,
+  componentType: string,
+  sourceChildren: readonly WebsiteObservedNode[],
+): Readonly<Record<string, SerializableValue>> {
+  const text = descendantText(node, sourceChildren);
   if (text === '') return {};
   const { attributes } = node.dom;
   const semantic = semanticAttributes(node);
@@ -119,13 +144,71 @@ function textCandidates(node: WebsiteObservedNode): Readonly<Record<string, Seri
         : attributes['aria-label'],
     children: text,
     description: text,
-    html: text,
+    html: componentType === 'RichText' ? richTextHtml(node, sourceChildren) : text,
     label: text,
     name: text,
     text,
     title: text,
     value: text,
   };
+}
+
+/*** Reads source text only when captured runs establish an unambiguous complete order. */
+function descendantText(
+  node: WebsiteObservedNode,
+  descendants: readonly WebsiteObservedNode[],
+): string {
+  const runs = [node, ...descendants].flatMap((candidate) => candidate.textRuns);
+  const ordered = [...runs].sort((left, right) => left.start - right.start || left.end - right.end);
+  const unambiguous = ordered.every(
+    (run, index) => index === 0 || (ordered[index - 1]?.end ?? 0) <= run.start,
+  );
+  return (unambiguous ? ordered : node.textRuns)
+    .map((run) => run.text)
+    .join('')
+    .trim();
+}
+
+/*** Emits supported inline formatting only when captured text offsets prove its source order. */
+function richTextHtml(
+  node: WebsiteObservedNode,
+  descendants: readonly WebsiteObservedNode[],
+): string {
+  const nodes = [node, ...descendants];
+  const runs = nodes.flatMap((candidate) =>
+    candidate.textRuns.map((run) => ({ node: candidate, run })),
+  );
+  const ordered = [...runs].sort(
+    (left, right) => left.run.start - right.run.start || left.run.end - right.run.end,
+  );
+  const unambiguous = ordered.every(
+    (item, index) => index === 0 || (ordered[index - 1]?.run.end ?? 0) <= item.run.start,
+  );
+  if (!unambiguous) return escapeHtml(nodeText(node));
+  return ordered.map(({ node: owner, run }) => inlineHtml(owner, run.text)).join('');
+}
+
+/*** Renders only tag semantics and measured inline emphasis supported by RichText. */
+function inlineHtml(node: WebsiteObservedNode, text: string): string {
+  const tagName = node.dom.tagName.toLowerCase();
+  const css = node.observations.find((item) => item.availability.status === 'available')?.css;
+  const content = escapeHtml(text);
+  if (tagName === 'strong' || tagName === 'b' || css?.fontWeight === 'bold')
+    return `<strong>${content}</strong>`;
+  if (tagName === 'em' || tagName === 'i' || css?.fontStyle === 'italic')
+    return `<em>${content}</em>`;
+  if (tagName === 'u' || css?.textDecoration.includes('underline')) return `<u>${content}</u>`;
+  return content;
+}
+
+/*** Escapes captured text before placing it in the RichText HTML contract. */
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
 }
 
 /*** Projects media owned by the node or its direct source-backed hierarchy. */
@@ -155,12 +238,15 @@ function mediaReference(
 }
 
 /*** Projects a source-observed link without inferring a destination. */
-function linkCandidates(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
+function linkCandidates(
+  node: WebsiteObservedNode,
+  sourceChildren: readonly WebsiteObservedNode[],
+): Readonly<Record<string, SerializableValue>> {
   if (node.links.length === 0) return {};
   const [link] = node.links;
   const { attributes } = node.dom;
   return {
-    children: link.label ?? nodeText(node),
+    children: link.label ?? descendantText(node, sourceChildren),
     ...(attributes.download === '' || attributes.download === 'true' ? { download: true } : {}),
     href: link.url,
     target: attributes.target,

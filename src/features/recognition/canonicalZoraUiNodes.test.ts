@@ -15,20 +15,31 @@ test('emits only published ZORA component types, props, values, and child compos
   expect(recognition.pages.every((page) => isCanonicalZoraTree(page.root))).toBe(true);
 });
 
-test('uses fixed grid evidence and preserves invalid leaf compositions as renderable Views', () => {
+test('projects fixed responsive grids and consumes leaf descendants into canonical component props', () => {
   const recognition = recognizeWebsiteDocument(contractBoundaryDocument());
   const [page] = recognition.pages;
   const grid = findUiNode(page.root, '["home","#layout"]');
   const emptyImage = findUiNode(page.root, '["home","#empty-image"]');
   const heading = findUiNode(page.root, '["home","#heading-with-child"]');
 
-  expect(grid?.props).toEqual({ cols: 3 });
+  expect(grid?.props).toEqual({ cols: 3, gap: '34px' });
   expect(emptyImage?.type).toBe('View');
-  expect(heading?.type).toBe('View');
-  expect(heading?.children?.map((child) => child.type)).toEqual(['RichText']);
+  expect(heading?.type).toBe('Heading');
+  expect(heading?.props).toEqual({ level: 2, text: 'Heading' });
+  expect(heading?.children).toBeUndefined();
   expect(
     page.nodes.find((node) => node.id === '["home","#heading-with-child"]')?.componentType,
   ).toBe('Heading');
+  const mobile = page.nodes
+    .find((node) => node.id === '["home","#layout"]')
+    ?.responsive.find((variant) => variant.viewportId === 'mobile');
+  expect(mobile).toEqual({
+    props: [
+      { name: 'cols', originalValues: [1], value: 1 },
+      { name: 'gap', originalValues: ['15.504px'], value: '15.504px' },
+    ],
+    viewportId: 'mobile',
+  });
 });
 
 /*** Verifies every emitted renderable type, prop value, and child against published ZORA metadata. */
