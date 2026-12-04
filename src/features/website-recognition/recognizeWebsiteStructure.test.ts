@@ -253,7 +253,7 @@ function removeSourceIdentity(key: string, value: unknown): unknown {
 }
 
 const variants = ['static', 'react', 'elementor'] as const;
-const expectedSemanticTree = {
+const expectedSemanticTree: unknown = {
   children: [
     {
       children: [
@@ -268,13 +268,8 @@ const expectedSemanticTree = {
                       type: 'Heading',
                     },
                     {
-                      children: [
-                        {
-                          props: { html: 'red styled text' },
-                          type: 'RichText',
-                        },
-                      ],
-                      type: 'View',
+                      props: { html: 'Our red styled text' },
+                      type: 'RichText',
                     },
                   ],
                   type: 'Card',

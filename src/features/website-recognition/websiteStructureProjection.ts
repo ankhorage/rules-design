@@ -45,7 +45,11 @@ export function assembleWebsiteStructureUiNode(
   const childNodes = children.flatMap((child) => (child.uiNode === null ? [] : [child.uiNode]));
   const canonicalType = canonicalComponentType(node, componentType);
   const canonicalPropsForNode = canonicalProps(node, canonicalType, sourceChildren);
-  const consumesChildren = consumesDescendantContent(canonicalType, canonicalPropsForNode);
+  const consumesChildren = consumesDescendantContent(
+    canonicalType,
+    canonicalPropsForNode,
+    sourceChildren,
+  );
   const type =
     consumesChildren || acceptsChildren(canonicalType, childNodes) ? canonicalType : 'View';
   const emittedChildren = consumesChildren ? [] : childNodes;
@@ -64,14 +68,36 @@ export function assembleWebsiteStructureUiNode(
 function consumesDescendantContent(
   componentType: string,
   props: Readonly<Record<string, SerializableValue>>,
+  sourceChildren: readonly WebsiteObservedNode[],
 ): boolean {
-  if (componentType === 'Heading') return typeof props.text === 'string';
-  if (componentType === 'RichText') return typeof props.html === 'string';
+  if (componentType === 'Heading')
+    return sourceChildren.length === 0 && typeof props.text === 'string';
+  if (componentType === 'RichText')
+    return typeof props.html === 'string' && richTextPreservesDescendants(sourceChildren);
   if (componentType === 'Link')
-    return typeof props.children === 'string' && typeof props.href === 'string';
+    return (
+      sourceChildren.length === 0 &&
+      typeof props.children === 'string' &&
+      typeof props.href === 'string'
+    );
   if (componentType === 'Hero' || componentType === 'SectionHeader')
-    return typeof props.title === 'string';
+    return sourceChildren.length === 0 && typeof props.title === 'string';
   return false;
+}
+
+/*** Confirms that RichText HTML retains every descendant's captured textual content and no media or action. */
+function richTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
+  return descendants.every(
+    (descendant) =>
+      descendant.media.length === 0 &&
+      descendant.links.length === 0 &&
+      !isActionElement(descendant.dom.tagName),
+  );
+}
+
+/*** Identifies native elements whose behavior cannot be represented by RichText's text-only projection. */
+function isActionElement(tagName: string): boolean {
+  return new Set(['a', 'button', 'input', 'select', 'textarea']).has(tagName.toLowerCase());
 }
 
 /*** Maps source classifications and media evidence to a published component identity. */
@@ -153,39 +179,29 @@ function textCandidates(
   };
 }
 
-/*** Reads source text only when captured runs establish an unambiguous complete order. */
+/*** Reads captured text in source hierarchy order without treating node-local offsets as global positions. */
 function descendantText(
   node: WebsiteObservedNode,
   descendants: readonly WebsiteObservedNode[],
 ): string {
-  const runs = [node, ...descendants].flatMap((candidate) => candidate.textRuns);
-  const ordered = [...runs].sort((left, right) => left.start - right.start || left.end - right.end);
-  const unambiguous = ordered.every(
-    (run, index) => index === 0 || (ordered[index - 1]?.end ?? 0) <= run.start,
-  );
-  return (unambiguous ? ordered : node.textRuns)
+  return [node, ...descendants]
+    .flatMap((candidate) => candidate.textRuns)
     .map((run) => run.text)
     .join('')
     .trim();
 }
 
-/*** Emits supported inline formatting only when captured text offsets prove its source order. */
+/*** Emits supported inline formatting in captured hierarchy order, retaining the unresolved text-node interleaving limit. */
 function richTextHtml(
   node: WebsiteObservedNode,
   descendants: readonly WebsiteObservedNode[],
 ): string {
-  const nodes = [node, ...descendants];
-  const runs = nodes.flatMap((candidate) =>
-    candidate.textRuns.map((run) => ({ node: candidate, run })),
-  );
-  const ordered = [...runs].sort(
-    (left, right) => left.run.start - right.run.start || left.run.end - right.run.end,
-  );
-  const unambiguous = ordered.every(
-    (item, index) => index === 0 || (ordered[index - 1]?.run.end ?? 0) <= item.run.start,
-  );
-  if (!unambiguous) return escapeHtml(nodeText(node));
-  return ordered.map(({ node: owner, run }) => inlineHtml(owner, run.text)).join('');
+  // Offsets are local to their source node. The observation contract does not establish where a
+  // container's own text interleaves with descendant text, so container runs precede descendants.
+  return [node, ...descendants]
+    .flatMap((candidate) => candidate.textRuns.map((run) => ({ node: candidate, run })))
+    .map(({ node: owner, run }) => inlineHtml(owner, run.text))
+    .join('');
 }
 
 /*** Renders only tag semantics and measured inline emphasis supported by RichText. */
