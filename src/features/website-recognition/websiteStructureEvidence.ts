@@ -182,10 +182,12 @@ function isTransparentWrapper(
 ): boolean {
   const tagName = node.dom.tagName.toLowerCase();
   return (
-    children.length > 0 &&
+    children.length === 1 &&
     node.links.length === 0 &&
     node.media.length === 0 &&
     node.textRuns.length === 0 &&
+    semanticRole(node) === null &&
+    accessibleName(node) === null &&
     (tagName === 'div' || tagName === 'span') &&
     node.observations.length > 0 &&
     node.observations.every(

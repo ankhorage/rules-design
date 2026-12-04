@@ -10,7 +10,7 @@ export function recognizeWebsiteStructureSemanticComponentType(
   const evidence = websiteStructureEvidence(node);
   const { role } = evidence;
   const tagName = node.dom.tagName.toLowerCase();
-  const roleType = roleComponentTypes[role ?? ''];
+  const roleType = role === null ? undefined : roleComponentTypes.get(role);
   if (roleType !== undefined) return roleType;
   if (role === 'tab' && parent !== null && websiteStructureEvidence(parent).role === 'tablist')
     return 'Tab';
@@ -20,7 +20,7 @@ export function recognizeWebsiteStructureSemanticComponentType(
   const tagType = tagComponentType(node, tagName);
   if (tagType !== null) return tagType;
   const mediaKind = (['audio', 'video', 'image'] as const).find(evidence.hasOnlyMediaKind);
-  return mediaKind === undefined ? null : mediaComponentTypes[mediaKind];
+  return mediaKind === undefined ? null : (mediaComponentTypes.get(mediaKind) ?? null);
 }
 
 /*** Maps an element's explicit tag semantics without inferring component intent from styling. */
@@ -30,7 +30,7 @@ function tagComponentType(
 ): CanonicalSemanticComponentType | null {
   if (tagName === 'a' && node.links.length > 0) return 'Link';
   if (/^h[1-6]$/u.test(tagName)) return 'Heading';
-  return tagComponentTypes[tagName] ?? (textElements.has(tagName) ? 'RichText' : null);
+  return tagComponentTypes.get(tagName) ?? (textElements.has(tagName) ? 'RichText' : null);
 }
 
 /*** Narrows semantic matches to the published canonical ZORA component identities. */
@@ -73,26 +73,24 @@ const textElements = new Set([
   'strong',
 ]);
 
-const roleComponentTypes: Readonly<Record<string, CanonicalSemanticComponentType>> = {
-  grid: 'DataTable',
-  progressbar: 'Progress',
-  separator: 'Divider',
-  table: 'DataTable',
-  tablist: 'TabList',
-  tabpanel: 'TabPanel',
-};
-const tagComponentTypes: Readonly<Record<string, CanonicalSemanticComponentType>> = {
-  audio: 'Audio',
-  hr: 'Divider',
-  img: 'Image',
-  progress: 'Progress',
-  table: 'DataTable',
-  video: 'Video',
-};
-const mediaComponentTypes: Readonly<
-  Record<'audio' | 'image' | 'video', CanonicalSemanticComponentType>
-> = {
-  audio: 'Audio',
-  image: 'Image',
-  video: 'Video',
-};
+const roleComponentTypes = new Map<string, CanonicalSemanticComponentType>([
+  ['grid', 'DataTable'],
+  ['progressbar', 'Progress'],
+  ['separator', 'Divider'],
+  ['table', 'DataTable'],
+  ['tablist', 'TabList'],
+  ['tabpanel', 'TabPanel'],
+]);
+const tagComponentTypes = new Map<string, CanonicalSemanticComponentType>([
+  ['audio', 'Audio'],
+  ['hr', 'Divider'],
+  ['img', 'Image'],
+  ['progress', 'Progress'],
+  ['table', 'DataTable'],
+  ['video', 'Video'],
+]);
+const mediaComponentTypes = new Map<'audio' | 'image' | 'video', CanonicalSemanticComponentType>([
+  ['audio', 'Audio'],
+  ['image', 'Image'],
+  ['video', 'Video'],
+]);
