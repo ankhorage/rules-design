@@ -44,6 +44,9 @@ test('matches the immutable canonical two-page website recognition JSON acceptan
   expect(homeRichText.props.find((property) => property.name === 'color')?.value).toBe(
     'rgb(17, 17, 17)',
   );
+  expect(homeRichText.props.find((property) => property.name === 'mixedContentOrder')?.value).toBe(
+    'uncertain',
+  );
   expect(
     recognition.pages
       .flatMap((recognizedPage) => recognizedPage.nodes)
@@ -238,9 +241,19 @@ function withoutRenderableRoots(value: unknown): unknown {
         key,
         key === 'responsive'
           ? withoutCanonicalResponsiveProps(nested)
-          : withoutRenderableRoots(nested),
+          : key === 'props'
+            ? withoutMixedContentOrder(nested)
+            : withoutRenderableRoots(nested),
       ]),
   );
+}
+
+/*** Keeps the immutable raw-evidence fixture independent of later recognition uncertainty annotations. */
+function withoutMixedContentOrder(value: unknown): unknown {
+  if (!Array.isArray(value)) return withoutRenderableRoots(value);
+  return value
+    .filter((property) => !(isRecord(property) && property.name === 'mixedContentOrder'))
+    .map(withoutRenderableRoots);
 }
 
 /*** Keeps the immutable raw-evidence fixture focused while canonical projections are asserted separately. */

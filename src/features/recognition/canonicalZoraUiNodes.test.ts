@@ -31,8 +31,8 @@ test('projects fixed responsive grids and consumes leaf descendants into canonic
     width: 200,
   });
   expect(emptyImage?.type).toBe('View');
-  expect(heading?.type).toBe('View');
-  expect(heading?.children?.map((child) => child.type)).toEqual(['RichText']);
+  expect(heading?.type).toBe('Heading');
+  expect(heading?.props).toEqual({ level: 2, text: 'HeadingChild' });
   expect(
     page.nodes.find((node) => node.id === '["home","#heading-with-child"]')?.componentType,
   ).toBe('Heading');

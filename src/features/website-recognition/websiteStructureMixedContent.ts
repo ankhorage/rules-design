@@ -80,7 +80,11 @@ function hasExactOrder(
   parts: readonly MixedContentPart[],
   childContent: readonly WebsiteStructureMixedContent[],
 ): boolean {
-  if (parts.length < 2) return childContent.every((content) => content.exact);
+  const textParts = parts.filter((part) => part.kind === 'text');
+  const elementParts = parts.filter((part) => part.kind === 'element');
+  if (textParts.length === 0) return childContent.every((content) => content.exact);
+  if (elementParts.length === 0 && textParts.length < 2)
+    return childContent.every((content) => content.exact);
   const positions = parts.map((part) => part.position);
   return (
     positions.every(isDomChildIndex) &&
