@@ -321,6 +321,44 @@ function withoutRenderableRoots(value: unknown): unknown {
   return Object.fromEntries(
     Object.entries(value)
       .filter(([key]) => key !== 'root')
-      .map(([key, nested]) => [key, withoutRenderableRoots(nested)]),
+      .map(([key, nested]) => [
+        key,
+        key === 'responsive'
+          ? withoutCanonicalResponsiveProps(nested)
+          : withoutRenderableRoots(nested),
+      ]),
   );
+}
+
+/*** Keeps the immutable raw-evidence fixture focused while canonical projections are asserted separately. */
+function withoutCanonicalResponsiveProps(value: unknown): unknown {
+  if (!Array.isArray(value)) return withoutRenderableRoots(value);
+  return value
+    .filter(
+      (variant) =>
+        !(
+          isRecord(variant) &&
+          variant.viewportId === 'desktop' &&
+          Array.isArray(variant.props) &&
+          variant.props.every(
+            (property) =>
+              isRecord(property) && (property.name === 'cols' || property.name === 'gap'),
+          )
+        ),
+    )
+    .map((variant) => {
+      if (!isRecord(variant) || !Array.isArray(variant.props))
+        return withoutRenderableRoots(variant);
+      return {
+        ...variant,
+        props: variant.props
+          .filter((property) => !(isRecord(property) && property.name === 'cols'))
+          .map(withoutRenderableRoots),
+      };
+    });
+}
+
+/*** Narrows a serializable fixture fragment for focused responsive-projection comparisons. */
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
