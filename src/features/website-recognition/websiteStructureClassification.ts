@@ -13,11 +13,13 @@ export function recognizeWebsiteStructureComponentType(
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
 ): string {
   const evidence = websiteStructureEvidence(node);
-  const display = evidence.availableObservation?.css?.display;
-  if (display === undefined) return 'Unknown';
+  if (evidence.availableObservation === null) return 'Unknown';
+  const { css } = evidence.availableObservation;
+  if (css === null) return 'Unknown';
+  if (evidence.hasDividerEvidence) return canonicalComponentType('Divider');
   const semanticType = recognizeWebsiteStructureSemanticComponentType(node, parent);
-  if (semanticType !== null) return canonicalComponentType(semanticType);
-  return recognizeMeasuredComponentType(node, parent, childNodesByParent, display);
+  if (semanticType !== null) return semanticType;
+  return recognizeMeasuredComponentType(node, parent, childNodesByParent, css.display);
 }
 
 /*** Orders composite evidence from specific component ownership to generic layout recognition. */
@@ -28,7 +30,6 @@ function recognizeMeasuredComponentType(
   display: string,
 ): string {
   const evidence = websiteStructureEvidence(node);
-  if (evidence.hasDividerEvidence) return canonicalComponentType('Divider');
   const children = childNodesByParent.get(node.sourceRef) ?? [];
   const descendants = descendantNodes(node, childNodesByParent);
   if (isTabs(children)) return canonicalComponentType('Tabs');
@@ -41,8 +42,8 @@ function recognizeMeasuredComponentType(
   if (isMetricCard(node, parent, childNodesByParent, descendants))
     return canonicalComponentType('MetricCard');
   if (isHero(node, children)) return canonicalComponentType('Hero');
-  if (isSectionHeader(children)) return canonicalComponentType('SectionHeader');
   if (isCard(node, parent, childNodesByParent)) return canonicalComponentType('Card');
+  if (isSectionHeader(children)) return canonicalComponentType('SectionHeader');
   if (display.includes('grid')) return canonicalComponentType('Grid');
   return evidence.hasVisualRole ? canonicalComponentType('View') : 'Unknown';
 }

@@ -33,22 +33,7 @@ function tagComponentType(
   return tagComponentTypes.get(tagName) ?? (textElements.has(tagName) ? 'RichText' : null);
 }
 
-/*** Narrows semantic matches to the published canonical ZORA component identities. */
-export type CanonicalSemanticComponentType =
-  | 'Audio'
-  | 'Button'
-  | 'DataTable'
-  | 'Divider'
-  | 'Heading'
-  | 'Image'
-  | 'Link'
-  | 'Progress'
-  | 'RichText'
-  | 'Tab'
-  | 'TabList'
-  | 'TabPanel'
-  | 'ThemeModeToggle'
-  | 'Video';
+type CanonicalSemanticComponentType = string;
 
 /*** Recognizes a textless control whose observed accessible name names a color-scheme action. */
 function isThemeModeControl(node: WebsiteObservedNode, role: string | null): boolean {
@@ -75,6 +60,7 @@ const textElements = new Set([
 
 const roleComponentTypes = new Map<string, CanonicalSemanticComponentType>([
   ['grid', 'DataTable'],
+  ['navigation', 'Nav'],
   ['progressbar', 'Progress'],
   ['separator', 'Divider'],
   ['table', 'DataTable'],
@@ -82,11 +68,28 @@ const roleComponentTypes = new Map<string, CanonicalSemanticComponentType>([
   ['tabpanel', 'TabPanel'],
 ]);
 const tagComponentTypes = new Map<string, CanonicalSemanticComponentType>([
+  ['aside', 'Container'],
+  ['article', 'Container'],
   ['audio', 'Audio'],
+  ['body', 'Container'],
+  ['details', 'Container'],
+  ['dl', 'List'],
+  ['footer', 'Footer'],
+  ['form', 'Form'],
+  ['figure', 'Container'],
+  ['header', 'Header'],
   ['hr', 'Divider'],
   ['img', 'Image'],
+  ['li', 'ListItem'],
+  ['main', 'Main'],
+  ['menu', 'List'],
+  ['nav', 'Nav'],
+  ['ol', 'List'],
   ['progress', 'Progress'],
+  ['section', 'Section'],
+  ['summary', 'RichText'],
   ['table', 'DataTable'],
+  ['ul', 'List'],
   ['video', 'Video'],
 ]);
 const mediaComponentTypes = new Map<'audio' | 'image' | 'video', CanonicalSemanticComponentType>([

@@ -34,15 +34,6 @@ const canonicalTypes = new Set([
   'Video',
   'View',
 ]);
-const absorbingTypes = new Set([
-  'Avatar',
-  'DataTable',
-  'Hero',
-  'MetricCard',
-  'ProductCard',
-  'SectionHeader',
-]);
-
 /*** Projects source-backed recognitions into the published renderable UiNode contract. */
 export function assembleWebsiteStructureUiNode(
   node: WebsiteObservedNode,
@@ -52,8 +43,8 @@ export function assembleWebsiteStructureUiNode(
 ): UiNode {
   const childNodes = children.map((child) => child.uiNode);
   const canonicalType = canonicalComponentType(node, componentType);
-  const retainsChildren = acceptsChildren(canonicalType, childNodes);
-  const type = retainsChildren || absorbingTypes.has(canonicalType) ? canonicalType : 'View';
+  const type = acceptsChildren(canonicalType, childNodes) ? canonicalType : 'View';
+  const retainsChildren = acceptsChildren(type, childNodes);
   const props = canonicalProps(node, type, sourceChildren);
   return {
     ...(retainsChildren && childNodes.length > 0 ? { children: childNodes } : {}),
