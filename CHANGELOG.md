@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.1
+
+### Patch Changes
+
+- 0e54dd5: Correct website recognition projection for fixed computed grids, responsive layout evidence, and leaf component content.
+
 ## 0.12.0
 
 ### Minor Changes
