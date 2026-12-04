@@ -54,7 +54,7 @@ const expectedSemanticTree: unknown = {
                       type: 'Heading',
                     },
                     {
-                      props: { html: 'Our red styled text' },
+                      props: { html: 'Our <strong>red styled text</strong> again' },
                       type: 'RichText',
                     },
                   ],

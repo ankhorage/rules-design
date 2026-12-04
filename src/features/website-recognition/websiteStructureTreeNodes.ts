@@ -2,6 +2,7 @@ import type { WebsiteObservedNode, WebsiteRecognizedProp } from '@ankhorage/cont
 
 import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
 import { componentCandidatesForObservation } from './websiteStructureCompositeProps.js';
+import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.js';
 
 /*** Creates a recognized tree node and retains all descendant source mappings. */
@@ -20,7 +21,7 @@ export function createWebsiteStructureTreeNode(
     componentType,
     confidence: confidenceFor(componentType),
     id: node.sourceRef,
-    props,
+    props: [...props, ...mixedContentOrderProps(node, sourceChildren)],
     responsive: responsiveProps(node, componentType),
     sourceRefs,
     status: unresolved ? 'unresolved' : 'recognized',
@@ -33,6 +34,23 @@ export function createWebsiteStructureTreeNode(
       ? assembleWebsiteStructureUiNode(node, componentType, sourceChildren, children)
       : null,
   };
+}
+
+/*** Retains the absence of complete direct-text and element order evidence without discarding captured content. */
+function mixedContentOrderProps(
+  node: WebsiteObservedNode,
+  sourceChildren: readonly WebsiteObservedNode[],
+): readonly WebsiteRecognizedProp[] {
+  const content = websiteStructureMixedContent(node, sourceChildren);
+  return content.exact
+    ? []
+    : [
+        {
+          name: 'mixedContentOrder',
+          originalValues: ['uncertain'],
+          value: 'uncertain',
+        },
+      ];
 }
 
 /*** Retains each measured responsive component override in the published recognition contract. */

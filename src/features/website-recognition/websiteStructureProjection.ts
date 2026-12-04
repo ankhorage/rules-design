@@ -5,6 +5,7 @@ import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
 import { componentCandidates } from './websiteStructureCompositeProps.js';
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
+import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { matchesCanonicalPropSchema } from './websiteStructureProjectionValidation.js';
 
 const canonicalTypes = new Set([
@@ -71,33 +72,54 @@ function consumesDescendantContent(
   sourceChildren: readonly WebsiteObservedNode[],
 ): boolean {
   if (componentType === 'Heading')
-    return sourceChildren.length === 0 && typeof props.text === 'string';
+    return typeof props.text === 'string' && plainTextPreservesDescendants(sourceChildren);
   if (componentType === 'RichText')
     return typeof props.html === 'string' && richTextPreservesDescendants(sourceChildren);
   if (componentType === 'Link')
     return (
-      sourceChildren.length === 0 &&
       typeof props.children === 'string' &&
-      typeof props.href === 'string'
+      typeof props.href === 'string' &&
+      plainTextPreservesDescendants(sourceChildren)
     );
   if (componentType === 'Hero' || componentType === 'SectionHeader')
     return sourceChildren.length === 0 && typeof props.title === 'string';
   return false;
 }
 
-/*** Confirms that RichText HTML retains every descendant's captured textual content and no media or action. */
+/*** Confirms that RichText HTML retains every descendant's captured textual content and no media or unrepresentable action. */
 function richTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
+  return descendants.every(
+    (descendant) => descendant.media.length === 0 && !isActionElement(descendant.dom.tagName),
+  );
+}
+
+/*** Confirms that a string-only component can retain descendants with no inline semantics or behavior. */
+function plainTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
   return descendants.every(
     (descendant) =>
       descendant.media.length === 0 &&
       descendant.links.length === 0 &&
-      !isActionElement(descendant.dom.tagName),
+      !isActionElement(descendant.dom.tagName) &&
+      descendant.dom.tagName.toLowerCase() !== 'br' &&
+      !hasSupportedInlineFormatting(descendant),
   );
 }
 
-/*** Identifies native elements whose behavior cannot be represented by RichText's text-only projection. */
+/*** Identifies native elements whose behavior cannot be represented by the canonical text props. */
 function isActionElement(tagName: string): boolean {
-  return new Set(['a', 'button', 'input', 'select', 'textarea']).has(tagName.toLowerCase());
+  return new Set(['button', 'input', 'select', 'textarea']).has(tagName.toLowerCase());
+}
+
+/*** Detects inline semantics that require RichText HTML instead of a string-only component prop. */
+function hasSupportedInlineFormatting(node: WebsiteObservedNode): boolean {
+  const tagName = node.dom.tagName.toLowerCase();
+  const css = node.observations.find((item) => item.availability.status === 'available')?.css;
+  return (
+    ['b', 'em', 'i', 'strong', 'u'].includes(tagName) ||
+    css?.fontStyle === 'italic' ||
+    css?.fontWeight === 'bold' ||
+    css?.textDecoration.includes('underline') === true
+  );
 }
 
 /*** Maps source classifications and media evidence to a published component identity. */
@@ -159,7 +181,8 @@ function textCandidates(
   componentType: string,
   sourceChildren: readonly WebsiteObservedNode[],
 ): Readonly<Record<string, SerializableValue>> {
-  const text = descendantText(node, sourceChildren);
+  const content = websiteStructureMixedContent(node, sourceChildren);
+  const { text } = content;
   if (text === '') return {};
   const { attributes } = node.dom;
   const semantic = semanticAttributes(node);
@@ -170,61 +193,13 @@ function textCandidates(
         : attributes['aria-label'],
     children: text,
     ...(componentType === 'Card' ? {} : { description: text }),
-    html: componentType === 'RichText' ? richTextHtml(node, sourceChildren) : text,
+    html: componentType === 'RichText' ? content.html : text,
     label: text,
     name: text,
     text,
     ...(componentType === 'Card' ? {} : { title: text }),
     value: text,
   };
-}
-
-/*** Reads captured text in source hierarchy order without treating node-local offsets as global positions. */
-function descendantText(
-  node: WebsiteObservedNode,
-  descendants: readonly WebsiteObservedNode[],
-): string {
-  return [node, ...descendants]
-    .flatMap((candidate) => candidate.textRuns)
-    .map((run) => run.text)
-    .join('')
-    .trim();
-}
-
-/*** Emits supported inline formatting in captured hierarchy order, retaining the unresolved text-node interleaving limit. */
-function richTextHtml(
-  node: WebsiteObservedNode,
-  descendants: readonly WebsiteObservedNode[],
-): string {
-  // Offsets are local to their source node. The observation contract does not establish where a
-  // container's own text interleaves with descendant text, so container runs precede descendants.
-  return [node, ...descendants]
-    .flatMap((candidate) => candidate.textRuns.map((run) => ({ node: candidate, run })))
-    .map(({ node: owner, run }) => inlineHtml(owner, run.text))
-    .join('');
-}
-
-/*** Renders only tag semantics and measured inline emphasis supported by RichText. */
-function inlineHtml(node: WebsiteObservedNode, text: string): string {
-  const tagName = node.dom.tagName.toLowerCase();
-  const css = node.observations.find((item) => item.availability.status === 'available')?.css;
-  const content = escapeHtml(text);
-  if (tagName === 'strong' || tagName === 'b' || css?.fontWeight === 'bold')
-    return `<strong>${content}</strong>`;
-  if (tagName === 'em' || tagName === 'i' || css?.fontStyle === 'italic')
-    return `<em>${content}</em>`;
-  if (tagName === 'u' || css?.textDecoration.includes('underline')) return `<u>${content}</u>`;
-  return content;
-}
-
-/*** Escapes captured text before placing it in the RichText HTML contract. */
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
 }
 
 /*** Projects media owned by the node or its direct source-backed hierarchy. */
@@ -262,7 +237,7 @@ function linkCandidates(
   const [link] = node.links;
   const { attributes } = node.dom;
   return {
-    children: link.label ?? descendantText(node, sourceChildren),
+    children: link.label ?? websiteStructureMixedContent(node, sourceChildren).text,
     ...(attributes.download === '' || attributes.download === 'true' ? { download: true } : {}),
     href: link.url,
     target: attributes.target,
