@@ -30,9 +30,9 @@ export function createWebsiteStructureTreeNode(
   return {
     node: recognizedNode,
     nodes: [recognizedNode, ...children.flatMap((child) => child.nodes)],
-    uiNode: renderable
+    uiNodes: renderable
       ? assembleWebsiteStructureUiNode(node, componentType, sourceChildren, children)
-      : null,
+      : [],
   };
 }
 

@@ -4,6 +4,7 @@ import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
 import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
 import { componentCandidates } from './websiteStructureCompositeProps.js';
+import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { matchesCanonicalPropSchema } from './websiteStructureProjectionValidation.js';
@@ -42,8 +43,9 @@ export function assembleWebsiteStructureUiNode(
   componentType: string,
   sourceChildren: readonly WebsiteObservedNode[],
   children: readonly RecognizedTreeNode[],
-): UiNode {
-  const childNodes = children.flatMap((child) => (child.uiNode === null ? [] : [child.uiNode]));
+): readonly UiNode[] {
+  if (componentType === 'Progress') return progressUiNodes(node, sourceChildren);
+  const childNodes = children.flatMap((child) => child.uiNodes);
   const canonicalType = canonicalComponentType(node, componentType);
   const canonicalPropsForNode = canonicalProps(node, canonicalType, sourceChildren);
   const consumesChildren = consumesDescendantContent(
@@ -53,15 +55,62 @@ export function assembleWebsiteStructureUiNode(
   );
   const type =
     consumesChildren || acceptsChildren(canonicalType, childNodes) ? canonicalType : 'View';
-  const emittedChildren = consumesChildren ? [] : childNodes;
+  const emittedChildren = consumesChildren
+    ? []
+    : childNodes.some((child) => child.type === 'Progress')
+      ? acceptedChildren(type, childNodes)
+      : childNodes;
   const retainsChildren = acceptsChildren(type, emittedChildren);
   const props =
     type === canonicalType ? canonicalPropsForNode : canonicalProps(node, type, sourceChildren);
+  return [
+    {
+      ...(retainsChildren && emittedChildren.length > 0 ? { children: emittedChildren } : {}),
+      id: node.sourceRef,
+      ...(Object.keys(props).length > 0 ? { props } : {}),
+      type,
+    },
+  ];
+}
+
+/*** Projects a semantic progress value and its visible source labels as separate canonical siblings. */
+function progressUiNodes(
+  node: WebsiteObservedNode,
+  sourceChildren: readonly WebsiteObservedNode[],
+): readonly UiNode[] {
+  const props = canonicalProps(node, 'Progress', sourceChildren);
+  return [
+    {
+      ...(Object.keys(props).length > 0 ? { props } : {}),
+      id: node.sourceRef,
+      type: 'Progress',
+    },
+    ...progressLabelNodes(sourceChildren),
+  ];
+}
+
+/*** Promotes each deepest visible text descendant out of a decorative progress track. */
+function progressLabelNodes(sourceChildren: readonly WebsiteObservedNode[]): readonly UiNode[] {
+  const textNodes = sourceChildren.filter(
+    (child) =>
+      websiteStructureEvidence(child).availableObservation !== null &&
+      websiteStructureMixedContent(child, sourceChildren).text.trim() !== '',
+  );
+  const parentSourceRefs = new Set(
+    textNodes.flatMap((child) => (child.parentSourceRef === null ? [] : [child.parentSourceRef])),
+  );
+  return textNodes
+    .filter((child) => !parentSourceRefs.has(child.sourceRef))
+    .map((child) => progressLabelUiNode(child));
+}
+
+/*** Emits a visible progress label through the published RichText contract. */
+function progressLabelUiNode(node: WebsiteObservedNode): UiNode {
+  const props = canonicalProps(node, 'RichText', []);
   return {
-    ...(retainsChildren && emittedChildren.length > 0 ? { children: emittedChildren } : {}),
-    id: node.sourceRef,
     ...(Object.keys(props).length > 0 ? { props } : {}),
-    type,
+    id: node.sourceRef,
+    type: 'RichText',
   };
 }
 
@@ -83,7 +132,6 @@ function consumesDescendantContent(
     );
   if (componentType === 'Hero' || componentType === 'SectionHeader')
     return typeof props.title === 'string' && compositeTextPreservesDescendants(sourceChildren);
-  if (componentType === 'Progress') return progressPreservesDescendants(sourceChildren);
   return false;
 }
 
@@ -91,17 +139,6 @@ function consumesDescendantContent(
 function compositeTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
   return descendants.every(
     (descendant) =>
-      descendant.media.length === 0 &&
-      descendant.links.length === 0 &&
-      !isActionElement(descendant.dom.tagName),
-  );
-}
-
-/*** Confirms that Progress consumes only visual track descendants, retaining meaningful labels as siblings. */
-function progressPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
-  return descendants.every(
-    (descendant) =>
-      descendant.textRuns.every((run) => run.text.trim() === '') &&
       descendant.media.length === 0 &&
       descendant.links.length === 0 &&
       !isActionElement(descendant.dom.tagName),
@@ -246,7 +283,7 @@ function linkCandidates(
   const { attributes } = node.dom;
   const reconstructedLabel = websiteStructureMixedContent(node, sourceChildren).text;
   return {
-    children: link.label?.trim() === '' ? reconstructedLabel : link.label,
+    children: link.label?.trim() === '' ? reconstructedLabel.trim() : link.label,
     ...(attributes.download === '' || attributes.download === 'true' ? { download: true } : {}),
     href: link.url,
     target: attributes.target,
@@ -286,8 +323,13 @@ function zoraComponentMeta(componentType: string) {
 
 /*** Ensures emitted child UiNodes are accepted by their selected published parent. */
 function acceptsChildren(componentType: string, children: readonly UiNode[]): boolean {
+  return acceptedChildren(componentType, children).length === children.length;
+}
+
+/*** Retains only published child identities when an owner-blocked Progress has visible siblings. */
+function acceptedChildren(componentType: string, children: readonly UiNode[]): UiNode[] {
   const component = zoraComponentMeta(componentType);
-  return (
-    component !== null && children.every((child) => component.allowedChildren.includes(child.type))
-  );
+  return component === null
+    ? []
+    : children.filter((child) => component.allowedChildren.includes(child.type));
 }
