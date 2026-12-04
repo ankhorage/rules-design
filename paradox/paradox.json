@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.11.0",
+      "value": "v0.12.0",
       "color": "cb3837"
     },
     {
@@ -1026,10 +1026,9 @@
       "path": "src/features/website-recognition/recognizeWebsiteStructure.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/website-recognition/createWebsiteRecognitionRuleSet.ts",
         "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
+        "src/features/website-recognition/websiteStructureClassification.ts",
         "src/features/website-recognition/websiteStructureEvidence.ts",
-        "src/features/website-recognition/websiteStructureSemantics.ts",
         "src/features/website-recognition/websiteStructureTreeNodes.ts"
       ],
       "exports": [
@@ -1046,17 +1045,60 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/websiteStructureClassification.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/createWebsiteRecognitionRuleSet.ts",
+        "src/features/website-recognition/websiteStructureEvidence.ts",
+        "src/features/website-recognition/websiteStructureSemantics.ts"
+      ],
+      "exports": [
+        "recognizeWebsiteStructureComponentType"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "componentCandidates"
+      ]
+    },
+    {
       "path": "src/features/website-recognition/websiteStructureEvidence.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "websiteStructureEvidence"
+        "websiteStructureEvidence",
+        "WebsiteStructureEvidence"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureProjection.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "src/features/website-recognition/websiteStructureProjectionValidation.ts"
+      ],
+      "exports": [
+        "assembleWebsiteStructureUiNode"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "matchesCanonicalPropSchema"
       ]
     },
     {
       "path": "src/features/website-recognition/websiteStructureSemantics.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/website-recognition/websiteStructureEvidence.ts"
+      ],
       "exports": [
         "recognizeWebsiteStructureSemanticComponentType"
       ]
@@ -1065,7 +1107,8 @@
       "path": "src/features/website-recognition/websiteStructureTreeNodes.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/website-recognition/recognizeWebsiteStructure.ts"
+        "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "src/features/website-recognition/websiteStructureProjection.ts"
       ],
       "exports": [
         "createWebsiteStructureTreeNode"
@@ -2200,7 +2243,7 @@
       "modulePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 17,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -8288,7 +8331,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 17,
+        "line": 15,
         "column": 1
       }
     },
@@ -8299,7 +8342,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 28,
+        "line": 26,
         "column": 1
       }
     },
@@ -8310,7 +8353,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 62,
+        "line": 60,
         "column": 1
       }
     },
@@ -8321,7 +8364,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 67,
+        "line": 65,
         "column": 1
       }
     },
@@ -8332,7 +8375,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 72,
+        "line": 70,
         "column": 1
       }
     },
@@ -8343,7 +8386,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 92,
+        "line": 90,
         "column": 1
       }
     },
@@ -8354,7 +8397,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 99,
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
+      "name": "sourceDescendants",
+      "description": "Retains the complete captured descendant hierarchy for composite prop projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "line": 148,
         "column": 1
       }
     },
@@ -8365,7 +8419,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 149,
+        "line": 164,
         "column": 1
       }
     },
@@ -8376,7 +8430,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 177,
+        "line": 194,
         "column": 1
       }
     },
@@ -8387,29 +8441,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 192,
-        "column": 1
-      }
-    },
-    {
-      "name": "recognizeComponentType",
-      "description": "Maps observed DOM semantics and measured layout traits to already representable UI components.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 202,
-        "column": 1
-      }
-    },
-    {
-      "name": "isCard",
-      "description": "Evaluates the versioned canonical Card rule before committing a primary module type.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 225,
+        "line": 209,
         "column": 1
       }
     },
@@ -8447,8 +8479,338 @@
       }
     },
     {
+      "name": "recognizeWebsiteStructureComponentType",
+      "description": "Classifies one observed node using the most specific evidence owned by its DOM container.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "recognizeMeasuredComponentType",
+      "description": "Orders composite evidence from specific component ownership to generic layout recognition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "canonicalComponentType",
+      "description": "Limits emitted identities to the requested published ZORA metadata entries.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "isIcon",
+      "description": "Recognizes SVG iconography only when explicit accessible semantics establish its component role.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "descendantNodes",
+      "description": "Collects descendants once while rejecting malformed source cycles.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "visit",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 74,
+        "column": 9
+      }
+    },
+    {
+      "name": "isTabs",
+      "description": "Recognizes the direct common owner of a tab list and its panels.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAccordion",
+      "description": "Recognizes an Accordion only from directly owned native disclosure items.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 90,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAccordionItem",
+      "description": "Recognizes one native disclosure item with its direct summary control.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 102,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAvatar",
+      "description": "Recognizes an Avatar as a circular visible container whose descendant is image media.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "isHero",
+      "description": "Recognizes a Hero from direct primary-heading, supporting-content, and media ownership.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "isHeroSupportingContent",
+      "description": "Requires hero support to come from a node other than the heading itself.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 131,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSectionHeader",
+      "description": "Recognizes a compact direct heading-and-copy grouping that does not own media.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 142,
+        "column": 1
+      }
+    },
+    {
+      "name": "isProductCard",
+      "description": "Requires product-specific price and image evidence in addition to the canonical Card surface.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 151,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMetricCard",
+      "description": "Requires a labeled measurement, rather than an arbitrary numeral, inside a canonical Card.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 165,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPrice",
+      "description": "Identifies explicit currency evidence without interpreting arbitrary numeric strings as prices.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 178,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMeaningfulMetric",
+      "description": "Identifies a numeric value paired with a percentage, unit, or explicit metric label.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 183,
+        "column": 1
+      }
+    },
+    {
+      "name": "textFor",
+      "description": "Retains observed text as evidence without assigning source text to a canonical prop.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 190,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCard",
+      "description": "Evaluates the versioned canonical Card rule before committing a primary module type.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 195,
+        "column": 1
+      }
+    },
+    {
+      "name": "componentCandidates",
+      "description": "Derives component-specific props from the existing source-backed hierarchy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "gridProps",
+      "description": "Emits grid columns only when measured CSS establishes a fixed count.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "gridColumnCount",
+      "description": "Reads a fixed column count from a measured grid template.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "dataTableProps",
+      "description": "Extracts DataTable rows and columns only from semantic table descendants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "tableField",
+      "description": "Makes a deterministic field identifier from observed header text.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "tableRow",
+      "description": "Builds a row only when its directly observed cells match the observed headers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "productCardProps",
+      "description": "Maps observed product text and image evidence to ProductCard content props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 82,
+        "column": 1
+      }
+    },
+    {
+      "name": "metricCardProps",
+      "description": "Maps one labeled observed measurement to MetricCard props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "compositeTextProps",
+      "description": "Projects observed heading and copy descendants into named composite content.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "tabProps",
+      "description": "Retains explicit tab values without deriving state from document order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 124,
+        "column": 1
+      }
+    },
+    {
+      "name": "nodeText",
+      "description": "Reads captured text without adding separators not present in source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 140,
+        "column": 1
+      }
+    },
+    {
       "name": "websiteStructureEvidence",
-      "description": "Collects complete evidence needed to classify an observed website structure node.",
+      "description": "Collects deterministic DOM, accessibility, CSS, media, and content evidence for classification.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -8458,19 +8820,19 @@
       }
     },
     {
-      "name": "availableObservation",
-      "description": "Selects a visible available observation deterministically without inventing a missing style.",
+      "name": "visibleObservation",
+      "description": "Selects one visible captured box without manufacturing CSS or geometry evidence.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 30,
+        "line": 41,
         "column": 1
       }
     },
     {
       "name": "isVisibleObservation",
-      "description": "Tests whether one observation proves a rendered, visible CSS box.",
+      "description": "Requires a rendered, non-hidden box before visual evidence can classify a component.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -8480,8 +8842,8 @@
       }
     },
     {
-      "name": "cardSurfaceReasonsForNode",
-      "description": "Finds all independently owned Card-surface signals across visible viewport observations.",
+      "name": "semanticRole",
+      "description": "Retains the first explicitly observed ARIA role without inferring one from styling.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -8491,244 +8853,420 @@
       }
     },
     {
-      "name": "hasDividerEvidence",
-      "description": "Identifies a visible horizontal or vertical line with independent divider semantics or geometry.",
+      "name": "accessibleName",
+      "description": "Retains the explicit accessible label used by a control, if one was captured.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 88,
+        "line": 78,
         "column": 1
       }
     },
     {
-      "name": "observationFor",
-      "description": "Finds the observation for the same viewport and rendered state without mixing responsive evidence.",
+      "name": "cardSurfaceReasonsForNode",
+      "description": "Requires a visibly distinct owned surface; borders and radius alone do not establish a Card.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 103,
-        "column": 1
-      }
-    },
-    {
-      "name": "hasDividerGeometry",
-      "description": "Tests whether a measured rectangle has the proportions of a rendered separator line.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 117,
+        "line": 87,
         "column": 1
       }
     },
     {
       "name": "cardSurfaceReasonsForObservation",
-      "description": "Lists reusable visual-surface predicates; borders, radius and padding cannot match.",
+      "description": "Evaluates independent owned-surface signals in one matching viewport and state.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 124,
+        "line": 106,
         "column": 1
       }
     },
     {
-      "name": "hasOwnedCardSurface",
-      "description": "Shares the same owned-surface predicates with independent divider evidence.",
+      "name": "observationFor",
+      "description": "Finds same-state parent evidence so responsive observations are never mixed.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 140,
+        "line": 122,
         "column": 1
       }
     },
     {
-      "name": "hasVisibleSurfaceBoundary",
-      "description": "Retains visible border evidence for actual dividers, not card classification.",
+      "name": "hasDividerEvidence",
+      "description": "Identifies semantic or measured separator lines without treating ordinary borders as dividers.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 148,
+        "line": 136,
         "column": 1
       }
     },
     {
-      "name": "hasVisibleBackground",
-      "description": "Compares composited CSS colors so transparent backgrounds remain surface evidence when visible.",
+      "name": "hasDividerGeometry",
+      "description": "Identifies line geometry with a minimum length and an intentionally narrow cross-axis.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 161,
+        "line": 151,
         "column": 1
       }
     },
     {
-      "name": "parseCssColor",
-      "description": "Parses browser-computed rgb and rgba color values without fabricating color tokens.",
+      "name": "hasVisibleBoundary",
+      "description": "Requires a visible fill, shadow, or nontransparent border for a measured divider.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 176,
+        "line": 158,
         "column": 1
       }
     },
     {
-      "name": "compositeColor",
-      "description": "Composites a foreground color over its observed parent background.",
+      "name": "isCircular",
+      "description": "Detects a rendered circular box only when width and height are approximately equal.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 200,
-        "column": 1
-      }
-    },
-    {
-      "name": "compositeChannel",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 203,
-        "column": 9
-      }
-    },
-    {
-      "name": "sameColor",
-      "description": "Compares parsed colors with a small tolerance for browser-computed floating point values.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 216,
-        "column": 1
-      }
-    },
-    {
-      "name": "hasVisibleBoxShadow",
-      "description": "Excludes shadows whose entire computed color is transparent.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 226,
-        "column": 1
-      }
-    },
-    {
-      "name": "hasVisualRole",
-      "description": "Tests whether a visible observation gives a generic node a layout or surface role.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 231,
+        "line": 168,
         "column": 1
       }
     },
     {
       "name": "isTransparentWrapper",
-      "description": "Identifies wrappers only when complete observations prove no independent role.",
+      "description": "Preserves meaningful wrappers and removes only boxless generic wrappers with complete evidence.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 237,
+        "line": 179,
         "column": 1
       }
     },
     {
-      "name": "isTransparentObservation",
-      "description": "Requires usable CSS evidence and excludes every measured layout or surface role.",
+      "name": "hasVisualRole",
+      "description": "Establishes generic View evidence from measured layout or visual surface ownership.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 254,
-        "column": 1
-      }
-    },
-    {
-      "name": "hasLayoutRole",
-      "description": "Identifies layout evidence that gives an otherwise generic container a real component role.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 264,
-        "column": 1
-      }
-    },
-    {
-      "name": "hasSurfaceRole",
-      "description": "Identifies measured border, radius, background, or shadow evidence for a visual container.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 277,
+        "line": 203,
         "column": 1
       }
     },
     {
       "name": "hasNonZeroEdge",
-      "description": "Tests CSS box edges without parsing or normalizing their original literals.",
+      "description": "Checks whether any side of an observed box is nonzero.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 289,
+        "line": 220,
         "column": 1
       }
     },
     {
       "name": "hasNonZeroCssValue",
-      "description": "Detects non-zero CSS literals while preserving their exact source value elsewhere.",
+      "description": "Distinguishes known zero CSS literals from a measured nonzero value.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 299,
+        "line": 230,
         "column": 1
       }
     },
     {
       "name": "isTransparentColor",
-      "description": "Recognizes transparent computed-color forms without assigning a color token.",
+      "description": "Recognizes transparent computed colors without converting or tokenizing colors.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "line": 304,
+        "line": 235,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasVisibleBackground",
+      "description": "Treats a color as owned only when it differs visibly from the matching parent background.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
+        "line": 240,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasVisibleBoxShadow",
+      "description": "Excludes shadows whose only captured alpha is transparent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureEvidence.ts",
+        "line": 248,
+        "column": 1
+      }
+    },
+    {
+      "name": "assembleWebsiteStructureUiNode",
+      "description": "Projects source-backed recognitions into the published renderable UiNode contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "canonicalComponentType",
+      "description": "Maps source classifications and media evidence to a published component identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "mediaComponentType",
+      "description": "Maps homogeneous observed media to the exact ZORA media component.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "canonicalProps",
+      "description": "Filters source-observed candidates through the selected published prop schema.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "observedCandidates",
+      "description": "Combines directly captured evidence with source-hierarchy-specific composite projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "textCandidates",
+      "description": "Projects direct textual evidence without manufacturing defaults.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "mediaCandidates",
+      "description": "Projects media owned by the node or its direct source-backed hierarchy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 132,
+        "column": 1
+      }
+    },
+    {
+      "name": "mediaReference",
+      "description": "Converts an observed asset identity to the public media reference shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 151,
+        "column": 1
+      }
+    },
+    {
+      "name": "linkCandidates",
+      "description": "Projects a source-observed link without inferring a destination.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 158,
+        "column": 1
+      }
+    },
+    {
+      "name": "progressCandidates",
+      "description": "Extracts numeric ARIA or native progress values from source semantics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 171,
+        "column": 1
+      }
+    },
+    {
+      "name": "numericValue",
+      "description": "Accepts only exact numeric semantic values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 181,
+        "column": 1
+      }
+    },
+    {
+      "name": "semanticAttributes",
+      "description": "Retrieves available semantic attributes without mixing unavailable observations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 187,
+        "column": 1
+      }
+    },
+    {
+      "name": "nodeText",
+      "description": "Reads captured text without adding separators not present in source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 195,
+        "column": 1
+      }
+    },
+    {
+      "name": "zoraComponentMeta",
+      "description": "Retrieves one published metadata contract by component identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 203,
+        "column": 1
+      }
+    },
+    {
+      "name": "acceptsChildren",
+      "description": "Ensures emitted child UiNodes are accepted by their selected published parent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "line": 210,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesCanonicalPropSchema",
+      "description": "Validates one emitted value against the selected published ZORA prop schema.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTextualSchema",
+      "description": "Identifies metadata primitives whose observed representation is a portable string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCompatibleMediaReference",
+      "description": "Validates an observed source asset against the selected ZORA media constraint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMediaReference",
+      "description": "Narrows the public portable media-reference shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "mediaKindMatches",
+      "description": "Compares shared observed and published media-kind vocabularies.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "line": 51,
         "column": 1
       }
     },
     {
       "name": "recognizeWebsiteStructureSemanticComponentType",
-      "description": "Maps explicit HTML and observed ARIA semantics without relying on framework selectors.",
+      "description": "Identifies canonical components proven by HTML semantics or an explicit ARIA role.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureSemantics.ts",
-        "line": 4,
+        "line": 6,
         "column": 1
       }
     },
     {
-      "name": "semanticRole",
-      "description": "Retains the first explicit DOM or rendered ARIA role without inventing semantics.",
+      "name": "tagComponentType",
+      "description": "Maps an element's explicit tag semantics without inferring component intent from styling.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureSemantics.ts",
-        "line": 15,
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "isThemeModeControl",
+      "description": "Recognizes a textless control whose observed accessible name names a color-scheme action.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureSemantics.ts",
+        "line": 39,
         "column": 1
       }
     },
@@ -8739,150 +9277,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 8,
-        "column": 1
-      }
-    },
-    {
-      "name": "createWebsiteStructureUiNode",
-      "description": "Creates a stable source-derived UI node with ordered recognized children.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 35,
-        "column": 1
-      }
-    },
-    {
-      "name": "canonicalComponentType",
-      "description": "Translates observed structural semantics to the published ZORA component vocabulary.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 53,
-        "column": 1
-      }
-    },
-    {
-      "name": "mediaComponentType",
-      "description": "Maps homogeneous non-empty source media evidence to its supported renderable component.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 63,
-        "column": 1
-      }
-    },
-    {
-      "name": "isMediaComponentType",
-      "description": "Identifies component identities whose rendering requires compatible source media evidence.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 72,
-        "column": 1
-      }
-    },
-    {
-      "name": "canonicalProps",
-      "description": "Projects observed content into the published ZORA props allowed by the selected component.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 106,
-        "column": 1
-      }
-    },
-    {
-      "name": "zoraComponentMeta",
-      "description": "Retrieves one published ZORA component contract without trusting an arbitrary registry key.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 122,
-        "column": 1
-      }
-    },
-    {
-      "name": "canonicalPropCandidate",
-      "description": "Derives content props only for component types whose observed values have direct ZORA equivalents.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 129,
-        "column": 1
-      }
-    },
-    {
-      "name": "matchesPropSchema",
-      "description": "Validates emitted prop values against the published ZORA schema for the selected component.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 142,
-        "column": 1
-      }
-    },
-    {
-      "name": "isMediaReference",
-      "description": "Tests the portable media-reference shape accepted by ZORA media props.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 164,
-        "column": 1
-      }
-    },
-    {
-      "name": "linkedOrMediaProps",
-      "description": "Translates observed links and media only when a component accepts their portable content shape.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 176,
-        "column": 1
-      }
-    },
-    {
-      "name": "gridProps",
-      "description": "Emits grid columns only when a measured CSS grid template establishes a fixed count.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 192,
-        "column": 1
-      }
-    },
-    {
-      "name": "gridColumnCount",
-      "description": "Reads a fixed column count from an observed CSS template without using child cardinality.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 207,
-        "column": 1
-      }
-    },
-    {
-      "name": "acceptsChildren",
-      "description": "Ensures every emitted child is accepted by the selected published ZORA component metadata.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 215,
+        "line": 7,
         "column": 1
       }
     },
@@ -8893,7 +9288,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 223,
+        "line": 35,
         "column": 1
       }
     }
@@ -9973,12 +10368,12 @@
       },
       {
         "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "toPath": "src/features/website-recognition/createWebsiteRecognitionRuleSet.ts",
+        "toPath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
       },
       {
         "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "toPath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureClassification.ts",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
       },
       {
@@ -9988,17 +10383,52 @@
       },
       {
         "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "toPath": "src/features/website-recognition/websiteStructureSemantics.ts",
-        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
-      },
-      {
-        "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
         "toPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
       },
       {
+        "fromPath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "toPath": "src/features/website-recognition/createWebsiteRecognitionRuleSet.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "toPath": "src/features/website-recognition/websiteStructureEvidence.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "toPath": "src/features/website-recognition/websiteStructureSemantics.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "toPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "toPath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureSemantics.ts",
+        "toPath": "src/features/website-recognition/websiteStructureEvidence.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureSemantics.ts"
+      },
+      {
         "fromPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
         "toPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProjection.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {
@@ -15599,6 +16029,18 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
       },
       {
+        "fromSymbol": "recognizeTreeNode",
+        "toSymbol": "sourceDescendants",
+        "callExpression": "sourceDescendants",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "toSymbol": "sourceDescendants",
+        "callExpression": "sourceDescendants",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
+      },
+      {
         "fromSymbol": "createRecognizedTreeNode",
         "toSymbol": "isCyclicSourceRef",
         "callExpression": "isCyclicSourceRef",
@@ -15606,8 +16048,8 @@
       },
       {
         "fromSymbol": "createRecognizedTreeNode",
-        "toSymbol": "recognizeComponentType",
-        "callExpression": "recognizeComponentType",
+        "toSymbol": "recognizeWebsiteStructureComponentType",
+        "callExpression": "recognizeWebsiteStructureComponentType",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
       },
       {
@@ -15629,36 +16071,6 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
       },
       {
-        "fromSymbol": "recognizeComponentType",
-        "toSymbol": "websiteStructureEvidence",
-        "callExpression": "websiteStructureEvidence",
-        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
-      },
-      {
-        "fromSymbol": "recognizeComponentType",
-        "toSymbol": "recognizeWebsiteStructureSemanticComponentType",
-        "callExpression": "recognizeWebsiteStructureSemanticComponentType",
-        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
-      },
-      {
-        "fromSymbol": "recognizeComponentType",
-        "toSymbol": "isCard",
-        "callExpression": "isCard",
-        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
-      },
-      {
-        "fromSymbol": "isCard",
-        "toSymbol": "evaluateRules",
-        "callExpression": "evaluateRules",
-        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
-      },
-      {
-        "fromSymbol": "isCard",
-        "toSymbol": "createWebsiteRecognitionRuleSet",
-        "callExpression": "createWebsiteRecognitionRuleSet",
-        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
-      },
-      {
         "fromSymbol": "recognizeWebsiteStructureProps",
         "toSymbol": "headingLevelFor",
         "callExpression": "headingLevelFor",
@@ -15671,6 +16083,258 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
       },
       {
+        "fromSymbol": "recognizeWebsiteStructureComponentType",
+        "toSymbol": "websiteStructureEvidence",
+        "callExpression": "websiteStructureEvidence",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeWebsiteStructureComponentType",
+        "toSymbol": "canonicalComponentType",
+        "callExpression": "canonicalComponentType",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeWebsiteStructureComponentType",
+        "toSymbol": "recognizeWebsiteStructureSemanticComponentType",
+        "callExpression": "recognizeWebsiteStructureSemanticComponentType",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeWebsiteStructureComponentType",
+        "toSymbol": "recognizeMeasuredComponentType",
+        "callExpression": "recognizeMeasuredComponentType",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "websiteStructureEvidence",
+        "callExpression": "websiteStructureEvidence",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "descendantNodes",
+        "callExpression": "descendantNodes",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "isTabs",
+        "callExpression": "isTabs",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "canonicalComponentType",
+        "callExpression": "canonicalComponentType",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "isAccordion",
+        "callExpression": "isAccordion",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "isAccordionItem",
+        "callExpression": "isAccordionItem",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "isAvatar",
+        "callExpression": "isAvatar",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "isIcon",
+        "callExpression": "isIcon",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "isProductCard",
+        "callExpression": "isProductCard",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "isMetricCard",
+        "callExpression": "isMetricCard",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "isHero",
+        "callExpression": "isHero",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "isCard",
+        "callExpression": "isCard",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeMeasuredComponentType",
+        "toSymbol": "isSectionHeader",
+        "callExpression": "isSectionHeader",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "isIcon",
+        "toSymbol": "websiteStructureEvidence",
+        "callExpression": "websiteStructureEvidence",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureClassification.ts",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "descendantNodes",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureClassification.ts",
+        "toSymbol": "websiteStructureEvidence",
+        "callExpression": "websiteStructureEvidence",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureClassification.ts",
+        "toSymbol": "isAccordionItem",
+        "callExpression": "isAccordionItem",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "isAvatar",
+        "toSymbol": "websiteStructureEvidence",
+        "callExpression": "websiteStructureEvidence",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "isHero",
+        "toSymbol": "websiteStructureEvidence",
+        "callExpression": "websiteStructureEvidence",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "isProductCard",
+        "toSymbol": "isCard",
+        "callExpression": "isCard",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "isProductCard",
+        "toSymbol": "textFor",
+        "callExpression": "textFor",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "isMetricCard",
+        "toSymbol": "textFor",
+        "callExpression": "textFor",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "isMetricCard",
+        "toSymbol": "isCard",
+        "callExpression": "isCard",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "isCard",
+        "toSymbol": "evaluateRules",
+        "callExpression": "evaluateRules",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "isCard",
+        "toSymbol": "createWebsiteRecognitionRuleSet",
+        "callExpression": "createWebsiteRecognitionRuleSet",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "componentCandidates",
+        "toSymbol": "gridProps",
+        "callExpression": "gridProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "componentCandidates",
+        "toSymbol": "dataTableProps",
+        "callExpression": "dataTableProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "componentCandidates",
+        "toSymbol": "productCardProps",
+        "callExpression": "productCardProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "componentCandidates",
+        "toSymbol": "metricCardProps",
+        "callExpression": "metricCardProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "componentCandidates",
+        "toSymbol": "compositeTextProps",
+        "callExpression": "compositeTextProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "componentCandidates",
+        "toSymbol": "tabProps",
+        "callExpression": "tabProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "toSymbol": "gridColumnCount",
+        "callExpression": "gridColumnCount",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "toSymbol": "tableField",
+        "callExpression": "tableField",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "toSymbol": "tableRow",
+        "callExpression": "tableRow",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "productCardProps",
+        "toSymbol": "nodeText",
+        "callExpression": "nodeText",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "compositeTextProps",
+        "toSymbol": "nodeText",
+        "callExpression": "nodeText",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureEvidence",
+        "toSymbol": "visibleObservation",
+        "callExpression": "visibleObservation",
+        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
+      },
+      {
         "fromSymbol": "websiteStructureEvidence",
         "toSymbol": "cardSurfaceReasonsForNode",
         "callExpression": "cardSurfaceReasonsForNode",
@@ -15678,8 +16342,8 @@
       },
       {
         "fromSymbol": "websiteStructureEvidence",
-        "toSymbol": "availableObservation",
-        "callExpression": "availableObservation",
+        "toSymbol": "accessibleName",
+        "callExpression": "accessibleName",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
@@ -15696,8 +16360,20 @@
       },
       {
         "fromSymbol": "websiteStructureEvidence",
+        "toSymbol": "isCircular",
+        "callExpression": "isCircular",
+        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureEvidence",
         "toSymbol": "isTransparentWrapper",
         "callExpression": "isTransparentWrapper",
+        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureEvidence",
+        "toSymbol": "semanticRole",
+        "callExpression": "semanticRole",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
@@ -15719,18 +16395,6 @@
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
-        "fromSymbol": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "toSymbol": "hasVisibleSurfaceBoundary",
-        "callExpression": "hasVisibleSurfaceBoundary",
-        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
-      },
-      {
-        "fromSymbol": "src/features/website-recognition/websiteStructureEvidence.ts",
-        "toSymbol": "hasDividerGeometry",
-        "callExpression": "hasDividerGeometry",
-        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
-      },
-      {
         "fromSymbol": "cardSurfaceReasonsForObservation",
         "toSymbol": "hasVisibleBackground",
         "callExpression": "hasVisibleBackground",
@@ -15743,123 +16407,237 @@
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
-        "fromSymbol": "hasOwnedCardSurface",
+        "fromSymbol": "src/features/website-recognition/websiteStructureEvidence.ts",
+        "toSymbol": "hasVisibleBoundary",
+        "callExpression": "hasVisibleBoundary",
+        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureEvidence.ts",
+        "toSymbol": "hasDividerGeometry",
+        "callExpression": "hasDividerGeometry",
+        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
+      },
+      {
+        "fromSymbol": "hasVisibleBoundary",
         "toSymbol": "cardSurfaceReasonsForObservation",
         "callExpression": "cardSurfaceReasonsForObservation",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
-        "fromSymbol": "hasVisibleSurfaceBoundary",
-        "toSymbol": "hasOwnedCardSurface",
-        "callExpression": "hasOwnedCardSurface",
-        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
-      },
-      {
-        "fromSymbol": "hasVisibleSurfaceBoundary",
+        "fromSymbol": "hasVisibleBoundary",
         "toSymbol": "hasNonZeroCssValue",
         "callExpression": "hasNonZeroCssValue",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
-        "fromSymbol": "hasVisibleSurfaceBoundary",
+        "fromSymbol": "hasVisibleBoundary",
         "toSymbol": "isTransparentColor",
         "callExpression": "isTransparentColor",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
-        "fromSymbol": "hasVisibleBackground",
-        "toSymbol": "parseCssColor",
-        "callExpression": "parseCssColor",
+        "fromSymbol": "isTransparentWrapper",
+        "toSymbol": "semanticRole",
+        "callExpression": "semanticRole",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
-        "fromSymbol": "hasVisibleBackground",
-        "toSymbol": "isTransparentColor",
-        "callExpression": "isTransparentColor",
+        "fromSymbol": "isTransparentWrapper",
+        "toSymbol": "accessibleName",
+        "callExpression": "accessibleName",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
-        "fromSymbol": "hasVisibleBackground",
-        "toSymbol": "sameColor",
-        "callExpression": "sameColor",
-        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
-      },
-      {
-        "fromSymbol": "hasVisibleBackground",
-        "toSymbol": "compositeColor",
-        "callExpression": "compositeColor",
-        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
-      },
-      {
-        "fromSymbol": "compositeColor",
-        "toSymbol": "compositeChannel",
-        "callExpression": "compositeChannel",
+        "fromSymbol": "src/features/website-recognition/websiteStructureEvidence.ts",
+        "toSymbol": "hasVisualRole",
+        "callExpression": "hasVisualRole",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
         "fromSymbol": "hasVisualRole",
-        "toSymbol": "availableObservation",
-        "callExpression": "availableObservation",
-        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
-      },
-      {
-        "fromSymbol": "hasVisualRole",
-        "toSymbol": "hasLayoutRole",
-        "callExpression": "hasLayoutRole",
-        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
-      },
-      {
-        "fromSymbol": "hasVisualRole",
-        "toSymbol": "hasSurfaceRole",
-        "callExpression": "hasSurfaceRole",
-        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
-      },
-      {
-        "fromSymbol": "isTransparentObservation",
-        "toSymbol": "hasLayoutRole",
-        "callExpression": "hasLayoutRole",
-        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
-      },
-      {
-        "fromSymbol": "isTransparentObservation",
-        "toSymbol": "hasSurfaceRole",
-        "callExpression": "hasSurfaceRole",
-        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
-      },
-      {
-        "fromSymbol": "hasLayoutRole",
         "toSymbol": "hasNonZeroEdge",
         "callExpression": "hasNonZeroEdge",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
-        "fromSymbol": "hasLayoutRole",
+        "fromSymbol": "hasVisualRole",
         "toSymbol": "hasNonZeroCssValue",
         "callExpression": "hasNonZeroCssValue",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
-        "fromSymbol": "hasSurfaceRole",
-        "toSymbol": "hasNonZeroCssValue",
-        "callExpression": "hasNonZeroCssValue",
-        "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
-      },
-      {
-        "fromSymbol": "hasSurfaceRole",
+        "fromSymbol": "hasVisualRole",
         "toSymbol": "isTransparentColor",
         "callExpression": "isTransparentColor",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
-        "fromSymbol": "isTransparentColor",
-        "toSymbol": "parseCssColor",
-        "callExpression": "parseCssColor",
+        "fromSymbol": "hasVisibleBackground",
+        "toSymbol": "isTransparentColor",
+        "callExpression": "isTransparentColor",
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
+        "fromSymbol": "assembleWebsiteStructureUiNode",
+        "toSymbol": "canonicalComponentType",
+        "callExpression": "canonicalComponentType",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "assembleWebsiteStructureUiNode",
+        "toSymbol": "acceptsChildren",
+        "callExpression": "acceptsChildren",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "assembleWebsiteStructureUiNode",
+        "toSymbol": "canonicalProps",
+        "callExpression": "canonicalProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "canonicalComponentType",
+        "toSymbol": "mediaComponentType",
+        "callExpression": "mediaComponentType",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "canonicalProps",
+        "toSymbol": "zoraComponentMeta",
+        "callExpression": "zoraComponentMeta",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "canonicalProps",
+        "toSymbol": "observedCandidates",
+        "callExpression": "observedCandidates",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProjection.ts",
+        "toSymbol": "matchesCanonicalPropSchema",
+        "callExpression": "matchesCanonicalPropSchema",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "observedCandidates",
+        "toSymbol": "textCandidates",
+        "callExpression": "textCandidates",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "observedCandidates",
+        "toSymbol": "mediaCandidates",
+        "callExpression": "mediaCandidates",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "observedCandidates",
+        "toSymbol": "linkCandidates",
+        "callExpression": "linkCandidates",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "observedCandidates",
+        "toSymbol": "progressCandidates",
+        "callExpression": "progressCandidates",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "observedCandidates",
+        "toSymbol": "componentCandidates",
+        "callExpression": "componentCandidates",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "textCandidates",
+        "toSymbol": "nodeText",
+        "callExpression": "nodeText",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "textCandidates",
+        "toSymbol": "semanticAttributes",
+        "callExpression": "semanticAttributes",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "mediaCandidates",
+        "toSymbol": "mediaReference",
+        "callExpression": "mediaReference",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "linkCandidates",
+        "toSymbol": "nodeText",
+        "callExpression": "nodeText",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "progressCandidates",
+        "toSymbol": "semanticAttributes",
+        "callExpression": "semanticAttributes",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "progressCandidates",
+        "toSymbol": "numericValue",
+        "callExpression": "numericValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "acceptsChildren",
+        "toSymbol": "zoraComponentMeta",
+        "callExpression": "zoraComponentMeta",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "matchesCanonicalPropSchema",
+        "toSymbol": "isTextualSchema",
+        "callExpression": "isTextualSchema",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts"
+      },
+      {
+        "fromSymbol": "matchesCanonicalPropSchema",
+        "toSymbol": "isCompatibleMediaReference",
+        "callExpression": "isCompatibleMediaReference",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts"
+      },
+      {
+        "fromSymbol": "isCompatibleMediaReference",
+        "toSymbol": "isMediaReference",
+        "callExpression": "isMediaReference",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "toSymbol": "mediaKindMatches",
+        "callExpression": "mediaKindMatches",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts"
+      },
+      {
         "fromSymbol": "recognizeWebsiteStructureSemanticComponentType",
-        "toSymbol": "semanticRole",
-        "callExpression": "semanticRole",
+        "toSymbol": "websiteStructureEvidence",
+        "callExpression": "websiteStructureEvidence",
+        "sourcePath": "src/features/website-recognition/websiteStructureSemantics.ts"
+      },
+      {
+        "fromSymbol": "recognizeWebsiteStructureSemanticComponentType",
+        "toSymbol": "isThemeModeControl",
+        "callExpression": "isThemeModeControl",
+        "sourcePath": "src/features/website-recognition/websiteStructureSemantics.ts"
+      },
+      {
+        "fromSymbol": "recognizeWebsiteStructureSemanticComponentType",
+        "toSymbol": "tagComponentType",
+        "callExpression": "tagComponentType",
+        "sourcePath": "src/features/website-recognition/websiteStructureSemantics.ts"
+      },
+      {
+        "fromSymbol": "isThemeModeControl",
+        "toSymbol": "websiteStructureEvidence",
+        "callExpression": "websiteStructureEvidence",
         "sourcePath": "src/features/website-recognition/websiteStructureSemantics.ts"
       },
       {
@@ -15870,86 +16648,8 @@
       },
       {
         "fromSymbol": "createWebsiteStructureTreeNode",
-        "toSymbol": "createWebsiteStructureUiNode",
-        "callExpression": "createWebsiteStructureUiNode",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "createWebsiteStructureUiNode",
-        "toSymbol": "canonicalComponentType",
-        "callExpression": "canonicalComponentType",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "createWebsiteStructureUiNode",
-        "toSymbol": "acceptsChildren",
-        "callExpression": "acceptsChildren",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "createWebsiteStructureUiNode",
-        "toSymbol": "canonicalProps",
-        "callExpression": "canonicalProps",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "canonicalComponentType",
-        "toSymbol": "isMediaComponentType",
-        "callExpression": "isMediaComponentType",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "canonicalComponentType",
-        "toSymbol": "mediaComponentType",
-        "callExpression": "mediaComponentType",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "canonicalProps",
-        "toSymbol": "canonicalPropCandidate",
-        "callExpression": "canonicalPropCandidate",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "canonicalProps",
-        "toSymbol": "zoraComponentMeta",
-        "callExpression": "zoraComponentMeta",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "toSymbol": "matchesPropSchema",
-        "callExpression": "matchesPropSchema",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "canonicalPropCandidate",
-        "toSymbol": "gridProps",
-        "callExpression": "gridProps",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "canonicalPropCandidate",
-        "toSymbol": "linkedOrMediaProps",
-        "callExpression": "linkedOrMediaProps",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "matchesPropSchema",
-        "toSymbol": "isMediaReference",
-        "callExpression": "isMediaReference",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "toSymbol": "gridColumnCount",
-        "callExpression": "gridColumnCount",
-        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
-      },
-      {
-        "fromSymbol": "acceptsChildren",
-        "toSymbol": "zoraComponentMeta",
-        "callExpression": "zoraComponentMeta",
+        "toSymbol": "assembleWebsiteStructureUiNode",
+        "callExpression": "assembleWebsiteStructureUiNode",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       }
     ],

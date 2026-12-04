@@ -286,7 +286,7 @@ Assembles the public website recognition contract from structural and factual de
 
 Kind: `function`
 Module: `src/features/website-recognition/recognizeWebsiteStructure.ts`
-Source: `src/features/website-recognition/recognizeWebsiteStructure.ts:17:1`
+Source: `src/features/website-recognition/recognizeWebsiteStructure.ts:15:1`
 
 Recognizes source-linked canonical component trees from validated website observations.
 

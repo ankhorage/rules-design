@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.0
+
+### Minor Changes
+
+- a5d5ae4: Recognize the canonical ZORA component vocabulary from semantic, layout, media, and composite DOM evidence.
+
+### Patch Changes
+
+- 87d63a9: Project evidence-backed canonical ZORA component props from website observations.
+
 ## 0.11.0
 
 ### Minor Changes
