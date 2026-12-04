@@ -293,14 +293,6 @@ function semanticAttributes(node: WebsiteObservedNode) {
   );
 }
 
-/*** Reads captured text without adding separators not present in source. */
-function nodeText(node: WebsiteObservedNode): string {
-  return node.textRuns
-    .map((run) => run.text)
-    .join('')
-    .trim();
-}
-
 /*** Retrieves one published metadata contract by component identity. */
 function zoraComponentMeta(componentType: string) {
   return (

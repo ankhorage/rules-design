@@ -1,5 +1,5 @@
 import type { UiNode } from '@ankhorage/contracts';
-import type { WebsiteObservationDocument } from '@ankhorage/contracts/website';
+import type { WebsiteObservationDocument, WebsiteObservedNode } from '@ankhorage/contracts/website';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 import { expect, test } from 'bun:test';
 
@@ -73,14 +73,29 @@ function matchesSchema(
   schema: (typeof ZORA_COMPONENT_META)[string]['props'][string] | undefined,
 ) {
   if (schema === undefined) return false;
-  if (schema.type === 'string' || schema.type === 'color' || schema.type === 'radius')
-    return typeof value === 'string';
-  if (schema.type === 'spacing') return typeof value === 'string' || typeof value === 'number';
-  if (schema.type === 'number') return typeof value === 'number' && Number.isFinite(value);
-  if (schema.type === 'boolean') return typeof value === 'boolean';
-  if (schema.type === 'enum') return schema.enum?.includes(value as string | number) ?? false;
+  switch (schema.type) {
+    case 'string':
+    case 'color':
+    case 'radius':
+      return typeof value === 'string';
+    case 'spacing':
+      return typeof value === 'string' || typeof value === 'number';
+    case 'number':
+      return typeof value === 'number' && Number.isFinite(value);
+    case 'boolean':
+      return typeof value === 'boolean';
+    case 'enum':
+      return schema.enum?.includes(value as string | number) ?? false;
+    case 'media':
+      return isMediaReference(value);
+    default:
+      return false;
+  }
+}
+
+/*** Narrows the portable media reference projected into canonical component props. */
+function isMediaReference(value: unknown): value is { readonly mediaId: string } {
   return (
-    schema.type === 'media' &&
     value !== null &&
     typeof value === 'object' &&
     !Array.isArray(value) &&
@@ -102,23 +117,7 @@ function contractBoundaryDocument(): WebsiteObservationDocument {
     sourceRef: '#heading-with-child',
     textRuns: [{ end: 7, sourceRef: '#heading-with-child:text', start: 0, text: 'Heading' }],
   };
-  const layout = page.nodes.find((node) => node.sourceRef === '#layout');
-  if (layout === undefined) throw new Error('Missing layout fixture node.');
-  const layoutWithComputedTracks = {
-    ...layout,
-    observations: layout.observations.map((observation) => ({
-      ...observation,
-      css:
-        observation.css === null
-          ? null
-          : {
-              ...observation.css,
-              gap: observation.viewportId === 'mobile' ? '15.504px' : '34px',
-              gridTemplateColumns:
-                observation.viewportId === 'mobile' ? '1fr' : '377.328px 377.328px 377.344px',
-            },
-    })),
-  };
+  const layoutWithComputedTracks = computedLayoutNode(page.nodes);
   const richText = {
     ...heading,
     dom: { ...heading.dom, childIndex: 0, tagName: 'p' },
@@ -138,10 +137,33 @@ function contractBoundaryDocument(): WebsiteObservationDocument {
       {
         ...page,
         nodes: page.nodes
-          .map((node) => (node.sourceRef === layout.sourceRef ? layoutWithComputedTracks : node))
+          .map((node) =>
+            node.sourceRef === layoutWithComputedTracks.sourceRef ? layoutWithComputedTracks : node,
+          )
           .concat([heading, richText, emptyImage]),
       },
     ],
+  };
+}
+
+/*** Adds focused browser-computed grid evidence without altering shared design-property fixtures. */
+function computedLayoutNode(nodes: readonly WebsiteObservedNode[]): WebsiteObservedNode {
+  const layout = nodes.find((node) => node.sourceRef === '#layout');
+  if (layout === undefined) throw new Error('Missing layout fixture node.');
+  return {
+    ...layout,
+    observations: layout.observations.map((observation) => ({
+      ...observation,
+      css:
+        observation.css === null
+          ? null
+          : {
+              ...observation.css,
+              gap: observation.viewportId === 'mobile' ? '15.504px' : '34px',
+              gridTemplateColumns:
+                observation.viewportId === 'mobile' ? '1fr' : '377.328px 377.328px 377.344px',
+            },
+    })),
   };
 }
 

@@ -21,8 +21,12 @@ test('recognizes equivalent static, React-like, and Elementor-like DOM hierarchi
   const pages = variants.map((variant) => recognizedPage(createDocument(variant)));
   const semanticTrees = pages.map((page) => normalizeTree(page.root));
 
-  expect(semanticTrees).toEqual([expectedSemanticTree, expectedSemanticTree, expectedSemanticTree]);
-  expect(expectedZoraTree).toEqual(expectedSemanticTree);
+  expect(semanticTrees as unknown).toEqual([
+    expectedSemanticTree,
+    expectedSemanticTree,
+    expectedSemanticTree,
+  ]);
+  expect(expectedZoraTree as unknown).toEqual(expectedSemanticTree);
   expect(sourceRefsFor(createDocument('static'))).not.toEqual(
     sourceRefsFor(createDocument('react')),
   );
