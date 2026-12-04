@@ -110,7 +110,6 @@ function observedCandidates(
     ...textCandidates(node),
     ...mediaCandidates(node, sourceChildren),
     ...linkCandidates(node),
-    ...layoutCandidates(node),
     ...progressCandidates(node),
     ...componentCandidates(node, componentType, sourceChildren),
   };
@@ -175,46 +174,6 @@ function linkCandidates(node: WebsiteObservedNode): Readonly<Record<string, Seri
     href: link.url,
     target: attributes.target,
   };
-}
-
-/*** Maps measured CSS only where ZORA shares the exact portable vocabulary. */
-function layoutCandidates(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
-  const observation = node.observations.find((item) => item.availability.status === 'available');
-  if (observation === undefined || observation.css === null) return {};
-  const { css, rect } = observation;
-  const gap = numericCss(css.gap);
-  const borderWidth = numericCss(css.borderWidth);
-  return {
-    ...(css.display.includes('flex')
-      ? {
-          align: css.alignItems,
-          direction: css.flexDirection === 'row' ? 'row' : 'column',
-          justify: css.justifyContent,
-          wrap: css.flexWrap,
-        }
-      : {}),
-    ...(css.display.includes('grid') ? { align: css.alignItems, justify: css.justifyContent } : {}),
-    ...(gap === undefined ? {} : { gap }),
-    ...(borderWidth === undefined ? {} : { borderWidth, thickness: borderWidth }),
-    ...(css.backgroundColor === 'transparent' ? {} : { bg: css.backgroundColor }),
-    ...(css.borderColor === 'transparent'
-      ? {}
-      : { borderColor: css.borderColor, color: css.borderColor }),
-    ...(css.overflow === 'hidden' ? { overflow: 'hidden' } : {}),
-    ...(rect === null
-      ? {}
-      : {
-          aspectRatio: rect.height === 0 ? undefined : rect.width / rect.height,
-          height: rect.height,
-          width: rect.width,
-        }),
-  };
-}
-
-/*** Reads exact pixel measurements without coercing CSS expressions. */
-function numericCss(value: string): number | undefined {
-  const match = /^(?:-?\d+(?:\.\d+)?)px$/.exec(value.trim());
-  return match === null ? undefined : Number(match[0].slice(0, -2));
 }
 
 /*** Extracts numeric ARIA or native progress values from source semantics. */
