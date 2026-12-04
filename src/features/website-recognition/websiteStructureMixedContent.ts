@@ -1,0 +1,183 @@
+import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
+
+/*** Reconstructs captured direct text and inline elements in one DOM child sequence without using node-local offsets globally. */
+export function websiteStructureMixedContent(
+  node: WebsiteObservedNode,
+  descendants: readonly WebsiteObservedNode[],
+): WebsiteStructureMixedContent {
+  return mixedContentFor(node, childrenByParent(descendants));
+}
+
+interface WebsiteStructureMixedContent {
+  readonly exact: boolean;
+  readonly html: string;
+  readonly text: string;
+}
+
+type MixedContentPart =
+  | {
+      readonly kind: 'element';
+      readonly node: WebsiteObservedNode;
+      readonly position: number | undefined;
+    }
+  | {
+      readonly kind: 'text';
+      readonly position: number | undefined;
+      readonly text: string;
+    };
+
+/*** Groups the supplied recursive descendants by their observed direct parent. */
+function childrenByParent(
+  descendants: readonly WebsiteObservedNode[],
+): ReadonlyMap<string, readonly WebsiteObservedNode[]> {
+  return descendants.reduce<ReadonlyMap<string, readonly WebsiteObservedNode[]>>(
+    (children, descendant) => {
+      if (descendant.parentSourceRef === null) return children;
+      return new Map(children).set(descendant.parentSourceRef, [
+        ...(children.get(descendant.parentSourceRef) ?? []),
+        descendant,
+      ]);
+    },
+    new Map(),
+  );
+}
+
+/*** Recursively reconstructs one element's direct text nodes and child elements. */
+function mixedContentFor(
+  node: WebsiteObservedNode,
+  children: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
+): WebsiteStructureMixedContent {
+  const childContent = (children.get(node.sourceRef) ?? []).map((child) => ({
+    content: mixedContentFor(child, children),
+    node: child,
+  }));
+  const parts = [
+    ...node.textRuns.map((run) => ({
+      kind: 'text' as const,
+      position: run.domChildIndex,
+      text: run.text,
+    })),
+    ...childContent.map(({ node: child }) => ({
+      kind: 'element' as const,
+      node: child,
+      position: child.dom.domChildIndex,
+    })),
+  ];
+  const exact = hasExactOrder(
+    parts,
+    childContent.map(({ content }) => content),
+  );
+  const ordered = exact ? orderedParts(parts) : fallbackParts(node, childContent);
+  return {
+    exact,
+    html: ordered.map((part) => htmlFor(part, childContent)).join(''),
+    text: ordered.map((part) => textFor(part, childContent)).join(''),
+  };
+}
+
+/*** Accepts positions only when they establish one unique sequence for every direct mixed child. */
+function hasExactOrder(
+  parts: readonly MixedContentPart[],
+  childContent: readonly WebsiteStructureMixedContent[],
+): boolean {
+  const textParts = parts.filter((part) => part.kind === 'text');
+  const elementParts = parts.filter((part) => part.kind === 'element');
+  if (textParts.length === 0) return childContent.every((content) => content.exact);
+  if (elementParts.length === 0 && textParts.length < 2)
+    return childContent.every((content) => content.exact);
+  const positions = parts.map((part) => part.position);
+  return (
+    positions.every(isDomChildIndex) &&
+    new Set(positions).size === positions.length &&
+    childContent.every((content) => content.exact)
+  );
+}
+
+/*** Narrows one optional capture position to a valid DOM child index. */
+function isDomChildIndex(position: number | undefined): position is number {
+  return typeof position === 'number' && Number.isInteger(position) && position >= 0;
+}
+
+/*** Sorts only direct DOM children with published shared DOM child positions. */
+function orderedParts(parts: readonly MixedContentPart[]): readonly MixedContentPart[] {
+  return [...parts].toSorted((left, right) => (left.position ?? 0) - (right.position ?? 0));
+}
+
+/*** Preserves every captured value in source hierarchy order when exact mixed ordering was not observed. */
+function fallbackParts(
+  node: WebsiteObservedNode,
+  childContent: readonly {
+    readonly content: WebsiteStructureMixedContent;
+    readonly node: WebsiteObservedNode;
+  }[],
+): readonly MixedContentPart[] {
+  return [
+    ...node.textRuns.map((run) => ({
+      kind: 'text' as const,
+      position: run.domChildIndex,
+      text: run.text,
+    })),
+    ...childContent
+      .toSorted((left, right) => left.node.dom.childIndex - right.node.dom.childIndex)
+      .map(({ node: child }) => ({
+        kind: 'element' as const,
+        node: child,
+        position: child.dom.domChildIndex,
+      })),
+  ];
+}
+
+/*** Reads the reconstructed plain text for one direct mixed-content part. */
+function textFor(
+  part: MixedContentPart,
+  childContent: readonly {
+    readonly content: WebsiteStructureMixedContent;
+    readonly node: WebsiteObservedNode;
+  }[],
+): string {
+  if (part.kind === 'text') return part.text;
+  return childContent.find(({ node }) => node === part.node)?.content.text ?? '';
+}
+
+/*** Reads the supported portable HTML for one direct mixed-content part. */
+function htmlFor(
+  part: MixedContentPart,
+  childContent: readonly {
+    readonly content: WebsiteStructureMixedContent;
+    readonly node: WebsiteObservedNode;
+  }[],
+): string {
+  if (part.kind === 'text') return escapeHtml(part.text);
+  const content = childContent.find(({ node }) => node === part.node)?.content.html ?? '';
+  return inlineHtml(part.node, content);
+}
+
+/*** Renders direct inline semantics that the RichText HTML value can represent completely. */
+function inlineHtml(node: WebsiteObservedNode, content: string): string {
+  const tagName = node.dom.tagName.toLowerCase();
+  if (tagName === 'br') return '<br>';
+  if (tagName === 'a') {
+    const link = node.links.at(0);
+    return link === undefined ? content : `<a href="${escapeHtml(link.url)}">${content}</a>`;
+  }
+  const tag = inlineFormattingTag(node, tagName);
+  return tag === null ? content : `<${tag}>${content}</${tag}>`;
+}
+
+/*** Maps observed tag and computed emphasis evidence to one supported RichText formatting tag. */
+function inlineFormattingTag(node: WebsiteObservedNode, tagName: string): string | null {
+  const css = node.observations.find((item) => item.availability.status === 'available')?.css;
+  if (tagName === 'strong' || tagName === 'b' || css?.fontWeight === 'bold') return 'strong';
+  if (tagName === 'em' || tagName === 'i' || css?.fontStyle === 'italic') return 'em';
+  return tagName === 'u' || css?.textDecoration.includes('underline') ? 'u' : null;
+}
+
+/*** Escapes captured text and attribute values before embedding them in portable RichText HTML. */
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}

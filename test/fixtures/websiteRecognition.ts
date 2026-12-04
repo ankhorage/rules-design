@@ -6,7 +6,13 @@ import type {
 } from '@ankhorage/contracts/website';
 
 type Variant = 'static' | 'react' | 'elementor';
-type Content = { readonly link?: boolean; readonly media?: boolean; readonly text?: string };
+type Content = {
+  readonly domChildIndex?: number;
+  readonly link?: boolean;
+  readonly media?: boolean;
+  readonly text?: string;
+  readonly textRuns?: readonly { readonly domChildIndex: number; readonly text: string }[];
+};
 
 /*** Creates a complete portable observation document. */
 export function createDocument(variant: Variant): WebsiteObservationDocument {
@@ -18,8 +24,16 @@ function createVariantNodes(variant: Variant): readonly WebsiteObservedNode[] {
   const node = nodeFactory(variant);
   const content = (firstCard: string) => [
     node('heading', firstCard, 0, 'h2', observation('block'), { text: 'Welcome' }),
-    node('paragraph', firstCard, 1, 'p', observation('block'), { text: 'Our ' }),
-    node('span', `${variant}:paragraph`, 0, 'span', redObservation(), { text: 'red styled text' }),
+    node('paragraph', firstCard, 1, 'p', observation('block'), {
+      textRuns: [
+        { domChildIndex: 0, text: 'Our ' },
+        { domChildIndex: 2, text: ' again' },
+      ],
+    }),
+    node('span', `${variant}:paragraph`, 0, 'strong', redObservation(), {
+      domChildIndex: 1,
+      text: 'red styled text',
+    }),
     node('image', `${variant}:card:two`, 0, 'img', observation('block'), { media: true }),
     node('form', `${variant}:card:three`, 0, 'form', observation('block')),
     node('link', `${variant}:form`, 0, 'a', observation('inline'), {
@@ -517,7 +531,12 @@ function nodeFactory(variant: string) {
     const sourceRef = `${variant}:${name}`;
     return {
       ancestorSourceRefs: [],
-      dom: { attributes: { 'data-source': sourceRef }, childIndex, tagName },
+      dom: {
+        attributes: { 'data-source': sourceRef },
+        childIndex,
+        domChildIndex: content.domChildIndex ?? childIndex,
+        tagName,
+      },
       links: content.link
         ? [
             {
@@ -541,19 +560,26 @@ function nodeFactory(variant: string) {
       observations: [observed],
       parentSourceRef,
       sourceRef,
-      textRuns:
-        content.text === undefined
-          ? []
-          : [
-              {
-                end: content.text.length,
-                sourceRef: `${sourceRef}:text`,
-                start: 0,
-                text: content.text,
-              },
-            ],
+      textRuns: sourceTextRuns(sourceRef, content),
     };
   };
+}
+
+/*** Captures each direct text node separately so mixed DOM child positions stay observable. */
+function sourceTextRuns(
+  sourceRef: string,
+  content: Content,
+): readonly WebsiteObservedNode['textRuns'][number][] {
+  const textRuns =
+    content.textRuns ??
+    (content.text === undefined ? [] : [{ domChildIndex: 0, text: content.text }]);
+  return textRuns.map((run, index) => ({
+    domChildIndex: run.domChildIndex,
+    end: run.text.length,
+    sourceRef: `${sourceRef}:text:${index}`,
+    start: 0,
+    text: run.text,
+  }));
 }
 
 /*** Lists observed source references in captured order. */

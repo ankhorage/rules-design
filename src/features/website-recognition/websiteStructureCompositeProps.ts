@@ -1,5 +1,5 @@
 import type { SerializableValue } from '@ankhorage/contracts';
-import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
+import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
 /*** Derives component-specific props from the existing source-backed hierarchy. */
 export function componentCandidates(
@@ -8,7 +8,7 @@ export function componentCandidates(
   children: readonly WebsiteObservedNode[],
 ): Readonly<Record<string, SerializableValue>> {
   if (type === 'Heading') return { level: Number(node.dom.tagName.slice(1)) };
-  if (type === 'Grid') return gridProps(node);
+  if (type === 'Grid') return gridProps(node.observations);
   if (type === 'DataTable') return dataTableProps(children);
   if (type === 'ProductCard') return productCardProps(children);
   if (type === 'MetricCard') return metricCardProps(children);
@@ -17,22 +17,59 @@ export function componentCandidates(
   return tabProps(node, type);
 }
 
+/*** Projects viewport-specific component evidence without fabricating a cross-viewport default. */
+export function componentCandidatesForObservation(
+  node: WebsiteObservedNode,
+  type: string,
+  observation: WebsiteNodeObservation,
+): Readonly<Record<string, SerializableValue>> {
+  return type === 'Grid' ? gridProps([observation]) : {};
+}
+
 /*** Emits grid columns only when measured CSS establishes a fixed count. */
-function gridProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
-  const columns = node.observations
+function gridProps(
+  observations: readonly WebsiteNodeObservation[],
+): Readonly<Record<string, SerializableValue>> {
+  const measurements = observations
     .filter(
       (item) => item.availability.status === 'available' && item.css?.display.includes('grid'),
     )
-    .flatMap((item) => (item.css === null ? [] : [gridColumnCount(item.css.gridTemplateColumns)]))
-    .find((count): count is number => count !== null);
-  return columns === undefined || columns < 1 ? {} : { cols: columns };
+    .flatMap((item) => (item.css === null ? [] : [item.css]));
+  const css = measurements.at(0);
+  if (css === undefined) return {};
+  const columns = gridColumnCount(css.gridTemplateColumns);
+  return {
+    ...(columns === null ? {} : { cols: columns }),
+    ...(css.gap === 'normal' ? {} : { gap: css.gap }),
+  };
 }
 
 /*** Reads a fixed column count from a measured grid template. */
 function gridColumnCount(template: string): number | null {
   const repeat = /^repeat\(\s*(\d+)\s*,/.exec(template);
   if (repeat !== null) return Number(repeat[1]);
-  return template !== 'none' && /^\S+$/.test(template) ? 1 : null;
+  const tracks = topLevelGridTracks(template);
+  return tracks.length === 0 ? null : tracks.length;
+}
+
+/*** Splits browser-computed grid tracks only at whitespace outside CSS function syntax. */
+function topLevelGridTracks(template: string): readonly string[] {
+  const trimmed = template.trim();
+  if (trimmed === '' || trimmed === 'none' || trimmed === 'subgrid') return [];
+  const result: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (const [index, character] of [...trimmed].entries()) {
+    if (character === '(') depth += 1;
+    if (character === ')') depth -= 1;
+    if (/\s/u.test(character) && depth === 0) {
+      const track = trimmed.slice(start, index).trim();
+      if (track !== '') result.push(track);
+      start = index + 1;
+    }
+  }
+  const track = trimmed.slice(start).trim();
+  return track === '' || depth !== 0 ? [] : [...result, track];
 }
 
 /*** Extracts DataTable rows and columns only from semantic table descendants. */

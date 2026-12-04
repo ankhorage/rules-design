@@ -4,6 +4,8 @@ import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
 import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
 import { componentCandidates } from './websiteStructureCompositeProps.js';
+import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
+import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { matchesCanonicalPropSchema } from './websiteStructureProjectionValidation.js';
 
 const canonicalTypes = new Set([
@@ -41,17 +43,83 @@ export function assembleWebsiteStructureUiNode(
   sourceChildren: readonly WebsiteObservedNode[],
   children: readonly RecognizedTreeNode[],
 ): UiNode {
-  const childNodes = children.map((child) => child.uiNode);
+  const childNodes = children.flatMap((child) => (child.uiNode === null ? [] : [child.uiNode]));
   const canonicalType = canonicalComponentType(node, componentType);
-  const type = acceptsChildren(canonicalType, childNodes) ? canonicalType : 'View';
-  const retainsChildren = acceptsChildren(type, childNodes);
-  const props = canonicalProps(node, type, sourceChildren);
+  const canonicalPropsForNode = canonicalProps(node, canonicalType, sourceChildren);
+  const consumesChildren = consumesDescendantContent(
+    canonicalType,
+    canonicalPropsForNode,
+    sourceChildren,
+  );
+  const type =
+    consumesChildren || acceptsChildren(canonicalType, childNodes) ? canonicalType : 'View';
+  const emittedChildren = consumesChildren ? [] : childNodes;
+  const retainsChildren = acceptsChildren(type, emittedChildren);
+  const props =
+    type === canonicalType ? canonicalPropsForNode : canonicalProps(node, type, sourceChildren);
   return {
-    ...(retainsChildren && childNodes.length > 0 ? { children: childNodes } : {}),
+    ...(retainsChildren && emittedChildren.length > 0 ? { children: emittedChildren } : {}),
     id: node.sourceRef,
     ...(Object.keys(props).length > 0 ? { props } : {}),
     type,
   };
+}
+
+/*** Keeps leaf component identities when their observed descendants are fully represented by props. */
+function consumesDescendantContent(
+  componentType: string,
+  props: Readonly<Record<string, SerializableValue>>,
+  sourceChildren: readonly WebsiteObservedNode[],
+): boolean {
+  if (componentType === 'Heading')
+    return typeof props.text === 'string' && plainTextPreservesDescendants(sourceChildren);
+  if (componentType === 'RichText')
+    return typeof props.html === 'string' && richTextPreservesDescendants(sourceChildren);
+  if (componentType === 'Link')
+    return (
+      typeof props.children === 'string' &&
+      typeof props.href === 'string' &&
+      plainTextPreservesDescendants(sourceChildren)
+    );
+  if (componentType === 'Hero' || componentType === 'SectionHeader')
+    return sourceChildren.length === 0 && typeof props.title === 'string';
+  return false;
+}
+
+/*** Confirms that RichText HTML retains every descendant's captured textual content and no media or unrepresentable action. */
+function richTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
+  return descendants.every(
+    (descendant) => descendant.media.length === 0 && !isActionElement(descendant.dom.tagName),
+  );
+}
+
+/*** Confirms that a string-only component can retain descendants with no inline semantics or behavior. */
+function plainTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
+  return descendants.every(
+    (descendant) =>
+      descendant.media.length === 0 &&
+      descendant.links.length === 0 &&
+      !isActionElement(descendant.dom.tagName) &&
+      descendant.dom.tagName.toLowerCase() !== 'br' &&
+      !hasSupportedInlineFormatting(descendant),
+  );
+}
+
+/*** Identifies native elements whose behavior cannot be represented by the canonical text props. */
+function isActionElement(tagName: string): boolean {
+  return new Set(['button', 'input', 'select', 'textarea']).has(tagName.toLowerCase());
+}
+
+/*** Detects inline semantics that require RichText HTML instead of a string-only component prop. */
+function hasSupportedInlineFormatting(node: WebsiteObservedNode): boolean {
+  const tagName = node.dom.tagName.toLowerCase();
+  const css = node.observations.find((item) => item.availability.status === 'available')?.css;
+  return (
+    ['b', 'em', 'i', 'strong', 'u'].includes(tagName) ||
+    css?.fontStyle === 'italic' ||
+    css?.fontWeight === 'bold' ||
+    css?.textDecoration.includes('underline') === true
+  );
 }
 
 /*** Maps source classifications and media evidence to a published component identity. */
@@ -98,17 +166,23 @@ function observedCandidates(
   sourceChildren: readonly WebsiteObservedNode[],
 ): Readonly<Record<string, SerializableValue>> {
   return {
-    ...textCandidates(node),
+    ...textCandidates(node, componentType, sourceChildren),
     ...mediaCandidates(node, sourceChildren),
-    ...linkCandidates(node),
+    ...linkCandidates(node, sourceChildren),
     ...progressCandidates(node),
+    ...websiteStructureLayoutProps(node),
     ...componentCandidates(node, componentType, sourceChildren),
   };
 }
 
 /*** Projects direct textual evidence without manufacturing defaults. */
-function textCandidates(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
-  const text = nodeText(node);
+function textCandidates(
+  node: WebsiteObservedNode,
+  componentType: string,
+  sourceChildren: readonly WebsiteObservedNode[],
+): Readonly<Record<string, SerializableValue>> {
+  const content = websiteStructureMixedContent(node, sourceChildren);
+  const { text } = content;
   if (text === '') return {};
   const { attributes } = node.dom;
   const semantic = semanticAttributes(node);
@@ -118,12 +192,12 @@ function textCandidates(node: WebsiteObservedNode): Readonly<Record<string, Seri
         ? semantic['aria-label']
         : attributes['aria-label'],
     children: text,
-    description: text,
-    html: text,
+    ...(componentType === 'Card' ? {} : { description: text }),
+    html: componentType === 'RichText' ? content.html : text,
     label: text,
     name: text,
     text,
-    title: text,
+    ...(componentType === 'Card' ? {} : { title: text }),
     value: text,
   };
 }
@@ -155,12 +229,15 @@ function mediaReference(
 }
 
 /*** Projects a source-observed link without inferring a destination. */
-function linkCandidates(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
+function linkCandidates(
+  node: WebsiteObservedNode,
+  sourceChildren: readonly WebsiteObservedNode[],
+): Readonly<Record<string, SerializableValue>> {
   if (node.links.length === 0) return {};
   const [link] = node.links;
   const { attributes } = node.dom;
   return {
-    children: link.label ?? nodeText(node),
+    children: link.label ?? websiteStructureMixedContent(node, sourceChildren).text,
     ...(attributes.download === '' || attributes.download === 'true' ? { download: true } : {}),
     href: link.url,
     target: attributes.target,
@@ -189,14 +266,6 @@ function semanticAttributes(node: WebsiteObservedNode) {
     node.observations.find((item) => item.availability.status === 'available')
       ?.semanticAttributes ?? {}
   );
-}
-
-/*** Reads captured text without adding separators not present in source. */
-function nodeText(node: WebsiteObservedNode): string {
-  return node.textRuns
-    .map((run) => run.text)
-    .join('')
-    .trim();
 }
 
 /*** Retrieves one published metadata contract by component identity. */

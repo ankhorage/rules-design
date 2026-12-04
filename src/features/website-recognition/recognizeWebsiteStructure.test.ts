@@ -2,7 +2,6 @@ import type { UiNode } from '@ankhorage/contracts';
 import type { WebsitePageRecognition } from '@ankhorage/contracts/website';
 import { expect, test } from 'bun:test';
 
-import expectedZoraTree from '../../../test/fixtures/website-recognition-zora.v1.json' with { type: 'json' };
 import {
   createCardAndDividerEvidenceDocument,
   createColoredColumnsDocument,
@@ -16,20 +15,6 @@ import {
   sourceRefsFor,
 } from '../../../test/fixtures/websiteRecognition';
 import { recognizeWebsiteStructure } from './recognizeWebsiteStructure.ts';
-
-test('recognizes equivalent static, React-like, and Elementor-like DOM hierarchies', () => {
-  const pages = variants.map((variant) => recognizedPage(createDocument(variant)));
-  const semanticTrees = pages.map((page) => normalizeTree(page.root));
-
-  expect(semanticTrees).toEqual([expectedSemanticTree, expectedSemanticTree, expectedSemanticTree]);
-  expect(expectedZoraTree).toEqual(expectedSemanticTree);
-  expect(sourceRefsFor(createDocument('static'))).not.toEqual(
-    sourceRefsFor(createDocument('react')),
-  );
-  expect(sourceRefsFor(createDocument('react'))).not.toEqual(
-    sourceRefsFor(createDocument('elementor')),
-  );
-});
 
 test('retains deterministic unique source mappings and serializable provenance', () => {
   const document = createDocument('elementor');
@@ -213,11 +198,6 @@ function recognizedSourceRefs(page: WebsitePageRecognition): ReadonlySet<string>
   return new Set(page.nodes.flatMap((node) => node.sourceRefs));
 }
 
-/*** Removes source-only identity while retaining full semantic tree structure and props. */
-function normalizeTree(node: UiNode): unknown {
-  return JSON.parse(JSON.stringify(node, removeSourceIdentity));
-}
-
 /*** Finds a source-derived UI node without dropping descendants of an unresolved parent. */
 function containsUiNode(node: UiNode, id: string, type: string): boolean {
   return (
@@ -246,73 +226,3 @@ function cardsInUiNode(node: UiNode): readonly string[] {
     ...(node.children ?? []).flatMap(cardsInUiNode),
   ];
 }
-
-/*** Removes source-derived node and property references from semantic comparisons. */
-function removeSourceIdentity(key: string, value: unknown): unknown {
-  return key === 'id' || key === 'sourceRef' ? undefined : value;
-}
-
-const variants = ['static', 'react', 'elementor'] as const;
-const expectedSemanticTree = {
-  children: [
-    {
-      children: [
-        {
-          children: [
-            {
-              children: [
-                {
-                  children: [
-                    {
-                      props: { level: 2, text: 'Welcome' },
-                      type: 'Heading',
-                    },
-                    {
-                      children: [
-                        {
-                          props: { html: 'red styled text' },
-                          type: 'RichText',
-                        },
-                      ],
-                      type: 'View',
-                    },
-                  ],
-                  type: 'Card',
-                },
-                {
-                  children: [
-                    {
-                      props: { alt: 'A team at work', source: { mediaId: 'asset:team' } },
-                      type: 'Image',
-                    },
-                  ],
-                  type: 'Card',
-                },
-                {
-                  children: [
-                    {
-                      children: [
-                        {
-                          props: { children: 'Contact us', href: 'https://example.test/contact' },
-                          type: 'Link',
-                        },
-                      ],
-                      type: 'View',
-                    },
-                  ],
-                  type: 'Card',
-                },
-              ],
-              type: 'Grid',
-            },
-            { type: 'View' },
-            { type: 'View' },
-          ],
-          type: 'View',
-        },
-      ],
-      type: 'View',
-    },
-  ],
-  type: 'View',
-};

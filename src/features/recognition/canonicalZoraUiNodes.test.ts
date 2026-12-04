@@ -1,5 +1,5 @@
 import type { UiNode } from '@ankhorage/contracts';
-import type { WebsiteObservationDocument } from '@ankhorage/contracts/website';
+import type { WebsiteObservationDocument, WebsiteObservedNode } from '@ankhorage/contracts/website';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 import { expect, test } from 'bun:test';
 
@@ -15,20 +15,45 @@ test('emits only published ZORA component types, props, values, and child compos
   expect(recognition.pages.every((page) => isCanonicalZoraTree(page.root))).toBe(true);
 });
 
-test('uses fixed grid evidence and preserves invalid leaf compositions as renderable Views', () => {
+test('projects fixed responsive grids and consumes leaf descendants into canonical component props', () => {
   const recognition = recognizeWebsiteDocument(contractBoundaryDocument());
   const [page] = recognition.pages;
   const grid = findUiNode(page.root, '["home","#layout"]');
   const emptyImage = findUiNode(page.root, '["home","#empty-image"]');
   const heading = findUiNode(page.root, '["home","#heading-with-child"]');
 
-  expect(grid?.props).toEqual({ cols: 3 });
+  expect(grid?.props).toEqual({
+    cols: 3,
+    gap: '34px',
+    height: 40,
+    m: '16px',
+    p: '24px',
+    width: 200,
+  });
   expect(emptyImage?.type).toBe('View');
-  expect(heading?.type).toBe('View');
-  expect(heading?.children?.map((child) => child.type)).toEqual(['RichText']);
+  expect(heading?.type).toBe('Heading');
+  expect(heading?.props).toEqual({ level: 2, text: 'HeadingChild' });
   expect(
     page.nodes.find((node) => node.id === '["home","#heading-with-child"]')?.componentType,
   ).toBe('Heading');
+  const mobile = page.nodes
+    .find((node) => node.id === '["home","#layout"]')
+    ?.responsive.find((variant) => variant.viewportId === 'mobile');
+  expect(mobile?.props).toContainEqual({
+    name: 'cols',
+    originalValues: [1],
+    value: 1,
+  });
+  expect(mobile?.props).toContainEqual({
+    name: 'gap',
+    originalValues: ['15.504px'],
+    value: '15.504px',
+  });
+  expect(mobile?.props).toContainEqual({
+    name: 'gridTemplateColumns',
+    originalValues: ['1fr'],
+    value: '1fr',
+  });
 });
 
 /*** Verifies every emitted renderable type, prop value, and child against published ZORA metadata. */
@@ -56,12 +81,29 @@ function matchesSchema(
   schema: (typeof ZORA_COMPONENT_META)[string]['props'][string] | undefined,
 ) {
   if (schema === undefined) return false;
-  if (schema.type === 'string') return typeof value === 'string';
-  if (schema.type === 'number') return typeof value === 'number' && Number.isFinite(value);
-  if (schema.type === 'boolean') return typeof value === 'boolean';
-  if (schema.type === 'enum') return schema.enum?.includes(value as string | number) ?? false;
+  switch (schema.type) {
+    case 'string':
+    case 'color':
+    case 'radius':
+      return typeof value === 'string';
+    case 'spacing':
+      return typeof value === 'string' || typeof value === 'number';
+    case 'number':
+      return typeof value === 'number' && Number.isFinite(value);
+    case 'boolean':
+      return typeof value === 'boolean';
+    case 'enum':
+      return schema.enum?.includes(value as string | number) ?? false;
+    case 'media':
+      return isMediaReference(value);
+    default:
+      return false;
+  }
+}
+
+/*** Narrows the portable media reference projected into canonical component props. */
+function isMediaReference(value: unknown): value is { readonly mediaId: string } {
   return (
-    schema.type === 'media' &&
     value !== null &&
     typeof value === 'object' &&
     !Array.isArray(value) &&
@@ -83,6 +125,7 @@ function contractBoundaryDocument(): WebsiteObservationDocument {
     sourceRef: '#heading-with-child',
     textRuns: [{ end: 7, sourceRef: '#heading-with-child:text', start: 0, text: 'Heading' }],
   };
+  const layoutWithComputedTracks = computedLayoutNode(page.nodes);
   const richText = {
     ...heading,
     dom: { ...heading.dom, childIndex: 0, tagName: 'p' },
@@ -98,7 +141,37 @@ function contractBoundaryDocument(): WebsiteObservationDocument {
   };
   return {
     ...document,
-    pages: [{ ...page, nodes: [...page.nodes, heading, richText, emptyImage] }],
+    pages: [
+      {
+        ...page,
+        nodes: page.nodes
+          .map((node) =>
+            node.sourceRef === layoutWithComputedTracks.sourceRef ? layoutWithComputedTracks : node,
+          )
+          .concat([heading, richText, emptyImage]),
+      },
+    ],
+  };
+}
+
+/*** Adds focused browser-computed grid evidence without altering shared design-property fixtures. */
+function computedLayoutNode(nodes: readonly WebsiteObservedNode[]): WebsiteObservedNode {
+  const layout = nodes.find((node) => node.sourceRef === '#layout');
+  if (layout === undefined) throw new Error('Missing layout fixture node.');
+  return {
+    ...layout,
+    observations: layout.observations.map((observation) => ({
+      ...observation,
+      css:
+        observation.css === null
+          ? null
+          : {
+              ...observation.css,
+              gap: observation.viewportId === 'mobile' ? '15.504px' : '34px',
+              gridTemplateColumns:
+                observation.viewportId === 'mobile' ? '1fr' : '377.328px 377.328px 377.344px',
+            },
+    })),
   };
 }
 
