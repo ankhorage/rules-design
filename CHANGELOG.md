@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.2
+
+### Patch Changes
+
+- 511a61a: Preserve canonical website-recognition component identities and source content during projection.
+
 ## 0.12.1
 
 ### Patch Changes

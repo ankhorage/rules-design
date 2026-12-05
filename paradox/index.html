@@ -529,7 +529,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureCompositeProps.ts">
       src/features/website-recognition/websiteStructureCompositeProps.ts
-      <small>13 functions</small>
+      <small>14 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureEvidence.ts">
@@ -549,7 +549,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureProjection.ts">
       src/features/website-recognition/websiteStructureProjection.ts
-      <small>19 functions</small>
+      <small>23 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureProjectionValidation.ts">
@@ -1078,10 +1078,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/website-recognition/createWebsiteRecognitionRuleSet.ts</code>, <code>src/features/website-recognition/websiteStructureEvidence.ts</code>, <code>src/features/website-recognition/websiteStructureSemantics.ts</code></p>
     <p><strong>Exports:</strong> <code>recognizeWebsiteStructureComponentType</code></p>
-  </article><article class="item" data-search="src/features/website-recognition/websiteStructureCompositeProps.ts componentCandidates componentCandidatesForObservation">
+  </article><article class="item" data-search="src/features/website-recognition/websiteStructureCompositeProps.ts src/features/website-recognition/websiteStructureMixedContent.ts componentCandidates componentCandidatesForObservation">
     <h3>src/features/website-recognition/websiteStructureCompositeProps.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Dependencies:</strong> <code>src/features/website-recognition/websiteStructureMixedContent.ts</code></p>
     <p><strong>Exports:</strong> <code>componentCandidates</code>, <code>componentCandidatesForObservation</code></p>
   </article><article class="item" data-search="src/features/website-recognition/websiteStructureEvidence.ts websiteStructureEvidence WebsiteStructureEvidence">
     <h3>src/features/website-recognition/websiteStructureEvidence.ts</h3>
@@ -1098,10 +1098,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>websiteStructureMixedContent</code></p>
-  </article><article class="item" data-search="src/features/website-recognition/websiteStructureProjection.ts src/features/website-recognition/recognizeWebsiteStructure.ts src/features/website-recognition/websiteStructureCompositeProps.ts src/features/website-recognition/websiteStructureLayoutProps.ts src/features/website-recognition/websiteStructureMixedContent.ts src/features/website-recognition/websiteStructureProjectionValidation.ts assembleWebsiteStructureUiNode">
+  </article><article class="item" data-search="src/features/website-recognition/websiteStructureProjection.ts src/features/website-recognition/recognizeWebsiteStructure.ts src/features/website-recognition/websiteStructureCompositeProps.ts src/features/website-recognition/websiteStructureEvidence.ts src/features/website-recognition/websiteStructureLayoutProps.ts src/features/website-recognition/websiteStructureMixedContent.ts src/features/website-recognition/websiteStructureProjectionValidation.ts assembleWebsiteStructureUiNode">
     <h3>src/features/website-recognition/websiteStructureProjection.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/website-recognition/recognizeWebsiteStructure.ts</code>, <code>src/features/website-recognition/websiteStructureCompositeProps.ts</code>, <code>src/features/website-recognition/websiteStructureLayoutProps.ts</code>, <code>src/features/website-recognition/websiteStructureMixedContent.ts</code>, <code>src/features/website-recognition/websiteStructureProjectionValidation.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/website-recognition/recognizeWebsiteStructure.ts</code>, <code>src/features/website-recognition/websiteStructureCompositeProps.ts</code>, <code>src/features/website-recognition/websiteStructureEvidence.ts</code>, <code>src/features/website-recognition/websiteStructureLayoutProps.ts</code>, <code>src/features/website-recognition/websiteStructureMixedContent.ts</code>, <code>src/features/website-recognition/websiteStructureProjectionValidation.ts</code></p>
     <p><strong>Exports:</strong> <code>assembleWebsiteStructureUiNode</code></p>
   </article><article class="item" data-search="src/features/website-recognition/websiteStructureProjectionValidation.ts matchesCanonicalPropSchema">
     <h3>src/features/website-recognition/websiteStructureProjectionValidation.ts</h3>
@@ -2681,6 +2681,7 @@
   module_src_features_website_recognition_websiteStructureClassification_ts --&gt; module_src_features_website_recognition_websiteStructureSemantics_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts[&quot;src/features/website-recognition/websiteStructureCompositeProps.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureCompositeProps_ts
+  module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureEvidence_ts[&quot;src/features/website-recognition/websiteStructureEvidence.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureEvidence_ts
   module_src_features_website_recognition_websiteStructureLayoutProps_ts[&quot;src/features/website-recognition/websiteStructureLayoutProps.ts&quot;]
@@ -2691,6 +2692,7 @@
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureProjection_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructure_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureCompositeProps_ts
+  module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureEvidence_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureLayoutProps_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureProjectionValidation_ts
@@ -3142,6 +3144,7 @@
   module_src_features_website_recognition_websiteStructureClassification_ts --&gt; module_src_features_website_recognition_websiteStructureSemantics_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts[&quot;src/features/website-recognition/websiteStructureCompositeProps.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureCompositeProps_ts
+  module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureEvidence_ts[&quot;src/features/website-recognition/websiteStructureEvidence.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureEvidence_ts
   module_src_features_website_recognition_websiteStructureLayoutProps_ts[&quot;src/features/website-recognition/websiteStructureLayoutProps.ts&quot;]
@@ -3152,6 +3155,7 @@
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureProjection_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructure_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureCompositeProps_ts
+  module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureEvidence_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureLayoutProps_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureProjectionValidation_ts
@@ -3533,8 +3537,10 @@
   module_src_features_website_recognition_websiteStructureClassification_ts --&gt; module_src_features_website_recognition_createWebsiteRecognitionRuleSet_ts
   module_src_features_website_recognition_websiteStructureClassification_ts --&gt; module_src_features_website_recognition_websiteStructureEvidence_ts
   module_src_features_website_recognition_websiteStructureClassification_ts --&gt; module_src_features_website_recognition_websiteStructureSemantics_ts
+  module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructure_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureCompositeProps_ts
+  module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureEvidence_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureLayoutProps_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureProjectionValidation_ts
@@ -3869,8 +3875,10 @@
   module_src_features_website_recognition_websiteStructureClassification_ts --&gt; module_src_features_website_recognition_createWebsiteRecognitionRuleSet_ts
   module_src_features_website_recognition_websiteStructureClassification_ts --&gt; module_src_features_website_recognition_websiteStructureEvidence_ts
   module_src_features_website_recognition_websiteStructureClassification_ts --&gt; module_src_features_website_recognition_websiteStructureSemantics_ts
+  module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructure_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureCompositeProps_ts
+  module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureEvidence_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureLayoutProps_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureProjection_ts --&gt; module_src_features_website_recognition_websiteStructureProjectionValidation_ts
@@ -7307,62 +7315,62 @@
     
   </article><article class="item" data-search="groupPageContentAsView src/features/website-recognition/recognizeWebsiteStructure.ts Preserves root DOM order in one generic renderable container.">
     <h3>groupPageContentAsView</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:69:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:65:1</code></p>
     <p>Preserves root DOM order in one generic renderable container.</p>
     
   </article><article class="item" data-search="createChildNodesByParent src/features/website-recognition/recognizeWebsiteStructure.ts Indexes observed children in DOM order for deterministic parent traversal.">
     <h3>createChildNodesByParent</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:74:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:70:1</code></p>
     <p>Indexes observed children in DOM order for deterministic parent traversal.</p>
     
   </article><article class="item" data-search="compareDomOrder src/features/website-recognition/recognizeWebsiteStructure.ts Orders source nodes by their observed sibling position and stable source reference.">
     <h3>compareDomOrder</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:94:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:90:1</code></p>
     <p>Orders source nodes by their observed sibling position and stable source reference.</p>
     
   </article><article class="item" data-search="recognizeTreeNode src/features/website-recognition/recognizeWebsiteStructure.ts Recognizes one node and folds transparent wrappers into their meaningful descendants.">
     <h3>recognizeTreeNode</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:101:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:97:1</code></p>
     <p>Recognizes one node and folds transparent wrappers into their meaningful descendants.</p>
     
   </article><article class="item" data-search="recognizeRenderableTreeNode src/features/website-recognition/recognizeWebsiteStructure.ts Traverses a visible source node, folding only proven-transparent wrappers.">
     <h3>recognizeRenderableTreeNode</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:135:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:131:1</code></p>
     <p>Traverses a visible source node, folding only proven-transparent wrappers.</p>
     
   </article><article class="item" data-search="recognizeChildren src/features/website-recognition/recognizeWebsiteStructure.ts Traverses source children through one explicit effective parent mapping.">
     <h3>recognizeChildren</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:179:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:175:1</code></p>
     <p>Traverses source children through one explicit effective parent mapping.</p>
     
   </article><article class="item" data-search="recognizeTechnicalNode src/features/website-recognition/recognizeWebsiteStructure.ts Preserves technical source diagnostics while promoting their renderable descendants.">
     <h3>recognizeTechnicalNode</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:200:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:196:1</code></p>
     <p>Preserves technical source diagnostics while promoting their renderable descendants.</p>
     
   </article><article class="item" data-search="sourceDescendants src/features/website-recognition/recognizeWebsiteStructure.ts Retains the complete captured descendant hierarchy for composite prop projection.">
     <h3>sourceDescendants</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:236:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:232:1</code></p>
     <p>Retains the complete captured descendant hierarchy for composite prop projection.</p>
     
   </article><article class="item" data-search="createRecognizedTreeNode src/features/website-recognition/recognizeWebsiteStructure.ts Combines component classification, source lineage, and child mappings into one canonical node.">
     <h3>createRecognizedTreeNode</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:252:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:248:1</code></p>
     <p>Combines component classification, source lineage, and child mappings into one canonical node.</p>
     
   </article><article class="item" data-search="isNonRenderableTechnicalElement src/features/website-recognition/recognizeWebsiteStructure.ts Excludes DOM nodes that never represent rendered page content from the UiNode tree.">
     <h3>isNonRenderableTechnicalElement</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:286:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:282:1</code></p>
     <p>Excludes DOM nodes that never represent rendered page content from the UiNode tree.</p>
     
   </article><article class="item" data-search="isCyclicSourceRef src/features/website-recognition/recognizeWebsiteStructure.ts Tests whether a source reference participates in a parent-reference cycle.">
     <h3>isCyclicSourceRef</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:293:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:289:1</code></p>
     <p>Tests whether a source reference participates in a parent-reference cycle.</p>
     
   </article><article class="item" data-search="containsSourceRef src/features/website-recognition/recognizeWebsiteStructure.ts Tests whether already emitted recognitions retain a source reference.">
     <h3>containsSourceRef</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:308:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.ts:304:1</code></p>
     <p>Tests whether already emitted recognitions retain a source reference.</p>
     
   </article>
@@ -7492,67 +7500,72 @@
       <h2>src/features/website-recognition/websiteStructureCompositeProps.ts</h2>
       <article class="item" data-search="componentCandidates src/features/website-recognition/websiteStructureCompositeProps.ts Derives component-specific props from the existing source-backed hierarchy.">
     <h3>componentCandidates</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:5:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:7:1</code></p>
     <p>Derives component-specific props from the existing source-backed hierarchy.</p>
     
   </article><article class="item" data-search="componentCandidatesForObservation src/features/website-recognition/websiteStructureCompositeProps.ts Projects viewport-specific component evidence without fabricating a cross-viewport default.">
     <h3>componentCandidatesForObservation</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:21:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:23:1</code></p>
     <p>Projects viewport-specific component evidence without fabricating a cross-viewport default.</p>
     
   </article><article class="item" data-search="gridProps src/features/website-recognition/websiteStructureCompositeProps.ts Emits grid columns only when measured CSS establishes a fixed count.">
     <h3>gridProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:30:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:32:1</code></p>
     <p>Emits grid columns only when measured CSS establishes a fixed count.</p>
     
   </article><article class="item" data-search="gridColumnCount src/features/website-recognition/websiteStructureCompositeProps.ts Reads a fixed column count from a measured grid template.">
     <h3>gridColumnCount</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:48:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:50:1</code></p>
     <p>Reads a fixed column count from a measured grid template.</p>
     
   </article><article class="item" data-search="topLevelGridTracks src/features/website-recognition/websiteStructureCompositeProps.ts Splits browser-computed grid tracks only at whitespace outside CSS function syntax.">
     <h3>topLevelGridTracks</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:56:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:58:1</code></p>
     <p>Splits browser-computed grid tracks only at whitespace outside CSS function syntax.</p>
     
   </article><article class="item" data-search="dataTableProps src/features/website-recognition/websiteStructureCompositeProps.ts Extracts DataTable rows and columns only from semantic table descendants.">
     <h3>dataTableProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:76:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:78:1</code></p>
     <p>Extracts DataTable rows and columns only from semantic table descendants.</p>
     
   </article><article class="item" data-search="tableField src/features/website-recognition/websiteStructureCompositeProps.ts Makes a deterministic field identifier from observed header text.">
     <h3>tableField</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:93:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:95:1</code></p>
     <p>Makes a deterministic field identifier from observed header text.</p>
     
   </article><article class="item" data-search="tableRow src/features/website-recognition/websiteStructureCompositeProps.ts Builds a row only when its directly observed cells match the observed headers.">
     <h3>tableRow</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:103:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:105:1</code></p>
     <p>Builds a row only when its directly observed cells match the observed headers.</p>
     
   </article><article class="item" data-search="productCardProps src/features/website-recognition/websiteStructureCompositeProps.ts Maps observed product text and image evidence to ProductCard content props.">
     <h3>productCardProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:119:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:121:1</code></p>
     <p>Maps observed product text and image evidence to ProductCard content props.</p>
     
   </article><article class="item" data-search="metricCardProps src/features/website-recognition/websiteStructureCompositeProps.ts Maps one labeled observed measurement to MetricCard props.">
     <h3>metricCardProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:137:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:139:1</code></p>
     <p>Maps one labeled observed measurement to MetricCard props.</p>
     
   </article><article class="item" data-search="compositeTextProps src/features/website-recognition/websiteStructureCompositeProps.ts Projects observed heading and copy descendants into named composite content.">
     <h3>compositeTextProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:147:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:149:1</code></p>
     <p>Projects observed heading and copy descendants into named composite content.</p>
+    
+  </article><article class="item" data-search="descendantText src/features/website-recognition/websiteStructureCompositeProps.ts Reconstructs one composite field from its complete observed descendant hierarchy.">
+    <h3>descendantText</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:163:1</code></p>
+    <p>Reconstructs one composite field from its complete observed descendant hierarchy.</p>
     
   </article><article class="item" data-search="tabProps src/features/website-recognition/websiteStructureCompositeProps.ts Retains explicit tab values without deriving state from document order.">
     <h3>tabProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:161:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:171:1</code></p>
     <p>Retains explicit tab values without deriving state from document order.</p>
     
   </article><article class="item" data-search="nodeText src/features/website-recognition/websiteStructureCompositeProps.ts Reads captured text without adding separators not present in source.">
     <h3>nodeText</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:177:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:187:1</code></p>
     <p>Reads captured text without adding separators not present in source.</p>
     
   </article>
@@ -7742,22 +7755,22 @@
     
   </article><article class="item" data-search="htmlFor src/features/website-recognition/websiteStructureMixedContent.ts Reads the supported portable HTML for one direct mixed-content part.">
     <h3>htmlFor</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureMixedContent.ts:143:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureMixedContent.ts:144:1</code></p>
     <p>Reads the supported portable HTML for one direct mixed-content part.</p>
     
   </article><article class="item" data-search="inlineHtml src/features/website-recognition/websiteStructureMixedContent.ts Renders direct inline semantics that the RichText HTML value can represent completely.">
     <h3>inlineHtml</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureMixedContent.ts:156:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureMixedContent.ts:157:1</code></p>
     <p>Renders direct inline semantics that the RichText HTML value can represent completely.</p>
     
   </article><article class="item" data-search="inlineFormattingTag src/features/website-recognition/websiteStructureMixedContent.ts Maps observed tag and computed emphasis evidence to one supported RichText formatting tag.">
     <h3>inlineFormattingTag</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureMixedContent.ts:168:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureMixedContent.ts:169:1</code></p>
     <p>Maps observed tag and computed emphasis evidence to one supported RichText formatting tag.</p>
     
   </article><article class="item" data-search="escapeHtml src/features/website-recognition/websiteStructureMixedContent.ts Escapes captured text and attribute values before embedding them in portable RichText HTML.">
     <h3>escapeHtml</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureMixedContent.ts:176:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureMixedContent.ts:177:1</code></p>
     <p>Escapes captured text and attribute values before embedding them in portable RichText HTML.</p>
     
   </article>
@@ -7767,98 +7780,118 @@
       <h2>src/features/website-recognition/websiteStructureProjection.ts</h2>
       <article class="item" data-search="assembleWebsiteStructureUiNode src/features/website-recognition/websiteStructureProjection.ts Projects source-backed recognitions into the published renderable UiNode contract.">
     <h3>assembleWebsiteStructureUiNode</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:40:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:41:1</code></p>
     <p>Projects source-backed recognitions into the published renderable UiNode contract.</p>
+    
+  </article><article class="item" data-search="progressUiNodes src/features/website-recognition/websiteStructureProjection.ts Projects a semantic progress value and its visible source labels as separate canonical siblings.">
+    <h3>progressUiNodes</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:77:1</code></p>
+    <p>Projects a semantic progress value and its visible source labels as separate canonical siblings.</p>
+    
+  </article><article class="item" data-search="progressLabelNodes src/features/website-recognition/websiteStructureProjection.ts Promotes each deepest visible text descendant out of a decorative progress track.">
+    <h3>progressLabelNodes</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:93:1</code></p>
+    <p>Promotes each deepest visible text descendant out of a decorative progress track.</p>
+    
+  </article><article class="item" data-search="progressLabelUiNode src/features/website-recognition/websiteStructureProjection.ts Emits a visible progress label through the published RichText contract.">
+    <h3>progressLabelUiNode</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:108:1</code></p>
+    <p>Emits a visible progress label through the published RichText contract.</p>
     
   </article><article class="item" data-search="consumesDescendantContent src/features/website-recognition/websiteStructureProjection.ts Keeps leaf component identities when their observed descendants are fully represented by props.">
     <h3>consumesDescendantContent</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:69:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:118:1</code></p>
     <p>Keeps leaf component identities when their observed descendants are fully represented by props.</p>
+    
+  </article><article class="item" data-search="compositeTextPreservesDescendants src/features/website-recognition/websiteStructureProjection.ts Confirms that composite text props retain all descendant text without suppressing interaction or media.">
+    <h3>compositeTextPreservesDescendants</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:139:1</code></p>
+    <p>Confirms that composite text props retain all descendant text without suppressing interaction or media.</p>
     
   </article><article class="item" data-search="richTextPreservesDescendants src/features/website-recognition/websiteStructureProjection.ts Confirms that RichText HTML retains every descendant&#39;s captured textual content and no media or unrepresentable action.">
     <h3>richTextPreservesDescendants</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:90:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:149:1</code></p>
     <p>Confirms that RichText HTML retains every descendant&#39;s captured textual content and no media or unrepresentable action.</p>
     
-  </article><article class="item" data-search="plainTextPreservesDescendants src/features/website-recognition/websiteStructureProjection.ts Confirms that a string-only component can retain descendants with no inline semantics or behavior.">
+  </article><article class="item" data-search="plainTextPreservesDescendants src/features/website-recognition/websiteStructureProjection.ts Confirms that a string-only component retains textual descendants without media or interaction.">
     <h3>plainTextPreservesDescendants</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:97:1</code></p>
-    <p>Confirms that a string-only component can retain descendants with no inline semantics or behavior.</p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:156:1</code></p>
+    <p>Confirms that a string-only component retains textual descendants without media or interaction.</p>
     
   </article><article class="item" data-search="isActionElement src/features/website-recognition/websiteStructureProjection.ts Identifies native elements whose behavior cannot be represented by the canonical text props.">
     <h3>isActionElement</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:109:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:166:1</code></p>
     <p>Identifies native elements whose behavior cannot be represented by the canonical text props.</p>
-    
-  </article><article class="item" data-search="hasSupportedInlineFormatting src/features/website-recognition/websiteStructureProjection.ts Detects inline semantics that require RichText HTML instead of a string-only component prop.">
-    <h3>hasSupportedInlineFormatting</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:114:1</code></p>
-    <p>Detects inline semantics that require RichText HTML instead of a string-only component prop.</p>
     
   </article><article class="item" data-search="canonicalComponentType src/features/website-recognition/websiteStructureProjection.ts Maps source classifications and media evidence to a published component identity.">
     <h3>canonicalComponentType</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:126:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:171:1</code></p>
     <p>Maps source classifications and media evidence to a published component identity.</p>
     
   </article><article class="item" data-search="mediaComponentType src/features/website-recognition/websiteStructureProjection.ts Maps homogeneous observed media to the exact ZORA media component.">
     <h3>mediaComponentType</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:133:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:178:1</code></p>
     <p>Maps homogeneous observed media to the exact ZORA media component.</p>
     
   </article><article class="item" data-search="canonicalProps src/features/website-recognition/websiteStructureProjection.ts Filters source-observed candidates through the selected published prop schema.">
     <h3>canonicalProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:142:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:187:1</code></p>
     <p>Filters source-observed candidates through the selected published prop schema.</p>
     
   </article><article class="item" data-search="observedCandidates src/features/website-recognition/websiteStructureProjection.ts Combines directly captured evidence with source-hierarchy-specific composite projection.">
     <h3>observedCandidates</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:163:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:208:1</code></p>
     <p>Combines directly captured evidence with source-hierarchy-specific composite projection.</p>
     
   </article><article class="item" data-search="textCandidates src/features/website-recognition/websiteStructureProjection.ts Projects direct textual evidence without manufacturing defaults.">
     <h3>textCandidates</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:179:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:224:1</code></p>
     <p>Projects direct textual evidence without manufacturing defaults.</p>
     
   </article><article class="item" data-search="mediaCandidates src/features/website-recognition/websiteStructureProjection.ts Projects media owned by the node or its direct source-backed hierarchy.">
     <h3>mediaCandidates</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:206:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:251:1</code></p>
     <p>Projects media owned by the node or its direct source-backed hierarchy.</p>
     
   </article><article class="item" data-search="mediaReference src/features/website-recognition/websiteStructureProjection.ts Converts an observed asset identity to the public media reference shape.">
     <h3>mediaReference</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:225:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:270:1</code></p>
     <p>Converts an observed asset identity to the public media reference shape.</p>
     
   </article><article class="item" data-search="linkCandidates src/features/website-recognition/websiteStructureProjection.ts Projects a source-observed link without inferring a destination.">
     <h3>linkCandidates</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:232:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:277:1</code></p>
     <p>Projects a source-observed link without inferring a destination.</p>
     
   </article><article class="item" data-search="progressCandidates src/features/website-recognition/websiteStructureProjection.ts Extracts numeric ARIA or native progress values from source semantics.">
     <h3>progressCandidates</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:248:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:294:1</code></p>
     <p>Extracts numeric ARIA or native progress values from source semantics.</p>
     
   </article><article class="item" data-search="numericValue src/features/website-recognition/websiteStructureProjection.ts Accepts only exact numeric semantic values.">
     <h3>numericValue</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:258:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:304:1</code></p>
     <p>Accepts only exact numeric semantic values.</p>
     
   </article><article class="item" data-search="semanticAttributes src/features/website-recognition/websiteStructureProjection.ts Retrieves available semantic attributes without mixing unavailable observations.">
     <h3>semanticAttributes</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:264:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:310:1</code></p>
     <p>Retrieves available semantic attributes without mixing unavailable observations.</p>
     
   </article><article class="item" data-search="zoraComponentMeta src/features/website-recognition/websiteStructureProjection.ts Retrieves one published metadata contract by component identity.">
     <h3>zoraComponentMeta</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:272:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:318:1</code></p>
     <p>Retrieves one published metadata contract by component identity.</p>
     
   </article><article class="item" data-search="acceptsChildren src/features/website-recognition/websiteStructureProjection.ts Ensures emitted child UiNodes are accepted by their selected published parent.">
     <h3>acceptsChildren</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:279:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:325:1</code></p>
     <p>Ensures emitted child UiNodes are accepted by their selected published parent.</p>
+    
+  </article><article class="item" data-search="acceptedChildren src/features/website-recognition/websiteStructureProjection.ts Retains only published child identities when an owner-blocked Progress has visible siblings.">
+    <h3>acceptedChildren</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProjection.ts:330:1</code></p>
+    <p>Retains only published child identities when an owner-blocked Progress has visible siblings.</p>
     
   </article>
     </section>
