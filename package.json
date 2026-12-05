@@ -110,6 +110,6 @@
     "@ankhorage/contracts": "28.1.0",
     "@ankhorage/rules": "^0.7.0",
     "@ankhorage/utility": "^1.10.0",
-    "@ankhorage/zora": "28.7.3"
+    "@ankhorage/zora": "28.11.1"
   }
 }
