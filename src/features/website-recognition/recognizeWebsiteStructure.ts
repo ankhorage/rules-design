@@ -20,7 +20,7 @@ export function recognizeWebsiteStructure(
 export interface RecognizedTreeNode {
   readonly node: WebsiteRecognizedNode;
   readonly nodes: readonly WebsiteRecognizedNode[];
-  readonly uiNode: UiNode | null;
+  readonly uiNodes: readonly UiNode[];
 }
 /*** Recognizes one page while retaining every source node in the canonical tree or node mapping. */
 function recognizePage(page: WebsitePageObservation): WebsitePageRecognition {
@@ -58,11 +58,7 @@ function recognizePage(page: WebsitePageObservation): WebsitePageRecognition {
 
 /*** Adds one renderable View grouping without projecting observed landmarks as components. */
 function pageRootChildren(recognitions: readonly RecognizedTreeNode[]): UiNode[] {
-  return groupPageContentAsView(
-    recognitions.flatMap((recognition) =>
-      recognition.uiNode === null ? [] : [recognition.uiNode],
-    ),
-  );
+  return groupPageContentAsView(recognitions.flatMap((recognition) => recognition.uiNodes));
 }
 
 /*** Preserves root DOM order in one generic renderable container. */

@@ -1,6 +1,8 @@
 import type { SerializableValue } from '@ankhorage/contracts';
 import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
+import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
+
 /*** Derives component-specific props from the existing source-backed hierarchy. */
 export function componentCandidates(
   node: WebsiteObservedNode,
@@ -152,9 +154,17 @@ function compositeTextProps(
     ['p', 'small'].includes(node.dom.tagName.toLowerCase()),
   );
   return {
-    ...(title === undefined ? {} : { title: nodeText(title) }),
-    ...(description === undefined ? {} : { description: nodeText(description) }),
+    ...(title === undefined ? {} : { title: descendantText(title, children) }),
+    ...(description === undefined ? {} : { description: descendantText(description, children) }),
   };
+}
+
+/*** Reconstructs one composite field from its complete observed descendant hierarchy. */
+function descendantText(
+  node: WebsiteObservedNode,
+  descendants: readonly WebsiteObservedNode[],
+): string {
+  return websiteStructureMixedContent(node, descendants).text.trim();
 }
 
 /*** Retains explicit tab values without deriving state from document order. */
