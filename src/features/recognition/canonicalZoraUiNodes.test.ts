@@ -25,10 +25,8 @@ test('projects fixed responsive grids and consumes leaf descendants into canonic
   expect(grid?.props).toEqual({
     cols: 3,
     gap: '34px',
-    height: 40,
     m: '16px',
     p: '24px',
-    width: 200,
   });
   expect(emptyImage?.type).toBe('View');
   expect(heading?.type).toBe('Heading');

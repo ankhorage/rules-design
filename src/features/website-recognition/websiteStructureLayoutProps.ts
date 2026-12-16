@@ -10,13 +10,22 @@ export function websiteStructureLayoutProps(
   );
   if (observation === undefined || observation.css === null || observation.rect === null) return {};
   const { css, rect } = observation;
-  return { ...boxProps(css, rect), ...flexProps(css), ...surfaceProps(css) };
+  return {
+    ...boxProps(css, hasMeasuredMedia(node) ? rect : null),
+    ...flexProps(css),
+    ...surfaceProps(css),
+  };
 }
 
-/*** Maps directly measured box dimensions and uniform spacing. */
+/*** Recognizes replaced media, whose measured box is its rendered size rather than a flow-layout result. */
+function hasMeasuredMedia(node: WebsiteObservedNode): boolean {
+  return node.media.some((media) => media.kind === 'image' || media.kind === 'video');
+}
+
+/*** Maps uniform spacing and, only when supplied for replaced media, its measured dimensions. */
 function boxProps(
   css: WebsiteComputedCss,
-  rect: { readonly height: number; readonly width: number },
+  rect: { readonly height: number; readonly width: number } | null,
 ): Readonly<Record<string, SerializableValue>> {
   const padding = uniformEdge(css.padding);
   const margin = uniformEdge(css.margin);
@@ -24,13 +33,18 @@ function boxProps(
     ...(padding === null ? {} : { p: padding }),
     ...(margin === null ? {} : { m: margin }),
     ...(css.gap === 'normal' ? {} : { gap: css.gap }),
-    ...(rect.width > 0 ? { width: rect.width } : {}),
-    ...(rect.height > 0 ? { height: rect.height } : {}),
+    ...(rect !== null && rect.width > 0 ? { width: rect.width } : {}),
+    ...(rect !== null && rect.height > 0 ? { height: rect.height } : {}),
   };
 }
 
-/*** Maps only published View-compatible flex alignment values. */
+/*** Maps published alignment values for flex and grid containers; direction applies to flex only. */
 function flexProps(css: WebsiteComputedCss): Readonly<Record<string, SerializableValue>> {
+  // Computed flex-direction is `row` (the CSS initial value) on every non-flex box, so it is
+  // evidence only when the node is itself a flex container.
+  const isFlex = css.display === 'flex' || css.display === 'inline-flex';
+  const isGrid = css.display === 'grid' || css.display === 'inline-grid';
+  if (!isFlex && !isGrid) return {};
   const align = ['flex-start', 'center', 'flex-end', 'stretch', 'baseline'].includes(css.alignItems)
     ? css.alignItems
     : undefined;
@@ -45,7 +59,7 @@ function flexProps(css: WebsiteComputedCss): Readonly<Record<string, Serializabl
     ? css.justifyContent
     : undefined;
   return {
-    ...(css.flexDirection === 'row' || css.flexDirection === 'column'
+    ...(isFlex && (css.flexDirection === 'row' || css.flexDirection === 'column')
       ? { direction: css.flexDirection }
       : {}),
     ...(align === undefined ? {} : { align }),

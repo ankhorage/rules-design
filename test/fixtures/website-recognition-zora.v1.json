@@ -8,9 +8,17 @@
               "children": [
                 {
                   "children": [
-                    { "props": { "level": 2, "text": "Welcome" }, "type": "Heading" },
                     {
-                      "props": { "html": "Our <strong>red styled text</strong> again" },
+                      "props": {
+                        "level": 2,
+                        "text": "Welcome"
+                      },
+                      "type": "Heading"
+                    },
+                    {
+                      "props": {
+                        "html": "Our <strong>red styled text</strong> again"
+                      },
                       "type": "RichText"
                     }
                   ],
@@ -22,7 +30,9 @@
                       "props": {
                         "alt": "A team at work",
                         "height": 100,
-                        "source": { "mediaId": "asset:team" },
+                        "source": {
+                          "mediaId": "asset:team"
+                        },
                         "width": 300
                       },
                       "type": "Image"
@@ -45,11 +55,8 @@
                       "props": {
                         "borderColor": "rgb(0, 0, 0)",
                         "borderWidth": 0,
-                        "direction": "row",
-                        "height": 100,
                         "m": "0px",
-                        "p": "0px",
-                        "width": 300
+                        "p": "0px"
                       },
                       "type": "View"
                     }
@@ -57,31 +64,30 @@
                   "type": "Card"
                 }
               ],
-              "props": { "height": 100, "m": "0px", "p": "0px", "width": 300 },
+              "props": {
+                "m": "0px",
+                "p": "0px"
+              },
               "type": "Grid"
             },
             {
               "props": {
                 "borderColor": "rgb(0, 0, 0)",
                 "borderWidth": 0,
-                "direction": "row",
-                "height": 100,
                 "m": "0px",
-                "p": "0px",
-                "width": 300
+                "p": "0px"
               },
               "type": "View"
             },
-            { "type": "View" }
+            {
+              "type": "View"
+            }
           ],
           "props": {
             "borderColor": "rgb(0, 0, 0)",
             "borderWidth": 0,
-            "direction": "row",
-            "height": 100,
             "m": "0px",
-            "p": "0px",
-            "width": 300
+            "p": "0px"
           },
           "type": "View"
         }
