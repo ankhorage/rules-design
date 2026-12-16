@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.3
+
+### Patch Changes
+
+- e7cc088: Stop projecting the initial computed `flex-direction: row` of block containers as a horizontal layout, and stop turning measured capture geometry of flow containers into fixed width and height. Flex alignment and direction remain for genuine flex containers, grid alignment is unchanged, and measured image or video size is preserved.
+
 ## 0.12.2
 
 ### Patch Changes

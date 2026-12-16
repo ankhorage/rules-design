@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.12.2",
+      "value": "v0.12.3",
       "color": "cb3837"
     },
     {
@@ -1093,6 +1093,15 @@
         "websiteStructureEvidence",
         "WebsiteStructureEvidence"
       ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "test/fixtures/websiteRecognition.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/website-recognition/websiteStructureLayoutProps.ts",
@@ -5117,7 +5126,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 60,
+        "line": 58,
         "column": 1
       }
     },
@@ -5128,7 +5137,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 74,
+        "line": 72,
         "column": 1
       }
     },
@@ -5139,7 +5148,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 79,
+        "line": 77,
         "column": 1
       }
     },
@@ -5150,7 +5159,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 105,
+        "line": 103,
         "column": 1
       }
     },
@@ -5161,7 +5170,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 116,
+        "line": 114,
         "column": 1
       }
     },
@@ -5172,7 +5181,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 158,
+        "line": 156,
         "column": 1
       }
     },
@@ -5183,7 +5192,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 179,
+        "line": 177,
         "column": 1
       }
     },
@@ -9236,6 +9245,28 @@
       }
     },
     {
+      "name": "layoutNode",
+      "description": "Creates an observed node whose first available observation carries the given layout evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "mediaOf",
+      "description": "Creates one media reference of the given kind.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
       "name": "websiteStructureLayoutProps",
       "description": "Projects directly compatible measured layout evidence without translating it into design tokens.",
       "see": [],
@@ -9247,24 +9278,35 @@
       }
     },
     {
-      "name": "boxProps",
-      "description": "Maps directly measured box dimensions and uniform spacing.",
+      "name": "hasMeasuredMedia",
+      "description": "Recognizes replaced media, whose measured box is its rendered size rather than a flow-layout result.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 17,
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "boxProps",
+      "description": "Maps uniform spacing and, only when supplied for replaced media, its measured dimensions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "line": 26,
         "column": 1
       }
     },
     {
       "name": "flexProps",
-      "description": "Maps only published View-compatible flex alignment values.",
+      "description": "Maps published alignment values for flex and grid containers; direction applies to flex only.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 33,
+        "line": 42,
         "column": 1
       }
     },
@@ -9275,7 +9317,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 57,
+        "line": 71,
         "column": 1
       }
     },
@@ -9286,7 +9328,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 68,
+        "line": 82,
         "column": 1
       }
     },
@@ -9297,7 +9339,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 74,
+        "line": 88,
         "column": 1
       }
     },
@@ -9308,7 +9350,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 80,
+        "line": 94,
         "column": 1
       }
     },
@@ -10962,6 +11004,16 @@
         "fromPath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
         "toPath": "src/features/website-recognition/websiteStructureMixedContent.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "toPath": "test/fixtures/websiteRecognition.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
@@ -17240,9 +17292,51 @@
         "sourcePath": "src/features/website-recognition/websiteStructureEvidence.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "toSymbol": "createDocument",
+        "callExpression": "createDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "toSymbol": "websiteStructureLayoutProps",
+        "callExpression": "websiteStructureLayoutProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "toSymbol": "layoutNode",
+        "callExpression": "layoutNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "toSymbol": "mediaOf",
+        "callExpression": "mediaOf",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
+      },
+      {
         "fromSymbol": "websiteStructureLayoutProps",
         "toSymbol": "boxProps",
         "callExpression": "boxProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureLayoutProps",
+        "toSymbol": "hasMeasuredMedia",
+        "callExpression": "hasMeasuredMedia",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
