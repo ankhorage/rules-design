@@ -1,7 +1,9 @@
-import type { WebsiteComputedCss, WebsiteObservedNode } from '@ankhorage/contracts/website';
 import { expect, test } from 'bun:test';
 
+import type { WebsiteComputedCss, WebsiteObservedNode } from '@ankhorage/contracts/website';
+
 import { createDocument } from '../../../test/fixtures/websiteRecognition';
+
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.ts';
 
 const [baseNode] = createDocument('static').pages[0].nodes;
@@ -69,6 +71,7 @@ test('splits a nonuniform computed gap into axis-specific spacing instead of a s
 
   expect(props).toMatchObject({ columnGap: '60px', rowGap: '0px' });
   expect(props).not.toHaveProperty('gap');
+  expect(props).not.toHaveProperty('colGap');
 });
 
 test('keeps a uniform or single-axis gap canonical and drops unresolved axes', () => {
@@ -90,6 +93,9 @@ test('names the grid column axis colGap for grid containers', () => {
   expect(
     websiteStructureLayoutProps(layoutNode({ display: 'grid', gap: '8px 32px' })),
   ).toMatchObject({ colGap: '32px', rowGap: '8px' });
+  expect(
+    websiteStructureLayoutProps(layoutNode({ display: 'grid', gap: '8px 32px' })),
+  ).not.toHaveProperty('columnGap');
 });
 
 test('does not project an inert gap on block flow', () => {

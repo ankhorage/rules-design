@@ -50,7 +50,7 @@ function hasMeasuredMedia(node: WebsiteObservedNode): boolean {
 /*** Maps uniform spacing and, only when supplied for replaced media, its measured dimensions. */
 function boxProps(
   css: WebsiteComputedCss,
-  rect: { readonly height: number; readonly width: number } | null,
+  rect: null | { readonly height: number; readonly width: number },
 ): Readonly<Record<string, SerializableValue>> {
   const padding = uniformEdge(css.padding);
   const margin = uniformEdge(css.margin);
@@ -72,7 +72,7 @@ function flexProps(css: WebsiteComputedCss): Readonly<Record<string, Serializabl
   const align = ALIGN_ITEMS.get(css.alignItems);
   const justify = JUSTIFY_CONTENT.get(css.justifyContent);
   return {
-    ...websiteStructureGapProps(css.gap),
+    ...websiteStructureGapProps(css.gap, isFlex ? 'flex' : 'grid'),
     ...(align === undefined ? {} : { align }),
     ...(justify === undefined ? {} : { justify }),
     ...(isFlex ? flexContainerProps(css) : gridContainerProps(css)),
@@ -121,13 +121,13 @@ function surfaceProps(css: WebsiteComputedCss): Readonly<Record<string, Serializ
 }
 
 /*** Retains a CSS edge value only when every observed side is identical. */
-function uniformEdge(edges: WebsiteComputedCss['padding']): string | null {
+function uniformEdge(edges: WebsiteComputedCss['padding']): null | string {
   const values = [edges.top, edges.right, edges.bottom, edges.left];
   return values.every((value) => value === values[0]) ? (values[0] ?? null) : null;
 }
 
 /*** Parses a measured pixel border only when the browser supplied one exact numeric value. */
-function cssPixelNumber(value: string): number | null {
+function cssPixelNumber(value: string): null | number {
   const match = /^(\d+(?:\.\d+)?)px$/u.exec(value);
   return match === null ? null : Number(match[1]);
 }

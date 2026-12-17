@@ -5,10 +5,14 @@ const GAP_LENGTH = /^\d+(?:\.\d+)?(?:px|rem|em|%)$/u;
 /*** Splits a computed `gap` shorthand (`row-gap column-gap`) into the axis-specific canonical props.
  *
  * A single value or two equal values stay the scalar `gap`; differing axes become `rowGap` plus the
- * column axis, which View names `columnGap` and Grid names `colGap`. Unresolved `normal` axes and
+ * column axis, which Flex names `columnGap` and Grid names `colGap`. Only the canonical column
+ * property of the given container kind is emitted, never both. Unresolved `normal` axes and
  * values that are not plain lengths are omitted instead of being passed on as a shorthand string.
  */
-export function websiteStructureGapProps(gap: string): Readonly<Record<string, SerializableValue>> {
+export function websiteStructureGapProps(
+  gap: string,
+  container: 'flex' | 'grid',
+): Readonly<Record<string, SerializableValue>> {
   const tokens = gap.trim().split(/\s+/u);
   if (tokens.length > 2) return {};
   const [row = '', column = row] = tokens;
@@ -17,7 +21,7 @@ export function websiteStructureGapProps(gap: string): Readonly<Record<string, S
   if (rowGap !== null && rowGap === columnGap) return { gap: rowGap };
   return {
     ...(rowGap === null ? {} : { rowGap }),
-    ...(columnGap === null ? {} : { colGap: columnGap, columnGap }),
+    ...(columnGap === null ? {} : { [container === 'grid' ? 'colGap' : 'columnGap']: columnGap }),
   };
 }
 
