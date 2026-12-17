@@ -50,20 +50,24 @@ function createCandidate(
     pageId,
     hasExplicitLandmarkRole(node),
   );
-  const uncertainty = presenceObservations(node).flatMap((observation) =>
+  const presence = presenceObservations(node);
+  // Without a measured presence observation, motion samples alone cannot establish site ownership.
+  const measured = presence.some((observation) => observation.availability.status === 'available');
+  const uncertainty = (measured ? presence : node.observations).flatMap((observation) =>
     observation.availability.status === 'missing' && observation.availability.missing !== null
       ? [observation.availability.missing]
       : [],
   );
+  const classification = local ? 'page-local' : measured ? 'site-candidate' : 'ambiguous';
   return {
-    classification: local ? 'page-local' : 'site-candidate',
-    confidence: local ? 0.5 : 0.9,
+    classification,
+    confidence: classification === 'site-candidate' ? 0.9 : 0.5,
     id: JSON.stringify([role, pageId, node.sourceRef]),
     memberships: [
       {
         pageId,
         source,
-        state: hasConditionalObservation(node) ? 'variant' : 'present',
+        state: measured && !hasConditionalObservation(node) ? 'present' : 'variant',
         subtree,
       },
     ],

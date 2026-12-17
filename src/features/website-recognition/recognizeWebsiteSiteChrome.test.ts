@@ -110,6 +110,22 @@ test('keeps genuinely missing chrome evidence as uncertainty beside animation sa
   expect(membership(footer).state).toBe('variant');
 });
 
+test('keeps footer ownership ambiguous when only animation samples remain', () => {
+  const marker = missingObservation({ code: 'animation-incomplete', message: 'Never settled.' });
+  for (const samples of [animationSamples('0'), incompleteSample().slice(0, 1), [marker]]) {
+    const recognition = recognizeWebsiteDocument(animatedFooterDocument(samples, true));
+    const footer = candidate(
+      recognition.siteChrome?.candidates ?? [],
+      'footer',
+      'pricing',
+      '#layout',
+    );
+
+    expect(footer.classification).toBe('ambiguous');
+    expect(membership(footer).state).toBe('variant');
+  }
+});
+
 /*** Creates HTML, ARIA, local-content, responsive, and unresolved-child source evidence. */
 function siteChromeDocument(): WebsiteObservationDocument {
   const document = websiteObservationDocumentFixture();
@@ -183,6 +199,7 @@ function addedNodes(
 /*** Adds extra observation states to the fixture footer so motion samples can be tested in isolation. */
 function animatedFooterDocument(
   extra: readonly WebsiteNodeObservation[],
+  onlyExtra = false,
 ): WebsiteObservationDocument {
   const document = siteChromeDocument();
   return {
@@ -193,7 +210,7 @@ function animatedFooterDocument(
         ...page,
         nodes: page.nodes.map((node) =>
           node.sourceRef === '#layout'
-            ? { ...node, observations: [...node.observations, ...extra] }
+            ? { ...node, observations: onlyExtra ? extra : [...node.observations, ...extra] }
             : node,
         ),
         states: [

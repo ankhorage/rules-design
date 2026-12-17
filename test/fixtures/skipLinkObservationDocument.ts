@@ -56,10 +56,10 @@ export function skipLinkDocument(): WebsiteObservationDocument {
   const defaultObservation = observation('default', { height: 40, width: 200, x: 0, y: 0 });
   const hiddenObservation = observation(
     'default',
-    { height: 0, width: 0, x: 0, y: 0 },
+    { height: 1, width: 1, x: -1, y: -1 },
     {
+      overflow: 'hidden',
       position: 'absolute',
-      visibility: 'hidden',
     },
   );
   const focusedObservation = observation('focus', { height: 40, width: 200, x: 0, y: 0 });

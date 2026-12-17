@@ -1,4 +1,5 @@
 import type {
+  WebsiteNodeObservation,
   WebsiteObservedNode,
   WebsitePageObservation,
   WebsitePageRecognition,
@@ -30,7 +31,7 @@ export function recognizeWebsiteSkipLinks(
       !isLeadingFocusable(node, observedPage.nodes, nodesBySourceRef)
     )
       return [];
-    const evidence = hiddenUntilFocusEvidence(node, observedPage);
+    const evidence = hiddenUntilFocusEvidence(node, observedPage, nodesBySourceRef);
     if (evidence === null) return [];
     return [
       {
@@ -168,10 +169,11 @@ function compareDomOrder(left: readonly number[], right: readonly number[]): num
   return left.length - right.length;
 }
 
-/*** Verifies that the link is absent from every resting observation and visible wherever focus was observed. */
+/*** Verifies that the link stays keyboard-focusable but visually hidden in every resting observation. */
 function hiddenUntilFocusEvidence(
   node: WebsiteObservedNode,
   page: WebsitePageObservation,
+  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
 ): null | readonly [WebsiteSkipLinkEvidence, ...WebsiteSkipLinkEvidence[]] {
   const focusStateIds = new Set(
     page.states.filter((state) => /focus/iu.test(state.name)).map((state) => state.id),
@@ -180,16 +182,72 @@ function hiddenUntilFocusEvidence(
     (observation) =>
       !focusStateIds.has(observation.stateId) && observation.availability.status === 'available',
   );
-  if (resting.length === 0 || !resting.every(isHidden)) return null;
+  if (
+    resting.length === 0 ||
+    hasFocusExcludingAttribute(node) ||
+    !resting.every(
+      (observation) =>
+        isVisuallyHiddenButFocusable(observation) &&
+        isReachableThroughAncestors(node, observation, nodesBySourceRef),
+    )
+  )
+    return null;
   const focused = node.observations.filter((observation) => focusStateIds.has(observation.stateId));
-  // The published scraper observes no focus state, so a link hidden in every resting observation is
-  // still verified; only an observed focus state that keeps it hidden contradicts the classification.
+  // The published scraper observes no focus state, so a link that is hidden by a focus-retaining
+  // technique in every resting observation is still verified; only an observed focus state that
+  // keeps it hidden contradicts the classification.
   if (focused.length === 0) return ['leading-focusable', 'landmark-target'];
   const revealed = focused.some(
     (focus) =>
       isVisible(focus) && resting.some((initial) => initial.viewportId === focus.viewportId),
   );
   return revealed ? ['leading-focusable', 'landmark-target', 'visually-hidden-until-focus'] : null;
+}
+
+/*** Rejects `hidden` and `inert` elements, which leave sequential keyboard navigation without any CSS. */
+function hasFocusExcludingAttribute(node: WebsiteObservedNode): boolean {
+  return (
+    Object.hasOwn(node.dom.attributes, 'hidden') || Object.hasOwn(node.dom.attributes, 'inert')
+  );
+}
+
+/*** Requires every observed ancestor to be measured and rendered, since `display: none` removes its subtree from focus. */
+function isReachableThroughAncestors(
+  node: WebsiteObservedNode,
+  observation: WebsiteNodeObservation,
+  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
+): boolean {
+  const walk = (current: WebsiteObservedNode, seen: ReadonlySet<string>): boolean => {
+    if (current.parentSourceRef === null || seen.has(current.parentSourceRef)) return true;
+    const parent = nodesBySourceRef.get(current.parentSourceRef);
+    if (parent === undefined) return true;
+    if (hasFocusExcludingAttribute(parent)) return false;
+    const matching = parent.observations.find(
+      (candidate) =>
+        candidate.viewportId === observation.viewportId &&
+        candidate.stateId === observation.stateId &&
+        candidate.availability.status === 'available',
+    );
+    if (matching?.css == null || matching.css.display === 'none') return false;
+    return walk(parent, new Set([...seen, parent.sourceRef]));
+  };
+  return walk(node, new Set([node.sourceRef]));
+}
+
+/*** Accepts a measured clipped, tiny, off-canvas or transparent box that remains in keyboard navigation. */
+function isVisuallyHiddenButFocusable(observation: WebsiteNodeObservation): boolean {
+  return (
+    observation.availability.status === 'available' &&
+    observation.css !== null &&
+    observation.rect !== null &&
+    !removesFromFocus(observation.css) &&
+    isHidden(observation)
+  );
+}
+
+/*** Identifies measured CSS that makes an element non-focusable, unlike clipping, size, position or opacity. */
+function removesFromFocus(css: NonNullable<WebsiteNodeObservation['css']>): boolean {
+  return css.display === 'none' || css.visibility === 'hidden' || css.visibility === 'collapse';
 }
 
 /*** Requires a measured box that is not visually absent, so visibility and hiding never overlap. */

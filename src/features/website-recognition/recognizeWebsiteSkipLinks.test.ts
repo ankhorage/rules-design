@@ -196,3 +196,92 @@ test('omits ambiguous same-document navigation evidence', () => {
 
   expect(recognition.pages[0]?.skipLinks).toBeUndefined();
 });
+
+const defaultState = [{ id: 'default', name: 'default' }];
+
+test('verifies a link positioned fully off-canvas because it stays keyboard-focusable', () => {
+  const document = withSkipObservations(
+    () => [
+      observation('default', { height: 40, width: 200, x: -10000, y: 0 }, { position: 'absolute' }),
+    ],
+    defaultState,
+  );
+
+  expect(recognizeWebsiteDocument(document).pages[0]?.skipLinks?.[0]?.evidence).toEqual([
+    'leading-focusable',
+    'landmark-target',
+  ]);
+});
+
+test('rejects a link that CSS removes from keyboard focus, even with a hidden-looking box', () => {
+  for (const css of [{ display: 'none' }, { visibility: 'hidden' }, { visibility: 'collapse' }]) {
+    const document = withSkipObservations(
+      () => [observation('default', { height: 0, width: 0, x: 0, y: 0 }, css)],
+      defaultState,
+    );
+
+    expect(recognizeWebsiteDocument(document).pages[0]?.skipLinks).toBeUndefined();
+  }
+});
+
+test('rejects a link without a measured box because hiding is then unproven', () => {
+  const document = withSkipObservations(
+    () => [{ ...observation('default', null), rect: null }],
+    defaultState,
+  );
+
+  expect(recognizeWebsiteDocument(document).pages[0]?.skipLinks).toBeUndefined();
+});
+
+test('rejects a clipped link below an ancestor that is not rendered', () => {
+  const document = withSkipObservations((clipped) => [clipped], defaultState);
+  const [page] = document.pages;
+  const hiddenAncestor = {
+    ...document,
+    pages: [
+      {
+        ...page,
+        nodes: page.nodes.map((candidate) =>
+          candidate.sourceRef === 'body'
+            ? {
+                ...candidate,
+                observations: [
+                  observation('default', { height: 0, width: 0, x: 0, y: 0 }, { display: 'none' }),
+                ],
+              }
+            : candidate,
+        ),
+      },
+    ],
+  };
+
+  expect(recognizeWebsiteDocument(hiddenAncestor).pages[0]?.skipLinks).toBeUndefined();
+});
+
+test('rejects a clipped link carrying the hidden or inert attribute', () => {
+  for (const attribute of ['hidden', 'inert']) {
+    const document = withSkipObservations((clipped) => [clipped], defaultState);
+    const [page] = document.pages;
+    const marked = {
+      ...document,
+      pages: [
+        {
+          ...page,
+          nodes: page.nodes.map((candidate) =>
+            candidate.sourceRef === 'skip'
+              ? {
+                  ...candidate,
+                  dom: {
+                    ...candidate.dom,
+                    attributes: { ...candidate.dom.attributes, [attribute]: '' },
+                  },
+                }
+              : candidate,
+          ),
+        },
+      ],
+    };
+
+    expect(recognizeWebsiteDocument(marked).pages[0]?.skipLinks).toBeUndefined();
+  }
+});
