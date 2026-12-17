@@ -7,6 +7,7 @@ import type {
   AssessmentResult,
   WebsiteAssessmentRuleOptions,
 } from '../../types/websiteAssessment.js';
+
 import { validatedWebsiteAssessmentValues } from './isWebsiteAssessmentNonNull.js';
 import { websiteAssessmentResult } from './websiteAssessmentResult.js';
 import { websiteAssessmentValues } from './websiteAssessmentValues.js';
@@ -49,7 +50,7 @@ interface PrivacyNoticeObservation {
 function privacyNoticeObservation(
   value: Readonly<Record<string, JsonValue>>,
   id: string,
-): PrivacyNoticeObservation | null {
+): null | PrivacyNoticeObservation {
   const declared = privacyPurposesFrom(value.declaredPurposes);
   const observed = privacyPurposesFrom(value.observedPurposes);
   const subject = websiteAssessmentValues.subject(value.subject);
@@ -64,14 +65,14 @@ function privacyNoticeObservation(
 }
 
 /*** Accepts only the policy-owned declared and observed processing vocabulary. */
-function privacyPurposesFrom(value: JsonValue | undefined): readonly PrivacyPurpose[] | null {
+function privacyPurposesFrom(value: JsonValue | undefined): null | readonly PrivacyPurpose[] {
   if (!isStringArray(value)) return null;
   const purposes = value.map(privacyPurpose);
   return validatedWebsiteAssessmentValues(purposes);
 }
 
 /*** Narrows one declared processing purpose to the policy-owned vocabulary. */
-function privacyPurpose(value: string): PrivacyPurpose | null {
+function privacyPurpose(value: string): null | PrivacyPurpose {
   return value === 'analytics' || value === 'contact' ? value : null;
 }
 

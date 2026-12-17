@@ -33,17 +33,17 @@ function isRuleId(value: unknown): value is SpacingProximityObservation['kind'] 
   return (
     typeof value === 'string' &&
     [
-      'design.spacing.token-allowed',
-      'design.spacing.vertical-rhythm',
-      'design.spacing.section-gap',
-      'design.spacing.container-padding',
+      'design.proximity.card-internals',
+      'design.proximity.heading-content',
+      'design.proximity.label-control',
       'design.proximity.related-grouping',
       'design.proximity.unrelated-separation',
-      'design.proximity.label-control',
-      'design.proximity.heading-content',
-      'design.proximity.card-internals',
+      'design.spacing.container-padding',
       'design.spacing.double-application',
+      'design.spacing.section-gap',
+      'design.spacing.token-allowed',
       'design.spacing.unexpected-collapse',
+      'design.spacing.vertical-rhythm',
     ].includes(value)
   );
 }

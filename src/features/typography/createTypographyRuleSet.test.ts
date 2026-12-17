@@ -1,6 +1,7 @@
+import { expect, test } from 'bun:test';
+
 import type { FactEnvelope } from '@ankhorage/contracts/rules';
 import { evaluateRules } from '@ankhorage/rules';
-import { expect, test } from 'bun:test';
 
 import {
   h1Observation,
@@ -10,6 +11,7 @@ import {
   observations,
   typographyPolicy,
 } from '../../../test/fixtures/typographyRuleFacts.ts';
+
 import { createTypographyRuleSet, type TypographyRulePolicy } from './createTypographyRuleSet.ts';
 
 const capabilities = ['design.heading-facts', 'design.typography-facts'];

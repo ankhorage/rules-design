@@ -2,6 +2,7 @@ import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
 import type { Rule, RuleEvaluationOutcome, RuleSet } from '@ankhorage/rules';
 
 import type { WebsiteRecognitionRuleContext } from '../../types/websiteRecognitionRules.js';
+
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 
 /*** Declares the versioned, provider-neutral Card predicate in the canonical Rules format. */
@@ -61,7 +62,7 @@ function ownsNestedSurfaceLayout(
 }
 
 /*** Checks measured Flex/Grid layout semantics without creating synthetic layout nodes. */
-function isLayoutGroup(node: WebsiteObservedNode | null): boolean {
+function isLayoutGroup(node: null | WebsiteObservedNode): boolean {
   if (node === null) return false;
   const css = websiteStructureEvidence(node).availableObservation?.css;
   return css !== null && css !== undefined && /grid|flex/u.test(css.display);

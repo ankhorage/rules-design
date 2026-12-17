@@ -12,14 +12,14 @@ import { isRecord } from '@ankhorage/utility/object';
 import { hasValidContrastMeasurement } from './hasValidContrastMeasurement.js';
 
 type RuleId =
-  | 'design.contrast.text-ratio'
-  | 'design.contrast.nontext-ratio'
-  | 'design.contrast.focus-visible'
-  | 'design.contrast.surface-separation'
-  | 'design.contrast.state-distinction'
-  | 'design.contrast.link-distinction'
-  | 'design.contrast.text-background-resolved'
   | 'design.contrast.cta-prominence'
+  | 'design.contrast.focus-visible'
+  | 'design.contrast.link-distinction'
+  | 'design.contrast.nontext-ratio'
+  | 'design.contrast.state-distinction'
+  | 'design.contrast.surface-separation'
+  | 'design.contrast.text-background-resolved'
+  | 'design.contrast.text-ratio'
   | 'design.contrast.visual-hierarchy';
 interface Context {
   readonly facts: readonly FactEnvelope[];

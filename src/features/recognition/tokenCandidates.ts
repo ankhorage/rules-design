@@ -95,7 +95,7 @@ function spacingEdgeTokenObservations(
 ): readonly TokenObservation[] {
   return isRecord(observation.value)
     ? Object.entries(observation.value).flatMap(([edge, value]) =>
-        typeof value === 'string' && ['top', 'right', 'bottom', 'left'].includes(edge)
+        typeof value === 'string' && ['bottom', 'left', 'right', 'top'].includes(edge)
           ? [{ ...sourceReference(observation), property: `${observation.name}.${edge}`, value }]
           : [],
       )

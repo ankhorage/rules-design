@@ -4,6 +4,7 @@ import {
   websiteAnimationObservationDocumentFixture,
   websiteObservationDocumentFixture,
 } from '../../../test/fixtures/websiteObservationDocument';
+
 import { recognizeWebsiteDesignProperties } from './recognizeWebsiteDesignProperties';
 
 const recognition = recognizeWebsiteDesignProperties(websiteObservationDocumentFixture());

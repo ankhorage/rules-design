@@ -21,6 +21,6 @@ export const mediaRuleDefinitions: readonly MediaRuleDefinition[] = definitions.
 
 export interface MediaRuleDefinition {
   readonly id: string;
-  readonly minimumContrastRatio?: number;
   readonly summary: string;
+  readonly minimumContrastRatio?: number;
 }

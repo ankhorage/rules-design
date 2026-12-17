@@ -8,6 +8,7 @@ import type {
   ResponsiveMatrix,
   ResponsiveViewport,
 } from '../../types/responsive.js';
+
 import { evaluateResponsiveOrder } from './evaluateResponsiveOrder.js';
 import { isContainedInResponsiveBounds } from './isContainedInResponsiveBounds.js';
 import { parseResponsiveMatrix } from './parseResponsiveMatrix.js';
@@ -15,10 +16,10 @@ import { responsiveElementsOfKind } from './responsiveElementsOfKind.js';
 import { selectResponsiveFact } from './selectResponsiveFact.js';
 
 interface ResponsiveRuleDefinition {
-  readonly evaluate: (matrix: ResponsiveMatrix) => ResponsiveEvaluation;
   readonly id: string;
   readonly severity: 'warning';
   readonly summary: string;
+  readonly evaluate: (matrix: ResponsiveMatrix) => ResponsiveEvaluation;
 }
 
 /*** Creates the independently owned Responsive rule family from normalized viewport facts. */

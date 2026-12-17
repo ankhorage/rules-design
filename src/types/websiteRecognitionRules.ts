@@ -4,5 +4,5 @@ import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
 export interface WebsiteRecognitionRuleContext {
   readonly childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>;
   readonly node: WebsiteObservedNode;
-  readonly parent: WebsiteObservedNode | null;
+  readonly parent: null | WebsiteObservedNode;
 }

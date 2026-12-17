@@ -1,6 +1,7 @@
+import { expect, test } from 'bun:test';
+
 import type { FactEnvelope, Scope } from '@ankhorage/contracts/rules';
 import { evaluateRules, type JsonValue, type Rule } from '@ankhorage/rules';
-import { expect, test } from 'bun:test';
 
 import { createMediaRuleSet } from './createMediaRuleSet.ts';
 import { evaluateMediaAssessment } from './evaluateMediaAssessment.ts';

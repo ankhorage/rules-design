@@ -19,6 +19,7 @@ import type {
 } from '../../types/websiteDesignRecognition.js';
 import { recognizeWebsiteSiteChrome } from '../website-recognition/recognizeWebsiteSiteChrome.js';
 import { recognizeWebsiteStructure } from '../website-recognition/recognizeWebsiteStructure.js';
+
 import { createWebsiteAssetIndex } from './createWebsiteAssetIndex.js';
 import { qualifyWebsiteRecognitionProps } from './qualifyWebsiteRecognitionProps.js';
 import { recognizeWebsiteDesignProperties } from './recognizeWebsiteDesignProperties.js';
@@ -300,12 +301,12 @@ function assembleMedia(document: WebsiteObservationDocument): readonly WebsiteRe
 function assembleMediaGroup(
   identity: string,
   entries: readonly {
-    readonly pageId: string;
     readonly media: {
-      readonly assetId: string | null;
-      readonly url: string;
+      readonly assetId: null | string;
       readonly sourceRef: string | undefined;
+      readonly url: string;
     };
+    readonly pageId: string;
   }[],
   assetsById: ReadonlyMap<string, WebsiteAsset>,
 ): WebsiteRecognizedMedia {

@@ -51,7 +51,7 @@ function nullableBoolean(value: unknown): boolean | null {
 }
 
 /*** Narrows an optional serialized value to a valid nullable heading level. */
-function nullableHeadingLevel(value: unknown): number | null | undefined {
+function nullableHeadingLevel(value: unknown): null | number | undefined {
   return value === undefined || value === null
     ? null
     : isNumber(value) && Number.isInteger(value) && value >= 1 && value <= 6
@@ -60,12 +60,12 @@ function nullableHeadingLevel(value: unknown): number | null | undefined {
 }
 
 /*** Narrows an optional serialized value to a nullable finite number. */
-function nullableNumber(value: unknown): number | null {
+function nullableNumber(value: unknown): null | number {
   return value === undefined || value === null ? null : isNumber(value) ? value : null;
 }
 
 /*** Narrows an optional serialized value to a nullable string. */
-function nullableString(value: unknown): string | null {
+function nullableString(value: unknown): null | string {
   return value === undefined || value === null ? null : isString(value) ? value : null;
 }
 

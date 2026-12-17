@@ -4,7 +4,7 @@ import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/con
 export function websiteStructureEvidence(
   node: WebsiteObservedNode,
   children: readonly WebsiteObservedNode[] = [],
-  parent: WebsiteObservedNode | null = null,
+  parent: null | WebsiteObservedNode = null,
 ): WebsiteStructureEvidence {
   const availableObservation = visibleObservation(node);
   const cardSurfaceReasons = cardSurfaceReasonsForNode(node, parent);
@@ -25,20 +25,20 @@ export function websiteStructureEvidence(
 
 /*** Represents only evidence captured by the published website-observation contract. */
 export interface WebsiteStructureEvidence {
-  readonly accessibleName: string | null;
-  readonly availableObservation: WebsiteNodeObservation | null;
+  readonly accessibleName: null | string;
+  readonly availableObservation: null | WebsiteNodeObservation;
   readonly cardSurfaceReasons: readonly string[];
   readonly hasCardSurface: boolean;
   readonly hasDividerEvidence: boolean;
-  readonly hasOnlyMediaKind: (kind: 'audio' | 'image' | 'video') => boolean;
   readonly hasVisualRole: boolean;
   readonly isCircular: boolean;
   readonly isTransparentWrapper: boolean;
-  readonly role: string | null;
+  readonly role: null | string;
+  readonly hasOnlyMediaKind: (kind: 'audio' | 'image' | 'video') => boolean;
 }
 
 /*** Selects one visible captured box without manufacturing CSS or geometry evidence. */
-function visibleObservation(node: WebsiteObservedNode): WebsiteNodeObservation | null {
+function visibleObservation(node: WebsiteObservedNode): null | WebsiteNodeObservation {
   return (
     [...node.observations]
       .sort(
@@ -66,7 +66,7 @@ function isVisibleObservation(observation: WebsiteNodeObservation): boolean {
 }
 
 /*** Retains the first explicitly observed ARIA role without inferring one from styling. */
-function semanticRole(node: WebsiteObservedNode): string | null {
+function semanticRole(node: WebsiteObservedNode): null | string {
   const roles = [
     node.dom.attributes.role,
     ...node.observations.map((observation) => observation.semanticAttributes?.role),
@@ -75,7 +75,7 @@ function semanticRole(node: WebsiteObservedNode): string | null {
 }
 
 /*** Retains the explicit accessible label used by a control, if one was captured. */
-function accessibleName(node: WebsiteObservedNode): string | null {
+function accessibleName(node: WebsiteObservedNode): null | string {
   const names = [
     node.dom.attributes['aria-label'],
     ...node.observations.map((observation) => observation.semanticAttributes?.['aria-label']),
@@ -86,7 +86,7 @@ function accessibleName(node: WebsiteObservedNode): string | null {
 /*** Requires a visibly distinct owned surface; borders and radius alone do not establish a Card. */
 function cardSurfaceReasonsForNode(
   node: WebsiteObservedNode,
-  parent: WebsiteObservedNode | null,
+  parent: null | WebsiteObservedNode,
 ): readonly string[] {
   return [
     ...new Set(
@@ -105,7 +105,7 @@ function cardSurfaceReasonsForNode(
 /*** Evaluates independent owned-surface signals in one matching viewport and state. */
 function cardSurfaceReasonsForObservation(
   observation: WebsiteNodeObservation,
-  parentObservation: WebsiteNodeObservation | null,
+  parentObservation: null | WebsiteNodeObservation,
 ): readonly string[] {
   const { css } = observation;
   if (css === null) return [];
@@ -122,7 +122,7 @@ function cardSurfaceReasonsForObservation(
 function observationFor(
   node: WebsiteObservedNode,
   observation: WebsiteNodeObservation,
-): WebsiteNodeObservation | null {
+): null | WebsiteNodeObservation {
   return (
     node.observations.find(
       (candidate) =>
@@ -218,10 +218,10 @@ function hasVisualRole(observation: WebsiteNodeObservation): boolean {
 
 /*** Checks whether any side of an observed box is nonzero. */
 function hasNonZeroEdge(edges: {
-  readonly top: string;
-  readonly right: string;
   readonly bottom: string;
   readonly left: string;
+  readonly right: string;
+  readonly top: string;
 }): boolean {
   return [edges.top, edges.right, edges.bottom, edges.left].some(hasNonZeroCssValue);
 }
@@ -239,7 +239,7 @@ function isTransparentColor(value: string): boolean {
 /*** Treats a color as owned only when it differs visibly from the matching parent background. */
 function hasVisibleBackground(
   backgroundColor: string,
-  parentBackgroundColor: string | null,
+  parentBackgroundColor: null | string,
 ): boolean {
   return !isTransparentColor(backgroundColor) && backgroundColor !== parentBackgroundColor;
 }

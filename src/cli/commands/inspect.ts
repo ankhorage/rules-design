@@ -29,7 +29,7 @@ export async function inspect(
 function parseInspectInput(
   argv: readonly string[],
   cwd: string,
-): { readonly inputPath: string } | { readonly help: true } {
+): { readonly help: true } | { readonly inputPath: string } {
   if (argv.length === 1 && isHelpToken(argv[0])) return { help: true };
   if (argv.length !== 3 || argv[1] !== '--section' || argv[2] !== 'tokens') {
     throw new Error(renderUsage());

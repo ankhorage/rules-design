@@ -11,11 +11,11 @@ export interface WebsiteAssessmentRuleOptions {
 
 type WebsiteAssessmentRuleId =
   | 'design.contact.address-markup'
+  | 'design.media.duplicate-use'
   | 'design.website.copyright-notice'
   | 'design.website.legal-notice'
   | 'design.website.privacy-notice'
-  | 'design.website.tracking-consent'
-  | 'design.media.duplicate-use';
+  | 'design.website.tracking-consent';
 export interface WebsiteAssessmentContext {
   readonly facts: readonly FactEnvelope[];
 }

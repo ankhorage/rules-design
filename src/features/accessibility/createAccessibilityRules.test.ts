@@ -1,8 +1,10 @@
-import type { SerializableValue } from '@ankhorage/contracts';
-import { evaluateRules, type Rule } from '@ankhorage/rules';
 import { expect, test } from 'bun:test';
 
+import type { SerializableValue } from '@ankhorage/contracts';
+import { evaluateRules, type Rule } from '@ankhorage/rules';
+
 import { createAccessibilityFact } from '../../../test/fixtures/accessibilityFacts';
+
 import { createAccessibilityRules } from './createAccessibilityRules';
 
 const rules = createAccessibilityRules();

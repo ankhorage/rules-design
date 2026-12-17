@@ -72,7 +72,7 @@ function createCandidate(
 }
 
 /*** Identifies HTML landmarks unless an explicit ARIA role overrides their ownership. */
-function siteChromeRole(node: WebsiteObservedNode): SiteChromeRole | null {
+function siteChromeRole(node: WebsiteObservedNode): null | SiteChromeRole {
   if (Object.hasOwn(node.dom.attributes, 'role')) return landmarkRoleFor(node.dom.attributes.role);
   const observedRole = node.observations
     .map((observation) => observation.semanticAttributes?.role)
@@ -84,7 +84,7 @@ function siteChromeRole(node: WebsiteObservedNode): SiteChromeRole | null {
 }
 
 /*** Maps only ARIA landmark roles that own site chrome. */
-function landmarkRoleFor(role: unknown): SiteChromeRole | null {
+function landmarkRoleFor(role: unknown): null | SiteChromeRole {
   if (role === 'banner') return 'header';
   if (role === 'contentinfo') return 'footer';
   return null;
@@ -141,7 +141,7 @@ function sourceEvidence(
 }
 
 /*** Retains the first explicit DOM or viewport ARIA role without normalizing its literal. */
-function semanticRole(node: WebsiteObservedNode): string | null {
+function semanticRole(node: WebsiteObservedNode): null | string {
   const roles = [
     Object.hasOwn(node.dom.attributes, 'role') ? node.dom.attributes.role : null,
     ...node.observations.map((observation) => observation.semanticAttributes?.role),
@@ -150,7 +150,7 @@ function semanticRole(node: WebsiteObservedNode): string | null {
 }
 
 /*** Reads an accessible label from DOM or viewport-specific semantic evidence without fabrication. */
-function ariaLabel(node: WebsiteObservedNode): string | null {
+function ariaLabel(node: WebsiteObservedNode): null | string {
   const labels = [
     node.dom.attributes['aria-label'],
     ...node.observations.map((observation) => observation.semanticAttributes?.['aria-label']),
@@ -248,7 +248,7 @@ function subtreeFor(
 }
 
 /*** Locates a source-qualified UI node without flattening or recreating its child tree. */
-function findUiNode(node: UiNode, id: string): UiNode | null {
+function findUiNode(node: UiNode, id: string): null | UiNode {
   if (node.id === id) return node;
   for (const child of node.children ?? []) {
     const match = findUiNode(child, id);

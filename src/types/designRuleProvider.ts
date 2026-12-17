@@ -4,6 +4,7 @@ import type { RuleSelection, RuleSet } from '@ankhorage/rules';
 import type { AlignmentRuleOptions } from '../features/alignment/createAlignmentRules.js';
 import type { ColorRulePolicy } from '../features/color/createColorRuleSet.js';
 import type { MediaRuleOptions } from '../features/media/createMediaRuleSet.js';
+
 import type { TypographyRulePolicy } from './typography.js';
 
 /*** The minimal context shared by Design rules without prescribing its source. */
@@ -13,10 +14,10 @@ export interface DesignContext {
 
 /*** Configures the group-local policy needed to create one complete Design provider. */
 export interface DesignRuleProviderOptions {
-  readonly alignment?: AlignmentRuleOptions;
   readonly color: ColorRulePolicy;
-  readonly media?: MediaRuleOptions;
   readonly typography: TypographyRulePolicy;
+  readonly alignment?: AlignmentRuleOptions;
+  readonly media?: MediaRuleOptions;
 }
 
 /*** The public identity and generic Rules contribution for the Design provider. */

@@ -1,9 +1,11 @@
+import { expect, test } from 'bun:test';
+
 import type { UiNode } from '@ankhorage/contracts';
 import type { WebsitePageRecognition } from '@ankhorage/contracts/website';
-import { expect, test } from 'bun:test';
 
 import expectedZoraTree from '../../../test/fixtures/website-recognition-zora.v1.json' with { type: 'json' };
 import { createDocument, sourceRefsFor } from '../../../test/fixtures/websiteRecognition';
+
 import { recognizeWebsiteStructure } from './recognizeWebsiteStructure.ts';
 
 test('recognizes equivalent static, React-like, and Elementor-like DOM hierarchies', () => {

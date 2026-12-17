@@ -1,5 +1,6 @@
-import { evaluateRules } from '@ankhorage/rules';
 import { expect, test } from 'bun:test';
+
+import { evaluateRules } from '@ankhorage/rules';
 
 import { createCardAndDividerEvidenceDocument } from '../../../test/fixtures/websiteRecognition';
 import { createWebsiteRecognitionRuleSet } from '../../index.ts';

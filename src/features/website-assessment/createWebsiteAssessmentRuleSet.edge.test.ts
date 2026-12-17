@@ -20,7 +20,7 @@ test('marks unknown enums and incomplete runtime coverage incomplete', () => {
       websiteAssessmentFact('website.tracking-observation', {
         version: 1,
         classification: 'optional',
-        states: [{ state: 'rejected', optionalTrackingObserved: false, covered: false }],
+        states: [{ covered: false, optionalTrackingObserved: false, state: 'rejected' }],
         subject: { id: 'consent', kind: 'dialog' },
       }),
     ]).status,
@@ -58,7 +58,7 @@ test('marks missing consent states incomplete and a complete absent legal notice
       websiteAssessmentFact('website.tracking-observation', {
         version: 1,
         classification: 'optional',
-        states: [{ state: 'rejected', optionalTrackingObserved: false, covered: true }],
+        states: [{ covered: true, optionalTrackingObserved: false, state: 'rejected' }],
         subject: { id: 'consent', kind: 'dialog' },
       }),
     ]).status,

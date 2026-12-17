@@ -14,6 +14,7 @@ import { createRepetitionRules } from '../repetition/createRepetitionRules.js';
 import { createResponsiveRules } from '../responsive/createResponsiveRules.js';
 import { createSpacingProximityRuleSet } from '../spacing-proximity/createSpacingProximityRuleSet.js';
 import { createTypographyRuleSet } from '../typography/createTypographyRuleSet.js';
+
 import { createDesignCrapRules } from './createDesignCrapRules.js';
 
 /*** Creates the complete registered Design provider from its explicit group-local policies. */
