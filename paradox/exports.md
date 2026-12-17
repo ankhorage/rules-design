@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/features/provider/designRuleProvider.ts`
-Source: `src/features/provider/designRuleProvider.ts:20:1`
+Source: `src/features/provider/designRuleProvider.ts:21:1`
 
 Creates the complete registered Design provider from its explicit group-local policies.
 
@@ -18,7 +18,7 @@ Creates the complete registered Design provider from its explicit group-local po
 
 Kind: `function`
 Module: `src/features/website-assessment/createWebsiteAssessmentRuleSet.ts`
-Source: `src/features/website-assessment/createWebsiteAssessmentRuleSet.ts:14:1`
+Source: `src/features/website-assessment/createWebsiteAssessmentRuleSet.ts:15:1`
 
 Creates the separately composable follow-on website and contact assessment rules.
 
@@ -32,7 +32,7 @@ Creates the separately composable follow-on website and contact assessment rules
 
 Kind: `function`
 Module: `src/features/website-recognition/createWebsiteRecognitionRuleSet.ts`
-Source: `src/features/website-recognition/createWebsiteRecognitionRuleSet.ts:8:1`
+Source: `src/features/website-recognition/createWebsiteRecognitionRuleSet.ts:9:1`
 
 Declares the versioned, provider-neutral Card predicate in the canonical Rules format.
 
@@ -51,7 +51,7 @@ Source: `src/types/designRuleCatalog.ts:1:1`
 
 Kind: `type`
 Module: `src/types/designRuleProvider.ts`
-Source: `src/types/designRuleProvider.ts:10:1`
+Source: `src/types/designRuleProvider.ts:11:1`
 
 The minimal context shared by Design rules without prescribing its source.
 
@@ -65,7 +65,7 @@ The minimal context shared by Design rules without prescribing its source.
 
 Kind: `value`
 Module: `src/features/catalog/designRuleCatalog.ts`
-Source: `src/features/catalog/designRuleCatalog.ts:223:14`
+Source: `src/features/catalog/designRuleCatalog.ts:224:14`
 
 Exposes the complete planned atomic and composite design rule catalog.
 
@@ -145,7 +145,7 @@ Source: `src/types/designRuleCatalog.ts:36:1`
 
 Kind: `value`
 Module: `src/features/catalog/designRuleProfiles.ts`
-Source: `src/features/catalog/designRuleProfiles.ts:9:14`
+Source: `src/features/catalog/designRuleProfiles.ts:10:14`
 
 Declares selectable profiles without adding another executable or composite rule.
 
@@ -160,7 +160,7 @@ Declares selectable profiles without adding another executable or composite rule
 
 Kind: `type`
 Module: `src/types/designRuleProvider.ts`
-Source: `src/types/designRuleProvider.ts:30:1`
+Source: `src/types/designRuleProvider.ts:31:1`
 
 Maps a named Design profile to the generic Rules engine selection contract.
 
@@ -175,7 +175,7 @@ Maps a named Design profile to the generic Rules engine selection contract.
 
 Kind: `type`
 Module: `src/types/designRuleProvider.ts`
-Source: `src/types/designRuleProvider.ts:23:1`
+Source: `src/types/designRuleProvider.ts:24:1`
 
 The public identity and generic Rules contribution for the Design provider.
 
@@ -191,7 +191,7 @@ The public identity and generic Rules contribution for the Design provider.
 
 Kind: `value`
 Module: `src/features/catalog/designRuleProviderManifest.ts`
-Source: `src/features/catalog/designRuleProviderManifest.ts:5:14`
+Source: `src/features/catalog/designRuleProviderManifest.ts:6:14`
 
 Declares every central-provider rule identity published through the released package surface.
 
@@ -214,7 +214,7 @@ Source: `src/types/designRuleCatalog.ts:48:1`
 
 Kind: `type`
 Module: `src/types/designRuleProvider.ts`
-Source: `src/types/designRuleProvider.ts:15:1`
+Source: `src/types/designRuleProvider.ts:16:1`
 
 Configures the group-local policy needed to create one complete Design provider.
 
@@ -258,7 +258,7 @@ Selects planned catalog entries matching every supplied controlled facet.
 
 Kind: `function`
 Module: `src/features/recognition/recognizeWebsiteDesignProperties.ts`
-Source: `src/features/recognition/recognizeWebsiteDesignProperties.ts:19:1`
+Source: `src/features/recognition/recognizeWebsiteDesignProperties.ts:20:1`
 
 Recognizes exact design properties from validated website observations without evaluating them.
 
@@ -272,7 +272,7 @@ Recognizes exact design properties from validated website observations without e
 
 Kind: `function`
 Module: `src/features/recognition/recognizeWebsiteDocument.ts`
-Source: `src/features/recognition/recognizeWebsiteDocument.ts:28:1`
+Source: `src/features/recognition/recognizeWebsiteDocument.ts:29:1`
 
 Assembles the public website recognition contract from structural and factual design recognition.
 
