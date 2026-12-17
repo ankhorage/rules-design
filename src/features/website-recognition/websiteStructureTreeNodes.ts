@@ -8,7 +8,6 @@ import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.js'
 /*** Creates a recognized tree node and retains all descendant source mappings. */
 export function createWebsiteStructureTreeNode(
   node: WebsiteObservedNode,
-  parent: null | WebsiteObservedNode,
   componentType: string,
   sourceRefs: readonly string[],
   props: readonly WebsiteRecognizedProp[],
@@ -32,7 +31,7 @@ export function createWebsiteStructureTreeNode(
     node: recognizedNode,
     nodes: [recognizedNode, ...children.flatMap((child) => child.nodes)],
     uiNodes: renderable
-      ? assembleWebsiteStructureUiNode(node, parent, componentType, sourceChildren, children)
+      ? assembleWebsiteStructureUiNode(node, componentType, sourceChildren, children)
       : [],
   };
 }

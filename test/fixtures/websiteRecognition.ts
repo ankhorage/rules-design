@@ -609,12 +609,40 @@ function cardObservation(): WebsiteNodeObservation {
       borderRadius: '12px',
       padding: edges('24px'),
     },
+    authored: authoredSurface('rgb(250, 250, 250)'),
+  };
+}
+
+/*** Creates authored evidence whose only known declaration is an explicit background color. */
+function authoredSurface(color: string): NonNullable<WebsiteNodeObservation['authored']> {
+  const unknown = { status: 'unknown' } as const;
+  return {
+    background: { kind: 'explicit', value: color },
+    colorScheme: { declared: unknown, emulated: 'light', variants: null },
+    layout: {
+      aspectRatio: unknown,
+      flexBasis: unknown,
+      flexGrow: unknown,
+      flexShrink: unknown,
+      gap: unknown,
+      gridTemplateColumns: unknown,
+      height: unknown,
+      maxWidth: unknown,
+      minWidth: unknown,
+      objectFit: unknown,
+      objectPosition: unknown,
+      width: unknown,
+    },
   };
 }
 
 /*** Creates colored but non-card evidence. */
 function coloredObservation(): WebsiteNodeObservation {
-  return { ...observation('block'), css: { ...css, backgroundColor: 'rgb(255, 0, 0)' } };
+  return {
+    ...observation('block'),
+    authored: authoredSurface('rgb(255, 0, 0)'),
+    css: { ...css, backgroundColor: 'rgb(255, 0, 0)' },
+  };
 }
 
 /*** Creates a boxless display-contents wrapper whose children retain their own rendered evidence. */

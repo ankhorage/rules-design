@@ -263,7 +263,6 @@ function createRecognizedTreeNode(
   const props = recognizeWebsiteStructureProps(node);
   return createWebsiteStructureTreeNode(
     node,
-    parent,
     componentType,
     [...inheritedSourceRefs, node.sourceRef],
     props,
