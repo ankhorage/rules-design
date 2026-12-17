@@ -1,6 +1,30 @@
 import type { SerializableValue } from '@ankhorage/contracts';
 import type { WebsiteComputedCss, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
+import { websiteStructureGapProps } from './websiteStructureGapProps.js';
+
+const ALIGN_ITEMS = new Map([
+  ['baseline', 'baseline'],
+  ['center', 'center'],
+  ['end', 'flex-end'],
+  ['flex-end', 'flex-end'],
+  ['flex-start', 'flex-start'],
+  ['start', 'flex-start'],
+  ['stretch', 'stretch'],
+]);
+const JUSTIFY_CONTENT = new Map([
+  ['center', 'center'],
+  ['end', 'flex-end'],
+  ['flex-end', 'flex-end'],
+  ['flex-start', 'flex-start'],
+  ['space-around', 'space-around'],
+  ['space-between', 'space-between'],
+  ['space-evenly', 'space-evenly'],
+  ['start', 'flex-start'],
+]);
+const GRID_TRACK = /^\d+(?:\.\d+)?px$/u;
+const ZERO_BASIS = /^0(?:px|%)?$/u;
+
 /*** Projects directly compatible measured layout evidence without translating it into design tokens. */
 export function websiteStructureLayoutProps(
   node: WebsiteObservedNode,
@@ -13,6 +37,7 @@ export function websiteStructureLayoutProps(
   return {
     ...boxProps(css, hasMeasuredMedia(node) ? rect : null),
     ...flexProps(css),
+    ...flexItemProps(css),
     ...surfaceProps(css),
   };
 }
@@ -32,39 +57,56 @@ function boxProps(
   return {
     ...(padding === null ? {} : { p: padding }),
     ...(margin === null ? {} : { m: margin }),
-    ...(css.gap === 'normal' ? {} : { gap: css.gap }),
     ...(rect !== null && rect.width > 0 ? { width: rect.width } : {}),
     ...(rect !== null && rect.height > 0 ? { height: rect.height } : {}),
   };
 }
 
-/*** Maps published alignment values for flex and grid containers; direction applies to flex only. */
+/*** Maps alignment, axis-specific gaps, wrapping and grid columns of genuine flex and grid containers. */
 function flexProps(css: WebsiteComputedCss): Readonly<Record<string, SerializableValue>> {
   // Computed flex-direction is `row` (the CSS initial value) on every non-flex box, so it is
   // evidence only when the node is itself a flex container.
   const isFlex = css.display === 'flex' || css.display === 'inline-flex';
   const isGrid = css.display === 'grid' || css.display === 'inline-grid';
   if (!isFlex && !isGrid) return {};
-  const align = ['flex-start', 'center', 'flex-end', 'stretch', 'baseline'].includes(css.alignItems)
-    ? css.alignItems
-    : undefined;
-  const justify = [
-    'flex-start',
-    'center',
-    'flex-end',
-    'space-between',
-    'space-around',
-    'space-evenly',
-  ].includes(css.justifyContent)
-    ? css.justifyContent
-    : undefined;
+  const align = ALIGN_ITEMS.get(css.alignItems);
+  const justify = JUSTIFY_CONTENT.get(css.justifyContent);
   return {
-    ...(isFlex && (css.flexDirection === 'row' || css.flexDirection === 'column')
-      ? { direction: css.flexDirection }
-      : {}),
+    ...websiteStructureGapProps(css.gap),
     ...(align === undefined ? {} : { align }),
     ...(justify === undefined ? {} : { justify }),
+    ...(isFlex ? flexContainerProps(css) : gridContainerProps(css)),
   };
+}
+
+/*** Maps the direction and wrapping that only flex containers define. */
+function flexContainerProps(css: WebsiteComputedCss): Readonly<Record<string, SerializableValue>> {
+  return {
+    ...(css.flexDirection === 'row' || css.flexDirection === 'column'
+      ? { direction: css.flexDirection }
+      : {}),
+    // `wrap-reverse` reverses the cross axis and has no canonical representation.
+    ...(css.flexWrap === 'wrap' || css.flexWrap === 'nowrap' ? { wrap: css.flexWrap } : {}),
+  };
+}
+
+/*** Counts the explicit column tracks the browser resolved for a grid container. */
+function gridContainerProps(css: WebsiteComputedCss): Readonly<Record<string, SerializableValue>> {
+  const tracks = css.gridTemplateColumns.trim().split(/\s+/u);
+  return tracks.length > 0 && tracks.every((track) => GRID_TRACK.test(track))
+    ? { cols: tracks.length }
+    : {};
+}
+
+/*** Maps the flex-item share that `flex: <n>` represents exactly: grow n, shrink 1, zero basis. */
+function flexItemProps(css: WebsiteComputedCss): Readonly<Record<string, SerializableValue>> {
+  const grow = Number(css.flexGrow);
+  return Number.isFinite(grow) &&
+    grow > 0 &&
+    Number(css.flexShrink) === 1 &&
+    ZERO_BASIS.test(css.flexBasis)
+    ? { flex: grow }
+    : {};
 }
 
 /*** Retains measured surface literals only where the ZORA schema accepts the raw value. */

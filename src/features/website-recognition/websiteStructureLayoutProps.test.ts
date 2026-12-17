@@ -62,6 +62,128 @@ test('keeps the measured rendered size of image media', () => {
   expect(websiteStructureLayoutProps(image)).toMatchObject({ height: 100, width: 300 });
 });
 
+test('splits a nonuniform computed gap into axis-specific spacing instead of a shorthand string', () => {
+  const props = websiteStructureLayoutProps(
+    layoutNode({ display: 'flex', flexDirection: 'row', gap: '0px 60px' }),
+  );
+
+  expect(props).toMatchObject({ columnGap: '60px', rowGap: '0px' });
+  expect(props).not.toHaveProperty('gap');
+});
+
+test('keeps a uniform or single-axis gap canonical and drops unresolved axes', () => {
+  expect(
+    websiteStructureLayoutProps(layoutNode({ display: 'flex', gap: '24px 24px' })),
+  ).toMatchObject({
+    gap: '24px',
+  });
+  const single = websiteStructureLayoutProps(layoutNode({ display: 'flex', gap: 'normal 16px' }));
+
+  expect(single).toMatchObject({ columnGap: '16px' });
+  expect(single).not.toHaveProperty('rowGap');
+  expect(
+    websiteStructureLayoutProps(layoutNode({ display: 'flex', gap: 'normal' })),
+  ).not.toHaveProperty('gap');
+});
+
+test('names the grid column axis colGap for grid containers', () => {
+  expect(
+    websiteStructureLayoutProps(layoutNode({ display: 'grid', gap: '8px 32px' })),
+  ).toMatchObject({ colGap: '32px', rowGap: '8px' });
+});
+
+test('does not project an inert gap on block flow', () => {
+  expect(
+    websiteStructureLayoutProps(layoutNode({ display: 'block', gap: '40px' })),
+  ).not.toHaveProperty('gap');
+});
+
+test('projects flex wrapping and logical alignment keywords of flex containers', () => {
+  const props = websiteStructureLayoutProps(
+    layoutNode({
+      alignItems: 'start',
+      display: 'flex',
+      flexWrap: 'wrap',
+      justifyContent: 'end',
+    }),
+  );
+
+  expect(props).toMatchObject({ align: 'flex-start', justify: 'flex-end', wrap: 'wrap' });
+  expect(
+    websiteStructureLayoutProps(layoutNode({ display: 'flex', flexWrap: 'wrap-reverse' })),
+  ).not.toHaveProperty('wrap');
+  expect(
+    websiteStructureLayoutProps(layoutNode({ display: 'block', flexWrap: 'wrap' })),
+  ).not.toHaveProperty('wrap');
+});
+
+test('retains the proportional share of a flex item that flex: <n> represents exactly', () => {
+  const item = websiteStructureLayoutProps(
+    layoutNode({ display: 'block', flexBasis: '0%', flexGrow: '2', flexShrink: '1' }),
+  );
+
+  expect(item).toMatchObject({ flex: 2 });
+});
+
+test('does not invent a flex share from initial, fixed or content-based flex values', () => {
+  const initial = layoutNode({
+    display: 'block',
+    flexBasis: 'auto',
+    flexGrow: '0',
+    flexShrink: '1',
+  });
+  const fixed = layoutNode({
+    display: 'block',
+    flexBasis: '480px',
+    flexGrow: '0',
+    flexShrink: '0',
+  });
+  const contentBased = layoutNode({ display: 'block', flexBasis: 'auto', flexGrow: '1' });
+
+  for (const node of [initial, fixed, contentBased]) {
+    expect(websiteStructureLayoutProps(node)).not.toHaveProperty('flex');
+    expect(websiteStructureLayoutProps(node)).not.toHaveProperty('width');
+  }
+});
+
+test('counts resolved grid columns but not unresolved templates', () => {
+  expect(
+    websiteStructureLayoutProps(
+      layoutNode({ display: 'grid', gridTemplateColumns: '300px 300px 300px' }),
+    ),
+  ).toMatchObject({ cols: 3 });
+  expect(
+    websiteStructureLayoutProps(layoutNode({ display: 'grid', gridTemplateColumns: 'none' })),
+  ).not.toHaveProperty('cols');
+  expect(
+    websiteStructureLayoutProps(
+      layoutNode({ display: 'block', gridTemplateColumns: '300px 300px' }),
+    ),
+  ).not.toHaveProperty('cols');
+});
+
+test('reproduces the hero row and the nested footer row without fixed container sizes', () => {
+  const hero = websiteStructureLayoutProps(
+    layoutNode(
+      { alignItems: 'center', display: 'flex', flexDirection: 'row', gap: '0px 60px' },
+      { height: 640, width: 1200 },
+    ),
+  );
+  const footerRow = websiteStructureLayoutProps(
+    layoutNode(
+      { display: 'flex', flexDirection: 'row', justifyContent: 'space-between' },
+      { height: 24, width: 380 },
+    ),
+  );
+
+  expect(hero).toMatchObject({ align: 'center', columnGap: '60px', direction: 'row' });
+  expect(footerRow).toMatchObject({ direction: 'row', justify: 'space-between' });
+  for (const props of [hero, footerRow]) {
+    expect(props).not.toHaveProperty('width');
+    expect(props).not.toHaveProperty('height');
+  }
+});
+
 /*** Creates an observed node whose first available observation carries the given layout evidence. */
 function layoutNode(
   css: Partial<WebsiteComputedCss>,
