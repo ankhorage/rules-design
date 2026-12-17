@@ -1,6 +1,7 @@
+import { expect, test } from 'bun:test';
+
 import type { UiNode } from '@ankhorage/contracts';
 import type { WebsitePageRecognition } from '@ankhorage/contracts/website';
-import { expect, test } from 'bun:test';
 
 import {
   createCardAndDividerEvidenceDocument,
@@ -14,6 +15,7 @@ import {
   createWebsiteRegionFallbackDocument,
   sourceRefsFor,
 } from '../../../test/fixtures/websiteRecognition';
+
 import { recognizeWebsiteStructure } from './recognizeWebsiteStructure.ts';
 
 test('retains deterministic unique source mappings and serializable provenance', () => {

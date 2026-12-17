@@ -4,7 +4,7 @@ import type { AssessmentFinding, AssessmentResult } from '../../types/websiteAss
 
 /*** Produces deterministic outcomes and generic incomplete evidence for website assessment rules. */
 export function websiteAssessmentResult(
-  findings: readonly AssessmentFinding[] | null,
+  findings: null | readonly AssessmentFinding[],
 ): AssessmentResult {
   if (findings === null)
     return {

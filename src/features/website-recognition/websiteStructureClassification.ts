@@ -9,7 +9,7 @@ import { recognizeWebsiteStructureSemanticComponentType } from './websiteStructu
 /*** Classifies one observed node using the most specific evidence owned by its DOM container. */
 export function recognizeWebsiteStructureComponentType(
   node: WebsiteObservedNode,
-  parent: WebsiteObservedNode | null,
+  parent: null | WebsiteObservedNode,
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
 ): string {
   const evidence = websiteStructureEvidence(node);
@@ -25,7 +25,7 @@ export function recognizeWebsiteStructureComponentType(
 /*** Orders composite evidence from specific component ownership to generic layout recognition. */
 function recognizeMeasuredComponentType(
   node: WebsiteObservedNode,
-  parent: WebsiteObservedNode | null,
+  parent: null | WebsiteObservedNode,
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
   display: string,
 ): string {
@@ -150,7 +150,7 @@ function isSectionHeader(children: readonly WebsiteObservedNode[]): boolean {
 /*** Requires product-specific price and image evidence in addition to the canonical Card surface. */
 function isProductCard(
   node: WebsiteObservedNode,
-  parent: WebsiteObservedNode | null,
+  parent: null | WebsiteObservedNode,
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
   descendants: readonly WebsiteObservedNode[],
 ): boolean {
@@ -164,7 +164,7 @@ function isProductCard(
 /*** Requires a labeled measurement, rather than an arbitrary numeral, inside a canonical Card. */
 function isMetricCard(
   node: WebsiteObservedNode,
-  parent: WebsiteObservedNode | null,
+  parent: null | WebsiteObservedNode,
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
   descendants: readonly WebsiteObservedNode[],
 ): boolean {
@@ -194,7 +194,7 @@ function textFor(nodes: readonly WebsiteObservedNode[]): readonly string[] {
 /*** Evaluates the versioned canonical Card rule before committing a primary module type. */
 function isCard(
   node: WebsiteObservedNode,
-  parent: WebsiteObservedNode | null,
+  parent: null | WebsiteObservedNode,
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
 ): boolean {
   const evaluation = evaluateRules(

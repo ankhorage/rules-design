@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 
+import { expect, test } from 'bun:test';
+
 import type { UiNode } from '@ankhorage/contracts';
 import type { WebsiteObservationDocument } from '@ankhorage/contracts/website';
-import { expect, test } from 'bun:test';
 
 import expectedRecognition from '../../../test/fixtures/website-recognition-expected.v1.json' with { type: 'json' };
 import observationDocument from '../../../test/fixtures/website-recognition-observation.v1.json' with { type: 'json' };
@@ -11,6 +12,7 @@ import {
   createVisibleCardAndDividerDocument,
   createWebsiteRegionDocument,
 } from '../../../test/fixtures/websiteRecognition';
+
 import { recognizeWebsiteDocument } from './recognizeWebsiteDocument';
 
 const expectedRecognitionSha256 =

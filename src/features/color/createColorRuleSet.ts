@@ -3,6 +3,7 @@ import type { JsonValue, Rule, RuleEvaluationInput, RuleFinding, RuleSet } from 
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { DesignContext } from '../../types/designRuleProvider.js';
+
 import { type ColorRulePolicy, createColorPolicyRules } from './createColorPolicyRules.js';
 
 export type { ColorRulePolicy } from './createColorPolicyRules.js';
@@ -10,10 +11,10 @@ export type { ColorRulePolicy } from './createColorPolicyRules.js';
 type Role = 'accent' | 'base' | 'secondary';
 type CoverageScope = 'page' | 'scroll-sample' | 'viewport';
 interface RoleValues {
-  readonly [key: string]: JsonValue;
   readonly accent: number;
   readonly base: number;
   readonly secondary: number;
+  readonly [key: string]: JsonValue;
 }
 interface Observation {
   readonly breakpointId: string;
@@ -132,13 +133,13 @@ function parseObservation(fact: FactEnvelope): Observation | undefined {
 }
 /*** Parses the immutable breakpoint, theme, and coverage identity. */
 function parseIdentity(value: Readonly<Record<string, unknown>>):
+  | undefined
   | {
       readonly breakpointId: string;
       readonly scope: CoverageScope;
       readonly scopeId: string;
       readonly themeId: string;
-    }
-  | undefined {
+    } {
   return text(value.breakpointId) &&
     text(value.themeId) &&
     text(value.scopeId) &&
@@ -156,6 +157,7 @@ function parsePixels(
   value: Readonly<Record<string, unknown>>,
   roles: Readonly<Record<string, unknown>>,
 ):
+  | undefined
   | {
       readonly accent: number;
       readonly base: number;
@@ -163,8 +165,7 @@ function parsePixels(
       readonly secondary: number;
       readonly unknown: number;
       readonly unknownPixels: number;
-    }
-  | undefined {
+    } {
   const { measuredPixels, unknownPixels } = value;
   const { accent, base, secondary, unknown } = roles;
   return pixel(measuredPixels) &&

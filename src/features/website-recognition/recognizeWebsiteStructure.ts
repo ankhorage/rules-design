@@ -98,7 +98,7 @@ function recognizeTreeNode(
   node: WebsiteObservedNode,
   nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
-  effectiveParentSourceRef: string | null,
+  effectiveParentSourceRef: null | string,
   inheritedSourceRefs: readonly string[],
   ancestorSourceRefs: readonly string[],
 ): readonly RecognizedTreeNode[] {
@@ -133,7 +133,7 @@ function recognizeRenderableTreeNode(
   children: readonly WebsiteObservedNode[],
   nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
-  effectiveParentSourceRef: string | null,
+  effectiveParentSourceRef: null | string,
   inheritedSourceRefs: readonly string[],
   ancestorSourceRefs: readonly string[],
 ): readonly RecognizedTreeNode[] {
@@ -176,7 +176,7 @@ function recognizeChildren(
   children: readonly WebsiteObservedNode[],
   nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
-  effectiveParentSourceRef: string | null,
+  effectiveParentSourceRef: null | string,
   inheritedSourceRefs: readonly string[],
   ancestorSourceRefs: readonly string[],
 ): readonly RecognizedTreeNode[] {
@@ -198,7 +198,7 @@ function recognizeTechnicalNode(
   children: readonly WebsiteObservedNode[],
   nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
-  effectiveParentSourceRef: string | null,
+  effectiveParentSourceRef: null | string,
   inheritedSourceRefs: readonly string[],
   ancestorSourceRefs: readonly string[],
 ): readonly RecognizedTreeNode[] {
@@ -247,7 +247,7 @@ function sourceDescendants(
 /*** Combines component classification, source lineage, and child mappings into one canonical node. */
 function createRecognizedTreeNode(
   node: WebsiteObservedNode,
-  parent: WebsiteObservedNode | null,
+  parent: null | WebsiteObservedNode,
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
   nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
   inheritedSourceRefs: readonly string[],
@@ -291,7 +291,7 @@ function isCyclicSourceRef(
   nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
 ): boolean {
   const visitedSourceRefs = new Set<string>();
-  let currentSourceRef: string | null = node.sourceRef;
+  let currentSourceRef: null | string = node.sourceRef;
   while (currentSourceRef !== null) {
     if (visitedSourceRefs.has(currentSourceRef)) return currentSourceRef === node.sourceRef;
     visitedSourceRefs.add(currentSourceRef);

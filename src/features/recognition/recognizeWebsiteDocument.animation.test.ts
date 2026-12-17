@@ -1,7 +1,9 @@
-import type { SerializableValue } from '@ankhorage/contracts';
 import { expect, test } from 'bun:test';
 
+import type { SerializableValue } from '@ankhorage/contracts';
+
 import { websiteAnimationObservationDocumentFixture } from '../../../test/fixtures/websiteObservationDocument';
+
 import { recognizeWebsiteDocument } from './recognizeWebsiteDocument';
 
 test('assembles animation evidence per observed state without creating pseudo-element nodes', () => {

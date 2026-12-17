@@ -1,7 +1,9 @@
-import type { WebsiteComputedCss, WebsiteObservedNode } from '@ankhorage/contracts/website';
 import { expect, test } from 'bun:test';
 
+import type { WebsiteComputedCss, WebsiteObservedNode } from '@ankhorage/contracts/website';
+
 import { createDocument } from '../../../test/fixtures/websiteRecognition';
+
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.ts';
 
 const [baseNode] = createDocument('static').pages[0].nodes;

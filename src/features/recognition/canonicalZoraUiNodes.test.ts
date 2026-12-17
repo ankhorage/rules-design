@@ -1,10 +1,12 @@
+import { expect, test } from 'bun:test';
+
 import type { UiNode } from '@ankhorage/contracts';
 import type { WebsiteObservationDocument, WebsiteObservedNode } from '@ankhorage/contracts/website';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
-import { expect, test } from 'bun:test';
 
 import observationDocument from '../../../test/fixtures/website-recognition-observation.v1.json' with { type: 'json' };
 import { websiteObservationDocumentFixture } from '../../../test/fixtures/websiteObservationDocument';
+
 import { recognizeWebsiteDocument } from './recognizeWebsiteDocument';
 
 const canonicalObservation = observationDocument as unknown as WebsiteObservationDocument;
@@ -91,7 +93,7 @@ function matchesSchema(
     case 'boolean':
       return typeof value === 'boolean';
     case 'enum':
-      return schema.enum?.includes(value as string | number) ?? false;
+      return schema.enum?.includes(value as number | string) ?? false;
     case 'media':
       return isMediaReference(value);
     default:

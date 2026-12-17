@@ -1,5 +1,6 @@
-import { evaluateRules } from '@ankhorage/rules';
 import { expect, test } from 'bun:test';
+
+import { evaluateRules } from '@ankhorage/rules';
 
 import {
   createMissingRepetitionFact,
@@ -7,6 +8,7 @@ import {
   repetitionScope,
 } from '../../../test/fixtures/repetitionRuleFacts.ts';
 import { designRuleCatalog } from '../catalog/designRuleCatalog.ts';
+
 import { createRepetitionRules, type RepetitionRuleContext } from './createRepetitionRules.ts';
 
 const repetitionRules = createRepetitionRules();

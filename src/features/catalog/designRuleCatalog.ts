@@ -2,6 +2,7 @@ import type {
   DesignAssessmentKind,
   DesignRuleCatalogEntry,
 } from '../../types/designRuleCatalog.js';
+
 import { designRuleComposites } from './designRuleComposites.js';
 import { designRuleSemantics } from './designRuleSemantics.js';
 

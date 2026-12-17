@@ -2,26 +2,26 @@
   "name": "@ankhorage/rules-design",
   "version": "0.12.3",
   "description": "Declarative catalog for reusable design rules.",
-  "license": "MIT",
-  "homepage": "https://github.com/ankhorage/rules-design#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/rules-design/issues"
-  },
   "keywords": [
     "ankhorage",
     "design",
     "rules"
   ],
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/rules-design#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/rules-design.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ankhorage/rules-design/issues"
+  },
+  "type": "module",
+  "packageManager": "bun@1.4.5",
   "publishConfig": {
     "access": "public"
   },
-  "type": "module",
   "sideEffects": false,
-  "files": [
-    "dist",
-    "CHANGELOG.md",
-    "LICENSE"
-  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -38,6 +38,11 @@
       "import": "./dist/capabilities/index.js"
     }
   },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "ankh": {
     "category": "rules-design",
     "provider": "./dist/cli/index.js",
@@ -74,35 +79,23 @@
       }
     ]
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ankhorage/rules-design.git"
-  },
-  "packageManager": "bun@1.4.5",
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo && bun x tsc -p tsconfig.build.json",
-    "check-types": "bun x tsc --noEmit -p tsconfig.json",
-    "typecheck": "bun run check-types",
-    "test": "bun test",
-    "test:packed-node-consumer": "bun test/packedNodeConsumer.ts",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "knip:check": "ankhorage-knip",
-    "test:packed-consumer": "bun test/packed-consumer.ts",
-    "test:php-consumer": "bun test/php-consumer.ts",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "changeset": "ankhorage-changeset",
     "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "version-packages": "ankhorage-changeset version",
-    "docs": "paradox"
-  },
-  "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
-    "typescript": "~6.0.3",
-    "@ankhorage/devtools": "^2.12.20",
-    "@ankhorage/paradox": "^0.3.6"
+    "check-types": "bun x tsc --noEmit -p tsconfig.json",
+    "docs": "paradox",
+    "format": "ankhorage-prettier --write .",
+    "format:check": "ankhorage-prettier --check .",
+    "knip:check": "ankhorage-knip",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "test": "bun test",
+    "test:packed-consumer": "bun test/packed-consumer.ts",
+    "test:packed-node-consumer": "bun test/packedNodeConsumer.ts",
+    "test:php-consumer": "bun test/php-consumer.ts",
+    "typecheck": "bun run check-types",
+    "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
     "@ankhorage/ankh": "^0.13.4",
@@ -111,5 +104,12 @@
     "@ankhorage/rules": "^0.7.0",
     "@ankhorage/utility": "^1.10.0",
     "@ankhorage/zora": "28.11.1"
+  },
+  "devDependencies": {
+    "@ankhorage/devtools": "^2.12.20",
+    "@ankhorage/paradox": "^0.3.6",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.6",
+    "typescript": "~6.0.3"
   }
 }

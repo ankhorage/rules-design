@@ -8,6 +8,7 @@ import type {
 
 import type { DesignContext } from '../../types/designRuleProvider.js';
 import type { TypographyObservation, TypographyRulePolicy } from '../../types/typography.js';
+
 import { createTypographyObservationTools } from './createTypographyObservationTools.js';
 import { parseTypographyObservation } from './parseTypographyObservation.js';
 import { validateTypographyRulePolicy } from './validateTypographyRulePolicy.js';
@@ -26,32 +27,32 @@ export function createTypographyRuleSet(policy: TypographyRulePolicy): RuleSet<D
 }
 
 type TypographyRuleId =
-  | 'design.typography.font-family'
-  | 'design.typography.scale'
-  | 'design.typography.weight'
-  | 'design.typography.line-height'
-  | 'design.typography.letter-spacing'
-  | 'design.typography.paragraph-measure'
-  | 'design.typography.body-minimum'
-  | 'design.typography.responsive-scale'
-  | 'design.heading.h1-presence'
   | 'design.heading.h1-count'
+  | 'design.heading.h1-presence'
   | 'design.heading.level-order'
   | 'design.heading.semantic-style'
-  | 'design.heading.spacing-before'
   | 'design.heading.spacing-after'
-  | 'design.heading.text-clipping';
+  | 'design.heading.spacing-before'
+  | 'design.heading.text-clipping'
+  | 'design.typography.body-minimum'
+  | 'design.typography.font-family'
+  | 'design.typography.letter-spacing'
+  | 'design.typography.line-height'
+  | 'design.typography.paragraph-measure'
+  | 'design.typography.responsive-scale'
+  | 'design.typography.scale'
+  | 'design.typography.weight';
 
 interface RuleDefinition {
   readonly capability: 'design.heading-facts' | 'design.typography-facts';
+  readonly id: TypographyRuleId;
+  readonly severity: 'error' | 'warning';
+  readonly summary: string;
   readonly evaluate: (
     observations: readonly TypographyObservation[],
     policy: TypographyRulePolicy,
   ) => readonly TypographyObservation[];
-  readonly id: TypographyRuleId;
   readonly measurementsComplete: (observations: readonly TypographyObservation[]) => boolean;
-  readonly severity: 'error' | 'warning';
-  readonly summary: string;
 }
 
 const ruleDefinitions: readonly RuleDefinition[] = [

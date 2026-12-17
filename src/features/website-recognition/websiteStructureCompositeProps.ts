@@ -47,7 +47,7 @@ function gridProps(
 }
 
 /*** Reads a fixed column count from a measured grid template. */
-function gridColumnCount(template: string): number | null {
+function gridColumnCount(template: string): null | number {
   const repeat = /^repeat\(\s*(\d+)\s*,/.exec(template);
   if (repeat !== null) return Number(repeat[1]);
   const tracks = topLevelGridTracks(template);
@@ -106,7 +106,7 @@ function tableRow(
   row: WebsiteObservedNode,
   nodes: readonly WebsiteObservedNode[],
   columns: readonly { readonly accessor: string }[],
-): Record<string, string> | null {
+): null | Record<string, string> {
   const cells = nodes
     .filter(
       (node) => node.parentSourceRef === row.sourceRef && node.dom.tagName.toLowerCase() === 'td',

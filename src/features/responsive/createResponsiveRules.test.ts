@@ -1,10 +1,12 @@
-import { evaluateRules } from '@ankhorage/rules';
 import { expect, test } from 'bun:test';
+
+import { evaluateRules } from '@ankhorage/rules';
 
 import {
   completeResponsiveFact,
   failingResponsiveFact,
 } from '../../../test/fixtures/responsiveFact';
+
 import { createResponsiveRules } from './createResponsiveRules';
 
 const rules = createResponsiveRules();

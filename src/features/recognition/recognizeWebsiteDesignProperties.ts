@@ -12,6 +12,7 @@ import type {
   WebsiteDesignRecognition,
   WebsiteDesignUnresolvedObservation,
 } from '../../types/websiteDesignRecognition.js';
+
 import { recognizeWebsiteAnimationEvidence } from './recognizeWebsiteAnimationEvidence.js';
 import { tokenCandidates } from './tokenCandidates.js';
 

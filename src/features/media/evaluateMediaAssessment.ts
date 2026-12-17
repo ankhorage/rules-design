@@ -175,7 +175,7 @@ function responsiveSourceSelection(assessment: MediaAssessment): MediaCheck | nu
   const requiredWidth = renderedWidth * devicePixelRatio;
   const closestSufficientSource = sourceWidths
     .filter((width) => width >= requiredWidth)
-    .reduce<number | null>(
+    .reduce<null | number>(
       (closest, width) => (closest === null || width < closest ? width : closest),
       null,
     );
@@ -264,24 +264,24 @@ function check(
 }
 
 /*** Narrows a serializable value to a finite numeric observation. */
-function asFiniteNumber(value: JsonValue | undefined): number | null {
+function asFiniteNumber(value: JsonValue | undefined): null | number {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
 /*** Narrows a positive finite numeric observation. */
-function asPositiveNumber(value: JsonValue | undefined): number | null {
+function asPositiveNumber(value: JsonValue | undefined): null | number {
   const number = asFiniteNumber(value);
   return number !== null && number > 0 ? number : null;
 }
 
 /*** Narrows a finite normalized coordinate between zero and one. */
-function asUnitInterval(value: JsonValue | undefined): number | null {
+function asUnitInterval(value: JsonValue | undefined): null | number {
   const number = asFiniteNumber(value);
   return number !== null && number >= 0 && number <= 1 ? number : null;
 }
 
 /*** Narrows a JSON numeric array to distinct positive source widths. */
-function asDistinctPositiveNumbers(value: JsonValue | undefined): readonly number[] | null {
+function asDistinctPositiveNumbers(value: JsonValue | undefined): null | readonly number[] {
   if (!Array.isArray(value)) return null;
   const numbers = value.map(asPositiveNumber);
   return numbers.some((number) => number === null) || new Set(numbers).size !== numbers.length
@@ -290,6 +290,6 @@ function asDistinctPositiveNumbers(value: JsonValue | undefined): readonly numbe
 }
 
 /*** Narrows a serializable value to a non-empty string observation. */
-function asString(value: JsonValue | undefined): string | null {
+function asString(value: JsonValue | undefined): null | string {
   return typeof value === 'string' && value.length > 0 ? value : null;
 }

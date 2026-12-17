@@ -1,18 +1,18 @@
 /** One normalized, provider-neutral rendered Typography observation. */
 export interface TypographyObservation {
-  readonly documentOrder: number | null;
+  readonly documentOrder: null | number;
   readonly fontFamily: string;
   readonly fontSize: number;
   readonly fontWeight: string;
-  readonly headingLevel: number | null;
+  readonly headingLevel: null | number;
   readonly id: string;
   readonly letterSpacing: number;
   readonly lineHeight: number;
-  readonly marginAfter: number | null;
-  readonly marginBefore: number | null;
-  readonly paragraphMeasure: number | null;
-  readonly responsiveRole: string | null;
-  readonly semanticStyle: string | null;
+  readonly marginAfter: null | number;
+  readonly marginBefore: null | number;
+  readonly paragraphMeasure: null | number;
+  readonly responsiveRole: null | string;
+  readonly semanticStyle: null | string;
   readonly textClipped: boolean | null;
   readonly viewport: string;
 }

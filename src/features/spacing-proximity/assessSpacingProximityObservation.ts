@@ -304,13 +304,13 @@ function token(value: unknown): value is { readonly name: string; readonly value
 }
 /*** Narrows a complete parsed group. */
 function group(
-  value: { readonly distances: readonly number[]; readonly reference: number } | undefined,
+  value: undefined | { readonly distances: readonly number[]; readonly reference: number },
 ): value is { readonly distances: readonly number[]; readonly reference: number } {
   return value !== undefined;
 }
 /*** Narrows a complete parsed spacing triple. */
 function isTriple(
-  value: { readonly first: number; readonly second: number; readonly third: number } | undefined,
+  value: undefined | { readonly first: number; readonly second: number; readonly third: number },
 ): value is { readonly first: number; readonly second: number; readonly third: number } {
   return value !== undefined;
 }

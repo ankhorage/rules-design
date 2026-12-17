@@ -3,6 +3,7 @@ import type {
   ResponsiveEvaluation,
   ResponsiveMatrix,
 } from '../../types/responsive.js';
+
 import { responsiveElementsOfKind } from './responsiveElementsOfKind.js';
 
 /*** Assesses reading and visual order only when all measured text order values are available. */

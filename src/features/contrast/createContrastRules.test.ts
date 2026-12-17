@@ -1,6 +1,7 @@
+import { expect, test } from 'bun:test';
+
 import type { FactEnvelope } from '@ankhorage/contracts/rules';
 import { evaluateRules, type JsonValue, type Rule } from '@ankhorage/rules';
-import { expect, test } from 'bun:test';
 
 import { contrastFact, missingContrastFact } from './contrastFacts.test.ts';
 import { createContrastRules } from './createContrastRules.ts';

@@ -1,7 +1,9 @@
-import { evaluateRules } from '@ankhorage/rules';
 import { expect, test } from 'bun:test';
 
+import { evaluateRules } from '@ankhorage/rules';
+
 import { completeResponsiveFact } from '../../../test/fixtures/responsiveFact';
+
 import { createResponsiveRules } from './createResponsiveRules';
 
 const capabilities = ['viewport.layout', 'viewport.matrix'];

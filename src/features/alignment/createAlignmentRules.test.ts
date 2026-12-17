@@ -1,24 +1,26 @@
-import { evaluateRules } from '@ankhorage/rules';
 import { expect, test } from 'bun:test';
 
+import { evaluateRules } from '@ankhorage/rules';
+
 import { alignmentMetricFact } from '../../../test/fixtures/alignmentMetricFact';
+
 import { createAlignmentRules } from './createAlignmentRules';
 
 const scope = { id: 'page:landing', kind: 'page' };
 const capabilities = ['dom.layout', 'viewport.layout', 'rendered.area-analysis'];
 const measurementsByRuleId: Readonly<Record<string, string>> = {
-  'design.alignment.shared-edges': 'edge-offset',
-  'design.alignment.grid-tracks': 'grid-track-offset',
   'design.alignment.baselines': 'baseline-offset',
-  'design.alignment.text': 'text-alignment-offset',
-  'design.alignment.flex-items': 'flex-alignment-offset',
   'design.alignment.component-axes': 'component-axis-offset',
+  'design.alignment.flex-items': 'flex-alignment-offset',
+  'design.alignment.grid-tracks': 'grid-track-offset',
+  'design.alignment.shared-edges': 'edge-offset',
+  'design.alignment.text': 'text-alignment-offset',
   'design.layout.container-width': 'container-width-deviation',
   'design.layout.grid-gap': 'grid-gap-deviation',
   'design.layout.horizontal-overflow': 'horizontal-overflow',
-  'design.layout.vertical-clipping': 'vertical-clipping',
   'design.layout.unintended-overlap': 'overlap-area',
   'design.layout.unnecessary-wrapper': 'avoidable-wrapper-count',
+  'design.layout.vertical-clipping': 'vertical-clipping',
   'design.layout.visual-balance': 'visual-weight-imbalance',
 } as const;
 

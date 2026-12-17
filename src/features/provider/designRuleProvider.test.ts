@@ -1,3 +1,5 @@
+import { expect, test } from 'bun:test';
+
 import type { AvailableFactEnvelope } from '@ankhorage/contracts/rules';
 import {
   createRuleEvaluationPlan,
@@ -5,11 +7,11 @@ import {
   evaluateRules,
   type RuleEvaluationInput,
 } from '@ankhorage/rules';
-import { expect, test } from 'bun:test';
 
 import { typographyPolicy } from '../../../test/fixtures/typographyRuleFacts';
 import type { DesignContext } from '../../types/designRuleProvider';
 import { designRuleCatalog } from '../catalog/designRuleCatalog';
+
 import { createDesignCrapRules } from './createDesignCrapRules';
 import { createDesignRuleProvider } from './designRuleProvider';
 import { selectDesignRuleProfile } from './selectDesignRuleProfile';
