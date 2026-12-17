@@ -65,6 +65,37 @@ test('verifies a clipped off-canvas leading link when the scraper observes no fo
   expect(recognition.siteChrome).toEqual({ candidates: [] });
 });
 
+test('uses the sole content landmark when a measured hidden fragment link has no source id target', () => {
+  const document = withSkipObservations(
+    () => [observation('default', { height: 1, width: 1, x: -1, y: -1 })],
+    defaultState,
+  );
+  const [page] = document.pages;
+  const recognition = recognizeWebsiteDocument({
+    ...document,
+    pages: [
+      {
+        ...page,
+        nodes: page.nodes.map((candidate) =>
+          candidate.sourceRef === 'content'
+            ? { ...candidate, dom: { ...candidate.dom, attributes: {} } }
+            : candidate,
+        ),
+      },
+    ],
+  });
+
+  expect(recognition.pages[0]?.skipLinks).toEqual([
+    {
+      evidence: ['leading-focusable', 'landmark-target'],
+      id: '["skip-link","home","skip"]',
+      nodeId: '["home","skip"]',
+      sourceRef: 'skip',
+      targetSourceRef: 'content',
+    },
+  ]);
+});
+
 test('keeps a leading fragment link that stays visible when no focus state is observed', () => {
   const document = withSkipObservations(
     () => [observation('default', { height: 40, width: 200, x: 0, y: 0 })],
