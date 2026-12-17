@@ -509,7 +509,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/recognizeWebsiteSkipLinks.ts">
       src/features/website-recognition/recognizeWebsiteSkipLinks.ts
-      <small>20 functions</small>
+      <small>21 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/recognizeWebsiteStructure.semanticTree.test.ts">
@@ -7497,99 +7497,104 @@
     <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:11:1</code></p>
     <p>Recognizes only source-proven, page-local skip links without assigning them site-chrome ownership.</p>
     
-  </article><article class="item" data-search="skipLinkTarget src/features/website-recognition/recognizeWebsiteSkipLinks.ts Resolves one native anchor to exactly one same-document main landmark without naming a target convention.">
+  </article><article class="item" data-search="skipLinkTarget src/features/website-recognition/recognizeWebsiteSkipLinks.ts Resolves one native anchor to its evidenced or uniquely identifiable content landmark.">
     <h3>skipLinkTarget</h3>
     <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:49:1</code></p>
-    <p>Resolves one native anchor to exactly one same-document main landmark without naming a target convention.</p>
+    <p>Resolves one native anchor to its evidenced or uniquely identifiable content landmark.</p>
+    
+  </article><article class="item" data-search="uniqueContentLandmark src/features/website-recognition/recognizeWebsiteSkipLinks.ts Returns the sole source content landmark without relying on its id or link text.">
+    <h3>uniqueContentLandmark</h3>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:70:1</code></p>
+    <p>Returns the sole source content landmark without relying on its id or link text.</p>
     
   </article><article class="item" data-search="sameDocumentFragment src/features/website-recognition/recognizeWebsiteSkipLinks.ts Accepts only fragment navigation that retains the exact current document location.">
     <h3>sameDocumentFragment</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:67:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:79:1</code></p>
     <p>Accepts only fragment navigation that retains the exact current document location.</p>
     
   </article><article class="item" data-search="isContentLandmark src/features/website-recognition/recognizeWebsiteSkipLinks.ts Limits targets to the page&#39;s content landmark instead of treating arbitrary anchors as skip destinations.">
     <h3>isContentLandmark</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:85:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:97:1</code></p>
     <p>Limits targets to the page&#39;s content landmark instead of treating arbitrary anchors as skip destinations.</p>
     
   </article><article class="item" data-search="isLeadingFocusable src/features/website-recognition/recognizeWebsiteSkipLinks.ts Requires that the anchor is the first observed keyboard-focusable element in complete DOM order.">
     <h3>isLeadingFocusable</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:94:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:106:1</code></p>
     <p>Requires that the anchor is the first observed keyboard-focusable element in complete DOM order.</p>
     
   </article><article class="item" data-search="isFocusable src/features/website-recognition/recognizeWebsiteSkipLinks.ts Identifies native and explicit keyboard focusability from observed DOM semantics only.">
     <h3>isFocusable</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:110:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:122:1</code></p>
     <p>Identifies native and explicit keyboard focusability from observed DOM semantics only.</p>
     
   </article><article class="item" data-search="hasNegativeTabIndex src/features/website-recognition/recognizeWebsiteSkipLinks.ts Rejects observed candidates removed from sequential keyboard navigation by any negative tabindex.">
     <h3>hasNegativeTabIndex</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:121:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:133:1</code></p>
     <p>Rejects observed candidates removed from sequential keyboard navigation by any negative tabindex.</p>
     
   </article><article class="item" data-search="isFocusableAnchor src/features/website-recognition/recognizeWebsiteSkipLinks.ts Requires a native anchor with its own observed hyperlink before treating it as focusable.">
     <h3>isFocusableAnchor</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:127:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:139:1</code></p>
     <p>Requires a native anchor with its own observed hyperlink before treating it as focusable.</p>
     
   </article><article class="item" data-search="domOrder src/features/website-recognition/recognizeWebsiteSkipLinks.ts Builds a comparable child-index path, treating an unobserved parent as the shared root of its children.">
     <h3>domOrder</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:142:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:154:1</code></p>
     <p>Builds a comparable child-index path, treating an unobserved parent as the shared root of its children.</p>
     
   </article><article class="item" data-search="precedes src/features/website-recognition/recognizeWebsiteSkipLinks.ts Decides that one position may come first, treating positions under different roots as incomparable.">
     <h3>precedes</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:157:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:169:1</code></p>
     <p>Decides that one position may come first, treating positions under different roots as incomparable.</p>
     
   </article><article class="item" data-search="compareDomOrder src/features/website-recognition/recognizeWebsiteSkipLinks.ts Compares source-backed DOM paths lexicographically without depending on source-ref text.">
     <h3>compareDomOrder</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:162:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:174:1</code></p>
     <p>Compares source-backed DOM paths lexicographically without depending on source-ref text.</p>
     
   </article><article class="item" data-search="hiddenUntilFocusEvidence src/features/website-recognition/recognizeWebsiteSkipLinks.ts Verifies that the link stays keyboard-focusable but visually hidden in every resting observation.">
     <h3>hiddenUntilFocusEvidence</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:173:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:185:1</code></p>
     <p>Verifies that the link stays keyboard-focusable but visually hidden in every resting observation.</p>
     
   </article><article class="item" data-search="hasFocusExcludingAttribute src/features/website-recognition/recognizeWebsiteSkipLinks.ts Rejects `hidden` and `inert` elements, which leave sequential keyboard navigation without any CSS.">
     <h3>hasFocusExcludingAttribute</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:208:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:220:1</code></p>
     <p>Rejects `hidden` and `inert` elements, which leave sequential keyboard navigation without any CSS.</p>
     
   </article><article class="item" data-search="isReachableThroughAncestors src/features/website-recognition/recognizeWebsiteSkipLinks.ts Requires every observed ancestor to be measured and rendered, since `display: none` removes its subtree from focus.">
     <h3>isReachableThroughAncestors</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:215:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:227:1</code></p>
     <p>Requires every observed ancestor to be measured and rendered, since `display: none` removes its subtree from focus.</p>
     
   </article><article class="item" data-search="walk src/features/website-recognition/recognizeWebsiteSkipLinks.ts ">
     <h3>walk</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:220:9</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:232:9</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="isVisuallyHiddenButFocusable src/features/website-recognition/recognizeWebsiteSkipLinks.ts Accepts a measured clipped, tiny, off-canvas or transparent box that remains in keyboard navigation.">
     <h3>isVisuallyHiddenButFocusable</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:238:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:250:1</code></p>
     <p>Accepts a measured clipped, tiny, off-canvas or transparent box that remains in keyboard navigation.</p>
     
   </article><article class="item" data-search="removesFromFocus src/features/website-recognition/recognizeWebsiteSkipLinks.ts Identifies measured CSS that makes an element non-focusable, unlike clipping, size, position or opacity.">
     <h3>removesFromFocus</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:249:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:261:1</code></p>
     <p>Identifies measured CSS that makes an element non-focusable, unlike clipping, size, position or opacity.</p>
     
   </article><article class="item" data-search="isVisible src/features/website-recognition/recognizeWebsiteSkipLinks.ts Requires a measured box that is not visually absent, so visibility and hiding never overlap.">
     <h3>isVisible</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:254:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:266:1</code></p>
     <p>Requires a measured box that is not visually absent, so visibility and hiding never overlap.</p>
     
   </article><article class="item" data-search="isHidden src/features/website-recognition/recognizeWebsiteSkipLinks.ts Recognizes only measured CSS or geometry conditions that make the observed box visually absent.">
     <h3>isHidden</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:264:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:276:1</code></p>
     <p>Recognizes only measured CSS or geometry conditions that make the observed box visually absent.</p>
     
   </article><article class="item" data-search="sourceIdentity src/features/website-recognition/recognizeWebsiteSkipLinks.ts Uses the public page-qualified source identity required by the recognition document.">
     <h3>sourceIdentity</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:281:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteSkipLinks.ts:293:1</code></p>
     <p>Uses the public page-qualified source identity required by the recognition document.</p>
     
   </article>
