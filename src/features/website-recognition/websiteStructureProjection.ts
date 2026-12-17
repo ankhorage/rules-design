@@ -41,18 +41,19 @@ const canonicalTypes = new Set([
 /*** Projects source-backed recognitions into the published renderable UiNode contract. */
 export function assembleWebsiteStructureUiNode(
   node: WebsiteObservedNode,
+  parent: null | WebsiteObservedNode,
   componentType: string,
   sourceChildren: readonly WebsiteObservedNode[],
   children: readonly RecognizedTreeNode[],
 ): readonly UiNode[] {
-  if (componentType === 'Progress') return progressUiNodes(node, sourceChildren);
+  if (componentType === 'Progress') return progressUiNodes(node, parent, sourceChildren);
   const childNodes = websiteStructureFlexFill(
     node,
     sourceChildren,
     children.flatMap((child) => child.uiNodes),
   );
   const canonicalType = canonicalComponentType(node, componentType);
-  const canonicalPropsForNode = canonicalProps(node, canonicalType, sourceChildren);
+  const canonicalPropsForNode = canonicalProps(node, parent, canonicalType, sourceChildren);
   const consumesChildren = consumesDescendantContent(
     canonicalType,
     canonicalPropsForNode,
@@ -67,7 +68,9 @@ export function assembleWebsiteStructureUiNode(
       : childNodes;
   const retainsChildren = acceptsChildren(type, emittedChildren);
   const props =
-    type === canonicalType ? canonicalPropsForNode : canonicalProps(node, type, sourceChildren);
+    type === canonicalType
+      ? canonicalPropsForNode
+      : canonicalProps(node, parent, type, sourceChildren);
   return [
     {
       ...(retainsChildren && emittedChildren.length > 0 ? { children: emittedChildren } : {}),
@@ -81,9 +84,10 @@ export function assembleWebsiteStructureUiNode(
 /*** Projects a semantic progress value and its visible source labels as separate canonical siblings. */
 function progressUiNodes(
   node: WebsiteObservedNode,
+  parent: null | WebsiteObservedNode,
   sourceChildren: readonly WebsiteObservedNode[],
 ): readonly UiNode[] {
-  const props = canonicalProps(node, 'Progress', sourceChildren);
+  const props = canonicalProps(node, parent, 'Progress', sourceChildren);
   return [
     {
       ...(Object.keys(props).length > 0 ? { props } : {}),
@@ -111,7 +115,7 @@ function progressLabelNodes(sourceChildren: readonly WebsiteObservedNode[]): rea
 
 /*** Emits a visible progress label through the published RichText contract. */
 function progressLabelUiNode(node: WebsiteObservedNode): UiNode {
-  const props = canonicalProps(node, 'RichText', []);
+  const props = canonicalProps(node, null, 'RichText', []);
   return {
     ...(Object.keys(props).length > 0 ? { props } : {}),
     id: node.sourceRef,
@@ -191,13 +195,14 @@ function mediaComponentType(node: WebsiteObservedNode): null | string {
 /*** Filters source-observed candidates through the selected published prop schema. */
 function canonicalProps(
   node: WebsiteObservedNode,
+  parent: null | WebsiteObservedNode,
   componentType: string,
   sourceChildren: readonly WebsiteObservedNode[],
 ): Readonly<Record<string, SerializableValue>> {
   const component = zoraComponentMeta(componentType);
   if (component === null) return {};
   return Object.fromEntries(
-    Object.entries(observedCandidates(node, componentType, sourceChildren)).flatMap(
+    Object.entries(observedCandidates(node, parent, componentType, sourceChildren)).flatMap(
       ([name, value]) => {
         const schema = Object.entries(component.props).find(([propName]) => propName === name)?.[1];
         return schema !== undefined &&
@@ -212,6 +217,7 @@ function canonicalProps(
 /*** Combines directly captured evidence with source-hierarchy-specific composite projection. */
 function observedCandidates(
   node: WebsiteObservedNode,
+  parent: null | WebsiteObservedNode,
   componentType: string,
   sourceChildren: readonly WebsiteObservedNode[],
 ): Readonly<Record<string, SerializableValue>> {
@@ -220,7 +226,7 @@ function observedCandidates(
     ...mediaCandidates(node, sourceChildren),
     ...linkCandidates(node, sourceChildren),
     ...progressCandidates(node),
-    ...websiteStructureLayoutProps(node, sourceChildren),
+    ...websiteStructureLayoutProps(node, sourceChildren, parent),
     ...componentCandidates(node, componentType, sourceChildren),
   };
 }

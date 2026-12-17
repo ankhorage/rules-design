@@ -64,6 +64,21 @@ test('keeps the measured rendered size of image media', () => {
   expect(websiteStructureLayoutProps(image)).toMatchObject({ height: 100, width: 300 });
 });
 
+test('does not project a surface that only repeats its parent background', () => {
+  const parent = layoutNode({ backgroundColor: 'rgb(255, 255, 255)' });
+  const child = childOf(
+    parent,
+    { backgroundColor: 'rgb(255, 255, 255)' },
+    { height: 20, width: 20 },
+  );
+  const owned = childOf(parent, { backgroundColor: 'rgb(217, 51, 58)' }, { height: 20, width: 20 });
+
+  expect(websiteStructureLayoutProps(child, [], parent)).not.toHaveProperty('bg');
+  expect(websiteStructureLayoutProps(owned, [], parent)).toMatchObject({
+    bg: 'rgb(217, 51, 58)',
+  });
+});
+
 test('splits a nonuniform computed gap into axis-specific spacing instead of a shorthand string', () => {
   const props = websiteStructureLayoutProps(
     layoutNode({ display: 'flex', flexDirection: 'row', gap: '0px 60px' }),

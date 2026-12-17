@@ -30,6 +30,7 @@ const ZERO_BASIS = /^0(?:px|%)?$/u;
 export function websiteStructureLayoutProps(
   node: WebsiteObservedNode,
   descendants: readonly WebsiteObservedNode[] = [],
+  parent: null | WebsiteObservedNode = null,
 ): Readonly<Record<string, SerializableValue>> {
   const observation = node.observations.find(
     (item) => item.availability.status === 'available' && item.css !== null && item.rect !== null,
@@ -40,7 +41,7 @@ export function websiteStructureLayoutProps(
     ...boxProps(css, hasMeasuredMedia(node) ? rect : null),
     ...flexProps(css, () => websiteStructureSpansContentWidth(node, descendants, 'column')),
     ...flexItemProps(css),
-    ...surfaceProps(css),
+    ...surfaceProps(css, parentObservation(parent, observation)),
   };
 }
 
@@ -120,14 +121,37 @@ function flexItemProps(css: WebsiteComputedCss): Readonly<Record<string, Seriali
 }
 
 /*** Retains measured surface literals only where the ZORA schema accepts the raw value. */
-function surfaceProps(css: WebsiteComputedCss): Readonly<Record<string, SerializableValue>> {
+function surfaceProps(
+  css: WebsiteComputedCss,
+  parent: null | WebsiteComputedCss,
+): Readonly<Record<string, SerializableValue>> {
   const borderWidth = cssPixelNumber(css.borderWidth);
   return {
-    ...(isTransparent(css.backgroundColor) ? {} : { bg: css.backgroundColor }),
+    ...(ownsBackground(css.backgroundColor, parent) ? { bg: css.backgroundColor } : {}),
     ...(borderWidth === null || isTransparent(css.borderColor)
       ? {}
       : { borderColor: css.borderColor, borderWidth }),
   };
+}
+
+/*** Finds the parent observation from the same viewport and state as the retained source evidence. */
+function parentObservation(
+  parent: null | WebsiteObservedNode,
+  observation: WebsiteObservedNode['observations'][number],
+): null | WebsiteComputedCss {
+  return (
+    parent?.observations.find(
+      (candidate) =>
+        candidate.viewportId === observation.viewportId &&
+        candidate.stateId === observation.stateId &&
+        candidate.availability.status === 'available',
+    )?.css ?? null
+  );
+}
+
+/*** Retains a background only when it is visible and differs from the matching inherited surface. */
+function ownsBackground(background: string, parent: null | WebsiteComputedCss): boolean {
+  return !isTransparent(background) && background !== parent?.backgroundColor;
 }
 
 /*** Retains a CSS edge value only when every observed side is identical. */
