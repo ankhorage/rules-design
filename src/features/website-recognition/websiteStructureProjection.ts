@@ -5,6 +5,7 @@ import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
 import { componentCandidates } from './websiteStructureCompositeProps.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
+import { websiteStructureFlexFill } from './websiteStructureFlexFill.js';
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { matchesCanonicalPropSchema } from './websiteStructureProjectionValidation.js';
@@ -45,7 +46,11 @@ export function assembleWebsiteStructureUiNode(
   children: readonly RecognizedTreeNode[],
 ): readonly UiNode[] {
   if (componentType === 'Progress') return progressUiNodes(node, sourceChildren);
-  const childNodes = children.flatMap((child) => child.uiNodes);
+  const childNodes = websiteStructureFlexFill(
+    node,
+    sourceChildren,
+    children.flatMap((child) => child.uiNodes),
+  );
   const canonicalType = canonicalComponentType(node, componentType);
   const canonicalPropsForNode = canonicalProps(node, canonicalType, sourceChildren);
   const consumesChildren = consumesDescendantContent(
@@ -215,7 +220,7 @@ function observedCandidates(
     ...mediaCandidates(node, sourceChildren),
     ...linkCandidates(node, sourceChildren),
     ...progressCandidates(node),
-    ...websiteStructureLayoutProps(node),
+    ...websiteStructureLayoutProps(node, sourceChildren),
     ...componentCandidates(node, componentType, sourceChildren),
   };
 }

@@ -190,6 +190,110 @@ test('reproduces the hero row and the nested footer row without fixed container 
   }
 });
 
+test('drops a column alignment that every full-width child makes inert', () => {
+  const column = layoutNode(
+    { alignItems: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center' },
+    { height: 300, width: 1200 },
+  );
+  const row = childOf(
+    column,
+    { display: 'flex', flexDirection: 'row' },
+    { height: 40, width: 1200 },
+  );
+
+  const props = websiteStructureLayoutProps(column, [row]);
+
+  expect(props).toMatchObject({ direction: 'column', justify: 'center' });
+  expect(props).not.toHaveProperty('align');
+});
+
+test('keeps a column alignment when a child is narrower than the container', () => {
+  const column = layoutNode(
+    { alignItems: 'center', display: 'flex', flexDirection: 'column' },
+    { height: 300, width: 1200 },
+  );
+  const narrow = childOf(column, { display: 'block' }, { height: 40, width: 600 });
+  const full = childOf(column, { display: 'block' }, { height: 40, width: 1200 });
+
+  expect(websiteStructureLayoutProps(column, [full, narrow])).toMatchObject({ align: 'center' });
+  expect(websiteStructureLayoutProps(column, [])).toMatchObject({ align: 'center' });
+});
+
+test('measures the fill against the content box and ignores out-of-flow children', () => {
+  const column = layoutNode(
+    {
+      alignItems: 'center',
+      display: 'flex',
+      flexDirection: 'column',
+      padding: { bottom: '0px', left: '10px', right: '10px', top: '0px' },
+    },
+    { height: 300, width: 1220 },
+  );
+  const full = childOf(column, { display: 'block' }, { height: 40, width: 1200 });
+  const overlay = childOf(
+    column,
+    { display: 'block', position: 'absolute' },
+    { height: 5, width: 40 },
+  );
+
+  expect(websiteStructureLayoutProps(column, [full, overlay])).not.toHaveProperty('align');
+});
+
+test('keeps a column alignment when full-width evidence is missing or unpaired', () => {
+  const column = layoutNode(
+    { alignItems: 'center', display: 'flex', flexDirection: 'column' },
+    { height: 300, width: 1200 },
+  );
+  const full = childOf(column, { display: 'block' }, { height: 40, width: 1200 });
+  const [observation] = full.observations;
+  const unmeasured = { ...full, observations: [] };
+  const otherViewport = { ...full, observations: [{ ...observation, viewportId: 'other' }] };
+  const otherState = { ...full, observations: [{ ...observation, stateId: 'other' }] };
+
+  for (const child of [unmeasured, otherViewport, otherState]) {
+    expect(websiteStructureLayoutProps(column, [child])).toMatchObject({ align: 'center' });
+  }
+});
+
+test('keeps a column alignment when only some viewports prove the fill', () => {
+  const column = layoutNode(
+    { alignItems: 'center', display: 'flex', flexDirection: 'column' },
+    { height: 300, width: 1200 },
+  );
+  const full = childOf(column, { display: 'block' }, { height: 40, width: 1200 });
+  const [observation] = full.observations;
+  const [columnObservation] = column.observations;
+  const responsiveColumn = {
+    ...column,
+    observations: [columnObservation, { ...columnObservation, viewportId: 'mobile' }],
+  };
+  const narrowOnMobile = {
+    ...full,
+    observations: [
+      observation,
+      { ...observation, rect: { height: 40, width: 300, x: 0, y: 0 }, viewportId: 'mobile' },
+    ],
+  };
+
+  expect(websiteStructureLayoutProps(responsiveColumn, [narrowOnMobile])).toMatchObject({
+    align: 'center',
+  });
+});
+
+/*** Creates a direct child of the given node with its own layout evidence. */
+function childOf(
+  parent: WebsiteObservedNode,
+  css: Partial<WebsiteComputedCss>,
+  rect: { readonly height: number; readonly width: number },
+): WebsiteObservedNode {
+  const child = layoutNode(css, rect);
+  return {
+    ...child,
+    parentSourceRef: parent.sourceRef,
+    sourceRef: `${parent.sourceRef}/child:${String(Math.round(rect.width))}${css.position ?? ''}`,
+  };
+}
+
 /*** Creates an observed node whose first available observation carries the given layout evidence. */
 function layoutNode(
   css: Partial<WebsiteComputedCss>,
