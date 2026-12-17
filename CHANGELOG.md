@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.2
+
+### Patch Changes
+
+- 3a6c890: Project observed Card background colors through the canonical Card.bg property.
+
 ## 0.13.1
 
 ### Patch Changes
