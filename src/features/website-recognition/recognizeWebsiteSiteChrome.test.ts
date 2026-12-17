@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type {
+  WebsiteNodeObservation,
   WebsiteObservationDocument,
   WebsiteObservedNode,
   WebsiteSiteChromeCandidate,
@@ -76,6 +77,39 @@ test('retains page-scoped uncertainty for missing and alternative chrome variant
   expect(sectionBanner.memberships[0]?.pageId).toBe('home');
 });
 
+test('treats entrance-animation samples as motion evidence, not as a chrome variant', () => {
+  const entrance = recognizeWebsiteDocument(animatedFooterDocument(animationSamples('0')));
+  const incomplete = recognizeWebsiteDocument(animatedFooterDocument(incompleteSample()));
+
+  for (const recognition of [entrance, incomplete]) {
+    const footer = candidate(
+      recognition.siteChrome?.candidates ?? [],
+      'footer',
+      'pricing',
+      '#layout',
+    );
+    expect(footer.classification).toBe('site-candidate');
+    expect(footer.uncertainty).toEqual([]);
+    expect(membership(footer).state).toBe('present');
+  }
+});
+
+test('keeps genuinely missing chrome evidence as uncertainty beside animation samples', () => {
+  const missing = missingObservation({ code: 'unavailable', message: 'Not captured.' });
+  const recognition = recognizeWebsiteDocument(
+    animatedFooterDocument([...animationSamples('0'), missing]),
+  );
+  const footer = candidate(
+    recognition.siteChrome?.candidates ?? [],
+    'footer',
+    'pricing',
+    '#layout',
+  );
+
+  expect(footer.uncertainty.map((item) => item.code)).toEqual(['unavailable']);
+  expect(membership(footer).state).toBe('variant');
+});
+
 /*** Creates HTML, ARIA, local-content, responsive, and unresolved-child source evidence. */
 function siteChromeDocument(): WebsiteObservationDocument {
   const document = websiteObservationDocumentFixture();
@@ -144,6 +178,85 @@ function addedNodes(
     withNode(layout, '#nested-footer', '#layout', 'div', { role: 'contentinfo' }),
     withNode(layout, '#presentation', null, 'footer', { role: 'presentation' }),
   ];
+}
+
+/*** Adds extra observation states to the fixture footer so motion samples can be tested in isolation. */
+function animatedFooterDocument(
+  extra: readonly WebsiteNodeObservation[],
+): WebsiteObservationDocument {
+  const document = siteChromeDocument();
+  return {
+    ...document,
+    pages: document.pages
+      .filter((page) => page.id === 'pricing')
+      .map((page) => ({
+        ...page,
+        nodes: page.nodes.map((node) =>
+          node.sourceRef === '#layout'
+            ? { ...node, observations: [...node.observations, ...extra] }
+            : node,
+        ),
+        states: [
+          ...page.states,
+          ...['initial', 'probe', 'settled', 'triggered'].map((id) => ({ id, name: id })),
+        ],
+      })),
+  };
+}
+
+/*** Builds a hidden-then-visible entrance sequence from the footer's own default observation. */
+function animationSamples(initialOpacity: string): readonly WebsiteNodeObservation[] {
+  const base = footerDefaultObservation();
+  if (base.css === null) throw new Error('Expected measured footer CSS.');
+  const evidence = { animationEvidence: animationEvidenceFixture() };
+  return [
+    { ...base, ...evidence, css: { ...base.css, opacity: initialOpacity }, stateId: 'initial' },
+    { ...base, ...evidence, stateId: 'triggered' },
+    { ...base, ...evidence, stateId: 'settled' },
+  ];
+}
+
+/*** Builds the unfinished-animation marker that the scraper emits when a sample never settles. */
+function incompleteSample(): readonly WebsiteNodeObservation[] {
+  return [
+    ...animationSamples('0').slice(0, 2),
+    missingObservation({ code: 'animation-incomplete', message: 'Never settled.' }),
+  ];
+}
+
+/*** Builds an unavailable observation carrying the given reason without any measured box. */
+function missingObservation(missing: { code: string; message: string }): WebsiteNodeObservation {
+  return {
+    ...footerDefaultObservation(),
+    availability: { missing, status: 'missing' },
+    css: null,
+    rect: null,
+    stateId: missing.code === 'animation-incomplete' ? 'settled' : 'probe',
+  };
+}
+
+/*** Reads the fixture footer's desktop observation as the visible baseline for derived samples. */
+function footerDefaultObservation(): WebsiteNodeObservation {
+  const page = siteChromeDocument().pages.find((candidate) => candidate.id === 'pricing');
+  const found = page?.nodes
+    .find((node) => node.sourceRef === '#layout')
+    ?.observations.find((observation) => observation.viewportId === 'desktop');
+  if (found === undefined) throw new Error('Missing desktop footer observation.');
+  return found;
+}
+
+/*** Produces complete, empty animation evidence so only the observation shape differs. */
+function animationEvidenceFixture(): NonNullable<WebsiteNodeObservation['animationEvidence']> {
+  const unavailable = {
+    availability: { missing: null, status: 'available' } as const,
+    value: null,
+  };
+  return {
+    pseudoElements: [],
+    target: { animation: unavailable, transform: unavailable, transition: unavailable },
+    trigger: 'scroll-into-view',
+    uncertainty: [],
+  };
 }
 
 /*** Finds a fixture node whose complete observation shape is reused for focused mutations. */

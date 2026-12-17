@@ -1,5 +1,6 @@
 import type { UiNode } from '@ankhorage/contracts';
 import type {
+  WebsiteNodeObservation,
   WebsiteObservationDocument,
   WebsiteObservedNode,
   WebsitePageRecognition,
@@ -49,7 +50,7 @@ function createCandidate(
     pageId,
     hasExplicitLandmarkRole(node),
   );
-  const uncertainty = node.observations.flatMap((observation) =>
+  const uncertainty = presenceObservations(node).flatMap((observation) =>
     observation.availability.status === 'missing' && observation.availability.missing !== null
       ? [observation.availability.missing]
       : [],
@@ -171,9 +172,22 @@ function visibilityOf(
     : 'visible';
 }
 
+/*** Keeps the observations that say whether and where a landmark exists, leaving animation samples out. */
+function presenceObservations(node: WebsiteObservedNode): readonly WebsiteNodeObservation[] {
+  return node.observations.filter((observation) => !isAnimationObservation(observation));
+}
+
+/*** Recognizes a motion sample by its published animation evidence or its unfinished-animation marker. */
+function isAnimationObservation(observation: WebsiteNodeObservation): boolean {
+  return (
+    observation.animationEvidence !== undefined ||
+    observation.availability.missing?.code === 'animation-incomplete'
+  );
+}
+
 /*** Classifies differing measured visibility or availability as a real responsive/state variant. */
 function hasConditionalObservation(node: WebsiteObservedNode): boolean {
-  const states = node.observations.map(
+  const states = presenceObservations(node).map(
     (observation) => `${observation.availability.status}:${visibilityOf(observation)}`,
   );
   return new Set(states).size > 1;

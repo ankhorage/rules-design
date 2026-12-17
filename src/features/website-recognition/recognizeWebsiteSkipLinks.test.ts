@@ -1,11 +1,13 @@
 import { expect, test } from 'bun:test';
 
-import type {
-  WebsiteNodeObservation,
-  WebsiteObservationDocument,
-  WebsiteObservedNode,
-} from '@ankhorage/contracts/website';
-
+import {
+  node,
+  observation,
+  observedNode,
+  skipLinkDocument,
+  withoutDocumentWrapper,
+  withSkipObservations,
+} from '../../../test/fixtures/skipLinkObservationDocument';
 import { recognizeWebsiteDocument } from '../recognition/recognizeWebsiteDocument';
 
 test('emits page-local evidence for a leading same-document link to a main landmark', () => {
@@ -42,6 +44,79 @@ test('preserves an ordinary leading fragment link without focus-only visibility 
   });
 
   expect(recognition.pages[0]?.skipLinks).toBeUndefined();
+});
+
+test('verifies a clipped off-canvas leading link when the scraper observes no focus state', () => {
+  const document = withSkipObservations(
+    (clipped) => [clipped],
+    [{ id: 'default', name: 'default' }],
+  );
+  const recognition = recognizeWebsiteDocument(document);
+
+  expect(recognition.pages[0]?.skipLinks).toEqual([
+    {
+      evidence: ['leading-focusable', 'landmark-target'],
+      id: '["skip-link","home","skip"]',
+      nodeId: '["home","skip"]',
+      sourceRef: 'skip',
+      targetSourceRef: 'content',
+    },
+  ]);
+  expect(recognition.siteChrome).toEqual({ candidates: [] });
+});
+
+test('keeps a leading fragment link that stays visible when no focus state is observed', () => {
+  const document = withSkipObservations(
+    () => [observation('default', { height: 40, width: 200, x: 0, y: 0 })],
+    [{ id: 'default', name: 'default' }],
+  );
+
+  expect(recognizeWebsiteDocument(document).pages[0]?.skipLinks).toBeUndefined();
+});
+
+test('rejects a hidden link whose observed focus state keeps it hidden', () => {
+  const document = withSkipObservations(
+    (clipped) => [clipped, observation('focus', { height: 1, width: 1, x: -1, y: -1 })],
+    [
+      { id: 'default', name: 'default' },
+      { id: 'focus', name: 'focus' },
+    ],
+  );
+
+  expect(recognizeWebsiteDocument(document).pages[0]?.skipLinks).toBeUndefined();
+});
+
+test('orders a leading link below the unobserved document wrapper the scraper reports', () => {
+  const document = withoutDocumentWrapper();
+  const recognition = recognizeWebsiteDocument(document);
+
+  expect(recognition.pages[0]?.skipLinks?.map((skip) => skip.sourceRef)).toEqual(['skip']);
+});
+
+test('rejects a link that an earlier focusable element precedes below the same unobserved root', () => {
+  const document = withoutDocumentWrapper((page) => [
+    ...page.nodes.map((candidate) =>
+      candidate.sourceRef === 'skip'
+        ? { ...candidate, dom: { ...candidate.dom, childIndex: 1 } }
+        : candidate,
+    ),
+    node('earlier-control', 'body', 0, 'button', {}, [
+      observedNode(page.nodes, 'content').observations[0],
+    ]),
+  ]);
+
+  expect(recognizeWebsiteDocument(document).pages[0]?.skipLinks).toBeUndefined();
+});
+
+test('rejects a link when an earlier focusable element sits under a different unobserved root', () => {
+  const document = withoutDocumentWrapper((page) => [
+    ...page.nodes,
+    node('other-control', 'other-root', 0, 'button', {}, [
+      observedNode(page.nodes, 'content').observations[0],
+    ]),
+  ]);
+
+  expect(recognizeWebsiteDocument(document).pages[0]?.skipLinks).toBeUndefined();
 });
 
 test('rejects a focus-only fragment link removed from keyboard navigation', () => {
@@ -121,186 +196,3 @@ test('omits ambiguous same-document navigation evidence', () => {
 
   expect(recognition.pages[0]?.skipLinks).toBeUndefined();
 });
-
-/*** Creates only source evidence that the published scraper observation contract can carry. */
-function skipLinkDocument(): WebsiteObservationDocument {
-  const defaultObservation = observation('default', { height: 40, width: 200, x: 0, y: 0 });
-  const hiddenObservation = observation(
-    'default',
-    { height: 0, width: 0, x: 0, y: 0 },
-    {
-      position: 'absolute',
-      visibility: 'hidden',
-    },
-  );
-  const focusedObservation = observation('focus', { height: 40, width: 200, x: 0, y: 0 });
-  return {
-    collectedAt: '2026-12-17T12:00:00.000Z',
-    documentId: 'website:skip-link-fixture',
-    pages: [
-      {
-        assets: [],
-        id: 'home',
-        navigation: [],
-        nodes: skipLinkNodes(defaultObservation, hiddenObservation, focusedObservation),
-        path: '/',
-        states: [
-          { id: 'default', name: 'default' },
-          { id: 'focus', name: 'focus' },
-        ],
-        url: 'https://example.test/',
-        viewports: [{ devicePixelRatio: 1, height: 900, id: 'desktop', width: 1440 }],
-      },
-    ],
-    schemaVersion: 1,
-    site: { id: 'example.test', url: 'https://example.test/' },
-    source: {
-      crawlerId: 'fixture',
-      crawlerVersion: '1.0.0',
-      crawlId: 'crawl:skip-link',
-      revision: null,
-    },
-  };
-}
-
-/*** Provides the source-ordered DOM evidence for verified and ordinary fragment links. */
-function skipLinkNodes(
-  defaultObservation: WebsiteNodeObservation,
-  hiddenObservation: WebsiteNodeObservation,
-  focusedObservation: WebsiteNodeObservation,
-): readonly WebsiteObservedNode[] {
-  return [
-    node('html', null, 0, 'html', {}, [defaultObservation]),
-    node('body', 'html', 0, 'body', {}, [defaultObservation]),
-    node(
-      'skip',
-      'body',
-      0,
-      'a',
-      { href: 'https://example.test/#content' },
-      [hiddenObservation, focusedObservation],
-      [{ label: null, sourceRef: 'skip', url: 'https://example.test/#content' }],
-    ),
-    node('content', 'body', 1, 'main', { id: 'content' }, [defaultObservation]),
-    node(
-      'ordinary-link',
-      'content',
-      0,
-      'a',
-      { href: 'https://example.test/#section' },
-      [defaultObservation],
-      [{ label: null, sourceRef: 'ordinary-link', url: 'https://example.test/#section' }],
-    ),
-    node('section', 'content', 1, 'section', { id: 'section' }, [defaultObservation]),
-  ];
-}
-
-/*** Creates one complete observed node while keeping the test focused on skip-link evidence. */
-function node(
-  sourceRef: string,
-  parentSourceRef: null | string,
-  childIndex: number,
-  tagName: string,
-  attributes: Readonly<Record<string, string>>,
-  observations: readonly WebsiteNodeObservation[],
-  links: WebsiteObservedNode['links'] = [],
-): WebsiteObservedNode {
-  return {
-    ancestorSourceRefs: [],
-    dom: { attributes, childIndex, tagName },
-    links,
-    media: [],
-    observations,
-    parentSourceRef,
-    sourceRef,
-    textRuns: [],
-  };
-}
-
-/*** Produces portable visual samples without importing a sibling Scraper fixture. */
-function observation(
-  stateId: string,
-  rect: WebsiteNodeObservation['rect'],
-  css: Partial<NonNullable<WebsiteNodeObservation['css']>> = {},
-): WebsiteNodeObservation {
-  return {
-    availability: { missing: null, status: 'available' },
-    css: { ...completeCss, ...css },
-    provenance: {
-      capturedAt: '2026-12-17T12:00:00.000Z',
-      method: 'browser',
-      sourceUrl: 'https://example.test/',
-    },
-    rect,
-    stateId,
-    viewportId: 'desktop',
-  };
-}
-
-/*** Finds one test node by its stable source evidence. */
-function observedNode(
-  nodes: readonly WebsiteObservedNode[],
-  sourceRef: string,
-): WebsiteObservedNode {
-  const found = nodes.find((node) => node.sourceRef === sourceRef);
-  if (found === undefined) throw new Error(`Missing node ${sourceRef}.`);
-  return found;
-}
-
-const edges = { bottom: '0px', left: '0px', right: '0px', top: '0px' };
-const completeCss = {
-  alignContent: 'normal',
-  alignItems: 'normal',
-  alignSelf: 'auto',
-  backgroundColor: 'transparent',
-  backgroundImage: 'none',
-  backgroundPosition: '0% 0%',
-  backgroundRepeat: 'repeat',
-  backgroundSize: 'auto',
-  borderColor: 'transparent',
-  borderRadius: '0px',
-  borderWidth: '0px',
-  boxShadow: 'none',
-  color: 'rgb(0, 0, 0)',
-  display: 'block',
-  flexBasis: 'auto',
-  flexDirection: 'row',
-  flexGrow: '0',
-  flexShrink: '1',
-  flexWrap: 'nowrap',
-  fontFamily: 'sans-serif',
-  fontSize: '16px',
-  fontStyle: 'normal',
-  fontWeight: '400',
-  gap: 'normal',
-  gridAutoColumns: 'auto',
-  gridAutoFlow: 'row',
-  gridAutoRows: 'auto',
-  gridColumn: 'auto',
-  gridColumnEnd: 'auto',
-  gridColumnStart: 'auto',
-  gridRow: 'auto',
-  gridRowEnd: 'auto',
-  gridRowStart: 'auto',
-  gridTemplateColumns: 'none',
-  gridTemplateRows: 'none',
-  justifyContent: 'normal',
-  justifyItems: 'normal',
-  justifySelf: 'auto',
-  letterSpacing: 'normal',
-  lineHeight: 'normal',
-  margin: edges,
-  opacity: '1',
-  order: '0',
-  overflow: 'visible',
-  overflowX: 'visible',
-  overflowY: 'visible',
-  padding: edges,
-  placeContent: 'normal',
-  placeItems: 'normal',
-  placeSelf: 'auto',
-  position: 'static',
-  textAlign: 'start',
-  textDecoration: 'none',
-  visibility: 'visible',
-} satisfies NonNullable<WebsiteNodeObservation['css']>;
