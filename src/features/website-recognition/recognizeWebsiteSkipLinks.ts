@@ -45,7 +45,7 @@ export function recognizeWebsiteSkipLinks(
   });
 }
 
-/*** Resolves one native anchor to exactly one same-document main landmark without naming a target convention. */
+/*** Resolves one native anchor to its evidenced or uniquely identifiable content landmark. */
 function skipLinkTarget(
   node: WebsiteObservedNode,
   page: WebsitePageObservation,
@@ -60,7 +60,19 @@ function skipLinkTarget(
     (candidate) => candidate.dom.attributes.id === fragment,
   );
   const [target] = targets;
-  return targets.length === 1 && isContentLandmark(target) ? target : null;
+  if (targets.length === 1 && isContentLandmark(target)) return target;
+  // A missing fragment target does not turn a fully evidenced leading, focus-retaining link into
+  // ordinary content when the document exposes exactly one semantic destination for migration.
+  return targets.length === 0 ? uniqueContentLandmark(nodesBySourceRef) : null;
+}
+
+/*** Returns the sole source content landmark without relying on its id or link text. */
+function uniqueContentLandmark(
+  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
+): null | WebsiteObservedNode {
+  const landmarks = [...nodesBySourceRef.values()].filter(isContentLandmark);
+  const [landmark] = landmarks;
+  return landmarks.length === 1 ? landmark : null;
 }
 
 /*** Accepts only fragment navigation that retains the exact current document location. */
