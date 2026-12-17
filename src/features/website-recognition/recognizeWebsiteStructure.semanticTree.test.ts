@@ -60,6 +60,7 @@ const expectedSemanticTree: unknown = {
                       type: 'RichText',
                     },
                   ],
+                  props: { bg: 'rgb(250, 250, 250)' },
                   type: 'Card',
                 },
                 {
@@ -74,6 +75,7 @@ const expectedSemanticTree: unknown = {
                       type: 'Image',
                     },
                   ],
+                  props: { bg: 'rgb(250, 250, 250)' },
                   type: 'Card',
                 },
                 {
@@ -94,6 +96,7 @@ const expectedSemanticTree: unknown = {
                       type: 'View',
                     },
                   ],
+                  props: { bg: 'rgb(250, 250, 250)' },
                   type: 'Card',
                 },
               ],
