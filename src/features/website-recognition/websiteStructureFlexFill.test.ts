@@ -70,6 +70,76 @@ test('leaves columns and components without a flex prop untouched', () => {
   expect(websiteStructureFlexFill(row, [child], [card])).toEqual([card]);
 });
 
+test('treats missing, unpaired or contradictory measurements as no proof of full width', () => {
+  const row = observed('row', null, { display: 'flex', flexDirection: 'row' }, 1000);
+  const full = observed('row/child', 'row', { display: 'block' }, 1000);
+  const [rowObservation] = row.observations;
+  const [fullObservation] = full.observations;
+  const nodes = [view('row/child')];
+
+  const otherState = { ...full, observations: [{ ...fullObservation, stateId: 'hover' }] };
+  const otherViewport = { ...full, observations: [{ ...fullObservation, viewportId: 'mobile' }] };
+  const missing = {
+    ...full,
+    observations: [
+      {
+        ...fullObservation,
+        availability: { missing: { code: 'x', message: 'x' }, status: 'missing' as const },
+        css: null,
+        rect: null,
+      },
+    ],
+  };
+  const unmeasured = { ...full, observations: [] };
+  const narrowOnMobile = {
+    ...full,
+    observations: [
+      fullObservation,
+      {
+        ...fullObservation,
+        rect: { height: 100, width: 300, x: 0, y: 0 },
+        viewportId: 'mobile',
+      },
+    ],
+  };
+  const rowOnTwoViewports = {
+    ...row,
+    observations: [rowObservation, { ...rowObservation, viewportId: 'mobile' }],
+  };
+
+  for (const child of [otherState, otherViewport, missing, unmeasured]) {
+    expect(websiteStructureFlexFill(row, [child], nodes)).toEqual(nodes);
+  }
+  expect(websiteStructureFlexFill(rowOnTwoViewports, [narrowOnMobile], nodes)).toEqual(nodes);
+  expect(websiteStructureFlexFill(rowOnTwoViewports, [full], nodes)).toEqual(nodes);
+});
+
+test('keeps a row that is a column in another viewport', () => {
+  const row = observed('row', null, { display: 'flex', flexDirection: 'row' }, 1000);
+  const child = observed('row/child', 'row', { display: 'block' }, 1000);
+  const [rowObservation] = row.observations;
+  const [childObservation] = child.observations;
+  const responsiveRow = {
+    ...row,
+    observations: [
+      rowObservation,
+      {
+        ...rowObservation,
+        css: { ...rowObservation.css, flexDirection: 'column' },
+        viewportId: 'mobile',
+      },
+    ],
+  } as WebsiteObservedNode;
+  const responsiveChild = {
+    ...child,
+    observations: [childObservation, { ...childObservation, viewportId: 'mobile' }],
+  };
+
+  expect(websiteStructureFlexFill(responsiveRow, [responsiveChild], [view('row/child')])).toEqual([
+    view('row/child'),
+  ]);
+});
+
 /*** Creates a UiNode View with optional props. */
 function view(id: string, props?: UiNode['props']): UiNode {
   return { id, type: 'View', ...(props === undefined ? {} : { props }) };

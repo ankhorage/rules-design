@@ -239,6 +239,47 @@ test('measures the fill against the content box and ignores out-of-flow children
   expect(websiteStructureLayoutProps(column, [full, overlay])).not.toHaveProperty('align');
 });
 
+test('keeps a column alignment when full-width evidence is missing or unpaired', () => {
+  const column = layoutNode(
+    { alignItems: 'center', display: 'flex', flexDirection: 'column' },
+    { height: 300, width: 1200 },
+  );
+  const full = childOf(column, { display: 'block' }, { height: 40, width: 1200 });
+  const [observation] = full.observations;
+  const unmeasured = { ...full, observations: [] };
+  const otherViewport = { ...full, observations: [{ ...observation, viewportId: 'other' }] };
+  const otherState = { ...full, observations: [{ ...observation, stateId: 'other' }] };
+
+  for (const child of [unmeasured, otherViewport, otherState]) {
+    expect(websiteStructureLayoutProps(column, [child])).toMatchObject({ align: 'center' });
+  }
+});
+
+test('keeps a column alignment when only some viewports prove the fill', () => {
+  const column = layoutNode(
+    { alignItems: 'center', display: 'flex', flexDirection: 'column' },
+    { height: 300, width: 1200 },
+  );
+  const full = childOf(column, { display: 'block' }, { height: 40, width: 1200 });
+  const [observation] = full.observations;
+  const [columnObservation] = column.observations;
+  const responsiveColumn = {
+    ...column,
+    observations: [columnObservation, { ...columnObservation, viewportId: 'mobile' }],
+  };
+  const narrowOnMobile = {
+    ...full,
+    observations: [
+      observation,
+      { ...observation, rect: { height: 40, width: 300, x: 0, y: 0 }, viewportId: 'mobile' },
+    ],
+  };
+
+  expect(websiteStructureLayoutProps(responsiveColumn, [narrowOnMobile])).toMatchObject({
+    align: 'center',
+  });
+});
+
 /*** Creates a direct child of the given node with its own layout evidence. */
 function childOf(
   parent: WebsiteObservedNode,

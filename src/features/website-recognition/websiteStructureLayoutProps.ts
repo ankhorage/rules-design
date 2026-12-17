@@ -38,7 +38,7 @@ export function websiteStructureLayoutProps(
   const { css, rect } = observation;
   return {
     ...boxProps(css, hasMeasuredMedia(node) ? rect : null),
-    ...flexProps(css, () => websiteStructureSpansContentWidth(node, descendants)),
+    ...flexProps(css, () => websiteStructureSpansContentWidth(node, descendants, 'column')),
     ...flexItemProps(css),
     ...surfaceProps(css),
   };

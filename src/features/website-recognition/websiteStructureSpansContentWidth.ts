@@ -2,47 +2,62 @@ import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/con
 
 const FILL_TOLERANCE_PX = 1;
 
-/*** Proves that every measured in-flow direct child of a flex container spans its full content width. */
+/*** Proves that every in-flow child of a flex container of the given direction spans its full content width in every paired observation. */
 export function websiteStructureSpansContentWidth(
   node: WebsiteObservedNode,
   descendants: readonly WebsiteObservedNode[],
+  direction: 'column' | 'row',
 ): boolean {
   const children = descendants.filter((child) => child.parentSourceRef === node.sourceRef);
-  const comparisons = node.observations.flatMap((observation) => {
-    const contentWidth = measuredContentWidth(observation);
-    return contentWidth === null
-      ? []
-      : children.flatMap((child) => childComparison(child, observation.viewportId, contentWidth));
-  });
   return (
-    comparisons.length > 0 &&
-    comparisons.every((difference) => Math.abs(difference) <= FILL_TOLERANCE_PX)
+    node.observations.length > 0 &&
+    node.observations.every((observation) => spansObservation(observation, children, direction))
   );
 }
 
-/*** Returns the difference between a flow child's width and the parent's content width, when comparable. */
-function childComparison(
+/*** Requires a measurable parent observation whose paired children are all comparable and full width; anything missing, unpaired or contradictory is no proof. */
+function spansObservation(
+  observation: WebsiteNodeObservation,
+  children: readonly WebsiteObservedNode[],
+  direction: 'column' | 'row',
+): boolean {
+  const contentWidth = measuredContentWidth(observation, direction);
+  if (contentWidth === null) return false;
+  const widths = children.map((child) => flowWidth(child, observation));
+  const inFlow = widths.filter((width) => width !== 'out-of-flow');
+  return (
+    inFlow.length > 0 &&
+    inFlow.every((width) => width !== null && Math.abs(width - contentWidth) <= FILL_TOLERANCE_PX)
+  );
+}
+
+/*** Returns the width of a child's observation from the same viewport and state, `out-of-flow` when it takes no part in layout, or null when it cannot be compared. */
+function flowWidth(
   child: WebsiteObservedNode,
-  viewportId: string,
-  contentWidth: number,
-): readonly number[] {
+  parent: WebsiteNodeObservation,
+): 'out-of-flow' | null | number {
   const observation = child.observations.find(
-    (item) =>
-      item.viewportId === viewportId &&
-      item.availability.status === 'available' &&
-      item.rect !== null &&
-      item.css !== null,
+    (item) => item.viewportId === parent.viewportId && item.stateId === parent.stateId,
   );
-  if (observation?.rect == null || observation.css === null) return [];
-  const outOfFlow = observation.css.position === 'absolute' || observation.css.position === 'fixed';
-  return outOfFlow || observation.rect.width <= 0 ? [] : [observation.rect.width - contentWidth];
+  if (observation === undefined) return null;
+  if (observation.availability.status !== 'available') return null;
+  const { css, rect } = observation;
+  if (css === null || rect === null) return null;
+  if (css.position === 'absolute' || css.position === 'fixed' || css.display === 'none') {
+    return 'out-of-flow';
+  }
+  return rect.width > 0 ? rect.width : null;
 }
 
-/*** Derives the content-box width from the measured border box and its px padding and border. */
-function measuredContentWidth(observation: WebsiteNodeObservation): null | number {
+/*** Derives the content-box width from the measured border box and its px padding and border, only for a flex container of the given direction. */
+function measuredContentWidth(
+  observation: WebsiteNodeObservation,
+  direction: 'column' | 'row',
+): null | number {
   if (observation.availability.status !== 'available') return null;
   const { css, rect } = observation;
   if (css === null || rect === null || !css.display.includes('flex')) return null;
+  if (css.flexDirection !== direction) return null;
   const left = pixels(css.padding.left);
   const right = pixels(css.padding.right);
   const border = css.borderWidth === '' ? 0 : pixels(css.borderWidth);

@@ -43,15 +43,10 @@ function soleInFlowChild(
     : null;
 }
 
-/*** Requires a flex row whose measured content width the child spans in every shared viewport. */
+/*** Requires a flex row whose measured content width the child spans in every paired viewport and state. */
 function spansRowContent(
   node: WebsiteObservedNode,
   descendants: readonly WebsiteObservedNode[],
 ): boolean {
-  const base = node.observations.find((item) => item.css !== null);
-  return (
-    base?.css?.display.includes('flex') === true &&
-    base.css.flexDirection === 'row' &&
-    websiteStructureSpansContentWidth(node, descendants)
-  );
+  return websiteStructureSpansContentWidth(node, descendants, 'row');
 }
