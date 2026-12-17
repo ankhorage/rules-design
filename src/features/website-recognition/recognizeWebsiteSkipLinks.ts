@@ -26,10 +26,12 @@ export function recognizeWebsiteSkipLinks(
     if (
       target === null ||
       recognized?.componentType !== 'Link' ||
-      !isLeadingFocusable(node, observedPage.nodes, nodesBySourceRef)
+      !isFocusable(node) ||
+      !isLeadingFocusable(node, observedPage.nodes, nodesBySourceRef) ||
+      !isVisuallyHiddenUntilFocus(node, observedPage)
     )
       return [];
-    const evidence = skipLinkEvidence(node, observedPage);
+    const evidence = skipLinkEvidence();
     return [
       {
         evidence,
@@ -54,9 +56,10 @@ function skipLinkTarget(
   const fragment = sameDocumentFragment(link.url, page.url);
   if (fragment === null) return null;
   const targets = [...nodesBySourceRef.values()].filter(
-    (candidate) => candidate.dom.attributes.id === fragment && isContentLandmark(candidate),
+    (candidate) => candidate.dom.attributes.id === fragment,
   );
-  return targets.length === 1 ? targets[0] : null;
+  const [target] = targets;
+  return targets.length === 1 && isContentLandmark(target) ? target : null;
 }
 
 /*** Accepts only fragment navigation that retains the exact current document location. */
@@ -104,14 +107,19 @@ function isLeadingFocusable(
 
 /*** Identifies native and explicit keyboard focusability from observed DOM semantics only. */
 function isFocusable(node: WebsiteObservedNode): boolean {
-  if (Object.hasOwn(node.dom.attributes, 'disabled') || node.dom.attributes.tabindex === '-1')
-    return false;
+  if (Object.hasOwn(node.dom.attributes, 'disabled') || hasNegativeTabIndex(node)) return false;
   const tagName = node.dom.tagName.toLowerCase();
   return (
     isFocusableAnchor(node) ||
     ['button', 'input', 'select', 'summary', 'textarea'].includes(tagName) ||
     (Object.hasOwn(node.dom.attributes, 'tabindex') && Number(node.dom.attributes.tabindex) >= 0)
   );
+}
+
+/*** Rejects observed candidates removed from sequential keyboard navigation by any negative tabindex. */
+function hasNegativeTabIndex(node: WebsiteObservedNode): boolean {
+  const { attributes } = node.dom;
+  return Object.hasOwn(attributes, 'tabindex') && Number(attributes.tabindex) < 0;
 }
 
 /*** Requires a native anchor with its own observed hyperlink before treating it as focusable. */
@@ -152,14 +160,9 @@ function compareDomOrder(left: readonly number[], right: readonly number[]): num
   return left.length - right.length;
 }
 
-/*** Emits focus-only evidence only when matching observed focus and non-focus states prove the transition. */
-function skipLinkEvidence(
-  node: WebsiteObservedNode,
-  page: WebsitePageObservation,
-): readonly [WebsiteSkipLinkEvidence, ...WebsiteSkipLinkEvidence[]] {
-  const evidence: WebsiteSkipLinkEvidence[] = ['leading-focusable', 'landmark-target'];
-  if (isVisuallyHiddenUntilFocus(node, page)) evidence.push('visually-hidden-until-focus');
-  return evidence as [WebsiteSkipLinkEvidence, ...WebsiteSkipLinkEvidence[]];
+/*** Emits the complete evidence required for a verified skip-link classification. */
+function skipLinkEvidence(): readonly [WebsiteSkipLinkEvidence, ...WebsiteSkipLinkEvidence[]] {
+  return ['leading-focusable', 'landmark-target', 'visually-hidden-until-focus'];
 }
 
 /*** Requires named focus-state evidence and a matching hidden-to-visible viewport transition. */

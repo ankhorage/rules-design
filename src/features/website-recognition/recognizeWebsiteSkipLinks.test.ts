@@ -24,7 +24,71 @@ test('emits page-local evidence for a leading same-document link to a main landm
   expect(recognition.siteChrome).toEqual({ candidates: [] });
 });
 
-test('omits ordinary and ambiguous same-document navigation evidence', () => {
+test('preserves an ordinary leading fragment link without focus-only visibility evidence', () => {
+  const document = skipLinkDocument();
+  const [page] = document.pages;
+  const skip = observedNode(page.nodes, 'skip');
+  const content = observedNode(page.nodes, 'content');
+  const recognition = recognizeWebsiteDocument({
+    ...document,
+    pages: [
+      {
+        ...page,
+        nodes: page.nodes.map((node) =>
+          node.sourceRef === 'skip' ? { ...skip, observations: content.observations } : node,
+        ),
+      },
+    ],
+  });
+
+  expect(recognition.pages[0]?.skipLinks).toBeUndefined();
+});
+
+test('rejects a focus-only fragment link removed from keyboard navigation', () => {
+  const document = skipLinkDocument();
+  const [page] = document.pages;
+  const skip = observedNode(page.nodes, 'skip');
+  const recognition = recognizeWebsiteDocument({
+    ...document,
+    pages: [
+      {
+        ...page,
+        nodes: page.nodes.map((node) =>
+          node.sourceRef === 'skip'
+            ? {
+                ...skip,
+                dom: { ...skip.dom, attributes: { ...skip.dom.attributes, tabindex: '-2' } },
+              }
+            : node,
+        ),
+      },
+    ],
+  });
+
+  expect(recognition.pages[0]?.skipLinks).toBeUndefined();
+});
+
+test('rejects a fragment whose DOM ID resolves to more than one observed target', () => {
+  const document = skipLinkDocument();
+  const [page] = document.pages;
+  const content = observedNode(page.nodes, 'content');
+  const recognition = recognizeWebsiteDocument({
+    ...document,
+    pages: [
+      {
+        ...page,
+        nodes: [
+          ...page.nodes,
+          node('duplicate-content', 'body', 2, 'div', { id: 'content' }, content.observations),
+        ],
+      },
+    ],
+  });
+
+  expect(recognition.pages[0]?.skipLinks).toBeUndefined();
+});
+
+test('omits ambiguous same-document navigation evidence', () => {
   const document = skipLinkDocument();
   const [page] = document.pages;
   const ambiguousLink = observedNode(page.nodes, 'skip');
