@@ -14,16 +14,20 @@ import type {
 
 import type {
   WebsiteDesignNodeRecognition,
-  WebsiteDesignPropertyObservation,
   WebsiteDesignTokenCandidate,
 } from '../../types/websiteDesignRecognition.js';
 import { recognizeWebsiteSiteChrome } from '../website-recognition/recognizeWebsiteSiteChrome.js';
+import { recognizeWebsiteSkipLinks } from '../website-recognition/recognizeWebsiteSkipLinks.js';
 import { recognizeWebsiteStructure } from '../website-recognition/recognizeWebsiteStructure.js';
 
 import { createWebsiteAssetIndex } from './createWebsiteAssetIndex.js';
 import { qualifyWebsiteRecognitionProps } from './qualifyWebsiteRecognitionProps.js';
 import { recognizeWebsiteDesignProperties } from './recognizeWebsiteDesignProperties.js';
 import { validateWebsiteObservationDocument } from './validateWebsiteObservationDocument.js';
+import {
+  websiteDesignBaseProperties,
+  websiteDesignResponsiveVariants,
+} from './websiteDesignPropertyVariants.js';
 
 /*** Assembles the public website recognition contract from structural and factual design recognition. */
 export function recognizeWebsiteDocument(
@@ -31,9 +35,12 @@ export function recognizeWebsiteDocument(
 ): WebsiteRecognitionDocument {
   validateWebsiteObservationDocument(document);
   const design = recognizeWebsiteDesignProperties(document);
-  const pages = recognizeWebsiteStructure(document).map((page) =>
-    assemblePage(page, observedPageFor(document, page.id), design.nodes),
-  );
+  const pages = recognizeWebsiteStructure(document).map((page) => {
+    const observedPage = observedPageFor(document, page.id);
+    const assembled = assemblePage(page, observedPage, design.nodes);
+    const skipLinks = recognizeWebsiteSkipLinks(observedPage, assembled);
+    return { ...assembled, ...(skipLinks.length === 0 ? {} : { skipLinks }) };
+  });
   return {
     designTokens: design.tokenCandidates.map(assembleDesignToken),
     documentId: `recognition:${document.documentId}`,
@@ -109,12 +116,12 @@ function assembleNode(
     id: sourceIdentity(page.id, node.id),
     props: mergeProperties([
       ...node.props.map((property) => qualifyWebsiteRecognitionProps(property, page.id)),
-      ...baseProperties(designProperties, baseViewportId, baseStateId),
+      ...websiteDesignBaseProperties(designProperties, baseViewportId, baseStateId),
       ...unresolvedProperties(design),
     ]),
     responsive: mergeResponsiveVariants(
       node.responsive,
-      responsiveVariants(designProperties, baseViewportId, baseStateId),
+      websiteDesignResponsiveVariants(designProperties, baseViewportId, baseStateId),
     ),
     sourceRefs: node.sourceRefs.map((sourceRef) => sourceIdentity(page.id, sourceRef)),
     unresolved:
@@ -127,43 +134,6 @@ function assembleNode(
             ),
           },
   };
-}
-
-/*** Selects the first declared viewport and state as the stable non-responsive property baseline. */
-function baseProperties(
-  observations: readonly WebsiteDesignPropertyObservation[],
-  viewportId: string | undefined,
-  stateId: string | undefined,
-): readonly WebsiteRecognizedProp[] {
-  return observations
-    .filter(
-      (observation) => observation.viewportId === viewportId && observation.stateId === stateId,
-    )
-    .map((observation) => propertyFromObservation(observation, stateId));
-}
-
-/*** Groups every non-baseline measured property by viewport without fabricating breakpoints. */
-function responsiveVariants(
-  observations: readonly WebsiteDesignPropertyObservation[],
-  baseViewportId: string | undefined,
-  baseStateId: string | undefined,
-): readonly WebsiteResponsiveVariant[] {
-  return [
-    ...Map.groupBy(
-      observations.filter(
-        (observation) =>
-          observation.viewportId !== baseViewportId || observation.stateId !== baseStateId,
-      ),
-      (observation) => observation.viewportId,
-    ),
-  ]
-    .map(([viewportId, properties]) => ({
-      props: mergeProperties(
-        properties.map((observation) => propertyFromObservation(observation, baseStateId)),
-      ),
-      viewportId,
-    }))
-    .toSorted((left, right) => left.viewportId.localeCompare(right.viewportId));
 }
 
 /*** Retains raw responsive evidence alongside compatible canonical component projections. */
@@ -202,21 +172,6 @@ function unresolvedValue(
     ...(unresolved.kind === 'animation-evidence'
       ? { sourceRef: sourceIdentity(unresolved.pageId, unresolved.sourceRef) }
       : {}),
-  };
-}
-
-/*** Converts factual style samples to property names that retain state identity when it is not baseline. */
-function propertyFromObservation(
-  observation: WebsiteDesignPropertyObservation,
-  baselineStateId: string | undefined,
-): WebsiteRecognizedProp {
-  return {
-    name:
-      observation.stateId === baselineStateId
-        ? observation.name
-        : `state:${observation.stateId}:${observation.name}`,
-    originalValues: [observation.value],
-    value: observation.value,
   };
 }
 

@@ -1,0 +1,223 @@
+import type {
+  WebsiteObservedNode,
+  WebsitePageObservation,
+  WebsitePageRecognition,
+  WebsiteSkipLinkEvidence,
+  WebsiteSkipLinkRecognition,
+} from '@ankhorage/contracts/website';
+
+/*** Recognizes only source-proven, page-local skip links without assigning them site-chrome ownership. */
+export function recognizeWebsiteSkipLinks(
+  observedPage: WebsitePageObservation,
+  recognizedPage: WebsitePageRecognition,
+): readonly WebsiteSkipLinkRecognition[] {
+  const nodesBySourceRef = new Map(observedPage.nodes.map((node) => [node.sourceRef, node]));
+  const recognizedBySourceRef = new Map(
+    observedPage.nodes.flatMap((node) => {
+      const recognized = recognizedPage.nodes.find((candidate) =>
+        candidate.sourceRefs.includes(sourceIdentity(observedPage.id, node.sourceRef)),
+      );
+      return recognized === undefined ? [] : [[node.sourceRef, recognized] as const];
+    }),
+  );
+  return observedPage.nodes.flatMap((node) => {
+    const target = skipLinkTarget(node, observedPage, nodesBySourceRef);
+    const recognized = recognizedBySourceRef.get(node.sourceRef);
+    if (
+      target === null ||
+      recognized?.componentType !== 'Link' ||
+      !isFocusable(node) ||
+      !isLeadingFocusable(node, observedPage.nodes, nodesBySourceRef) ||
+      !isVisuallyHiddenUntilFocus(node, observedPage)
+    )
+      return [];
+    const evidence = skipLinkEvidence();
+    return [
+      {
+        evidence,
+        id: JSON.stringify(['skip-link', observedPage.id, node.sourceRef]),
+        nodeId: recognized.id,
+        sourceRef: node.sourceRef,
+        targetSourceRef: target.sourceRef,
+      },
+    ];
+  });
+}
+
+/*** Resolves one native anchor to exactly one same-document main landmark without naming a target convention. */
+function skipLinkTarget(
+  node: WebsiteObservedNode,
+  page: WebsitePageObservation,
+  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
+): null | WebsiteObservedNode {
+  if (!isFocusableAnchor(node)) return null;
+  const link = node.links.find((candidate) => candidate.sourceRef === node.sourceRef);
+  if (link === undefined) return null;
+  const fragment = sameDocumentFragment(link.url, page.url);
+  if (fragment === null) return null;
+  const targets = [...nodesBySourceRef.values()].filter(
+    (candidate) => candidate.dom.attributes.id === fragment,
+  );
+  const [target] = targets;
+  return targets.length === 1 && isContentLandmark(target) ? target : null;
+}
+
+/*** Accepts only fragment navigation that retains the exact current document location. */
+function sameDocumentFragment(url: string, pageUrl: string): null | string {
+  try {
+    const target = new URL(url);
+    const page = new URL(pageUrl);
+    if (
+      target.origin !== page.origin ||
+      target.pathname !== page.pathname ||
+      target.search !== page.search ||
+      target.hash.length <= 1
+    )
+      return null;
+    return decodeURIComponent(target.hash.slice(1));
+  } catch {
+    return null;
+  }
+}
+
+/*** Limits targets to the page's content landmark instead of treating arbitrary anchors as skip destinations. */
+function isContentLandmark(node: WebsiteObservedNode): boolean {
+  return (
+    node.dom.tagName.toLowerCase() === 'main' ||
+    node.dom.attributes.role === 'main' ||
+    node.observations.some((observation) => observation.semanticAttributes?.role === 'main')
+  );
+}
+
+/*** Requires that the anchor is the first observed keyboard-focusable element in complete DOM order. */
+function isLeadingFocusable(
+  node: WebsiteObservedNode,
+  nodes: readonly WebsiteObservedNode[],
+  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
+): boolean {
+  const candidateOrder = domOrder(node, nodesBySourceRef);
+  return (
+    candidateOrder !== null &&
+    !nodes.some((candidate) => {
+      const order = domOrder(candidate, nodesBySourceRef);
+      return order !== null && isFocusable(candidate) && compareDomOrder(order, candidateOrder) < 0;
+    })
+  );
+}
+
+/*** Identifies native and explicit keyboard focusability from observed DOM semantics only. */
+function isFocusable(node: WebsiteObservedNode): boolean {
+  if (Object.hasOwn(node.dom.attributes, 'disabled') || hasNegativeTabIndex(node)) return false;
+  const tagName = node.dom.tagName.toLowerCase();
+  return (
+    isFocusableAnchor(node) ||
+    ['button', 'input', 'select', 'summary', 'textarea'].includes(tagName) ||
+    (Object.hasOwn(node.dom.attributes, 'tabindex') && Number(node.dom.attributes.tabindex) >= 0)
+  );
+}
+
+/*** Rejects observed candidates removed from sequential keyboard navigation by any negative tabindex. */
+function hasNegativeTabIndex(node: WebsiteObservedNode): boolean {
+  const { attributes } = node.dom;
+  return Object.hasOwn(attributes, 'tabindex') && Number(attributes.tabindex) < 0;
+}
+
+/*** Requires a native anchor with its own observed hyperlink before treating it as focusable. */
+function isFocusableAnchor(node: WebsiteObservedNode): boolean {
+  return (
+    node.dom.tagName.toLowerCase() === 'a' &&
+    node.links.some((link) => link.sourceRef === node.sourceRef)
+  );
+}
+
+/*** Builds a comparable child-index path only when parent provenance is complete and acyclic. */
+function domOrder(
+  node: WebsiteObservedNode,
+  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
+): null | readonly number[] {
+  const ancestry: WebsiteObservedNode[] = [node];
+  const seen = new Set<string>([node.sourceRef]);
+  let { parentSourceRef } = node;
+  while (parentSourceRef !== null) {
+    if (seen.has(parentSourceRef)) return null;
+    const parent = nodesBySourceRef.get(parentSourceRef);
+    if (parent === undefined) return null;
+    ancestry.unshift(parent);
+    seen.add(parent.sourceRef);
+    ({ parentSourceRef } = parent);
+  }
+  return ancestry.map((candidate) => candidate.dom.childIndex);
+}
+
+/*** Compares source-backed DOM paths lexicographically without depending on source-ref text. */
+function compareDomOrder(left: readonly number[], right: readonly number[]): number {
+  for (const [index, leftValue] of left.entries()) {
+    const rightValue = right.at(index);
+    if (rightValue === undefined) return 1;
+    const difference = leftValue - rightValue;
+    if (difference !== 0) return difference;
+  }
+  return left.length - right.length;
+}
+
+/*** Emits the complete evidence required for a verified skip-link classification. */
+function skipLinkEvidence(): readonly [WebsiteSkipLinkEvidence, ...WebsiteSkipLinkEvidence[]] {
+  return ['leading-focusable', 'landmark-target', 'visually-hidden-until-focus'];
+}
+
+/*** Requires named focus-state evidence and a matching hidden-to-visible viewport transition. */
+function isVisuallyHiddenUntilFocus(
+  node: WebsiteObservedNode,
+  page: WebsitePageObservation,
+): boolean {
+  const focusStateIds = new Set(
+    page.states.filter((state) => /focus/iu.test(state.name)).map((state) => state.id),
+  );
+  if (focusStateIds.size === 0) return false;
+  return node.observations.some(
+    (focus) =>
+      focusStateIds.has(focus.stateId) &&
+      isVisible(focus) &&
+      node.observations.some(
+        (initial) =>
+          initial.viewportId === focus.viewportId &&
+          !focusStateIds.has(initial.stateId) &&
+          isHidden(initial),
+      ),
+  );
+}
+
+/*** Requires a rendered visible box rather than inferring visibility from source text or intent. */
+function isVisible(observation: WebsiteObservedNode['observations'][number]): boolean {
+  return (
+    observation.availability.status === 'available' &&
+    observation.css !== null &&
+    observation.rect !== null &&
+    observation.rect.width > 0 &&
+    observation.rect.height > 0 &&
+    observation.css.display !== 'none' &&
+    observation.css.visibility !== 'hidden' &&
+    observation.css.visibility !== 'collapse' &&
+    observation.css.opacity !== '0'
+  );
+}
+
+/*** Recognizes only measured CSS or geometry conditions that make the observed box visually absent. */
+function isHidden(observation: WebsiteObservedNode['observations'][number]): boolean {
+  return (
+    observation.availability.status === 'available' &&
+    observation.css !== null &&
+    (observation.rect === null ||
+      observation.rect.width === 0 ||
+      observation.rect.height === 0 ||
+      observation.css.display === 'none' ||
+      observation.css.visibility === 'hidden' ||
+      observation.css.visibility === 'collapse' ||
+      observation.css.opacity === '0')
+  );
+}
+
+/*** Uses the public page-qualified source identity required by the recognition document. */
+function sourceIdentity(pageId: string, sourceRef: string): string {
+  return JSON.stringify([pageId, sourceRef]);
+}
