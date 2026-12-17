@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0
+
+### Minor Changes
+
+- ea2993d: Produce verified, page-local skip-link recognition evidence from website observations.
+
 ## 0.12.4
 
 ### Patch Changes

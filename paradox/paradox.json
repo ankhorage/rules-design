@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.12.4",
+      "value": "v0.13.0",
       "color": "cb3837"
     },
     {
@@ -596,7 +596,9 @@
         "src/features/recognition/qualifyWebsiteRecognitionProps.ts",
         "src/features/recognition/recognizeWebsiteDesignProperties.ts",
         "src/features/recognition/validateWebsiteObservationDocument.ts",
+        "src/features/recognition/websiteDesignPropertyVariants.ts",
         "src/features/website-recognition/recognizeWebsiteSiteChrome.ts",
+        "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
         "src/features/website-recognition/recognizeWebsiteStructure.ts",
         "src/types/websiteDesignRecognition.ts"
       ],
@@ -628,6 +630,17 @@
       "dependencies": [],
       "exports": [
         "validateWebsiteRecognitionDocument"
+      ]
+    },
+    {
+      "path": "src/features/recognition/websiteDesignPropertyVariants.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/websiteDesignRecognition.ts"
+      ],
+      "exports": [
+        "websiteDesignBaseProperties",
+        "websiteDesignResponsiveVariants"
       ]
     },
     {
@@ -1019,6 +1032,22 @@
       "dependencies": [],
       "exports": [
         "recognizeWebsiteSiteChrome"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/recognizeWebsiteDocument.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "recognizeWebsiteSkipLinks"
       ]
     },
     {
@@ -2268,7 +2297,7 @@
       "modulePath": "src/features/recognition/recognizeWebsiteDocument.ts",
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 29,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -5664,7 +5693,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 29,
+        "line": 33,
         "column": 1
       }
     },
@@ -5675,7 +5704,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 58,
+        "line": 65,
         "column": 1
       }
     },
@@ -5686,7 +5715,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 68,
+        "line": 75,
         "column": 1
       }
     },
@@ -5697,29 +5726,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 87,
-        "column": 1
-      }
-    },
-    {
-      "name": "baseProperties",
-      "description": "Selects the first declared viewport and state as the stable non-responsive property baseline.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 133,
-        "column": 1
-      }
-    },
-    {
-      "name": "responsiveVariants",
-      "description": "Groups every non-baseline measured property by viewport without fabricating breakpoints.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 146,
+        "line": 94,
         "column": 1
       }
     },
@@ -5730,7 +5737,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 170,
+        "line": 140,
         "column": 1
       }
     },
@@ -5741,7 +5748,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 183,
+        "line": 153,
         "column": 1
       }
     },
@@ -5752,18 +5759,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 196,
-        "column": 1
-      }
-    },
-    {
-      "name": "propertyFromObservation",
-      "description": "Converts factual style samples to property names that retain state identity when it is not baseline.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 209,
+        "line": 166,
         "column": 1
       }
     },
@@ -5774,7 +5770,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 224,
+        "line": 179,
         "column": 1
       }
     },
@@ -5785,7 +5781,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 237,
+        "line": 192,
         "column": 1
       }
     },
@@ -5796,7 +5792,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 244,
+        "line": 199,
         "column": 1
       }
     },
@@ -5807,7 +5803,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 251,
+        "line": 206,
         "column": 1
       }
     },
@@ -5818,7 +5814,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 263,
+        "line": 218,
         "column": 1
       }
     },
@@ -5829,7 +5825,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 276,
+        "line": 231,
         "column": 1
       }
     },
@@ -5840,7 +5836,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 301,
+        "line": 256,
         "column": 1
       }
     },
@@ -5851,7 +5847,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 335,
+        "line": 290,
         "column": 1
       }
     },
@@ -6127,6 +6123,39 @@
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts",
         "line": 93,
+        "column": 1
+      }
+    },
+    {
+      "name": "websiteDesignBaseProperties",
+      "description": "Selects the first declared viewport and state as the stable non-responsive property baseline.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/websiteDesignPropertyVariants.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "websiteDesignResponsiveVariants",
+      "description": "Groups every non-baseline measured property by viewport without fabricating breakpoints.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/websiteDesignPropertyVariants.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "websiteDesignPropertyFromObservation",
+      "description": "Converts factual style samples to property names that retain state identity when it is not baseline.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/websiteDesignPropertyVariants.ts",
+        "line": 43,
         "column": 1
       }
     },
@@ -8386,6 +8415,226 @@
       }
     },
     {
+      "name": "skipLinkDocument",
+      "description": "Creates only source evidence that the published scraper observation contract can carry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "line": 126,
+        "column": 1
+      }
+    },
+    {
+      "name": "skipLinkNodes",
+      "description": "Provides the source-ordered DOM evidence for verified and ordinary fragment links.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "line": 167,
+        "column": 1
+      }
+    },
+    {
+      "name": "node",
+      "description": "Creates one complete observed node while keeping the test focused on skip-link evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "line": 199,
+        "column": 1
+      }
+    },
+    {
+      "name": "observation",
+      "description": "Produces portable visual samples without importing a sibling Scraper fixture.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "line": 221,
+        "column": 1
+      }
+    },
+    {
+      "name": "observedNode",
+      "description": "Finds one test node by its stable source evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "line": 241,
+        "column": 1
+      }
+    },
+    {
+      "name": "recognizeWebsiteSkipLinks",
+      "description": "Recognizes only source-proven, page-local skip links without assigning them site-chrome ownership.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "skipLinkTarget",
+      "description": "Resolves one native anchor to exactly one same-document main landmark without naming a target convention.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "sameDocumentFragment",
+      "description": "Accepts only fragment navigation that retains the exact current document location.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "isContentLandmark",
+      "description": "Limits targets to the page's content landmark instead of treating arbitrary anchors as skip destinations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "isLeadingFocusable",
+      "description": "Requires that the anchor is the first observed keyboard-focusable element in complete DOM order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 93,
+        "column": 1
+      }
+    },
+    {
+      "name": "isFocusable",
+      "description": "Identifies native and explicit keyboard focusability from observed DOM semantics only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 109,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasNegativeTabIndex",
+      "description": "Rejects observed candidates removed from sequential keyboard navigation by any negative tabindex.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 120,
+        "column": 1
+      }
+    },
+    {
+      "name": "isFocusableAnchor",
+      "description": "Requires a native anchor with its own observed hyperlink before treating it as focusable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 126,
+        "column": 1
+      }
+    },
+    {
+      "name": "domOrder",
+      "description": "Builds a comparable child-index path only when parent provenance is complete and acyclic.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 134,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareDomOrder",
+      "description": "Compares source-backed DOM paths lexicographically without depending on source-ref text.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 153,
+        "column": 1
+      }
+    },
+    {
+      "name": "skipLinkEvidence",
+      "description": "Emits the complete evidence required for a verified skip-link classification.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 164,
+        "column": 1
+      }
+    },
+    {
+      "name": "isVisuallyHiddenUntilFocus",
+      "description": "Requires named focus-state evidence and a matching hidden-to-visible viewport transition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 169,
+        "column": 1
+      }
+    },
+    {
+      "name": "isVisible",
+      "description": "Requires a rendered visible box rather than inferring visibility from source text or intent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 191,
+        "column": 1
+      }
+    },
+    {
+      "name": "isHidden",
+      "description": "Recognizes only measured CSS or geometry conditions that make the observed box visually absent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 206,
+        "column": 1
+      }
+    },
+    {
+      "name": "sourceIdentity",
+      "description": "Uses the public page-qualified source identity required by the recognition document.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 221,
+        "column": 1
+      }
+    },
+    {
       "name": "recognizedPage",
       "description": null,
       "see": [],
@@ -10587,6 +10836,11 @@
       },
       {
         "fromPath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "toPath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/recognizeWebsiteDocument.ts",
         "toPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
       },
@@ -10611,9 +10865,19 @@
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
       },
       {
+        "fromPath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "toPath": "src/features/recognition/websiteDesignPropertyVariants.ts",
+        "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
+      },
+      {
         "fromPath": "src/features/recognition/tokenCandidates.ts",
         "toPath": "src/types/websiteDesignRecognition.ts",
         "sourcePath": "src/features/recognition/tokenCandidates.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/websiteDesignPropertyVariants.ts",
+        "toPath": "src/types/websiteDesignRecognition.ts",
+        "sourcePath": "src/features/recognition/websiteDesignPropertyVariants.ts"
       },
       {
         "fromPath": "src/features/repetition/createRepetitionRules.test.ts",
@@ -11004,6 +11268,11 @@
         "fromPath": "src/features/website-recognition/recognizeWebsiteSiteChrome.test.ts",
         "toPath": "src/features/recognition/recognizeWebsiteDocument.ts",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteSiteChrome.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "toPath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts"
       },
       {
         "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.semanticTree.test.ts",
@@ -14297,14 +14566,20 @@
       },
       {
         "fromSymbol": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "toSymbol": "observedPageFor",
+        "callExpression": "observedPageFor",
+        "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteDocument.ts",
         "toSymbol": "assemblePage",
         "callExpression": "assemblePage",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
       },
       {
         "fromSymbol": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "toSymbol": "observedPageFor",
-        "callExpression": "observedPageFor",
+        "toSymbol": "recognizeWebsiteSkipLinks",
+        "callExpression": "recognizeWebsiteSkipLinks",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
       },
       {
@@ -14357,8 +14632,8 @@
       },
       {
         "fromSymbol": "assembleNode",
-        "toSymbol": "baseProperties",
-        "callExpression": "baseProperties",
+        "toSymbol": "websiteDesignBaseProperties",
+        "callExpression": "websiteDesignBaseProperties",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
       },
       {
@@ -14375,14 +14650,8 @@
       },
       {
         "fromSymbol": "assembleNode",
-        "toSymbol": "responsiveVariants",
-        "callExpression": "responsiveVariants",
-        "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
-      },
-      {
-        "fromSymbol": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "toSymbol": "propertyFromObservation",
-        "callExpression": "propertyFromObservation",
+        "toSymbol": "websiteDesignResponsiveVariants",
+        "callExpression": "websiteDesignResponsiveVariants",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
       },
       {
@@ -14684,6 +14953,12 @@
         "toSymbol": "assertRecords",
         "callExpression": "assertRecords",
         "sourcePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/websiteDesignPropertyVariants.ts",
+        "toSymbol": "websiteDesignPropertyFromObservation",
+        "callExpression": "websiteDesignPropertyFromObservation",
+        "sourcePath": "src/features/recognition/websiteDesignPropertyVariants.ts"
       },
       {
         "fromSymbol": "src/features/repetition/createRepetitionRules.test.ts",
@@ -16640,6 +16915,156 @@
         "toSymbol": "findUiNode",
         "callExpression": "findUiNode",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteSiteChrome.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "toSymbol": "recognizeWebsiteDocument",
+        "callExpression": "recognizeWebsiteDocument",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "toSymbol": "skipLinkDocument",
+        "callExpression": "skipLinkDocument",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "toSymbol": "observedNode",
+        "callExpression": "observedNode",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts",
+        "toSymbol": "node",
+        "callExpression": "node",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts"
+      },
+      {
+        "fromSymbol": "skipLinkDocument",
+        "toSymbol": "observation",
+        "callExpression": "observation",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts"
+      },
+      {
+        "fromSymbol": "skipLinkDocument",
+        "toSymbol": "skipLinkNodes",
+        "callExpression": "skipLinkNodes",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts"
+      },
+      {
+        "fromSymbol": "skipLinkNodes",
+        "toSymbol": "node",
+        "callExpression": "node",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "toSymbol": "sourceIdentity",
+        "callExpression": "sourceIdentity",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "toSymbol": "skipLinkTarget",
+        "callExpression": "skipLinkTarget",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "toSymbol": "isFocusable",
+        "callExpression": "isFocusable",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "toSymbol": "isLeadingFocusable",
+        "callExpression": "isLeadingFocusable",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "toSymbol": "isVisuallyHiddenUntilFocus",
+        "callExpression": "isVisuallyHiddenUntilFocus",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "toSymbol": "skipLinkEvidence",
+        "callExpression": "skipLinkEvidence",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "skipLinkTarget",
+        "toSymbol": "isFocusableAnchor",
+        "callExpression": "isFocusableAnchor",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "skipLinkTarget",
+        "toSymbol": "sameDocumentFragment",
+        "callExpression": "sameDocumentFragment",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "skipLinkTarget",
+        "toSymbol": "isContentLandmark",
+        "callExpression": "isContentLandmark",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "isLeadingFocusable",
+        "toSymbol": "domOrder",
+        "callExpression": "domOrder",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "toSymbol": "domOrder",
+        "callExpression": "domOrder",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "toSymbol": "compareDomOrder",
+        "callExpression": "compareDomOrder",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "isFocusable",
+        "toSymbol": "hasNegativeTabIndex",
+        "callExpression": "hasNegativeTabIndex",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "isFocusable",
+        "toSymbol": "isFocusableAnchor",
+        "callExpression": "isFocusableAnchor",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "toSymbol": "isVisible",
+        "callExpression": "isVisible",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "toSymbol": "isHidden",
+        "callExpression": "isHidden",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
       },
       {
         "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructure.semanticTree.test.ts",
