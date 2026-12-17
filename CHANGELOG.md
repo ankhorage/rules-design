@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.1
+
+### Patch Changes
+
+- 9bf8300: Keep full-width layout in the website recognition. A column flex container no longer projects a cross-axis `align` that every measured child's full width makes inert, since that alignment shrinks such children to their content width in a renderer. The only in-flow child of a flex row that spans the row's measured content width keeps its share as `flex: 1`.
+- ec4645b: Verify hidden skip links without a scraper-observed focus state, and keep header and footer ownership independent of entrance-animation samples. Closes #80.
+
 ## 0.13.0
 
 ### Minor Changes
