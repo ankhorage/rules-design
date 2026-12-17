@@ -1,4 +1,5 @@
 import type { DesignRuleProfile } from '../../types/designRuleCatalog.js';
+
 import { designRuleCatalog } from './designRuleCatalog.js';
 
 const objectiveRuleIds = designRuleCatalog

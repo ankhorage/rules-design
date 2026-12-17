@@ -1,9 +1,10 @@
+import { expect, test } from 'bun:test';
+
 import type {
   WebsiteObservationDocument,
   WebsiteObservedNode,
   WebsiteSiteChromeCandidate,
 } from '@ankhorage/contracts/website';
-import { expect, test } from 'bun:test';
 
 import { websiteObservationDocumentFixture } from '../../../test/fixtures/websiteObservationDocument';
 import { recognizeWebsiteDocument } from '../recognition/recognizeWebsiteDocument';
@@ -167,7 +168,7 @@ const gridCss = { display: 'grid' };
 function withNode(
   source: WebsiteObservedNode,
   sourceRef: string,
-  parentSourceRef: string | null,
+  parentSourceRef: null | string,
   tagName: string,
   attributes: Record<string, string> = {},
   css: Partial<NonNullable<WebsiteObservedNode['observations'][number]['css']>> = {},

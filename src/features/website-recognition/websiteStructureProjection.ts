@@ -175,7 +175,7 @@ function canonicalComponentType(node: WebsiteObservedNode, componentType: string
 }
 
 /*** Maps homogeneous observed media to the exact ZORA media component. */
-function mediaComponentType(node: WebsiteObservedNode): string | null {
+function mediaComponentType(node: WebsiteObservedNode): null | string {
   if (node.media.length === 0) return null;
   if (node.media.every((media) => media.kind === 'image')) return 'Image';
   if (node.media.every((media) => media.kind === 'audio')) return 'Audio';
@@ -268,7 +268,7 @@ function mediaCandidates(
 
 /*** Converts an observed asset identity to the public media reference shape. */
 function mediaReference(
-  media: WebsiteObservedNode['media'][number] | undefined,
+  media: undefined | WebsiteObservedNode['media'][number],
 ): SerializableValue | undefined {
   return media?.assetId === null || media === undefined ? undefined : { mediaId: media.assetId };
 }
@@ -301,7 +301,7 @@ function progressCandidates(
 }
 
 /*** Accepts only exact numeric semantic values. */
-function numericValue(value: string | number | boolean | null | undefined): number | undefined {
+function numericValue(value: boolean | null | number | string | undefined): number | undefined {
   if (typeof value === 'number') return Number.isFinite(value) ? value : undefined;
   return typeof value === 'string' && /^-?\d+(?:\.\d+)?$/u.test(value) ? Number(value) : undefined;
 }

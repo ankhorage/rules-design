@@ -3,6 +3,7 @@ import type { Rule, RuleEvaluationOutcome, RuleFacet, RuleScope, RuleSet } from 
 
 import type { DesignContext } from '../../types/designRuleProvider.js';
 import type { SpacingProximityRuleId } from '../../types/spacingProximity.js';
+
 import { assessSpacingProximityObservation } from './assessSpacingProximityObservation.js';
 import { parseSpacingProximityMeasurements } from './parseSpacingProximityMeasurements.js';
 

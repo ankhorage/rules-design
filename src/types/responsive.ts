@@ -31,14 +31,14 @@ export interface ResponsiveViewport {
 
 export interface ResponsiveElement {
   readonly bounds: ResponsiveBounds;
-  readonly fixedSize: ResponsiveDimensions | null;
-  readonly focalPointBounds: ResponsiveBounds | null;
+  readonly fixedSize: null | ResponsiveDimensions;
+  readonly focalPointBounds: null | ResponsiveBounds;
   readonly id: string;
   readonly kind: 'control' | 'image' | 'text';
-  readonly readingOrder: number | null;
-  readonly textLineCount: number | null;
-  readonly textUnwrappedWidth: number | null;
-  readonly visualOrder: number | null;
+  readonly readingOrder: null | number;
+  readonly textLineCount: null | number;
+  readonly textUnwrappedWidth: null | number;
+  readonly visualOrder: null | number;
 }
 
 export interface ResponsiveBounds extends ResponsiveDimensions {

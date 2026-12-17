@@ -166,7 +166,7 @@ function inlineHtml(node: WebsiteObservedNode, content: string): string {
 }
 
 /*** Maps observed tag and computed emphasis evidence to one supported RichText formatting tag. */
-function inlineFormattingTag(node: WebsiteObservedNode, tagName: string): string | null {
+function inlineFormattingTag(node: WebsiteObservedNode, tagName: string): null | string {
   const css = node.observations.find((item) => item.availability.status === 'available')?.css;
   if (tagName === 'strong' || tagName === 'b' || css?.fontWeight === 'bold') return 'strong';
   if (tagName === 'em' || tagName === 'i' || css?.fontStyle === 'italic') return 'em';

@@ -7,6 +7,7 @@ import type {
   AssessmentResult,
   WebsiteAssessmentRuleOptions,
 } from '../../types/websiteAssessment.js';
+
 import { validatedWebsiteAssessmentValues } from './isWebsiteAssessmentNonNull.js';
 import { websiteAssessmentResult } from './websiteAssessmentResult.js';
 import { websiteAssessmentValues } from './websiteAssessmentValues.js';
@@ -42,7 +43,7 @@ interface TrackingState {
 function trackingObservation(
   value: Readonly<Record<string, JsonValue>>,
   id: string,
-): TrackingObservation | null {
+): null | TrackingObservation {
   const subject = websiteAssessmentValues.subject(value.subject);
   if (value.version !== 1 || subject === null || !Array.isArray(value.states)) return null;
   const states = validatedWebsiteAssessmentValues(value.states.map(trackingState));
@@ -62,7 +63,7 @@ function hasCompleteConsentCoverage(states: readonly TrackingState[]): boolean {
 }
 
 /*** Validates one complete runtime state without retaining tracker values. */
-function trackingState(value: JsonValue): TrackingState | null {
+function trackingState(value: JsonValue): null | TrackingState {
   return isRecord(value) &&
     (value.state === 'before-choice' ||
       value.state === 'rejected' ||

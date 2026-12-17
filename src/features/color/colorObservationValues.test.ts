@@ -1,5 +1,6 @@
-import type { JsonValue } from '@ankhorage/rules';
 import { expect, test } from 'bun:test';
+
+import type { JsonValue } from '@ankhorage/rules';
 
 import { colorObservationValues } from './colorObservationValues';
 

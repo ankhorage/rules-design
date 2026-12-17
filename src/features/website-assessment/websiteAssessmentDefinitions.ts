@@ -1,4 +1,5 @@
 import type { AssessmentDefinition } from '../../types/websiteAssessment.js';
+
 import { assessContactAddressMarkup } from './assessContactAddressMarkup.js';
 import { assessCopyrightNotice } from './assessCopyrightNotice.js';
 import { assessDuplicateMediaUse } from './assessDuplicateMediaUse.js';

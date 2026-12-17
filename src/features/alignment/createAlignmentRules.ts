@@ -14,18 +14,18 @@ interface AlignmentMetric {
 }
 
 type AlignmentRuleId =
-  | 'design.alignment.shared-edges'
-  | 'design.alignment.grid-tracks'
   | 'design.alignment.baselines'
-  | 'design.alignment.text'
-  | 'design.alignment.flex-items'
   | 'design.alignment.component-axes'
+  | 'design.alignment.flex-items'
+  | 'design.alignment.grid-tracks'
+  | 'design.alignment.shared-edges'
+  | 'design.alignment.text'
   | 'design.layout.container-width'
   | 'design.layout.grid-gap'
   | 'design.layout.horizontal-overflow'
-  | 'design.layout.vertical-clipping'
   | 'design.layout.unintended-overlap'
   | 'design.layout.unnecessary-wrapper'
+  | 'design.layout.vertical-clipping'
   | 'design.layout.visual-balance';
 
 interface AlignmentRuleDefinition {

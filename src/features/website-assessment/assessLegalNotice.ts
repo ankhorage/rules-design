@@ -7,6 +7,7 @@ import type {
   AssessmentResult,
   WebsiteAssessmentRuleOptions,
 } from '../../types/websiteAssessment.js';
+
 import { validatedWebsiteAssessmentValues } from './isWebsiteAssessmentNonNull.js';
 import { websiteAssessmentResult } from './websiteAssessmentResult.js';
 import { websiteAssessmentValues } from './websiteAssessmentValues.js';

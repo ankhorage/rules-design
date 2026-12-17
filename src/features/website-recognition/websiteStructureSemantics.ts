@@ -5,7 +5,7 @@ import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 /*** Identifies canonical components proven by HTML semantics or an explicit ARIA role. */
 export function recognizeWebsiteStructureSemanticComponentType(
   node: WebsiteObservedNode,
-  parent: WebsiteObservedNode | null,
+  parent: null | WebsiteObservedNode,
 ): CanonicalSemanticComponentType | null {
   const evidence = websiteStructureEvidence(node);
   const { role } = evidence;
@@ -36,7 +36,7 @@ function tagComponentType(
 type CanonicalSemanticComponentType = string;
 
 /*** Recognizes a textless control whose observed accessible name names a color-scheme action. */
-function isThemeModeControl(node: WebsiteObservedNode, role: string | null): boolean {
+function isThemeModeControl(node: WebsiteObservedNode, role: null | string): boolean {
   if (role !== 'button' && node.dom.tagName.toLowerCase() !== 'button') return false;
   if (node.textRuns.some((run) => run.text.trim() !== '')) return false;
   return /\b(theme|dark|light|color scheme)\b/iu.test(

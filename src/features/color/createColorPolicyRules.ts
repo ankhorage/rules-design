@@ -4,6 +4,7 @@ import { isRecord } from '@ankhorage/utility/object';
 
 import type { ColorPolicyRuleId, ColorRulePolicy } from '../../types/color.js';
 import type { DesignContext } from '../../types/designRuleProvider.js';
+
 import { colorObservationValues } from './colorObservationValues.js';
 import { evaluateColorPolicyObservation } from './evaluateColorPolicyObservation.js';
 import { isColorRulePolicy } from './isColorRulePolicy.js';

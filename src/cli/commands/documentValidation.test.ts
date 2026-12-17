@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { expect, test } from 'bun:test';
 
 import { websiteObservationDocumentFixture } from '../../../test/fixtures/websiteObservationDocument.js';
+
 import { inspect } from './inspect.js';
 import { recognize } from './recognize.js';
 

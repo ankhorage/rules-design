@@ -13,7 +13,7 @@ export function matchesCanonicalPropSchema(
   if (schema.type === 'number') return typeof value === 'number' && Number.isFinite(value);
   if (schema.type === 'boolean') return typeof value === 'boolean';
   if (schema.type === 'array') return Array.isArray(value);
-  if (schema.type === 'enum') return schema.enum?.includes(value as string | number) ?? false;
+  if (schema.type === 'enum') return schema.enum?.includes(value as number | string) ?? false;
   return schema.type === 'media' && isCompatibleMediaReference(nodes, value, schema.mediaKinds);
 }
 

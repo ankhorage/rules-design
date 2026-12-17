@@ -64,7 +64,7 @@ function evaluateRepetitionFacts(
     .filter((fact): fact is AvailableFactEnvelope => fact.status === 'available')
     .map((fact) => ({ fact, observation: normalizeRepetitionObservation(fact) }));
   const observations = normalizedFacts.flatMap(({ fact, observation }) =>
-    observation !== null && observation.ruleId === ruleId ? [{ fact, observation }] : [],
+    observation?.ruleId === ruleId ? [{ fact, observation }] : [],
   );
   if (scopedFacts.length === 0 || observations.length !== scopedFacts.length) {
     return {
@@ -107,7 +107,7 @@ function isRepetitionFactForScope(
 }
 
 /*** Validates the normalized portable observation payload before repetition policy consumes it. */
-function normalizeRepetitionObservation(fact: FactEnvelope): RepetitionObservation | null {
+function normalizeRepetitionObservation(fact: FactEnvelope): null | RepetitionObservation {
   if (!isValidFactEnvelope(fact) || fact.status !== 'available' || !isRecord(fact.value)) {
     return null;
   }

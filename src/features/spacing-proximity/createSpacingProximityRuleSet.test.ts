@@ -1,6 +1,7 @@
+import { expect, test } from 'bun:test';
+
 import type { FactEnvelope } from '@ankhorage/contracts/rules';
 import { evaluateRules, type JsonValue, type RuleScope } from '@ankhorage/rules';
-import { expect, test } from 'bun:test';
 
 import { createSpacingProximityRuleSet } from './createSpacingProximityRuleSet.ts';
 

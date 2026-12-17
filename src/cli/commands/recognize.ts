@@ -39,7 +39,7 @@ export async function recognize(
 function parseRecognitionInput(
   argv: readonly string[],
   cwd: string,
-): { readonly inputPath: string; readonly outputPath: string } | { readonly help: true } {
+): { readonly help: true } | { readonly inputPath: string; readonly outputPath: string } {
   if (argv.length === 1 && isHelpToken(argv[0])) return { help: true };
   if (argv.length !== 3 || argv[1] !== '--output') {
     throw new Error(renderUsage());

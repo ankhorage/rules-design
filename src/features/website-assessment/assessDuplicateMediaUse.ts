@@ -6,6 +6,7 @@ import type {
   AssessmentFinding,
   AssessmentResult,
 } from '../../types/websiteAssessment.js';
+
 import { validatedWebsiteAssessmentValues } from './isWebsiteAssessmentNonNull.js';
 import { websiteAssessmentResult } from './websiteAssessmentResult.js';
 import { websiteAssessmentValues } from './websiteAssessmentValues.js';
@@ -37,7 +38,7 @@ interface MediaUse {
 }
 
 /*** Parses one inventory while preserving the distinction between invalid and empty input. */
-function mediaUses(value: Readonly<Record<string, JsonValue>>): readonly MediaUse[] | null {
+function mediaUses(value: Readonly<Record<string, JsonValue>>): null | readonly MediaUse[] {
   if (value.version !== 1 || !Array.isArray(value.uses)) return null;
   const uses = value.uses.map(mediaUse);
   return validatedWebsiteAssessmentValues(uses);

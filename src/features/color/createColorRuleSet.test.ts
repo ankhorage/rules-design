@@ -1,6 +1,7 @@
+import { expect, test } from 'bun:test';
+
 import type { AvailableFactEnvelope } from '@ankhorage/contracts/rules';
 import type { JsonValue } from '@ankhorage/rules';
-import { expect, test } from 'bun:test';
 
 import { type ColorRulePolicy, createColorRuleSet } from './createColorRuleSet';
 

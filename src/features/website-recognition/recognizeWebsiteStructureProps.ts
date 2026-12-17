@@ -40,6 +40,6 @@ function recognizedProp(
 }
 
 /*** Extracts an explicit heading level only from an observed heading tag. */
-function headingLevelFor(tagName: string): number | null {
+function headingLevelFor(tagName: string): null | number {
   return /^h[1-6]$/i.test(tagName) ? Number(tagName[1]) : null;
 }
