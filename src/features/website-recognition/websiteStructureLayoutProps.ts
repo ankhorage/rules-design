@@ -2,6 +2,7 @@ import type { SerializableValue } from '@ankhorage/contracts';
 import type { WebsiteComputedCss, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
 import { websiteStructureGapProps } from './websiteStructureGapProps.js';
+import { websiteStructureSpansContentWidth } from './websiteStructureSpansContentWidth.js';
 
 const ALIGN_ITEMS = new Map([
   ['baseline', 'baseline'],
@@ -28,6 +29,7 @@ const ZERO_BASIS = /^0(?:px|%)?$/u;
 /*** Projects directly compatible measured layout evidence without translating it into design tokens. */
 export function websiteStructureLayoutProps(
   node: WebsiteObservedNode,
+  descendants: readonly WebsiteObservedNode[] = [],
 ): Readonly<Record<string, SerializableValue>> {
   const observation = node.observations.find(
     (item) => item.availability.status === 'available' && item.css !== null && item.rect !== null,
@@ -36,7 +38,7 @@ export function websiteStructureLayoutProps(
   const { css, rect } = observation;
   return {
     ...boxProps(css, hasMeasuredMedia(node) ? rect : null),
-    ...flexProps(css),
+    ...flexProps(css, () => websiteStructureSpansContentWidth(node, descendants)),
     ...flexItemProps(css),
     ...surfaceProps(css),
   };
@@ -62,14 +64,22 @@ function boxProps(
   };
 }
 
-/*** Maps alignment, axis-specific gaps, wrapping and grid columns of genuine flex and grid containers. */
-function flexProps(css: WebsiteComputedCss): Readonly<Record<string, SerializableValue>> {
+/*** Maps alignment, axis-specific gaps, wrapping and grid columns of genuine flex and grid containers; a cross-axis alignment that every child's full width makes inert is not projected. */
+function flexProps(
+  css: WebsiteComputedCss,
+  fillsCrossAxis: () => boolean,
+): Readonly<Record<string, SerializableValue>> {
   // Computed flex-direction is `row` (the CSS initial value) on every non-flex box, so it is
   // evidence only when the node is itself a flex container.
   const isFlex = css.display === 'flex' || css.display === 'inline-flex';
   const isGrid = css.display === 'grid' || css.display === 'inline-grid';
   if (!isFlex && !isGrid) return {};
-  const align = ALIGN_ITEMS.get(css.alignItems);
+  // A column whose children all span its full width gains nothing from cross-axis alignment, but a
+  // projected `center` would shrink those children to their content in any renderer without that fill.
+  const align =
+    isFlex && css.flexDirection === 'column' && fillsCrossAxis()
+      ? undefined
+      : ALIGN_ITEMS.get(css.alignItems);
   const justify = JUSTIFY_CONTENT.get(css.justifyContent);
   return {
     ...websiteStructureGapProps(css.gap, isFlex ? 'flex' : 'grid'),
