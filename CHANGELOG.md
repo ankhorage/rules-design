@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0
+
+### Minor Changes
+
+- 9f4bfc6: Project proven `var()` resolutions of authored layout declarations (`WebsiteAuthoredValue.resolved`) through the canonical ZORA width, min/max-width, flex and gap props, and update `@ankhorage/contracts` to 29.12.0. Conditional or unproven values stay absent.
+
 ## 0.13.4
 
 ### Patch Changes

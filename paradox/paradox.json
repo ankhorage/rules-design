@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.13.4",
+      "value": "v0.14.0",
       "color": "cb3837"
     },
     {
@@ -1093,6 +1093,14 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/websiteAuthoredLiteral.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "websiteAuthoredLiteral"
+      ]
+    },
+    {
       "path": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1104,7 +1112,9 @@
     {
       "path": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/website-recognition/websiteAuthoredLiteral.ts"
+      ],
       "exports": [
         "websiteStructureAuthoredProps"
       ]
@@ -1181,6 +1191,7 @@
       "path": "src/features/website-recognition/websiteStructureLayoutProps.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/website-recognition/websiteAuthoredLiteral.ts",
         "src/features/website-recognition/websiteStructureAuthoredProps.ts",
         "src/features/website-recognition/websiteStructureGapProps.ts",
         "src/features/website-recognition/websiteStructureSpansContentWidth.ts"
@@ -9105,24 +9116,35 @@
       }
     },
     {
-      "name": "websiteStructureAuthoredProps",
-      "description": "Projects source-authored surface, sizing, flex-share and image intent through published ZORA prop shapes.\n\nOnly unconditional declarations whose literal the published props can express exactly are\nprojected. Conditional, relative, unresolved and unknown declarations stay absent; no value is\nderived from measured capture pixels or computed colors.",
+      "name": "websiteAuthoredLiteral",
+      "description": "Reads the literal an authored declaration states for every viewport, or null when it is conditional or unproven.\n\nA declaration that references custom properties carries a `resolved` substitution; that proven\nvalue is read instead of the `var()` expression, and it applies only when neither the\ndeclaration nor the substituted custom properties depend on a media or container condition. The\nauthor's original literal stays untouched on the contract; no value is derived from measured or\ncomputed capture pixels.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 21,
+        "filePath": "src/features/website-recognition/websiteAuthoredLiteral.ts",
+        "line": 11,
         "column": 1
       }
     },
     {
-      "name": "unconditional",
-      "description": "Reads an authored literal that applies without any media or container condition.",
+      "name": "resolved",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+        "line": 203,
+        "column": 9
+      }
+    },
+    {
+      "name": "websiteStructureAuthoredProps",
+      "description": "Projects source-authored surface, sizing, flex-share and image intent through published ZORA prop shapes.\n\nOnly unconditional declarations whose literal, or proven `var()` resolution, the published props\ncan express exactly are projected. The published layout props carry no per-viewport or container\ncondition, so conditional declarations stay absent rather than becoming unconditional values;\nunresolved and unknown declarations stay absent too. No value is derived from measured capture\npixels or computed colors.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 46,
+        "line": 25,
         "column": 1
       }
     },
@@ -9133,7 +9155,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 51,
+        "line": 50,
         "column": 1
       }
     },
@@ -9144,7 +9166,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 57,
+        "line": 56,
         "column": 1
       }
     },
@@ -9155,7 +9177,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 63,
+        "line": 62,
         "column": 1
       }
     },
@@ -9166,7 +9188,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 71,
+        "line": 70,
         "column": 1
       }
     },
@@ -9837,7 +9859,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 35,
+        "line": 36,
         "column": 1
       }
     },
@@ -9848,7 +9870,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       }
     },
@@ -9859,7 +9881,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 74,
+        "line": 75,
         "column": 1
       }
     },
@@ -9881,7 +9903,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 100,
+        "line": 98,
         "column": 1
       }
     },
@@ -9892,7 +9914,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 116,
+        "line": 114,
         "column": 1
       }
     },
@@ -9903,7 +9925,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 145,
+        "line": 143,
         "column": 1
       }
     },
@@ -9914,7 +9936,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 156,
+        "line": 154,
         "column": 1
       }
     },
@@ -9925,7 +9947,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 164,
+        "line": 162,
         "column": 1
       }
     },
@@ -9936,7 +9958,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 174,
+        "line": 172,
         "column": 1
       }
     },
@@ -9947,7 +9969,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 180,
+        "line": 178,
         "column": 1
       }
     },
@@ -9958,7 +9980,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 186,
+        "line": 184,
         "column": 1
       }
     },
@@ -11689,6 +11711,11 @@
         "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
       },
       {
+        "fromPath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+        "toPath": "src/features/website-recognition/websiteAuthoredLiteral.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
+      },
+      {
         "fromPath": "src/features/website-recognition/websiteStructureClassification.ts",
         "toPath": "src/features/website-recognition/createWebsiteRecognitionRuleSet.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
@@ -11732,6 +11759,11 @@
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
         "toPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toPath": "src/features/website-recognition/websiteAuthoredLiteral.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
@@ -18030,6 +18062,12 @@
         "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+        "toSymbol": "resolved",
+        "callExpression": "resolved",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
+      },
+      {
         "fromSymbol": "websiteStructureAuthoredProps",
         "toSymbol": "inlineSize",
         "callExpression": "inlineSize",
@@ -18043,8 +18081,8 @@
       },
       {
         "fromSymbol": "websiteStructureAuthoredProps",
-        "toSymbol": "unconditional",
-        "callExpression": "unconditional",
+        "toSymbol": "websiteAuthoredLiteral",
+        "callExpression": "websiteAuthoredLiteral",
         "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
       },
       {
@@ -18061,14 +18099,14 @@
       },
       {
         "fromSymbol": "pixels",
-        "toSymbol": "unconditional",
-        "callExpression": "unconditional",
+        "toSymbol": "websiteAuthoredLiteral",
+        "callExpression": "websiteAuthoredLiteral",
         "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
       },
       {
         "fromSymbol": "inlineSize",
-        "toSymbol": "unconditional",
-        "callExpression": "unconditional",
+        "toSymbol": "websiteAuthoredLiteral",
+        "callExpression": "websiteAuthoredLiteral",
         "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
       },
       {
@@ -18079,8 +18117,8 @@
       },
       {
         "fromSymbol": "flexShare",
-        "toSymbol": "unconditional",
-        "callExpression": "unconditional",
+        "toSymbol": "websiteAuthoredLiteral",
+        "callExpression": "websiteAuthoredLiteral",
         "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
       },
       {
@@ -18655,8 +18693,20 @@
       },
       {
         "fromSymbol": "intrinsicProportion",
+        "toSymbol": "websiteAuthoredLiteral",
+        "callExpression": "websiteAuthoredLiteral",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "intrinsicProportion",
         "toSymbol": "pixelsOf",
         "callExpression": "pixelsOf",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "pixelsOf",
+        "toSymbol": "websiteAuthoredLiteral",
+        "callExpression": "websiteAuthoredLiteral",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
@@ -18675,6 +18725,12 @@
         "fromSymbol": "flexProps",
         "toSymbol": "websiteStructureGapProps",
         "callExpression": "websiteStructureGapProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "flexProps",
+        "toSymbol": "websiteAuthoredLiteral",
+        "callExpression": "websiteAuthoredLiteral",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
