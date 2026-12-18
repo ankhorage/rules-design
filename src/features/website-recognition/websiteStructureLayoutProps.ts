@@ -6,6 +6,7 @@ import type {
   WebsiteObservedNode,
 } from '@ankhorage/contracts/website';
 
+import { websiteAuthoredLiteral } from './websiteAuthoredLiteral.js';
 import { websiteStructureAuthoredProps } from './websiteStructureAuthoredProps.js';
 import { websiteStructureGapProps } from './websiteStructureGapProps.js';
 import { websiteStructureSpansContentWidth } from './websiteStructureSpansContentWidth.js';
@@ -77,8 +78,7 @@ function intrinsicProportion(
   rect: null | { readonly height: number; readonly width: number },
 ): null | number {
   const { aspectRatio, height, width } = authored?.layout ?? {};
-  const isAutoHeight =
-    height?.status === 'authored' && height.condition === null && height.value.trim() === 'auto';
+  const isAutoHeight = websiteAuthoredLiteral(height) === 'auto';
   if (!isAutoHeight || aspectRatio?.status !== 'unknown' || rect === null || rect.height <= 0)
     return null;
   const authoredPixels = width === undefined ? null : pixelsOf(width);
@@ -90,9 +90,7 @@ function intrinsicProportion(
 
 /*** Reads an unconditional authored pixel length. */
 function pixelsOf(value: WebsiteAuthoredValue): null | number {
-  const match = /^(\d+(?:\.\d+)?)px$/u.exec(
-    value.status === 'authored' && value.condition === null ? value.value.trim() : '',
-  );
+  const match = /^(\d+(?:\.\d+)?)px$/u.exec(websiteAuthoredLiteral(value) ?? '');
   return match?.[1] === undefined ? null : Number(match[1]);
 }
 
@@ -132,7 +130,7 @@ function flexProps(
   const justify = JUSTIFY_CONTENT.get(css.justifyContent);
   return {
     ...websiteStructureGapProps(
-      authoredGap?.status === 'authored' && authoredGap.condition === null ? authoredGap.value : '',
+      websiteAuthoredLiteral(authoredGap) ?? '',
       isFlex ? 'flex' : 'grid',
     ),
     ...(align === undefined ? {} : { align }),
