@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.3
+
+### Patch Changes
+
+- 444f782: Recognize a measured leading hidden same-document link when one semantic content landmark is available but the source fragment id is absent.
+
 ## 0.13.2
 
 ### Patch Changes

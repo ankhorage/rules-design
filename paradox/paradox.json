@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.13.2",
+      "value": "v0.13.3",
       "color": "cb3837"
     },
     {
@@ -8558,12 +8558,23 @@
     },
     {
       "name": "skipLinkTarget",
-      "description": "Resolves one native anchor to exactly one same-document main landmark without naming a target convention.",
+      "description": "Resolves one native anchor to its evidenced or uniquely identifiable content landmark.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
         "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "uniqueContentLandmark",
+      "description": "Returns the sole source content landmark without relying on its id or link text.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
+        "line": 70,
         "column": 1
       }
     },
@@ -8574,7 +8585,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 67,
+        "line": 79,
         "column": 1
       }
     },
@@ -8585,7 +8596,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 85,
+        "line": 97,
         "column": 1
       }
     },
@@ -8596,7 +8607,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 94,
+        "line": 106,
         "column": 1
       }
     },
@@ -8607,7 +8618,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 110,
+        "line": 122,
         "column": 1
       }
     },
@@ -8618,7 +8629,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 121,
+        "line": 133,
         "column": 1
       }
     },
@@ -8629,7 +8640,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 127,
+        "line": 139,
         "column": 1
       }
     },
@@ -8640,7 +8651,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 142,
+        "line": 154,
         "column": 1
       }
     },
@@ -8651,7 +8662,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 157,
+        "line": 169,
         "column": 1
       }
     },
@@ -8662,7 +8673,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 162,
+        "line": 174,
         "column": 1
       }
     },
@@ -8673,7 +8684,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 173,
+        "line": 185,
         "column": 1
       }
     },
@@ -8684,7 +8695,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 208,
+        "line": 220,
         "column": 1
       }
     },
@@ -8695,7 +8706,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 215,
+        "line": 227,
         "column": 1
       }
     },
@@ -8706,7 +8717,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 220,
+        "line": 232,
         "column": 9
       }
     },
@@ -8717,7 +8728,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 238,
+        "line": 250,
         "column": 1
       }
     },
@@ -8728,7 +8739,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 249,
+        "line": 261,
         "column": 1
       }
     },
@@ -8739,7 +8750,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 254,
+        "line": 266,
         "column": 1
       }
     },
@@ -8750,7 +8761,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 264,
+        "line": 276,
         "column": 1
       }
     },
@@ -8761,7 +8772,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts",
-        "line": 281,
+        "line": 293,
         "column": 1
       }
     },
@@ -17430,6 +17441,12 @@
         "fromSymbol": "skipLinkTarget",
         "toSymbol": "isContentLandmark",
         "callExpression": "isContentLandmark",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
+      },
+      {
+        "fromSymbol": "skipLinkTarget",
+        "toSymbol": "uniqueContentLandmark",
+        "callExpression": "uniqueContentLandmark",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteSkipLinks.ts"
       },
       {
