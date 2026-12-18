@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.15.0",
+      "value": "v0.16.0",
       "color": "cb3837"
     },
     {
@@ -1076,8 +1076,10 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
+        "src/features/website-recognition/websiteResponsiveCondition.ts",
         "src/features/website-recognition/websiteStructureClassification.ts",
         "src/features/website-recognition/websiteStructureEvidence.ts",
+        "src/features/website-recognition/websiteStructureSourceIndex.ts",
         "src/features/website-recognition/websiteStructureTreeNodes.ts"
       ],
       "exports": [
@@ -1099,6 +1101,32 @@
       "dependencies": [],
       "exports": [
         "websiteAuthoredLiteral"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteResponsiveCondition.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "coveredBreakpoints",
+        "intersectRanges",
+        "parseWidthCondition",
+        "splitBreakpoints",
+        "SURFACE_BREAKPOINTS",
+        "SurfaceBreakpoint",
+        "websiteViewportBreakpoints",
+        "WidthRange"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteResponsiveFold.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteResponsiveCondition.ts"
+      ],
+      "exports": [
+        "foldResponsiveMeasures",
+        "ResponsiveMeasure"
       ]
     },
     {
@@ -1141,6 +1169,14 @@
       "exports": [
         "componentCandidates",
         "componentCandidatesForObservation"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureContentConsumption.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "consumesDescendantContent"
       ]
     },
     {
@@ -1193,8 +1229,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-recognition/websiteAuthoredLiteral.ts",
+        "src/features/website-recognition/websiteResponsiveCondition.ts",
         "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "src/features/website-recognition/websiteStructureGapProps.ts",
+        "src/features/website-recognition/websiteStructureResponsiveProps.ts",
         "src/features/website-recognition/websiteStructureSpansContentWidth.ts"
       ],
       "exports": [
@@ -1214,7 +1251,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "src/features/website-recognition/websiteResponsiveCondition.ts",
         "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "src/features/website-recognition/websiteStructureContentConsumption.ts",
         "src/features/website-recognition/websiteStructureEvidence.ts",
         "src/features/website-recognition/websiteStructureFlexFill.ts",
         "src/features/website-recognition/websiteStructureLayoutProps.ts",
@@ -1228,9 +1267,35 @@
     {
       "path": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/website-recognition/websiteResponsiveCondition.ts"
+      ],
       "exports": [
         "matchesCanonicalPropSchema"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "test/fixtures/websiteAuthoredLayout.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "src/features/website-recognition/websiteResponsiveFold.ts",
+        "src/features/website-recognition/websiteStructureGapProps.ts"
+      ],
+      "exports": [
+        "ResponsiveObservation",
+        "websiteStructureResponsiveProps"
       ]
     },
     {
@@ -1241,6 +1306,20 @@
       ],
       "exports": [
         "recognizeWebsiteStructureSemanticComponentType"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureSourceIndex.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/recognizeWebsiteStructure.ts"
+      ],
+      "exports": [
+        "containsSourceRef",
+        "createChildNodesByParent",
+        "isCyclicSourceRef",
+        "isNonRenderableTechnicalElement",
+        "sourceDescendants"
       ]
     },
     {
@@ -1256,6 +1335,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "src/features/website-recognition/websiteResponsiveCondition.ts",
         "src/features/website-recognition/websiteStructureCompositeProps.ts",
         "src/features/website-recognition/websiteStructureMixedContent.ts",
         "src/features/website-recognition/websiteStructureProjection.ts"
@@ -2419,7 +2499,7 @@
       "modulePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 15,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -8947,7 +9027,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 15,
+        "line": 26,
         "column": 1
       }
     },
@@ -8958,7 +9038,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 26,
+        "line": 37,
         "column": 1
       }
     },
@@ -8969,7 +9049,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 60,
+        "line": 88,
         "column": 1
       }
     },
@@ -8980,29 +9060,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 65,
-        "column": 1
-      }
-    },
-    {
-      "name": "createChildNodesByParent",
-      "description": "Indexes observed children in DOM order for deterministic parent traversal.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 70,
-        "column": 1
-      }
-    },
-    {
-      "name": "compareDomOrder",
-      "description": "Orders source nodes by their observed sibling position and stable source reference.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 90,
+        "line": 93,
         "column": 1
       }
     },
@@ -9013,7 +9071,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 97,
+        "line": 98,
         "column": 1
       }
     },
@@ -9024,7 +9082,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 131,
+        "line": 135,
         "column": 1
       }
     },
@@ -9035,7 +9093,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 175,
+        "line": 183,
         "column": 1
       }
     },
@@ -9046,18 +9104,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 196,
-        "column": 1
-      }
-    },
-    {
-      "name": "sourceDescendants",
-      "description": "Retains the complete captured descendant hierarchy for composite prop projection.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 232,
+        "line": 206,
         "column": 1
       }
     },
@@ -9068,40 +9115,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 248,
-        "column": 1
-      }
-    },
-    {
-      "name": "isNonRenderableTechnicalElement",
-      "description": "Excludes DOM nodes that never represent rendered page content from the UiNode tree.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 282,
-        "column": 1
-      }
-    },
-    {
-      "name": "isCyclicSourceRef",
-      "description": "Tests whether a source reference participates in a parent-reference cycle.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 289,
-        "column": 1
-      }
-    },
-    {
-      "name": "containsSourceRef",
-      "description": "Tests whether already emitted recognitions retain a source reference.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 304,
+        "line": 245,
         "column": 1
       }
     },
@@ -9150,6 +9164,138 @@
       }
     },
     {
+      "name": "websiteViewportBreakpoints",
+      "description": "Indexes the observed viewports by the Surface breakpoint their width falls into.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseWidthCondition",
+      "description": "Parses an authored condition into the width range it states, or null when Surface cannot express it.\n\nOnly `@media` conditions made of pixel `min-width` and `max-width` features, optionally preceded by\nthe `screen` or `all` media type, are representable. The documented Elementor 1025px/1024px split is\naligned to Surface `lg`; every other condition, such as container queries, `@supports`, other media\nfeatures or non-pixel units, stays unrepresentable instead of being reinterpreted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "intersectRanges",
+      "description": "Intersects two width ranges.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseMediaRule",
+      "description": "Parses one `@media` rule whose features are all pixel width bounds.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "boundRange",
+      "description": "Reads one `min-width` or `max-width` feature as a range, aligning the Elementor split to Surface `lg`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "coveredBreakpoints",
+      "description": "Lists the Surface breakpoints whose whole width interval lies inside the given range.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "line": 107,
+        "column": 1
+      }
+    },
+    {
+      "name": "splitBreakpoints",
+      "description": "Lists the Surface breakpoints that the range cuts through, which no breakpoint value can express.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "line": 114,
+        "column": 1
+      }
+    },
+    {
+      "name": "foldResponsiveMeasures",
+      "description": "Folds per-viewport authored readings into one scalar or per-breakpoint value, or undefined when any observed viewport cannot be represented.\n\nA value applies from its breakpoint upwards, so only the breakpoints where it changes are emitted.\nAn observed viewport wins at its own breakpoint; other breakpoints take the most specific range that\nfully contains them. Ambiguity, a gap after the first known breakpoint, or a range that cuts through\na breakpoint with a different value leaves the prop absent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveFold.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "usableMeasure",
+      "description": "Places one reading on the breakpoints its range fully covers; a reading that cannot hold at its own breakpoint is dropped.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveFold.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "splitsDisagree",
+      "description": "Reports whether a reading's range cuts through a breakpoint that resolves to another value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveFold.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBreakpoint",
+      "description": "Decides the value at one breakpoint: observed evidence first, otherwise the narrowest agreeing range; undefined when unknown or contradictory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveFold.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "same",
+      "description": "Compares two serializable values structurally.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveFold.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
       "name": "resolved",
       "description": null,
       "see": [],
@@ -9162,12 +9308,12 @@
     },
     {
       "name": "websiteStructureAuthoredProps",
-      "description": "Projects source-authored surface, sizing, flex-share and image intent through published ZORA prop shapes.\n\nOnly unconditional declarations whose literal, or proven `var()` resolution, the published props\ncan express exactly are projected. The published layout props carry no per-viewport or container\ncondition, so conditional declarations stay absent rather than becoming unconditional values;\nunresolved and unknown declarations stay absent too. No value is derived from measured capture\npixels or computed colors.",
+      "description": "Projects source-authored surface, height and image intent through published ZORA prop shapes.\n\nOnly unconditional declarations whose literal, or proven `var()` resolution, the published props\ncan express exactly are projected. These props carry no per-viewport condition, so conditional\ndeclarations stay absent rather than becoming unconditional values; unresolved and unknown\ndeclarations stay absent too. Width bounds, flex share and gaps are projected per breakpoint by\n`websiteStructureResponsiveProps`. No value is derived from measured capture\npixels or computed colors.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 25,
+        "line": 24,
         "column": 1
       }
     },
@@ -9178,18 +9324,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 50,
-        "column": 1
-      }
-    },
-    {
-      "name": "inlineSize",
-      "description": "Reads an unconditional authored inline size: a pixel number, or a percentage in the canonical string form the published `spacing` size type accepts.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 56,
+        "line": 41,
         "column": 1
       }
     },
@@ -9200,18 +9335,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 62,
-        "column": 1
-      }
-    },
-    {
-      "name": "flexShare",
-      "description": "Maps the flex share that an authored `flex: <n>` states exactly: grow n, shrink 1, zero basis.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 70,
+        "line": 47,
         "column": 1
       }
     },
@@ -9579,6 +9703,61 @@
       }
     },
     {
+      "name": "consumesDescendantContent",
+      "description": "Keeps leaf component identities when their observed descendants are fully represented by props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "compositeTextPreservesDescendants",
+      "description": "Confirms that composite text props retain all descendant text without suppressing interaction or media.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "richTextPreservesDescendants",
+      "description": "Confirms that RichText HTML retains every descendant's captured textual content and no media or unrepresentable action.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "plainTextPreservesDescendants",
+      "description": "Confirms that a string-only component retains textual descendants without media or interaction.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "isActionElement",
+      "description": "Identifies native elements whose behavior cannot be represented by the canonical text props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
       "name": "websiteStructureEvidence",
       "description": "Collects deterministic DOM, accessibility, CSS, media, and content evidence for classification.",
       "see": [],
@@ -9877,12 +10056,12 @@
     },
     {
       "name": "websiteStructureLayoutProps",
-      "description": "Projects directly compatible measured layout evidence without translating it into design tokens.",
+      "description": "Projects directly compatible measured layout evidence without translating it into design tokens.\n\nWidth bounds, flex share and gaps are authored evidence of every observed viewport of the primary\nstate, placed on the Surface breakpoint of that viewport's width.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 36,
+        "line": 41,
         "column": 1
       }
     },
@@ -9893,7 +10072,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 64,
+        "line": 84,
         "column": 1
       }
     },
@@ -9904,7 +10083,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 75,
+        "line": 95,
         "column": 1
       }
     },
@@ -9915,7 +10094,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 92,
+        "line": 112,
         "column": 1
       }
     },
@@ -9926,7 +10105,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 98,
+        "line": 118,
         "column": 1
       }
     },
@@ -9937,7 +10116,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 114,
+        "line": 134,
         "column": 1
       }
     },
@@ -9948,7 +10127,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 143,
+        "line": 158,
         "column": 1
       }
     },
@@ -9959,7 +10138,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 154,
+        "line": 169,
         "column": 1
       }
     },
@@ -9970,7 +10149,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 162,
+        "line": 177,
         "column": 1
       }
     },
@@ -9981,7 +10160,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 172,
+        "line": 187,
         "column": 1
       }
     },
@@ -9992,7 +10171,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 178,
+        "line": 193,
         "column": 1
       }
     },
@@ -10003,7 +10182,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 184,
+        "line": 199,
         "column": 1
       }
     },
@@ -10146,7 +10325,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 42,
+        "line": 44,
         "column": 1
       }
     },
@@ -10157,7 +10336,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 82,
+        "line": 87,
         "column": 1
       }
     },
@@ -10168,7 +10347,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 98,
+        "line": 104,
         "column": 1
       }
     },
@@ -10179,62 +10358,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 113,
-        "column": 1
-      }
-    },
-    {
-      "name": "consumesDescendantContent",
-      "description": "Keeps leaf component identities when their observed descendants are fully represented by props.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 123,
-        "column": 1
-      }
-    },
-    {
-      "name": "compositeTextPreservesDescendants",
-      "description": "Confirms that composite text props retain all descendant text without suppressing interaction or media.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 144,
-        "column": 1
-      }
-    },
-    {
-      "name": "richTextPreservesDescendants",
-      "description": "Confirms that RichText HTML retains every descendant's captured textual content and no media or unrepresentable action.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 154,
-        "column": 1
-      }
-    },
-    {
-      "name": "plainTextPreservesDescendants",
-      "description": "Confirms that a string-only component retains textual descendants without media or interaction.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 161,
-        "column": 1
-      }
-    },
-    {
-      "name": "isActionElement",
-      "description": "Identifies native elements whose behavior cannot be represented by the canonical text props.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 171,
+        "line": 122,
         "column": 1
       }
     },
@@ -10245,7 +10369,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 176,
+        "line": 135,
         "column": 1
       }
     },
@@ -10256,7 +10380,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 183,
+        "line": 142,
         "column": 1
       }
     },
@@ -10267,7 +10391,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 192,
+        "line": 151,
         "column": 1
       }
     },
@@ -10278,7 +10402,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 213,
+        "line": 173,
         "column": 1
       }
     },
@@ -10289,7 +10413,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 229,
+        "line": 190,
         "column": 1
       }
     },
@@ -10300,7 +10424,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 256,
+        "line": 217,
         "column": 1
       }
     },
@@ -10311,7 +10435,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 275,
+        "line": 236,
         "column": 1
       }
     },
@@ -10322,7 +10446,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 282,
+        "line": 243,
         "column": 1
       }
     },
@@ -10333,7 +10457,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 299,
+        "line": 260,
         "column": 1
       }
     },
@@ -10344,7 +10468,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 309,
+        "line": 270,
         "column": 1
       }
     },
@@ -10355,7 +10479,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 315,
+        "line": 276,
         "column": 1
       }
     },
@@ -10366,7 +10490,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 323,
+        "line": 284,
         "column": 1
       }
     },
@@ -10377,7 +10501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 330,
+        "line": 291,
         "column": 1
       }
     },
@@ -10388,7 +10512,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 335,
+        "line": 296,
         "column": 1
       }
     },
@@ -10399,7 +10523,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 6,
+        "line": 8,
         "column": 1
       }
     },
@@ -10410,7 +10534,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 21,
+        "line": 25,
         "column": 1
       }
     },
@@ -10421,7 +10545,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 26,
+        "line": 30,
         "column": 1
       }
     },
@@ -10432,7 +10556,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 40,
+        "line": 44,
         "column": 1
       }
     },
@@ -10443,7 +10567,172 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 51,
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBreakpointRecord",
+      "description": "Recognizes a per-breakpoint object whose keys are all canonical Surface breakpoints.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "viewportNode",
+      "description": "Builds one node whose observations carry the given authored width per viewport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "withLayout",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "line": 129,
+        "column": 9
+      }
+    },
+    {
+      "name": "schemaOf",
+      "description": "Looks up one published prop schema by component and prop name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "line": 159,
+        "column": 1
+      }
+    },
+    {
+      "name": "accepts",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "line": 166,
+        "column": 9
+      }
+    },
+    {
+      "name": "websiteStructureResponsiveProps",
+      "description": "Projects authored width bounds, flex share and gaps as scalars or per-Surface-breakpoint values.\n\nEvery observed viewport contributes its authored declaration together with the media condition it\napplies under, including the conditions of the custom properties a `var()` was resolved through. A\nvalue that is identical for every breakpoint stays a scalar. Conditions that Surface breakpoints\ncannot express leave the prop absent instead of being reinterpreted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "fold",
+      "description": "Folds one authored reader over every observed viewport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "reading",
+      "description": "Reads an authored declaration's literal and the width range of its own and its substituted conditions, or null when unproven.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "single",
+      "description": "Maps one authored declaration through a literal parser into a measure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
+      "name": "inlineSize",
+      "description": "Reads an authored inline size: a pixel number, or a percentage in the canonical string form the published `spacing` size type accepts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
+      "name": "flexShare",
+      "description": "Maps the flex share that an authored `flex: <n>` states exactly: grow n, shrink 1, zero basis.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 104,
+        "column": 1
+      }
+    },
+    {
+      "name": "gapProps",
+      "description": "Projects authored gaps of flex and grid containers; equal axes stay `gap`, differing axes become per-axis props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "axis",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 134,
+        "column": 9
+      }
+    },
+    {
+      "name": "containerKind",
+      "description": "Reads the flex or grid kind of a container from its computed display.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 150,
+        "column": 1
+      }
+    },
+    {
+      "name": "axisGap",
+      "description": "Reads one axis of an authored gap through the canonical gap projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 156,
         "column": 1
       }
     },
@@ -10477,6 +10766,72 @@
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureSemantics.ts",
         "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "createChildNodesByParent",
+      "description": "Indexes observed children in DOM order for deterministic parent traversal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureSourceIndex.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareDomOrder",
+      "description": "Orders source nodes by their observed sibling position and stable source reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureSourceIndex.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "sourceDescendants",
+      "description": "Retains the complete captured descendant hierarchy for composite prop projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureSourceIndex.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNonRenderableTechnicalElement",
+      "description": "Excludes DOM nodes that never represent rendered page content from the UiNode tree.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureSourceIndex.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCyclicSourceRef",
+      "description": "Tests whether a source reference participates in a parent-reference cycle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureSourceIndex.ts",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "containsSourceRef",
+      "description": "Tests whether already emitted recognitions retain a source reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureSourceIndex.ts",
+        "line": 71,
         "column": 1
       }
     },
@@ -10542,7 +10897,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -10553,7 +10908,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 40,
+        "line": 42,
         "column": 1
       }
     },
@@ -10564,7 +10919,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 57,
+        "line": 59,
         "column": 1
       }
     },
@@ -10575,7 +10930,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 77,
+        "line": 79,
         "column": 1
       }
     }
@@ -11715,6 +12070,11 @@
       },
       {
         "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "toPath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
         "toPath": "src/features/website-recognition/websiteStructureClassification.ts",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
       },
@@ -11725,8 +12085,18 @@
       },
       {
         "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "toPath": "src/features/website-recognition/websiteStructureSourceIndex.ts",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
         "toPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteResponsiveFold.ts",
+        "toPath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "sourcePath": "src/features/website-recognition/websiteResponsiveFold.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
@@ -11795,12 +12165,17 @@
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toPath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
         "toPath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "toPath": "src/features/website-recognition/websiteStructureGapProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
@@ -11815,7 +12190,17 @@
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "toPath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
         "toPath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "toPath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
@@ -11844,13 +12229,63 @@
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
+        "fromPath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "toPath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toPath": "test/fixtures/websiteAuthoredLayout.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toPath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "toPath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "toPath": "src/features/website-recognition/websiteResponsiveFold.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureGapProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
         "fromPath": "src/features/website-recognition/websiteStructureSemantics.ts",
         "toPath": "src/features/website-recognition/websiteStructureEvidence.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureSemantics.ts"
       },
       {
+        "fromPath": "src/features/website-recognition/websiteStructureSourceIndex.ts",
+        "toPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureSourceIndex.ts"
+      },
+      {
         "fromPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
         "toPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
+        "toPath": "src/features/website-recognition/websiteResponsiveCondition.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {
@@ -17953,6 +18388,12 @@
       },
       {
         "fromSymbol": "recognizePage",
+        "toSymbol": "websiteViewportBreakpoints",
+        "callExpression": "websiteViewportBreakpoints",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
+      },
+      {
+        "fromSymbol": "recognizePage",
         "toSymbol": "createChildNodesByParent",
         "callExpression": "createChildNodesByParent",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
@@ -18042,12 +18483,6 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
       },
       {
-        "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "toSymbol": "sourceDescendants",
-        "callExpression": "sourceDescendants",
-        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
-      },
-      {
         "fromSymbol": "createRecognizedTreeNode",
         "toSymbol": "isCyclicSourceRef",
         "callExpression": "isCyclicSourceRef",
@@ -18088,6 +18523,48 @@
         "toSymbol": "recognizedProp",
         "callExpression": "recognizedProp",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "toSymbol": "intersectRanges",
+        "callExpression": "intersectRanges",
+        "sourcePath": "src/features/website-recognition/websiteResponsiveCondition.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "toSymbol": "boundRange",
+        "callExpression": "boundRange",
+        "sourcePath": "src/features/website-recognition/websiteResponsiveCondition.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteResponsiveFold.ts",
+        "toSymbol": "resolveBreakpoint",
+        "callExpression": "resolveBreakpoint",
+        "sourcePath": "src/features/website-recognition/websiteResponsiveFold.ts"
+      },
+      {
+        "fromSymbol": "foldResponsiveMeasures",
+        "toSymbol": "splitsDisagree",
+        "callExpression": "splitsDisagree",
+        "sourcePath": "src/features/website-recognition/websiteResponsiveFold.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteResponsiveFold.ts",
+        "toSymbol": "same",
+        "callExpression": "same",
+        "sourcePath": "src/features/website-recognition/websiteResponsiveFold.ts"
+      },
+      {
+        "fromSymbol": "usableMeasure",
+        "toSymbol": "coveredBreakpoints",
+        "callExpression": "coveredBreakpoints",
+        "sourcePath": "src/features/website-recognition/websiteResponsiveFold.ts"
+      },
+      {
+        "fromSymbol": "usableMeasure",
+        "toSymbol": "splitBreakpoints",
+        "callExpression": "splitBreakpoints",
+        "sourcePath": "src/features/website-recognition/websiteResponsiveFold.ts"
       },
       {
         "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
@@ -18139,12 +18616,6 @@
       },
       {
         "fromSymbol": "websiteStructureAuthoredProps",
-        "toSymbol": "inlineSize",
-        "callExpression": "inlineSize",
-        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
-      },
-      {
-        "fromSymbol": "websiteStructureAuthoredProps",
         "toSymbol": "pixels",
         "callExpression": "pixels",
         "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
@@ -18162,31 +18633,7 @@
         "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
       },
       {
-        "fromSymbol": "websiteStructureAuthoredProps",
-        "toSymbol": "flexShare",
-        "callExpression": "flexShare",
-        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
-      },
-      {
         "fromSymbol": "pixels",
-        "toSymbol": "websiteAuthoredLiteral",
-        "callExpression": "websiteAuthoredLiteral",
-        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
-      },
-      {
-        "fromSymbol": "inlineSize",
-        "toSymbol": "websiteAuthoredLiteral",
-        "callExpression": "websiteAuthoredLiteral",
-        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
-      },
-      {
-        "fromSymbol": "inlineSize",
-        "toSymbol": "pixels",
-        "callExpression": "pixels",
-        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
-      },
-      {
-        "fromSymbol": "flexShare",
         "toSymbol": "websiteAuthoredLiteral",
         "callExpression": "websiteAuthoredLiteral",
         "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
@@ -18454,6 +18901,30 @@
         "toSymbol": "websiteStructureMixedContent",
         "callExpression": "websiteStructureMixedContent",
         "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "consumesDescendantContent",
+        "toSymbol": "plainTextPreservesDescendants",
+        "callExpression": "plainTextPreservesDescendants",
+        "sourcePath": "src/features/website-recognition/websiteStructureContentConsumption.ts"
+      },
+      {
+        "fromSymbol": "consumesDescendantContent",
+        "toSymbol": "richTextPreservesDescendants",
+        "callExpression": "richTextPreservesDescendants",
+        "sourcePath": "src/features/website-recognition/websiteStructureContentConsumption.ts"
+      },
+      {
+        "fromSymbol": "consumesDescendantContent",
+        "toSymbol": "compositeTextPreservesDescendants",
+        "callExpression": "compositeTextPreservesDescendants",
+        "sourcePath": "src/features/website-recognition/websiteStructureContentConsumption.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureContentConsumption.ts",
+        "toSymbol": "isActionElement",
+        "callExpression": "isActionElement",
+        "sourcePath": "src/features/website-recognition/websiteStructureContentConsumption.ts"
       },
       {
         "fromSymbol": "websiteStructureEvidence",
@@ -18762,6 +19233,12 @@
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
+        "fromSymbol": "websiteStructureLayoutProps",
+        "toSymbol": "websiteStructureResponsiveProps",
+        "callExpression": "websiteStructureResponsiveProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
         "fromSymbol": "intrinsicProportion",
         "toSymbol": "websiteAuthoredLiteral",
         "callExpression": "websiteAuthoredLiteral",
@@ -18789,18 +19266,6 @@
         "fromSymbol": "flexProps",
         "toSymbol": "fillsCrossAxis",
         "callExpression": "fillsCrossAxis",
-        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
-      },
-      {
-        "fromSymbol": "flexProps",
-        "toSymbol": "websiteStructureGapProps",
-        "callExpression": "websiteStructureGapProps",
-        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
-      },
-      {
-        "fromSymbol": "flexProps",
-        "toSymbol": "websiteAuthoredLiteral",
-        "callExpression": "websiteAuthoredLiteral",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
@@ -18978,30 +19443,6 @@
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
-        "fromSymbol": "consumesDescendantContent",
-        "toSymbol": "plainTextPreservesDescendants",
-        "callExpression": "plainTextPreservesDescendants",
-        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
-      },
-      {
-        "fromSymbol": "consumesDescendantContent",
-        "toSymbol": "richTextPreservesDescendants",
-        "callExpression": "richTextPreservesDescendants",
-        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
-      },
-      {
-        "fromSymbol": "consumesDescendantContent",
-        "toSymbol": "compositeTextPreservesDescendants",
-        "callExpression": "compositeTextPreservesDescendants",
-        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
-      },
-      {
-        "fromSymbol": "src/features/website-recognition/websiteStructureProjection.ts",
-        "toSymbol": "isActionElement",
-        "callExpression": "isActionElement",
-        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
-      },
-      {
         "fromSymbol": "canonicalComponentType",
         "toSymbol": "mediaComponentType",
         "callExpression": "mediaComponentType",
@@ -19111,6 +19552,18 @@
       },
       {
         "fromSymbol": "matchesCanonicalPropSchema",
+        "toSymbol": "isBreakpointRecord",
+        "callExpression": "isBreakpointRecord",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "toSymbol": "matchesCanonicalPropSchema",
+        "callExpression": "matchesCanonicalPropSchema",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts"
+      },
+      {
+        "fromSymbol": "matchesCanonicalPropSchema",
         "toSymbol": "isTextualSchema",
         "callExpression": "isTextualSchema",
         "sourcePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts"
@@ -19132,6 +19585,192 @@
         "toSymbol": "mediaKindMatches",
         "callExpression": "mediaKindMatches",
         "sourcePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toSymbol": "websiteViewportBreakpoints",
+        "callExpression": "websiteViewportBreakpoints",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "viewportNode",
+        "toSymbol": "authoredNode",
+        "callExpression": "authoredNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toSymbol": "viewportNode",
+        "callExpression": "viewportNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toSymbol": "authoredValue",
+        "callExpression": "authoredValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toSymbol": "websiteStructureLayoutProps",
+        "callExpression": "websiteStructureLayoutProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "withLayout",
+        "toSymbol": "authoredValue",
+        "callExpression": "authoredValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toSymbol": "withLayout",
+        "callExpression": "withLayout",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "accepts",
+        "toSymbol": "schemaOf",
+        "callExpression": "schemaOf",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "accepts",
+        "toSymbol": "matchesCanonicalPropSchema",
+        "callExpression": "matchesCanonicalPropSchema",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toSymbol": "schemaOf",
+        "callExpression": "schemaOf",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toSymbol": "accepts",
+        "callExpression": "accepts",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
+        "toSymbol": "matchesCanonicalPropSchema",
+        "callExpression": "matchesCanonicalPropSchema",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureResponsiveProps",
+        "toSymbol": "fold",
+        "callExpression": "fold",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "toSymbol": "single",
+        "callExpression": "single",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "toSymbol": "flexShare",
+        "callExpression": "flexShare",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureResponsiveProps",
+        "toSymbol": "gapProps",
+        "callExpression": "gapProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "fold",
+        "toSymbol": "foldResponsiveMeasures",
+        "callExpression": "foldResponsiveMeasures",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "toSymbol": "read",
+        "callExpression": "read",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "reading",
+        "toSymbol": "parseWidthCondition",
+        "callExpression": "parseWidthCondition",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "single",
+        "toSymbol": "reading",
+        "callExpression": "reading",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "single",
+        "toSymbol": "parse",
+        "callExpression": "parse",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "flexShare",
+        "toSymbol": "reading",
+        "callExpression": "reading",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "toSymbol": "intersectRanges",
+        "callExpression": "intersectRanges",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "gapProps",
+        "toSymbol": "containerKind",
+        "callExpression": "containerKind",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "axis",
+        "toSymbol": "fold",
+        "callExpression": "fold",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "toSymbol": "containerKind",
+        "callExpression": "containerKind",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "toSymbol": "axisGap",
+        "callExpression": "axisGap",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "gapProps",
+        "toSymbol": "axis",
+        "callExpression": "axis",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "axisGap",
+        "toSymbol": "websiteStructureGapProps",
+        "callExpression": "websiteStructureGapProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
       },
       {
         "fromSymbol": "recognizeWebsiteStructureSemanticComponentType",
@@ -19156,6 +19795,12 @@
         "toSymbol": "websiteStructureEvidence",
         "callExpression": "websiteStructureEvidence",
         "sourcePath": "src/features/website-recognition/websiteStructureSemantics.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureSourceIndex.ts",
+        "toSymbol": "sourceDescendants",
+        "callExpression": "sourceDescendants",
+        "sourcePath": "src/features/website-recognition/websiteStructureSourceIndex.ts"
       },
       {
         "fromSymbol": "src/features/website-recognition/websiteStructureSpansContentWidth.ts",
