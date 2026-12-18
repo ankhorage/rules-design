@@ -1,0 +1,180 @@
+import { expect, test } from 'bun:test';
+
+import type { WebsiteAuthoredStyle, WebsiteObservedNode } from '@ankhorage/contracts/website';
+import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
+
+import { authoredNode, authoredValue } from '../../../test/fixtures/websiteAuthoredLayout';
+
+import { websiteViewportBreakpoints } from './websiteResponsiveCondition.ts';
+import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.ts';
+import { matchesCanonicalPropSchema } from './websiteStructureProjectionValidation.ts';
+
+const BREAKPOINTS = websiteViewportBreakpoints([
+  { devicePixelRatio: 1, height: 900, id: 'desktop', width: 1440 },
+  { devicePixelRatio: 1, height: 900, id: 'tablet', width: 768 },
+  { devicePixelRatio: 1, height: 800, id: 'mobile', width: 390 },
+]);
+const DESKTOP = '@media (min-width: 1025px)';
+const TABLET = '@media (max-width: 1024px)';
+const MOBILE = '@media (max-width: 767px)';
+
+/*** Builds one node whose observations carry the given authored width per viewport. */
+function viewportNode(
+  widths: readonly (readonly [string, ReturnType<typeof authoredValue>])[],
+  layout: Partial<WebsiteAuthoredStyle['layout']> = {},
+  css: Parameters<typeof authoredNode>[0] = { display: 'block' },
+): WebsiteObservedNode {
+  const base = authoredNode(css, {});
+  const first = base.observations.at(0);
+  if (first === undefined) throw new Error('Fixture node must carry an observation.');
+  return {
+    ...base,
+    observations: widths.map(([viewportId, width]) => ({
+      ...first,
+      authored: first.authored && {
+        ...first.authored,
+        layout: { ...first.authored.layout, ...layout, width },
+      },
+      viewportId,
+    })),
+  };
+}
+
+test('projects the portrait card width per Surface breakpoint from conditional authored values', () => {
+  const card = viewportNode([
+    [
+      'desktop',
+      authoredValue('var(--card)', DESKTOP, {
+        condition: DESKTOP,
+        status: 'resolved',
+        value: '29.74%',
+      }),
+    ],
+    ['tablet', authoredValue('41.8%', TABLET)],
+    ['mobile', authoredValue('100%', MOBILE)],
+  ]);
+
+  expect(websiteStructureLayoutProps(card, [], BREAKPOINTS).width).toEqual({
+    base: '100%',
+    lg: '29.74%',
+    md: '41.8%',
+  });
+});
+
+test('projects contact columns from an unconditional desktop width and a mobile override', () => {
+  const column = viewportNode([
+    ['desktop', authoredValue('33.33%')],
+    ['tablet', authoredValue('33.33%')],
+    ['mobile', authoredValue('100%', MOBILE)],
+  ]);
+
+  expect(websiteStructureLayoutProps(column, [], BREAKPOINTS).width).toEqual({
+    base: '100%',
+    md: '33.33%',
+  });
+});
+
+test('keeps a value that every viewport shares as a scalar', () => {
+  const props = websiteStructureLayoutProps(
+    viewportNode([
+      ['desktop', authoredValue('50%')],
+      ['mobile', authoredValue('50%')],
+    ]),
+    [],
+    BREAKPOINTS,
+  );
+
+  expect(props.width).toBe('50%');
+});
+
+test('leaves a prop absent when a condition or an unplaced viewport cannot be represented', () => {
+  const unsupported = [
+    '@media (max-width: 900px)',
+    '@media (min-width: 40em)',
+    '@container (min-width: 400px)',
+    '@supports (display: grid)',
+  ];
+  for (const condition of unsupported) {
+    const node = viewportNode([
+      ['desktop', authoredValue('50%')],
+      ['mobile', authoredValue('100%', condition)],
+    ]);
+    expect(websiteStructureLayoutProps(node, [], BREAKPOINTS)).not.toHaveProperty('width');
+  }
+  expect(
+    websiteStructureLayoutProps(viewportNode([['desktop', authoredValue('50%', MOBILE)]]), []),
+  ).not.toHaveProperty('width');
+  expect(
+    websiteStructureLayoutProps(
+      viewportNode([
+        ['desktop', authoredValue('50%')],
+        ['mobile', { status: 'unknown' }],
+      ]),
+      [],
+      BREAKPOINTS,
+    ),
+  ).not.toHaveProperty('width');
+});
+
+test('projects responsive flex share and gaps with the published prop shapes', () => {
+  const unknown = { status: 'unknown' } as const;
+  const base = viewportNode(
+    [
+      ['desktop', unknown],
+      ['mobile', unknown],
+    ],
+    {},
+    { display: 'flex' },
+  );
+  const withLayout = (gap: string, grow: string, condition: null | string) => ({
+    flexBasis: authoredValue('0', condition),
+    flexGrow: authoredValue(grow, condition),
+    flexShrink: authoredValue('1', condition),
+    gap: authoredValue(gap, condition),
+  });
+  const node = {
+    ...base,
+    observations: base.observations.map((item) => ({
+      ...item,
+      authored: item.authored && {
+        ...item.authored,
+        layout: {
+          ...item.authored.layout,
+          ...(item.viewportId === 'mobile'
+            ? withLayout('8px', '1', MOBILE)
+            : withLayout('24px 40px', '2', null)),
+        },
+      },
+    })),
+  };
+
+  expect(websiteStructureLayoutProps(node, [], BREAKPOINTS)).toMatchObject({
+    columnGap: { base: '8px', md: '40px' },
+    flex: { base: 1, md: 2 },
+    rowGap: { base: '8px', md: '24px' },
+  });
+});
+
+/*** Looks up one published prop schema by component and prop name. */
+function schemaOf(type: string, prop: string) {
+  const component = Object.entries(ZORA_COMPONENT_META).find(([name]) => name === type)?.[1];
+  return Object.entries(component?.props ?? {}).find(([name]) => name === prop)?.[1];
+}
+
+test('accepts per-breakpoint values only for the published responsive View, Card and Image props', () => {
+  const value = { base: '100%', lg: '29.74%' };
+  const accepts = (type: string, prop: string) => {
+    const schema = schemaOf(type, prop);
+    return schema !== undefined && matchesCanonicalPropSchema([], value, schema);
+  };
+  const width = schemaOf('View', 'width');
+
+  expect(accepts('View', 'width')).toBe(true);
+  expect(accepts('Card', 'maxWidth')).toBe(true);
+  expect(accepts('Image', 'width')).toBe(true);
+  expect(accepts('Image', 'minWidth')).toBe(false);
+  expect(accepts('Grid', 'width')).toBe(false);
+  expect(width !== undefined && matchesCanonicalPropSchema([], { phone: '50%' }, width)).toBe(
+    false,
+  );
+});

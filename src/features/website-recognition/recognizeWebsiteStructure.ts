@@ -8,8 +8,19 @@ import type {
 } from '@ankhorage/contracts/website';
 
 import { recognizeWebsiteStructureProps } from './recognizeWebsiteStructureProps.js';
+import {
+  type SurfaceBreakpoint,
+  websiteViewportBreakpoints,
+} from './websiteResponsiveCondition.js';
 import { recognizeWebsiteStructureComponentType } from './websiteStructureClassification.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
+import {
+  containsSourceRef,
+  createChildNodesByParent,
+  isCyclicSourceRef,
+  isNonRenderableTechnicalElement,
+  sourceDescendants,
+} from './websiteStructureSourceIndex.js';
 import { createWebsiteStructureTreeNode } from './websiteStructureTreeNodes.js';
 /*** Recognizes source-linked canonical component trees from validated website observations. */
 export function recognizeWebsiteStructure(
@@ -24,13 +35,22 @@ export interface RecognizedTreeNode {
 }
 /*** Recognizes one page while retaining every source node in the canonical tree or node mapping. */
 function recognizePage(page: WebsitePageObservation): WebsitePageRecognition {
+  const breakpoints = websiteViewportBreakpoints(page.viewports);
   const nodesBySourceRef = new Map(page.nodes.map((node) => [node.sourceRef, node]));
   const childNodesByParent = createChildNodesByParent(page.nodes);
   const rootNodes = page.nodes.filter(
     (node) => node.parentSourceRef === null || !nodesBySourceRef.has(node.parentSourceRef),
   );
   const recognizedNodes = rootNodes.flatMap((node) =>
-    recognizeTreeNode(node, nodesBySourceRef, childNodesByParent, node.parentSourceRef, [], []),
+    recognizeTreeNode(
+      node,
+      nodesBySourceRef,
+      childNodesByParent,
+      node.parentSourceRef,
+      [],
+      [],
+      breakpoints,
+    ),
   );
   const allRecognitions = page.nodes.reduce(
     (recognitions, node) =>
@@ -38,7 +58,15 @@ function recognizePage(page: WebsitePageObservation): WebsitePageRecognition {
         ? recognitions
         : [
             ...recognitions,
-            ...recognizeTreeNode(node, nodesBySourceRef, childNodesByParent, null, [], []),
+            ...recognizeTreeNode(
+              node,
+              nodesBySourceRef,
+              childNodesByParent,
+              null,
+              [],
+              [],
+              breakpoints,
+            ),
           ],
     recognizedNodes,
   );
@@ -66,33 +94,6 @@ function groupPageContentAsView(nodes: readonly UiNode[]): UiNode[] {
   return [{ children: [...nodes], id: 'page:main', type: 'View' }];
 }
 
-/*** Indexes observed children in DOM order for deterministic parent traversal. */
-function createChildNodesByParent(
-  nodes: readonly WebsiteObservedNode[],
-): ReadonlyMap<string, readonly WebsiteObservedNode[]> {
-  const entries = nodes.reduce<ReadonlyMap<string, readonly WebsiteObservedNode[]>>(
-    (childrenByParent, node) => {
-      if (node.parentSourceRef === null) return childrenByParent;
-      const siblings = childrenByParent.get(node.parentSourceRef) ?? [];
-      return new Map(childrenByParent).set(node.parentSourceRef, [...siblings, node]);
-    },
-    new Map(),
-  );
-  return new Map(
-    [...entries].map(([parentSourceRef, children]) => [
-      parentSourceRef,
-      [...children].sort(compareDomOrder),
-    ]),
-  );
-}
-
-/*** Orders source nodes by their observed sibling position and stable source reference. */
-function compareDomOrder(left: WebsiteObservedNode, right: WebsiteObservedNode): number {
-  return (
-    left.dom.childIndex - right.dom.childIndex || left.sourceRef.localeCompare(right.sourceRef)
-  );
-}
-
 /*** Recognizes one node and folds transparent wrappers into their meaningful descendants. */
 function recognizeTreeNode(
   node: WebsiteObservedNode,
@@ -101,6 +102,7 @@ function recognizeTreeNode(
   effectiveParentSourceRef: null | string,
   inheritedSourceRefs: readonly string[],
   ancestorSourceRefs: readonly string[],
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): readonly RecognizedTreeNode[] {
   if (ancestorSourceRefs.includes(node.sourceRef)) {
     return [];
@@ -115,6 +117,7 @@ function recognizeTreeNode(
       effectiveParentSourceRef,
       inheritedSourceRefs,
       ancestorSourceRefs,
+      breakpoints,
     );
   return recognizeRenderableTreeNode(
     node,
@@ -124,6 +127,7 @@ function recognizeTreeNode(
     effectiveParentSourceRef,
     inheritedSourceRefs,
     ancestorSourceRefs,
+    breakpoints,
   );
 }
 
@@ -136,6 +140,7 @@ function recognizeRenderableTreeNode(
   effectiveParentSourceRef: null | string,
   inheritedSourceRefs: readonly string[],
   ancestorSourceRefs: readonly string[],
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): readonly RecognizedTreeNode[] {
   if (
     !isCyclicSourceRef(node, nodesBySourceRef) &&
@@ -148,6 +153,7 @@ function recognizeRenderableTreeNode(
       effectiveParentSourceRef,
       [...inheritedSourceRefs, node.sourceRef],
       [...ancestorSourceRefs, node.sourceRef],
+      breakpoints,
     );
   }
   const childRecognitions = recognizeChildren(
@@ -157,6 +163,7 @@ function recognizeRenderableTreeNode(
     node.sourceRef,
     [],
     [...ancestorSourceRefs, node.sourceRef],
+    breakpoints,
   );
   return [
     createRecognizedTreeNode(
@@ -167,6 +174,7 @@ function recognizeRenderableTreeNode(
       inheritedSourceRefs,
       sourceDescendants(node, childNodesByParent),
       childRecognitions,
+      breakpoints,
     ),
   ];
 }
@@ -179,6 +187,7 @@ function recognizeChildren(
   effectiveParentSourceRef: null | string,
   inheritedSourceRefs: readonly string[],
   ancestorSourceRefs: readonly string[],
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): readonly RecognizedTreeNode[] {
   return children.flatMap((child) =>
     recognizeTreeNode(
@@ -188,6 +197,7 @@ function recognizeChildren(
       effectiveParentSourceRef,
       inheritedSourceRefs,
       ancestorSourceRefs,
+      breakpoints,
     ),
   );
 }
@@ -201,6 +211,7 @@ function recognizeTechnicalNode(
   effectiveParentSourceRef: null | string,
   inheritedSourceRefs: readonly string[],
   ancestorSourceRefs: readonly string[],
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): readonly RecognizedTreeNode[] {
   const childRecognitions = children.flatMap((child) =>
     recognizeTreeNode(
@@ -210,6 +221,7 @@ function recognizeTechnicalNode(
       effectiveParentSourceRef,
       inheritedSourceRefs,
       [...ancestorSourceRefs, node.sourceRef],
+      breakpoints,
     ),
   );
   return [
@@ -222,26 +234,11 @@ function recognizeTechnicalNode(
       inheritedSourceRefs,
       sourceDescendants(node, childNodesByParent),
       [],
+      breakpoints,
       'Technical DOM element is retained only as source diagnostics.',
       false,
     ),
   ];
-}
-
-/*** Retains the complete captured descendant hierarchy for composite prop projection. */
-function sourceDescendants(
-  node: WebsiteObservedNode,
-  childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
-  visited: ReadonlySet<string> = new Set([node.sourceRef]),
-): readonly WebsiteObservedNode[] {
-  return (childNodesByParent.get(node.sourceRef) ?? []).flatMap((child) =>
-    visited.has(child.sourceRef)
-      ? []
-      : [
-          child,
-          ...sourceDescendants(child, childNodesByParent, new Set([...visited, child.sourceRef])),
-        ],
-  );
 }
 
 /*** Combines component classification, source lineage, and child mappings into one canonical node. */
@@ -253,6 +250,7 @@ function createRecognizedTreeNode(
   inheritedSourceRefs: readonly string[],
   sourceChildren: readonly WebsiteObservedNode[],
   children: readonly RecognizedTreeNode[],
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
   reason?: string,
   renderable = true,
 ): RecognizedTreeNode {
@@ -274,38 +272,7 @@ function createRecognizedTreeNode(
         : websiteStructureEvidence(node).availableObservation === null
           ? 'No available rendered observation exists for this source node.'
           : 'Visible source node has no canonical component mapping.'),
+    breakpoints,
     renderable,
-  );
-}
-
-/*** Excludes DOM nodes that never represent rendered page content from the UiNode tree. */
-function isNonRenderableTechnicalElement(node: WebsiteObservedNode): boolean {
-  return new Set(['base', 'link', 'meta', 'script', 'style', 'template', 'title']).has(
-    node.dom.tagName.toLowerCase(),
-  );
-}
-
-/*** Tests whether a source reference participates in a parent-reference cycle. */
-function isCyclicSourceRef(
-  node: WebsiteObservedNode,
-  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
-): boolean {
-  const visitedSourceRefs = new Set<string>();
-  let currentSourceRef: null | string = node.sourceRef;
-  while (currentSourceRef !== null) {
-    if (visitedSourceRefs.has(currentSourceRef)) return currentSourceRef === node.sourceRef;
-    visitedSourceRefs.add(currentSourceRef);
-    currentSourceRef = nodesBySourceRef.get(currentSourceRef)?.parentSourceRef ?? null;
-  }
-  return false;
-}
-
-/*** Tests whether already emitted recognitions retain a source reference. */
-function containsSourceRef(
-  recognitions: readonly RecognizedTreeNode[],
-  sourceRef: string,
-): boolean {
-  return recognitions.some((recognition) =>
-    recognition.nodes.some((node) => node.sourceRefs.includes(sourceRef)),
   );
 }
