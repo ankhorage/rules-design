@@ -61,9 +61,38 @@ function skipLinkTarget(
   );
   const [target] = targets;
   if (targets.length === 1 && isContentLandmark(target)) return target;
+  if (targets.length === 1) return uniqueContainedContentLandmark(target, nodesBySourceRef);
   // A missing fragment target does not turn a fully evidenced leading, focus-retaining link into
   // ordinary content when the document exposes exactly one semantic destination for migration.
   return targets.length === 0 ? uniqueContentLandmark(nodesBySourceRef) : null;
+}
+
+/*** Returns the sole content landmark structurally contained by an identified fragment target. */
+function uniqueContainedContentLandmark(
+  target: WebsiteObservedNode,
+  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
+): null | WebsiteObservedNode {
+  const landmarks = [...nodesBySourceRef.values()].filter(
+    (candidate) =>
+      isContentLandmark(candidate) && isDescendantOf(candidate, target, nodesBySourceRef),
+  );
+  const [landmark] = landmarks;
+  return landmarks.length === 1 ? landmark : null;
+}
+
+/*** Confirms source-backed containment without trusting source-reference naming or malformed cycles. */
+function isDescendantOf(
+  node: WebsiteObservedNode,
+  ancestor: WebsiteObservedNode,
+  nodesBySourceRef: ReadonlyMap<string, WebsiteObservedNode>,
+  seen: ReadonlySet<string> = new Set([node.sourceRef]),
+): boolean {
+  if (node.parentSourceRef === ancestor.sourceRef) return true;
+  if (node.parentSourceRef === null || seen.has(node.parentSourceRef)) return false;
+  const parent = nodesBySourceRef.get(node.parentSourceRef);
+  return parent === undefined
+    ? false
+    : isDescendantOf(parent, ancestor, nodesBySourceRef, new Set([...seen, parent.sourceRef]));
 }
 
 /*** Returns the sole source content landmark without relying on its id or link text. */

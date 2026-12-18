@@ -67,6 +67,17 @@ test('keeps the measured rendered size of image media', () => {
   expect(websiteStructureLayoutProps(image)).toMatchObject({ height: 100, width: 300 });
 });
 
+test('retains uniform padding and corner radius for the component contracts that own them', () => {
+  const props = websiteStructureLayoutProps(
+    layoutNode({
+      borderRadius: '12px',
+      padding: { bottom: '24px', left: '24px', right: '24px', top: '24px' },
+    }),
+  );
+
+  expect(props).toMatchObject({ p: '24px', padding: '24px', radius: '12px' });
+});
+
 test('splits a nonuniform computed gap into axis-specific spacing instead of a shorthand string', () => {
   const props = websiteStructureLayoutProps(
     authoredNode({ display: 'flex', flexDirection: 'row' }, { gap: authoredValue('0px 60px') }),

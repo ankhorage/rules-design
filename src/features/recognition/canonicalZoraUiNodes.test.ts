@@ -29,10 +29,11 @@ test('projects fixed responsive grids and consumes leaf descendants into canonic
     gap: '34px',
     m: '16px',
     p: '24px',
+    radius: '12px',
   });
   expect(emptyImage?.type).toBe('View');
   expect(heading?.type).toBe('Heading');
-  expect(heading?.props).toEqual({ level: 2, text: 'HeadingChild' });
+  expect(heading?.props).toEqual({ level: 2, text: 'HeadingChild', weight: 'regular' });
   expect(
     page.nodes.find((node) => node.id === '["home","#heading-with-child"]')?.componentType,
   ).toBe('Heading');
