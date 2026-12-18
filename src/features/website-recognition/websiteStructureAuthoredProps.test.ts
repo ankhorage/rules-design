@@ -198,3 +198,45 @@ test('does not derive a proportion from a box that was constrained away from its
     });
   }
 });
+
+test('projects the proven resolution of a var() declaration and never a conditional or unproven one', () => {
+  const resolved = (value: string, condition: null | string = null) =>
+    ({ condition, status: 'resolved', value }) as const;
+  const portraitCard = authoredNode(
+    { display: 'block' },
+    {
+      maxWidth: authoredValue('var(--card-max)', null, resolved('420px')),
+      minWidth: authoredValue('var(--card-min)', null, resolved('45%')),
+      width: authoredValue('var(--card-width)', null, resolved('95%')),
+    },
+    { height: 300, width: 600 },
+  );
+  const contactColumn = authoredNode(
+    { display: 'block' },
+    {
+      flexBasis: authoredValue('var(--basis)', null, resolved('0')),
+      flexGrow: authoredValue('var(--grow)', null, resolved('2')),
+      flexShrink: authoredValue('1'),
+    },
+  );
+
+  expect(websiteStructureLayoutProps(portraitCard)).toMatchObject({
+    maxWidth: 420,
+    minWidth: '45%',
+    width: '95%',
+  });
+  expect(websiteStructureLayoutProps(contactColumn)).toMatchObject({ flex: 2 });
+
+  const unprovable = authoredNode(
+    { display: 'block' },
+    {
+      maxWidth: authoredValue('var(--a)', null, { status: 'unknown' }),
+      minWidth: authoredValue('var(--b)', null, resolved('50%', '(min-width: 768px)')),
+      width: authoredValue('var(--c)', '(min-width: 768px)', resolved('50%')),
+    },
+    { height: 300, width: 600 },
+  );
+  for (const name of ['maxWidth', 'minWidth', 'width']) {
+    expect(websiteStructureLayoutProps(unprovable)).not.toHaveProperty(name);
+  }
+});

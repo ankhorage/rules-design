@@ -4,6 +4,7 @@ import type {
   WebsiteBackgroundOrigin,
   WebsiteComputedCss,
   WebsiteObservedNode,
+  WebsiteResolvedAuthoredValue,
 } from '@ankhorage/contracts/website';
 
 import { createDocument } from './websiteRecognition';
@@ -58,12 +59,13 @@ export function authoredNode(
   return { ...node, observations: node.observations.map((item) => ({ ...item, authored })) };
 }
 
-/*** Creates one authored declaration, optionally under a media condition. */
+/*** Creates one authored declaration, optionally under a media condition and with its `var()` resolution. */
 export function authoredValue(
   value: string,
   condition: null | string = null,
+  resolved?: WebsiteResolvedAuthoredValue,
 ): WebsiteAuthoredValue {
-  return { condition, status: 'authored', value };
+  return { condition, status: 'authored', value, ...(resolved === undefined ? {} : { resolved }) };
 }
 
 /*** Creates one media reference of the given kind. */
