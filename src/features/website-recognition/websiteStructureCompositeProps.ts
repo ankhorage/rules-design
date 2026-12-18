@@ -9,7 +9,10 @@ export function componentCandidates(
   type: string,
   children: readonly WebsiteObservedNode[],
 ): Readonly<Record<string, SerializableValue>> {
-  if (type === 'Heading') return { level: Number(node.dom.tagName.slice(1)) };
+  if (type === 'Heading') return headingProps(node);
+  if (type === 'Link') return linkTextStyleProps(node);
+  if (type === 'Divider') return dividerProps(node);
+  if (type === 'Icon') return iconProps(node);
   if (type === 'Grid') return gridProps(node.observations);
   if (type === 'DataTable') return dataTableProps(children);
   if (type === 'ProductCard') return productCardProps(children);
@@ -17,6 +20,100 @@ export function componentCandidates(
   if (type === 'Hero' || type === 'SectionHeader' || type === 'AccordionItem')
     return compositeTextProps(children);
   return tabProps(node, type);
+}
+
+/*** Preserves heading semantics separately from directly representable visual typography. */
+function headingProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
+  const level = headingLevel(node.dom.tagName);
+  return { ...(level === null ? {} : { level }), ...textStyleProps(node) };
+}
+
+/*** Retains only typography literals whose published enum values have an exact computed-CSS equivalent. */
+function textStyleProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
+  const css = availableCss(node);
+  if (css === null) return {};
+  const align = new Map([
+    ['center', 'center'],
+    ['justify', 'justify'],
+    ['left', 'left'],
+    ['right', 'right'],
+  ]).get(css.textAlign);
+  const weight = canonicalFontWeight(css.fontWeight);
+  return {
+    ...(align === undefined ? {} : { align }),
+    ...(css.fontStyle === 'italic' ? { italic: true } : {}),
+    ...(weight === undefined ? {} : { weight }),
+  };
+}
+
+/*** Retains link weight only, because link typography does not publish heading alignment or italic props. */
+function linkTextStyleProps(
+  node: WebsiteObservedNode,
+): Readonly<Record<string, SerializableValue>> {
+  const css = availableCss(node);
+  if (css === null) return {};
+  const weight = canonicalFontWeight(css.fontWeight);
+  return weight === undefined ? {} : { weight };
+}
+
+/*** Maps only exact browser-computed numeric weights to the published weight vocabulary. */
+function canonicalFontWeight(value: string): string | undefined {
+  return new Map([
+    ['400', 'regular'],
+    ['500', 'medium'],
+    ['600', 'semiBold'],
+    ['700', 'bold'],
+  ]).get(value);
+}
+
+/*** Maps a measured divider boundary only through its published color and numeric thickness props. */
+function dividerProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
+  const css = availableCss(node);
+  if (css === null) return {};
+  const thickness = pixelNumber(css.borderWidth);
+  return {
+    ...(isTransparent(css.borderColor) ? {} : { color: css.borderColor }),
+    ...(thickness === null ? {} : { thickness }),
+  };
+}
+
+/*** Retains image-backed icon appearance only when its square measured size is exact evidence. */
+function iconProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
+  const observation = node.observations.find(
+    (candidate) => candidate.availability.status === 'available' && candidate.css !== null,
+  );
+  if (observation?.css === null || observation === undefined) return {};
+  const { css, rect } = observation;
+  return {
+    ...(isTransparent(css.color) ? {} : { color: css.color }),
+    ...(rect !== null && rect.width === rect.height && rect.width > 0 ? { size: rect.width } : {}),
+  };
+}
+
+/*** Reads native heading semantics without treating visual text styling as a heading level. */
+function headingLevel(tagName: string): null | number {
+  const match = /^h([1-6])$/iu.exec(tagName);
+  return match?.[1] === undefined ? null : Number(match[1]);
+}
+
+/*** Retrieves one complete computed style from available source evidence. */
+function availableCss(node: WebsiteObservedNode) {
+  return (
+    node.observations.find(
+      (observation) => observation.availability.status === 'available' && observation.css !== null,
+    )?.css ?? null
+  );
+}
+
+/*** Parses the exact numeric pixel form accepted by canonical thickness props. */
+function pixelNumber(value: string): null | number {
+  const match = /^(\d+(?:\.\d+)?)px$/u.exec(value);
+  return match?.[1] === undefined ? null : Number(match[1]);
+}
+
+/*** Rejects transparent browser color literals without assigning an unobserved fallback. */
+function isTransparent(value: string): boolean {
+  return value === 'transparent' || /^rgba\([^)]*,\s*0\s*\)$/u.test(value);
 }
 
 /*** Projects viewport-specific component evidence without fabricating a cross-viewport default. */

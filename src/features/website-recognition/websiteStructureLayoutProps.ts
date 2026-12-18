@@ -124,7 +124,9 @@ function boxProps(
   const margin = uniformEdge(css.margin);
   return {
     ...(padding === null ? {} : { p: padding }),
+    ...(padding === null ? {} : { padding }),
     ...(margin === null ? {} : { m: margin }),
+    ...(isZeroLength(css.borderRadius) ? {} : { radius: css.borderRadius }),
     ...(rect !== null && rect.width > 0 ? { width: rect.width } : {}),
     ...(keepMeasuredHeight && rect !== null && rect.height > 0 ? { height: rect.height } : {}),
   };
@@ -198,4 +200,9 @@ function cssPixelNumber(value: string): null | number {
 /*** Recognizes the browser's transparent color literals without tokenizing colors. */
 function isTransparent(value: string): boolean {
   return value === 'transparent' || /^rgba\([^)]*,\s*0\s*\)$/u.test(value);
+}
+
+/*** Omits the browser's initial corner radius because it carries no source design distinction. */
+function isZeroLength(value: string): boolean {
+  return value === '' || value === '0' || value === '0px';
 }

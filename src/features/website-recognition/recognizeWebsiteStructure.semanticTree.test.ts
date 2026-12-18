@@ -52,7 +52,7 @@ const expectedSemanticTree: unknown = {
                 {
                   children: [
                     {
-                      props: { level: 2, text: 'Welcome' },
+                      props: { level: 2, text: 'Welcome', weight: 'regular' },
                       type: 'Heading',
                     },
                     {
@@ -60,7 +60,7 @@ const expectedSemanticTree: unknown = {
                       type: 'RichText',
                     },
                   ],
-                  props: { bg: 'rgb(250, 250, 250)' },
+                  props: { bg: 'rgb(250, 250, 250)', padding: '24px', radius: '12px' },
                   type: 'Card',
                 },
                 {
@@ -75,7 +75,7 @@ const expectedSemanticTree: unknown = {
                       type: 'Image',
                     },
                   ],
-                  props: { bg: 'rgb(250, 250, 250)' },
+                  props: { bg: 'rgb(250, 250, 250)', padding: '24px', radius: '12px' },
                   type: 'Card',
                 },
                 {
@@ -83,7 +83,11 @@ const expectedSemanticTree: unknown = {
                     {
                       children: [
                         {
-                          props: { children: 'Contact us', href: 'https://example.test/contact' },
+                          props: {
+                            children: 'Contact us',
+                            href: 'https://example.test/contact',
+                            weight: 'regular',
+                          },
                           type: 'Link',
                         },
                       ],
@@ -96,7 +100,7 @@ const expectedSemanticTree: unknown = {
                       type: 'View',
                     },
                   ],
-                  props: { bg: 'rgb(250, 250, 250)' },
+                  props: { bg: 'rgb(250, 250, 250)', padding: '24px', radius: '12px' },
                   type: 'Card',
                 },
               ],
