@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.13.3",
+      "value": "v0.13.4",
       "color": "cb3837"
     },
     {
@@ -1093,6 +1093,23 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "test/fixtures/websiteAuthoredLayout.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "websiteStructureAuthoredProps"
+      ]
+    },
+    {
       "path": "src/features/website-recognition/websiteStructureClassification.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1156,7 +1173,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "test/fixtures/websiteRecognition.ts"
+        "test/fixtures/websiteAuthoredLayout.ts"
       ],
       "exports": []
     },
@@ -1164,6 +1181,7 @@
       "path": "src/features/website-recognition/websiteStructureLayoutProps.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/website-recognition/websiteStructureAuthoredProps.ts",
         "src/features/website-recognition/websiteStructureGapProps.ts",
         "src/features/website-recognition/websiteStructureSpansContentWidth.ts"
       ],
@@ -1460,6 +1478,19 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": []
+    },
+    {
+      "path": "test/fixtures/websiteAuthoredLayout.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "test/fixtures/websiteRecognition.ts"
+      ],
+      "exports": [
+        "authoredNode",
+        "authoredValue",
+        "layoutNode",
+        "mediaOf"
+      ]
     },
     {
       "path": "test/fixtures/websiteObservationDocument.ts",
@@ -9074,6 +9105,72 @@
       }
     },
     {
+      "name": "websiteStructureAuthoredProps",
+      "description": "Projects source-authored surface, sizing, flex-share and image intent through published ZORA prop shapes.\n\nOnly unconditional declarations whose literal the published props can express exactly are\nprojected. Conditional, relative, unresolved and unknown declarations stay absent; no value is\nderived from measured capture pixels or computed colors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "unconditional",
+      "description": "Reads an authored literal that applies without any media or container condition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+        "line": 46,
+        "column": 1
+      }
+    },
+    {
+      "name": "pixels",
+      "description": "Reads an unconditional authored pixel length as the number published layout props accept.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+        "line": 51,
+        "column": 1
+      }
+    },
+    {
+      "name": "inlineSize",
+      "description": "Reads an unconditional authored inline size: a pixel number, or a percentage in the canonical string form the published `spacing` size type accepts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "ratio",
+      "description": "Reads a positive authored `<number>` or `<number> / <number>` aspect ratio.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "flexShare",
+      "description": "Maps the flex share that an authored `flex: <n>` states exactly: grow n, shrink 1, zero basis.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
       "name": "recognizeWebsiteStructureComponentType",
       "description": "Classifies one observed node using the most specific evidence owned by its DOM container.",
       "see": [],
@@ -9729,29 +9826,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
-        "line": 284,
-        "column": 1
-      }
-    },
-    {
-      "name": "layoutNode",
-      "description": "Creates an observed node whose first available observation carries the given layout evidence.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
-        "line": 298,
-        "column": 1
-      }
-    },
-    {
-      "name": "mediaOf",
-      "description": "Creates one media reference of the given kind.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
-        "line": 312,
+        "line": 319,
         "column": 1
       }
     },
@@ -9762,7 +9837,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 30,
+        "line": 35,
         "column": 1
       }
     },
@@ -9773,7 +9848,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 48,
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "intrinsicProportion",
+      "description": "Reads the proportion a replaced box keeps when its height is authored as `auto` and no aspect ratio overrides it.\n\nCSS defines that box's height as its width divided by the intrinsic ratio, so the measured\nwidth-to-height quotient is the intrinsic proportion. It is only evidence while the box was not\nconstrained otherwise: an authored pixel width must match the measured width, and a cross-axis\nstretch would size the height independently of the width.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "pixelsOf",
+      "description": "Reads an unconditional authored pixel length.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "line": 92,
         "column": 1
       }
     },
@@ -9784,7 +9881,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 53,
+        "line": 100,
         "column": 1
       }
     },
@@ -9795,7 +9892,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 68,
+        "line": 116,
         "column": 1
       }
     },
@@ -9806,7 +9903,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 93,
+        "line": 145,
         "column": 1
       }
     },
@@ -9817,29 +9914,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 104,
-        "column": 1
-      }
-    },
-    {
-      "name": "flexItemProps",
-      "description": "Maps the flex-item share that `flex: <n>` represents exactly: grow n, shrink 1, zero basis.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 112,
+        "line": 156,
         "column": 1
       }
     },
     {
       "name": "surfaceProps",
-      "description": "Retains measured surface literals only where the ZORA schema accepts the raw value.",
+      "description": "Retains measured border literals only where the ZORA schema accepts the raw value; backgrounds come from authored origin only.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 123,
+        "line": 164,
         "column": 1
       }
     },
@@ -9850,7 +9936,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 134,
+        "line": 174,
         "column": 1
       }
     },
@@ -9861,7 +9947,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 140,
+        "line": 180,
         "column": 1
       }
     },
@@ -9872,7 +9958,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 146,
+        "line": 186,
         "column": 1
       }
     },
@@ -10651,6 +10737,11 @@
         "fromPath": "test/fixtures/typographyRuleFacts.ts",
         "toPath": "src/types/typography.ts",
         "sourcePath": "test/fixtures/typographyRuleFacts.ts"
+      },
+      {
+        "fromPath": "test/fixtures/websiteAuthoredLayout.ts",
+        "toPath": "test/fixtures/websiteRecognition.ts",
+        "sourcePath": "test/fixtures/websiteAuthoredLayout.ts"
       },
       {
         "fromPath": "src/cli/commands/documentValidation.test.ts",
@@ -11588,6 +11679,16 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
       },
       {
+        "fromPath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+        "toPath": "test/fixtures/websiteAuthoredLayout.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
+      },
+      {
         "fromPath": "src/features/website-recognition/websiteStructureClassification.ts",
         "toPath": "src/features/website-recognition/createWebsiteRecognitionRuleSet.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
@@ -11624,13 +11725,18 @@
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
-        "toPath": "test/fixtures/websiteRecognition.ts",
+        "toPath": "test/fixtures/websiteAuthoredLayout.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
         "toPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
@@ -11904,6 +12010,18 @@
         "toSymbol": "fact",
         "callExpression": "fact",
         "sourcePath": "test/fixtures/typographyRuleFacts.ts"
+      },
+      {
+        "fromSymbol": "test/fixtures/websiteAuthoredLayout.ts",
+        "toSymbol": "createDocument",
+        "callExpression": "createDocument",
+        "sourcePath": "test/fixtures/websiteAuthoredLayout.ts"
+      },
+      {
+        "fromSymbol": "authoredNode",
+        "toSymbol": "layoutNode",
+        "callExpression": "layoutNode",
+        "sourcePath": "test/fixtures/websiteAuthoredLayout.ts"
       },
       {
         "fromSymbol": "css",
@@ -12386,9 +12504,21 @@
         "sourcePath": "test/fixtures/websiteRecognition.ts"
       },
       {
+        "fromSymbol": "cardObservation",
+        "toSymbol": "authoredSurface",
+        "callExpression": "authoredSurface",
+        "sourcePath": "test/fixtures/websiteRecognition.ts"
+      },
+      {
         "fromSymbol": "coloredObservation",
         "toSymbol": "observation",
         "callExpression": "observation",
+        "sourcePath": "test/fixtures/websiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "coloredObservation",
+        "toSymbol": "authoredSurface",
+        "callExpression": "authoredSurface",
         "sourcePath": "test/fixtures/websiteRecognition.ts"
       },
       {
@@ -17858,6 +17988,102 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+        "toSymbol": "websiteStructureLayoutProps",
+        "callExpression": "websiteStructureLayoutProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+        "toSymbol": "authoredNode",
+        "callExpression": "authoredNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+        "toSymbol": "layoutNode",
+        "callExpression": "layoutNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+        "toSymbol": "authoredValue",
+        "callExpression": "authoredValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
+        "toSymbol": "mediaOf",
+        "callExpression": "mediaOf",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureAuthoredProps",
+        "toSymbol": "inlineSize",
+        "callExpression": "inlineSize",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureAuthoredProps",
+        "toSymbol": "pixels",
+        "callExpression": "pixels",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureAuthoredProps",
+        "toSymbol": "unconditional",
+        "callExpression": "unconditional",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureAuthoredProps",
+        "toSymbol": "ratio",
+        "callExpression": "ratio",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureAuthoredProps",
+        "toSymbol": "flexShare",
+        "callExpression": "flexShare",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
+      },
+      {
+        "fromSymbol": "pixels",
+        "toSymbol": "unconditional",
+        "callExpression": "unconditional",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
+      },
+      {
+        "fromSymbol": "inlineSize",
+        "toSymbol": "unconditional",
+        "callExpression": "unconditional",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
+      },
+      {
+        "fromSymbol": "inlineSize",
+        "toSymbol": "pixels",
+        "callExpression": "pixels",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
+      },
+      {
+        "fromSymbol": "flexShare",
+        "toSymbol": "unconditional",
+        "callExpression": "unconditional",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts"
+      },
+      {
         "fromSymbol": "recognizeWebsiteStructureComponentType",
         "toSymbol": "websiteStructureEvidence",
         "callExpression": "websiteStructureEvidence",
@@ -18333,12 +18559,6 @@
       },
       {
         "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
-        "toSymbol": "createDocument",
-        "callExpression": "createDocument",
-        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
-      },
-      {
-        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
@@ -18363,6 +18583,18 @@
       },
       {
         "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "toSymbol": "authoredNode",
+        "callExpression": "authoredNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
+        "toSymbol": "authoredValue",
+        "callExpression": "authoredValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
         "toSymbol": "mediaOf",
         "callExpression": "mediaOf",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
@@ -18381,14 +18613,26 @@
       },
       {
         "fromSymbol": "websiteStructureLayoutProps",
-        "toSymbol": "boxProps",
-        "callExpression": "boxProps",
+        "toSymbol": "websiteStructureAuthoredProps",
+        "callExpression": "websiteStructureAuthoredProps",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
         "fromSymbol": "websiteStructureLayoutProps",
         "toSymbol": "hasMeasuredMedia",
         "callExpression": "hasMeasuredMedia",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureLayoutProps",
+        "toSymbol": "intrinsicProportion",
+        "callExpression": "intrinsicProportion",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureLayoutProps",
+        "toSymbol": "boxProps",
+        "callExpression": "boxProps",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
@@ -18405,14 +18649,14 @@
       },
       {
         "fromSymbol": "websiteStructureLayoutProps",
-        "toSymbol": "flexItemProps",
-        "callExpression": "flexItemProps",
+        "toSymbol": "surfaceProps",
+        "callExpression": "surfaceProps",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
-        "fromSymbol": "websiteStructureLayoutProps",
-        "toSymbol": "surfaceProps",
-        "callExpression": "surfaceProps",
+        "fromSymbol": "intrinsicProportion",
+        "toSymbol": "pixelsOf",
+        "callExpression": "pixelsOf",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
