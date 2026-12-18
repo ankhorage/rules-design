@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.1
+
+### Patch Changes
+
+- 02faf82: Preserve evidenced website component contracts for skip links, typography, cards, dividers, and icons.
+
 ## 0.16.0
 
 ### Minor Changes
