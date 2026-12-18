@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.14.0",
+      "value": "v0.15.0",
       "color": "cb3837"
     },
     {
@@ -1066,6 +1066,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "test/fixtures/websiteAuthoredLayout.ts",
         "test/fixtures/websiteRecognition.ts"
       ],
       "exports": []
@@ -8858,7 +8859,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
-        "line": 185,
+        "line": 189,
         "column": 1
       }
     },
@@ -8869,7 +8870,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
-        "line": 192,
+        "line": 196,
         "column": 1
       }
     },
@@ -8880,7 +8881,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
-        "line": 199,
+        "line": 203,
         "column": 1
       }
     },
@@ -8891,7 +8892,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
-        "line": 204,
+        "line": 208,
         "column": 1
       }
     },
@@ -8902,7 +8903,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
-        "line": 212,
+        "line": 216,
         "column": 1
       }
     },
@@ -8913,7 +8914,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
-        "line": 225,
+        "line": 229,
+        "column": 1
+      }
+    },
+    {
+      "name": "maxWidthOf",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
+        "line": 237,
+        "column": 9
+      }
+    },
+    {
+      "name": "withFooterImageMaxWidth",
+      "description": "Authors `max-width: 100%` on the footer image, optionally under a media condition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
+        "line": 248,
         "column": 1
       }
     },
@@ -11669,6 +11692,11 @@
         "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.semanticTree.test.ts",
         "toPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.semanticTree.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
+        "toPath": "test/fixtures/websiteAuthoredLayout.ts",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts"
       },
       {
         "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
@@ -17879,6 +17907,48 @@
         "fromSymbol": "uiNode",
         "toSymbol": "uiNode",
         "callExpression": "uiNode",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts"
+      },
+      {
+        "fromSymbol": "maxWidthOf",
+        "toSymbol": "uiNode",
+        "callExpression": "uiNode",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts"
+      },
+      {
+        "fromSymbol": "maxWidthOf",
+        "toSymbol": "recognizedPage",
+        "callExpression": "recognizedPage",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts"
+      },
+      {
+        "fromSymbol": "maxWidthOf",
+        "toSymbol": "withFooterImageMaxWidth",
+        "callExpression": "withFooterImageMaxWidth",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts"
+      },
+      {
+        "fromSymbol": "maxWidthOf",
+        "toSymbol": "createWebsiteRegionDocument",
+        "callExpression": "createWebsiteRegionDocument",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
+        "toSymbol": "maxWidthOf",
+        "callExpression": "maxWidthOf",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
+        "toSymbol": "authoredNode",
+        "callExpression": "authoredNode",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructure.test.ts",
+        "toSymbol": "authoredValue",
+        "callExpression": "authoredValue",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts"
       },
       {

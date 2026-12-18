@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0
+
+### Minor Changes
+
+- a162ba4: Project unconditional authored image `max-width` values, including percentages, through the canonical ZORA `Image.maxWidth` property published in ZORA 33.1.5. Conditional values remain unprojected.
+
 ## 0.14.0
 
 ### Minor Changes

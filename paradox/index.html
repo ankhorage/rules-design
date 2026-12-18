@@ -519,7 +519,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/recognizeWebsiteStructure.test.ts">
       src/features/website-recognition/recognizeWebsiteStructure.test.ts
-      <small>6 functions</small>
+      <small>8 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/recognizeWebsiteStructure.ts">
@@ -1123,10 +1123,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/website-recognition/recognizeWebsiteStructure.ts</code>, <code>test/fixtures/website-recognition-zora.v1.json</code>, <code>test/fixtures/websiteRecognition.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/features/website-recognition/recognizeWebsiteStructure.test.ts src/features/website-recognition/recognizeWebsiteStructure.ts test/fixtures/websiteRecognition.ts">
+  </article><article class="item" data-search="src/features/website-recognition/recognizeWebsiteStructure.test.ts src/features/website-recognition/recognizeWebsiteStructure.ts test/fixtures/websiteAuthoredLayout.ts test/fixtures/websiteRecognition.ts">
     <h3>src/features/website-recognition/recognizeWebsiteStructure.test.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/website-recognition/recognizeWebsiteStructure.ts</code>, <code>test/fixtures/websiteRecognition.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/website-recognition/recognizeWebsiteStructure.ts</code>, <code>test/fixtures/websiteAuthoredLayout.ts</code>, <code>test/fixtures/websiteRecognition.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/features/website-recognition/recognizeWebsiteStructure.ts src/features/website-recognition/recognizeWebsiteStructureProps.ts src/features/website-recognition/websiteStructureClassification.ts src/features/website-recognition/websiteStructureEvidence.ts src/features/website-recognition/websiteStructureTreeNodes.ts RecognizedTreeNode recognizeWebsiteStructure">
     <h3>src/features/website-recognition/recognizeWebsiteStructure.ts</h3>
@@ -2791,6 +2791,7 @@
   module_src_features_website_recognition_recognizeWebsiteStructure_test_ts[&quot;src/features/website-recognition/recognizeWebsiteStructure.test.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_recognizeWebsiteStructure_test_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructure_ts
+  module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_test_fixtures_websiteRecognition_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_ts[&quot;src/features/website-recognition/recognizeWebsiteStructure.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_recognizeWebsiteStructure_ts
@@ -3299,6 +3300,7 @@
   module_src_features_website_recognition_recognizeWebsiteStructure_test_ts[&quot;src/features/website-recognition/recognizeWebsiteStructure.test.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_recognizeWebsiteStructure_test_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructure_ts
+  module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_test_fixtures_websiteRecognition_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_ts[&quot;src/features/website-recognition/recognizeWebsiteStructure.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_recognizeWebsiteStructure_ts
@@ -3752,6 +3754,7 @@
   module_src_features_website_recognition_recognizeWebsiteStructure_semanticTree_test_ts --&gt; module_test_fixtures_website_recognition_zora_v1_json
   module_src_features_website_recognition_recognizeWebsiteStructure_semanticTree_test_ts --&gt; module_test_fixtures_websiteRecognition_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructure_ts
+  module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_test_fixtures_websiteRecognition_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructureProps_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_ts --&gt; module_src_features_website_recognition_websiteStructureClassification_ts
@@ -4122,6 +4125,7 @@
   module_src_features_website_recognition_recognizeWebsiteStructure_semanticTree_test_ts --&gt; module_test_fixtures_website_recognition_zora_v1_json
   module_src_features_website_recognition_recognizeWebsiteStructure_semanticTree_test_ts --&gt; module_test_fixtures_websiteRecognition_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructure_ts
+  module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_test_ts --&gt; module_test_fixtures_websiteRecognition_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructureProps_ts
   module_src_features_website_recognition_recognizeWebsiteStructure_ts --&gt; module_src_features_website_recognition_websiteStructureClassification_ts
@@ -7715,33 +7719,43 @@
       <h2>src/features/website-recognition/recognizeWebsiteStructure.test.ts</h2>
       <article class="item" data-search="recognizedPage src/features/website-recognition/recognizeWebsiteStructure.test.ts Returns the single recognition page produced by a complete fixture document.">
     <h3>recognizedPage</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:185:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:189:1</code></p>
     <p>Returns the single recognition page produced by a complete fixture document.</p>
     
   </article><article class="item" data-search="recognizedNode src/features/website-recognition/recognizeWebsiteStructure.test.ts Gets a source-derived recognition node or fails with its missing source identity.">
     <h3>recognizedNode</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:192:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:196:1</code></p>
     <p>Gets a source-derived recognition node or fails with its missing source identity.</p>
     
   </article><article class="item" data-search="recognizedSourceRefs src/features/website-recognition/recognizeWebsiteStructure.test.ts Collects every source reference retained by recognized nodes.">
     <h3>recognizedSourceRefs</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:199:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:203:1</code></p>
     <p>Collects every source reference retained by recognized nodes.</p>
     
   </article><article class="item" data-search="containsUiNode src/features/website-recognition/recognizeWebsiteStructure.test.ts Finds a source-derived UI node without dropping descendants of an unresolved parent.">
     <h3>containsUiNode</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:204:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:208:1</code></p>
     <p>Finds a source-derived UI node without dropping descendants of an unresolved parent.</p>
     
   </article><article class="item" data-search="uiNode src/features/website-recognition/recognizeWebsiteStructure.test.ts Finds a preserved source node in the canonical UI tree.">
     <h3>uiNode</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:212:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:216:1</code></p>
     <p>Finds a preserved source node in the canonical UI tree.</p>
     
   </article><article class="item" data-search="cardsInUiNode src/features/website-recognition/recognizeWebsiteStructure.test.ts Collects Cards from one Main subtree without counting independent footer surfaces.">
     <h3>cardsInUiNode</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:225:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:229:1</code></p>
     <p>Collects Cards from one Main subtree without counting independent footer surfaces.</p>
+    
+  </article><article class="item" data-search="maxWidthOf src/features/website-recognition/recognizeWebsiteStructure.test.ts ">
+    <h3>maxWidthOf</h3>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:237:9</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article><article class="item" data-search="withFooterImageMaxWidth src/features/website-recognition/recognizeWebsiteStructure.test.ts Authors `max-width: 100%` on the footer image, optionally under a media condition.">
+    <h3>withFooterImageMaxWidth</h3>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructure.test.ts:248:1</code></p>
+    <p>Authors `max-width: 100%` on the footer image, optionally under a media condition.</p>
     
   </article>
     </section>
