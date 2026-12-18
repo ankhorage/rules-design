@@ -1,8 +1,12 @@
 import { expect, test } from 'bun:test';
 
 import type { UiNode } from '@ankhorage/contracts';
-import type { WebsitePageRecognition } from '@ankhorage/contracts/website';
+import type {
+  WebsiteObservationDocument,
+  WebsitePageRecognition,
+} from '@ankhorage/contracts/website';
 
+import { authoredNode, authoredValue } from '../../../test/fixtures/websiteAuthoredLayout';
 import {
   createCardAndDividerEvidenceDocument,
   createColoredColumnsDocument,
@@ -227,4 +231,40 @@ function cardsInUiNode(node: UiNode): readonly string[] {
     ...(node.type === 'Card' ? [node.id] : []),
     ...(node.children ?? []).flatMap(cardsInUiNode),
   ];
+}
+
+test('projects an unconditional authored image max-width and ignores a conditional one', () => {
+  const maxWidthOf = (condition: null | string) =>
+    uiNode(
+      recognizedPage(withFooterImageMaxWidth(createWebsiteRegionDocument(), condition)).root,
+      'surface:footer-image',
+    ).props;
+
+  expect(maxWidthOf(null)).toMatchObject({ maxWidth: '100%' });
+  expect(maxWidthOf('(min-width: 900px)')).not.toHaveProperty('maxWidth');
+});
+
+/*** Authors `max-width: 100%` on the footer image, optionally under a media condition. */
+function withFooterImageMaxWidth(
+  document: WebsiteObservationDocument,
+  condition: null | string,
+): WebsiteObservationDocument {
+  return {
+    ...document,
+    pages: document.pages.map((page) => ({
+      ...page,
+      nodes: page.nodes.map((node) =>
+        node.sourceRef !== 'surface:footer-image'
+          ? node
+          : {
+              ...node,
+              observations: node.observations.map((observation) => ({
+                ...observation,
+                authored: authoredNode({}, { maxWidth: authoredValue('100%', condition) })
+                  .observations[0]?.authored,
+              })),
+            },
+      ),
+    })),
+  };
 }
