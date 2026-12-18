@@ -1,6 +1,12 @@
 import type { SerializableValue } from '@ankhorage/contracts';
-import type { WebsiteComputedCss, WebsiteObservedNode } from '@ankhorage/contracts/website';
+import type {
+  WebsiteAuthoredStyle,
+  WebsiteAuthoredValue,
+  WebsiteComputedCss,
+  WebsiteObservedNode,
+} from '@ankhorage/contracts/website';
 
+import { websiteStructureAuthoredProps } from './websiteStructureAuthoredProps.js';
 import { websiteStructureGapProps } from './websiteStructureGapProps.js';
 import { websiteStructureSpansContentWidth } from './websiteStructureSpansContentWidth.js';
 
@@ -24,7 +30,6 @@ const JUSTIFY_CONTENT = new Map([
   ['start', 'flex-start'],
 ]);
 const GRID_TRACK = /^\d+(?:\.\d+)?px$/u;
-const ZERO_BASIS = /^0(?:px|%)?$/u;
 
 /*** Projects directly compatible measured layout evidence without translating it into design tokens. */
 export function websiteStructureLayoutProps(
@@ -35,12 +40,22 @@ export function websiteStructureLayoutProps(
     (item) => item.availability.status === 'available' && item.css !== null && item.rect !== null,
   );
   if (observation === undefined || observation.css === null || observation.rect === null) return {};
-  const { css, rect } = observation;
+  const { authored, css, rect } = observation;
+  const authoredProps = websiteStructureAuthoredProps(authored);
+  const measuredRect = hasMeasuredMedia(node) ? rect : null;
+  const proportion = intrinsicProportion(authored, css, measuredRect);
+  // An authored or intrinsic proportion determines the height that the measured box would freeze.
+  const keepsMeasuredHeight = !Object.hasOwn(authoredProps, 'aspectRatio') && proportion === null;
   return {
-    ...boxProps(css, hasMeasuredMedia(node) ? rect : null),
-    ...flexProps(css, () => websiteStructureSpansContentWidth(node, descendants, 'column')),
-    ...flexItemProps(css),
+    ...boxProps(css, measuredRect, keepsMeasuredHeight),
+    ...(Object.hasOwn(authoredProps, 'aspectRatio') || proportion === null
+      ? {}
+      : { aspectRatio: proportion }),
+    ...flexProps(css, authored?.layout.gap, () =>
+      websiteStructureSpansContentWidth(node, descendants, 'column'),
+    ),
     ...surfaceProps(css),
+    ...authoredProps,
   };
 }
 
@@ -49,10 +64,43 @@ function hasMeasuredMedia(node: WebsiteObservedNode): boolean {
   return node.media.some((media) => media.kind === 'image' || media.kind === 'video');
 }
 
+/*** Reads the proportion a replaced box keeps when its height is authored as `auto` and no aspect ratio overrides it.
+ *
+ * CSS defines that box's height as its width divided by the intrinsic ratio, so the measured
+ * width-to-height quotient is the intrinsic proportion. It is only evidence while the box was not
+ * constrained otherwise: an authored pixel width must match the measured width, and a cross-axis
+ * stretch would size the height independently of the width.
+ */
+function intrinsicProportion(
+  authored: undefined | WebsiteAuthoredStyle,
+  css: WebsiteComputedCss,
+  rect: null | { readonly height: number; readonly width: number },
+): null | number {
+  const { aspectRatio, height, width } = authored?.layout ?? {};
+  const isAutoHeight =
+    height?.status === 'authored' && height.condition === null && height.value.trim() === 'auto';
+  if (!isAutoHeight || aspectRatio?.status !== 'unknown' || rect === null || rect.height <= 0)
+    return null;
+  const authoredPixels = width === undefined ? null : pixelsOf(width);
+  const isConsistent =
+    css.alignSelf !== 'stretch' &&
+    (authoredPixels === null || Math.abs(authoredPixels - rect.width) < 0.5);
+  return isConsistent ? rect.width / rect.height : null;
+}
+
+/*** Reads an unconditional authored pixel length. */
+function pixelsOf(value: WebsiteAuthoredValue): null | number {
+  const match = /^(\d+(?:\.\d+)?)px$/u.exec(
+    value.status === 'authored' && value.condition === null ? value.value.trim() : '',
+  );
+  return match?.[1] === undefined ? null : Number(match[1]);
+}
+
 /*** Maps uniform spacing and, only when supplied for replaced media, its measured dimensions. */
 function boxProps(
   css: WebsiteComputedCss,
   rect: null | { readonly height: number; readonly width: number },
+  keepMeasuredHeight: boolean,
 ): Readonly<Record<string, SerializableValue>> {
   const padding = uniformEdge(css.padding);
   const margin = uniformEdge(css.margin);
@@ -60,13 +108,14 @@ function boxProps(
     ...(padding === null ? {} : { p: padding }),
     ...(margin === null ? {} : { m: margin }),
     ...(rect !== null && rect.width > 0 ? { width: rect.width } : {}),
-    ...(rect !== null && rect.height > 0 ? { height: rect.height } : {}),
+    ...(keepMeasuredHeight && rect !== null && rect.height > 0 ? { height: rect.height } : {}),
   };
 }
 
 /*** Maps alignment, axis-specific gaps, wrapping and grid columns of genuine flex and grid containers; a cross-axis alignment that every child's full width makes inert is not projected. */
 function flexProps(
   css: WebsiteComputedCss,
+  authoredGap: undefined | WebsiteAuthoredValue,
   fillsCrossAxis: () => boolean,
 ): Readonly<Record<string, SerializableValue>> {
   // Computed flex-direction is `row` (the CSS initial value) on every non-flex box, so it is
@@ -82,7 +131,10 @@ function flexProps(
       : ALIGN_ITEMS.get(css.alignItems);
   const justify = JUSTIFY_CONTENT.get(css.justifyContent);
   return {
-    ...websiteStructureGapProps(css.gap, isFlex ? 'flex' : 'grid'),
+    ...websiteStructureGapProps(
+      authoredGap?.status === 'authored' && authoredGap.condition === null ? authoredGap.value : '',
+      isFlex ? 'flex' : 'grid',
+    ),
     ...(align === undefined ? {} : { align }),
     ...(justify === undefined ? {} : { justify }),
     ...(isFlex ? flexContainerProps(css) : gridContainerProps(css)),
@@ -108,22 +160,10 @@ function gridContainerProps(css: WebsiteComputedCss): Readonly<Record<string, Se
     : {};
 }
 
-/*** Maps the flex-item share that `flex: <n>` represents exactly: grow n, shrink 1, zero basis. */
-function flexItemProps(css: WebsiteComputedCss): Readonly<Record<string, SerializableValue>> {
-  const grow = Number(css.flexGrow);
-  return Number.isFinite(grow) &&
-    grow > 0 &&
-    Number(css.flexShrink) === 1 &&
-    ZERO_BASIS.test(css.flexBasis)
-    ? { flex: grow }
-    : {};
-}
-
-/*** Retains measured surface literals only where the ZORA schema accepts the raw value. */
+/*** Retains measured border literals only where the ZORA schema accepts the raw value; backgrounds come from authored origin only. */
 function surfaceProps(css: WebsiteComputedCss): Readonly<Record<string, SerializableValue>> {
   const borderWidth = cssPixelNumber(css.borderWidth);
   return {
-    ...(isTransparent(css.backgroundColor) ? {} : { bg: css.backgroundColor }),
     ...(borderWidth === null || isTransparent(css.borderColor)
       ? {}
       : { borderColor: css.borderColor, borderWidth }),

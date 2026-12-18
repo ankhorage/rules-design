@@ -98,12 +98,12 @@
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.4",
-    "@ankhorage/capability": "^0.2.2",
-    "@ankhorage/contracts": "29.4.0",
+    "@ankhorage/ankh": "^0.13.25",
+    "@ankhorage/capability": "^0.2.3",
+    "@ankhorage/contracts": "29.11.0",
     "@ankhorage/rules": "^0.7.0",
-    "@ankhorage/utility": "^1.10.0",
-    "@ankhorage/zora": "33.0.1"
+    "@ankhorage/utility": "^1.14.0",
+    "@ankhorage/zora": "33.1.4"
   },
   "devDependencies": {
     "@ankhorage/devtools": "^2.12.20",

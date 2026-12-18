@@ -2,14 +2,14 @@ import { expect, test } from 'bun:test';
 
 import type { WebsiteComputedCss, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
-import { createDocument } from '../../../test/fixtures/websiteRecognition';
+import {
+  authoredNode,
+  authoredValue,
+  layoutNode,
+  mediaOf,
+} from '../../../test/fixtures/websiteAuthoredLayout';
 
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.ts';
-
-const [baseNode] = createDocument('static').pages[0].nodes;
-const [baseObservation] = baseNode.observations;
-const { css: baseCss } = baseObservation;
-if (baseCss === null) throw new Error('Fixture node must carry computed CSS.');
 
 test('does not project the initial flex-direction of a block container as a row layout', () => {
   const props = websiteStructureLayoutProps(
@@ -39,7 +39,10 @@ test('projects direction and alignment of genuine flex containers', () => {
 
 test('keeps grid alignment without a flex direction', () => {
   const props = websiteStructureLayoutProps(
-    layoutNode({ alignItems: 'center', display: 'grid', flexDirection: 'row', gap: '24px' }),
+    authoredNode(
+      { alignItems: 'center', display: 'grid', flexDirection: 'row' },
+      { gap: authoredValue('24px') },
+    ),
   );
 
   expect(props).toMatchObject({ align: 'center', gap: '24px' });
@@ -66,7 +69,7 @@ test('keeps the measured rendered size of image media', () => {
 
 test('splits a nonuniform computed gap into axis-specific spacing instead of a shorthand string', () => {
   const props = websiteStructureLayoutProps(
-    layoutNode({ display: 'flex', flexDirection: 'row', gap: '0px 60px' }),
+    authoredNode({ display: 'flex', flexDirection: 'row' }, { gap: authoredValue('0px 60px') }),
   );
 
   expect(props).toMatchObject({ columnGap: '60px', rowGap: '0px' });
@@ -76,31 +79,41 @@ test('splits a nonuniform computed gap into axis-specific spacing instead of a s
 
 test('keeps a uniform or single-axis gap canonical and drops unresolved axes', () => {
   expect(
-    websiteStructureLayoutProps(layoutNode({ display: 'flex', gap: '24px 24px' })),
+    websiteStructureLayoutProps(
+      authoredNode({ display: 'flex' }, { gap: authoredValue('24px 24px') }),
+    ),
   ).toMatchObject({
     gap: '24px',
   });
-  const single = websiteStructureLayoutProps(layoutNode({ display: 'flex', gap: 'normal 16px' }));
+  const single = websiteStructureLayoutProps(
+    authoredNode({ display: 'flex' }, { gap: authoredValue('normal 16px') }),
+  );
 
   expect(single).toMatchObject({ columnGap: '16px' });
   expect(single).not.toHaveProperty('rowGap');
   expect(
-    websiteStructureLayoutProps(layoutNode({ display: 'flex', gap: 'normal' })),
+    websiteStructureLayoutProps(
+      authoredNode({ display: 'flex' }, { gap: authoredValue('normal') }),
+    ),
   ).not.toHaveProperty('gap');
 });
 
 test('names the grid column axis colGap for grid containers', () => {
   expect(
-    websiteStructureLayoutProps(layoutNode({ display: 'grid', gap: '8px 32px' })),
+    websiteStructureLayoutProps(
+      authoredNode({ display: 'grid' }, { gap: authoredValue('8px 32px') }),
+    ),
   ).toMatchObject({ colGap: '32px', rowGap: '8px' });
   expect(
-    websiteStructureLayoutProps(layoutNode({ display: 'grid', gap: '8px 32px' })),
+    websiteStructureLayoutProps(
+      authoredNode({ display: 'grid' }, { gap: authoredValue('8px 32px') }),
+    ),
   ).not.toHaveProperty('columnGap');
 });
 
 test('does not project an inert gap on block flow', () => {
   expect(
-    websiteStructureLayoutProps(layoutNode({ display: 'block', gap: '40px' })),
+    websiteStructureLayoutProps(authoredNode({ display: 'block' }, { gap: authoredValue('40px') })),
   ).not.toHaveProperty('gap');
 });
 
@@ -125,28 +138,49 @@ test('projects flex wrapping and logical alignment keywords of flex containers',
 
 test('retains the proportional share of a flex item that flex: <n> represents exactly', () => {
   const item = websiteStructureLayoutProps(
-    layoutNode({ display: 'block', flexBasis: '0%', flexGrow: '2', flexShrink: '1' }),
+    authoredNode(
+      { display: 'block' },
+      {
+        flexBasis: authoredValue('0%'),
+        flexGrow: authoredValue('2'),
+        flexShrink: authoredValue('1'),
+      },
+    ),
   );
 
   expect(item).toMatchObject({ flex: 2 });
 });
 
 test('does not invent a flex share from initial, fixed or content-based flex values', () => {
-  const initial = layoutNode({
+  const initial = authoredNode(
+    { display: 'block' },
+    {
+      flexBasis: authoredValue('auto'),
+      flexGrow: authoredValue('0'),
+      flexShrink: authoredValue('1'),
+    },
+  );
+  const fixed = authoredNode(
+    { display: 'block' },
+    {
+      flexBasis: authoredValue('480px'),
+      flexGrow: authoredValue('0'),
+      flexShrink: authoredValue('0'),
+    },
+  );
+  const contentBased = authoredNode(
+    { display: 'block' },
+    { flexBasis: authoredValue('auto'), flexGrow: authoredValue('1') },
+  );
+  // Computed values alone never prove an authored share.
+  const computedOnly = layoutNode({
     display: 'block',
-    flexBasis: 'auto',
-    flexGrow: '0',
+    flexBasis: '0%',
+    flexGrow: '2',
     flexShrink: '1',
   });
-  const fixed = layoutNode({
-    display: 'block',
-    flexBasis: '480px',
-    flexGrow: '0',
-    flexShrink: '0',
-  });
-  const contentBased = layoutNode({ display: 'block', flexBasis: 'auto', flexGrow: '1' });
 
-  for (const node of [initial, fixed, contentBased]) {
+  for (const node of [initial, fixed, contentBased, computedOnly]) {
     expect(websiteStructureLayoutProps(node)).not.toHaveProperty('flex');
     expect(websiteStructureLayoutProps(node)).not.toHaveProperty('width');
   }
@@ -170,8 +204,9 @@ test('counts resolved grid columns but not unresolved templates', () => {
 
 test('reproduces the hero row and the nested footer row without fixed container sizes', () => {
   const hero = websiteStructureLayoutProps(
-    layoutNode(
-      { alignItems: 'center', display: 'flex', flexDirection: 'row', gap: '0px 60px' },
+    authoredNode(
+      { alignItems: 'center', display: 'flex', flexDirection: 'row' },
+      { gap: authoredValue('0px 60px') },
       { height: 640, width: 1200 },
     ),
   );
@@ -292,25 +327,4 @@ function childOf(
     parentSourceRef: parent.sourceRef,
     sourceRef: `${parent.sourceRef}/child:${String(Math.round(rect.width))}${css.position ?? ''}`,
   };
-}
-
-/*** Creates an observed node whose first available observation carries the given layout evidence. */
-function layoutNode(
-  css: Partial<WebsiteComputedCss>,
-  rect: { readonly height: number; readonly width: number } = { height: 10, width: 10 },
-): WebsiteObservedNode {
-  return {
-    ...baseNode,
-    media: [],
-    observations: [
-      { ...baseObservation, css: Object.assign({}, baseCss, css), rect: { ...rect, x: 0, y: 0 } },
-    ],
-  };
-}
-
-/*** Creates one media reference of the given kind. */
-function mediaOf(kind: 'image'): WebsiteObservedNode['media'] {
-  return [
-    { alt: null, assetId: null, kind, sourceRef: 'media:test', url: 'https://example.test/a.png' },
-  ];
 }
