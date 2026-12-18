@@ -3,7 +3,9 @@ import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
 import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
+import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { componentCandidates } from './websiteStructureCompositeProps.js';
+import { consumesDescendantContent } from './websiteStructureContentConsumption.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 import { websiteStructureFlexFill } from './websiteStructureFlexFill.js';
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
@@ -44,15 +46,16 @@ export function assembleWebsiteStructureUiNode(
   componentType: string,
   sourceChildren: readonly WebsiteObservedNode[],
   children: readonly RecognizedTreeNode[],
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): readonly UiNode[] {
-  if (componentType === 'Progress') return progressUiNodes(node, sourceChildren);
+  if (componentType === 'Progress') return progressUiNodes(node, sourceChildren, breakpoints);
   const childNodes = websiteStructureFlexFill(
     node,
     sourceChildren,
     children.flatMap((child) => child.uiNodes),
   );
   const canonicalType = canonicalComponentType(node, componentType);
-  const canonicalPropsForNode = canonicalProps(node, canonicalType, sourceChildren);
+  const canonicalPropsForNode = canonicalProps(node, canonicalType, sourceChildren, breakpoints);
   const consumesChildren = consumesDescendantContent(
     canonicalType,
     canonicalPropsForNode,
@@ -67,7 +70,9 @@ export function assembleWebsiteStructureUiNode(
       : childNodes;
   const retainsChildren = acceptsChildren(type, emittedChildren);
   const props =
-    type === canonicalType ? canonicalPropsForNode : canonicalProps(node, type, sourceChildren);
+    type === canonicalType
+      ? canonicalPropsForNode
+      : canonicalProps(node, type, sourceChildren, breakpoints);
   return [
     {
       ...(retainsChildren && emittedChildren.length > 0 ? { children: emittedChildren } : {}),
@@ -82,20 +87,24 @@ export function assembleWebsiteStructureUiNode(
 function progressUiNodes(
   node: WebsiteObservedNode,
   sourceChildren: readonly WebsiteObservedNode[],
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): readonly UiNode[] {
-  const props = canonicalProps(node, 'Progress', sourceChildren);
+  const props = canonicalProps(node, 'Progress', sourceChildren, breakpoints);
   return [
     {
       ...(Object.keys(props).length > 0 ? { props } : {}),
       id: node.sourceRef,
       type: 'Progress',
     },
-    ...progressLabelNodes(sourceChildren),
+    ...progressLabelNodes(sourceChildren, breakpoints),
   ];
 }
 
 /*** Promotes each deepest visible text descendant out of a decorative progress track. */
-function progressLabelNodes(sourceChildren: readonly WebsiteObservedNode[]): readonly UiNode[] {
+function progressLabelNodes(
+  sourceChildren: readonly WebsiteObservedNode[],
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
+): readonly UiNode[] {
   const textNodes = sourceChildren.filter(
     (child) =>
       websiteStructureEvidence(child).availableObservation !== null &&
@@ -106,70 +115,20 @@ function progressLabelNodes(sourceChildren: readonly WebsiteObservedNode[]): rea
   );
   return textNodes
     .filter((child) => !parentSourceRefs.has(child.sourceRef))
-    .map((child) => progressLabelUiNode(child));
+    .map((child) => progressLabelUiNode(child, breakpoints));
 }
 
 /*** Emits a visible progress label through the published RichText contract. */
-function progressLabelUiNode(node: WebsiteObservedNode): UiNode {
-  const props = canonicalProps(node, 'RichText', []);
+function progressLabelUiNode(
+  node: WebsiteObservedNode,
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
+): UiNode {
+  const props = canonicalProps(node, 'RichText', [], breakpoints);
   return {
     ...(Object.keys(props).length > 0 ? { props } : {}),
     id: node.sourceRef,
     type: 'RichText',
   };
-}
-
-/*** Keeps leaf component identities when their observed descendants are fully represented by props. */
-function consumesDescendantContent(
-  componentType: string,
-  props: Readonly<Record<string, SerializableValue>>,
-  sourceChildren: readonly WebsiteObservedNode[],
-): boolean {
-  if (componentType === 'Heading')
-    return typeof props.text === 'string' && plainTextPreservesDescendants(sourceChildren);
-  if (componentType === 'RichText')
-    return typeof props.html === 'string' && richTextPreservesDescendants(sourceChildren);
-  if (componentType === 'Link')
-    return (
-      typeof props.children === 'string' &&
-      typeof props.href === 'string' &&
-      plainTextPreservesDescendants(sourceChildren)
-    );
-  if (componentType === 'Hero' || componentType === 'SectionHeader')
-    return typeof props.title === 'string' && compositeTextPreservesDescendants(sourceChildren);
-  return false;
-}
-
-/*** Confirms that composite text props retain all descendant text without suppressing interaction or media. */
-function compositeTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
-  return descendants.every(
-    (descendant) =>
-      descendant.media.length === 0 &&
-      descendant.links.length === 0 &&
-      !isActionElement(descendant.dom.tagName),
-  );
-}
-
-/*** Confirms that RichText HTML retains every descendant's captured textual content and no media or unrepresentable action. */
-function richTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
-  return descendants.every(
-    (descendant) => descendant.media.length === 0 && !isActionElement(descendant.dom.tagName),
-  );
-}
-
-/*** Confirms that a string-only component retains textual descendants without media or interaction. */
-function plainTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
-  return descendants.every(
-    (descendant) =>
-      descendant.media.length === 0 &&
-      descendant.links.length === 0 &&
-      !isActionElement(descendant.dom.tagName),
-  );
-}
-
-/*** Identifies native elements whose behavior cannot be represented by the canonical text props. */
-function isActionElement(tagName: string): boolean {
-  return new Set(['button', 'input', 'select', 'textarea']).has(tagName.toLowerCase());
 }
 
 /*** Maps source classifications and media evidence to a published component identity. */
@@ -193,11 +152,12 @@ function canonicalProps(
   node: WebsiteObservedNode,
   componentType: string,
   sourceChildren: readonly WebsiteObservedNode[],
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): Readonly<Record<string, SerializableValue>> {
   const component = zoraComponentMeta(componentType);
   if (component === null) return {};
   return Object.fromEntries(
-    Object.entries(observedCandidates(node, componentType, sourceChildren)).flatMap(
+    Object.entries(observedCandidates(node, componentType, sourceChildren, breakpoints)).flatMap(
       ([name, value]) => {
         const schema = Object.entries(component.props).find(([propName]) => propName === name)?.[1];
         return schema !== undefined &&
@@ -214,13 +174,14 @@ function observedCandidates(
   node: WebsiteObservedNode,
   componentType: string,
   sourceChildren: readonly WebsiteObservedNode[],
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): Readonly<Record<string, SerializableValue>> {
   return {
     ...textCandidates(node, componentType, sourceChildren),
     ...mediaCandidates(node, sourceChildren),
     ...linkCandidates(node, sourceChildren),
     ...progressCandidates(node),
-    ...websiteStructureLayoutProps(node, sourceChildren),
+    ...websiteStructureLayoutProps(node, sourceChildren, breakpoints),
     ...componentCandidates(node, componentType, sourceChildren),
   };
 }

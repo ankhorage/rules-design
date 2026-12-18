@@ -1,6 +1,7 @@
 import type { WebsiteObservedNode, WebsiteRecognizedProp } from '@ankhorage/contracts/website';
 
 import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
+import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { componentCandidatesForObservation } from './websiteStructureCompositeProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.js';
@@ -14,6 +15,7 @@ export function createWebsiteStructureTreeNode(
   children: readonly RecognizedTreeNode[],
   sourceChildren: readonly WebsiteObservedNode[],
   unresolvedReason: string,
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
   renderable = true,
 ): RecognizedTreeNode {
   const unresolved = componentType === 'Unknown';
@@ -31,7 +33,7 @@ export function createWebsiteStructureTreeNode(
     node: recognizedNode,
     nodes: [recognizedNode, ...children.flatMap((child) => child.nodes)],
     uiNodes: renderable
-      ? assembleWebsiteStructureUiNode(node, componentType, sourceChildren, children)
+      ? assembleWebsiteStructureUiNode(node, componentType, sourceChildren, children, breakpoints)
       : [],
   };
 }

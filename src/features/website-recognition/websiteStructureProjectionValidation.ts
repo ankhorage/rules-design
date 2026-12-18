@@ -2,12 +2,16 @@ import type { SerializableValue } from '@ankhorage/contracts';
 import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
 import type { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
+import { SURFACE_BREAKPOINTS } from './websiteResponsiveCondition.js';
+
 /*** Validates one emitted value against the selected published ZORA prop schema. */
 export function matchesCanonicalPropSchema(
   nodes: readonly WebsiteObservedNode[],
   value: SerializableValue,
   schema: (typeof ZORA_COMPONENT_META)[string]['props'][string],
 ): boolean {
+  if (schema.responsive === true && isBreakpointRecord(value))
+    return Object.values(value).every((entry) => matchesCanonicalPropSchema(nodes, entry, schema));
   if (isTextualSchema(schema.type))
     return typeof value === 'string' || (schema.type === 'spacing' && typeof value === 'number');
   if (schema.type === 'number') return typeof value === 'number' && Number.isFinite(value);
@@ -55,5 +59,18 @@ function mediaKindMatches(
   return (
     (kind === 'audio' || kind === 'image' || kind === 'video') &&
     (accepted?.includes(kind) ?? false)
+  );
+}
+
+/*** Recognizes a per-breakpoint object whose keys are all canonical Surface breakpoints. */
+function isBreakpointRecord(
+  value: SerializableValue,
+): value is Readonly<Record<string, SerializableValue>> {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    Object.keys(value).length > 0 &&
+    Object.keys(value).every((key) => (SURFACE_BREAKPOINTS as readonly string[]).includes(key))
   );
 }

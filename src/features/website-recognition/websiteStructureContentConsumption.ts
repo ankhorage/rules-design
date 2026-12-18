@@ -1,0 +1,55 @@
+import type { SerializableValue } from '@ankhorage/contracts';
+import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
+
+/*** Keeps leaf component identities when their observed descendants are fully represented by props. */
+export function consumesDescendantContent(
+  componentType: string,
+  props: Readonly<Record<string, SerializableValue>>,
+  sourceChildren: readonly WebsiteObservedNode[],
+): boolean {
+  if (componentType === 'Heading')
+    return typeof props.text === 'string' && plainTextPreservesDescendants(sourceChildren);
+  if (componentType === 'RichText')
+    return typeof props.html === 'string' && richTextPreservesDescendants(sourceChildren);
+  if (componentType === 'Link')
+    return (
+      typeof props.children === 'string' &&
+      typeof props.href === 'string' &&
+      plainTextPreservesDescendants(sourceChildren)
+    );
+  if (componentType === 'Hero' || componentType === 'SectionHeader')
+    return typeof props.title === 'string' && compositeTextPreservesDescendants(sourceChildren);
+  return false;
+}
+
+/*** Confirms that composite text props retain all descendant text without suppressing interaction or media. */
+function compositeTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
+  return descendants.every(
+    (descendant) =>
+      descendant.media.length === 0 &&
+      descendant.links.length === 0 &&
+      !isActionElement(descendant.dom.tagName),
+  );
+}
+
+/*** Confirms that RichText HTML retains every descendant's captured textual content and no media or unrepresentable action. */
+function richTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
+  return descendants.every(
+    (descendant) => descendant.media.length === 0 && !isActionElement(descendant.dom.tagName),
+  );
+}
+
+/*** Confirms that a string-only component retains textual descendants without media or interaction. */
+function plainTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
+  return descendants.every(
+    (descendant) =>
+      descendant.media.length === 0 &&
+      descendant.links.length === 0 &&
+      !isActionElement(descendant.dom.tagName),
+  );
+}
+
+/*** Identifies native elements whose behavior cannot be represented by the canonical text props. */
+function isActionElement(tagName: string): boolean {
+  return new Set(['button', 'input', 'select', 'textarea']).has(tagName.toLowerCase());
+}

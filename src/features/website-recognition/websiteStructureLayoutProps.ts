@@ -7,8 +7,9 @@ import type {
 } from '@ankhorage/contracts/website';
 
 import { websiteAuthoredLiteral } from './websiteAuthoredLiteral.js';
+import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { websiteStructureAuthoredProps } from './websiteStructureAuthoredProps.js';
-import { websiteStructureGapProps } from './websiteStructureGapProps.js';
+import { websiteStructureResponsiveProps } from './websiteStructureResponsiveProps.js';
 import { websiteStructureSpansContentWidth } from './websiteStructureSpansContentWidth.js';
 
 const ALIGN_ITEMS = new Map([
@@ -32,10 +33,15 @@ const JUSTIFY_CONTENT = new Map([
 ]);
 const GRID_TRACK = /^\d+(?:\.\d+)?px$/u;
 
-/*** Projects directly compatible measured layout evidence without translating it into design tokens. */
+/*** Projects directly compatible measured layout evidence without translating it into design tokens.
+ *
+ * Width bounds, flex share and gaps are authored evidence of every observed viewport of the primary
+ * state, placed on the Surface breakpoint of that viewport's width.
+ */
 export function websiteStructureLayoutProps(
   node: WebsiteObservedNode,
   descendants: readonly WebsiteObservedNode[] = [],
+  breakpoints: ReadonlyMap<string, SurfaceBreakpoint> = new Map(),
 ): Readonly<Record<string, SerializableValue>> {
   const observation = node.observations.find(
     (item) => item.availability.status === 'available' && item.css !== null && item.rect !== null,
@@ -52,11 +58,25 @@ export function websiteStructureLayoutProps(
     ...(Object.hasOwn(authoredProps, 'aspectRatio') || proportion === null
       ? {}
       : { aspectRatio: proportion }),
-    ...flexProps(css, authored?.layout.gap, () =>
-      websiteStructureSpansContentWidth(node, descendants, 'column'),
-    ),
+    ...flexProps(css, () => websiteStructureSpansContentWidth(node, descendants, 'column')),
     ...surfaceProps(css),
     ...authoredProps,
+    ...websiteStructureResponsiveProps(
+      node.observations.flatMap((item) =>
+        item.availability.status === 'available' &&
+        item.css !== null &&
+        item.rect !== null &&
+        item.stateId === observation.stateId
+          ? [
+              {
+                authored: item.authored,
+                breakpoint: breakpoints.get(item.viewportId) ?? null,
+                css: item.css,
+              },
+            ]
+          : [],
+      ),
+    ),
   };
 }
 
@@ -113,7 +133,6 @@ function boxProps(
 /*** Maps alignment, axis-specific gaps, wrapping and grid columns of genuine flex and grid containers; a cross-axis alignment that every child's full width makes inert is not projected. */
 function flexProps(
   css: WebsiteComputedCss,
-  authoredGap: undefined | WebsiteAuthoredValue,
   fillsCrossAxis: () => boolean,
 ): Readonly<Record<string, SerializableValue>> {
   // Computed flex-direction is `row` (the CSS initial value) on every non-flex box, so it is
@@ -129,10 +148,6 @@ function flexProps(
       : ALIGN_ITEMS.get(css.alignItems);
   const justify = JUSTIFY_CONTENT.get(css.justifyContent);
   return {
-    ...websiteStructureGapProps(
-      websiteAuthoredLiteral(authoredGap) ?? '',
-      isFlex ? 'flex' : 'grid',
-    ),
     ...(align === undefined ? {} : { align }),
     ...(justify === undefined ? {} : { justify }),
     ...(isFlex ? flexContainerProps(css) : gridContainerProps(css)),
