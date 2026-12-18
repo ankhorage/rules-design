@@ -2,6 +2,7 @@ import type { SerializableValue } from '@ankhorage/contracts';
 import type { WebsiteAuthoredStyle, WebsiteAuthoredValue } from '@ankhorage/contracts/website';
 
 const PIXEL_LENGTH = /^(\d+(?:\.\d+)?)px$/u;
+const PERCENT_LENGTH = /^(?:\d+(?:\.\d+)?|\.\d+)%$/u;
 const ZERO_BASIS = /^0(?:px|%)?$/u;
 const RATIO = /^(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+(?:\.\d+)?))?$/u;
 const OBJECT_FIT = new Map([
@@ -22,9 +23,9 @@ export function websiteStructureAuthoredProps(
 ): Readonly<Record<string, SerializableValue>> {
   if (authored === undefined) return {};
   const { background, layout } = authored;
-  const width = pixels(layout.width);
-  const minWidth = pixels(layout.minWidth);
-  const maxWidth = pixels(layout.maxWidth);
+  const width = inlineSize(layout.width);
+  const minWidth = inlineSize(layout.minWidth);
+  const maxWidth = inlineSize(layout.maxWidth);
   const height = pixels(layout.height);
   const fit = OBJECT_FIT.get(unconditional(layout.objectFit) ?? '');
   const aspectRatio = ratio(unconditional(layout.aspectRatio));
@@ -50,6 +51,12 @@ function unconditional(value: WebsiteAuthoredValue): null | string {
 function pixels(value: WebsiteAuthoredValue): null | number {
   const match = PIXEL_LENGTH.exec(unconditional(value) ?? '');
   return match?.[1] === undefined ? null : Number(match[1]);
+}
+
+/*** Reads an unconditional authored inline size: a pixel number, or a percentage in the canonical string form the published `spacing` size type accepts. */
+function inlineSize(value: WebsiteAuthoredValue): null | number | string {
+  const literal = unconditional(value) ?? '';
+  return PERCENT_LENGTH.test(literal) ? literal : pixels(value);
 }
 
 /*** Reads a positive authored `<number>` or `<number> / <number>` aspect ratio. */

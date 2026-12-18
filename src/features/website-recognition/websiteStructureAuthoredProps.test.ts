@@ -45,8 +45,8 @@ test('keeps an explicit background even when it equals the computed parent color
   expect(websiteStructureLayoutProps(child)).toMatchObject({ bg: white });
 });
 
-test('projects unconditional authored pixel sizes and bounds but not relative or conditional ones', () => {
-  const sized = authoredNode(
+test('projects unconditional authored pixel and percentage sizes and bounds', () => {
+  const pixelSized = authoredNode(
     { display: 'block' },
     {
       maxWidth: authoredValue('1140px'),
@@ -54,21 +54,39 @@ test('projects unconditional authored pixel sizes and bounds but not relative or
       width: authoredValue('320px'),
     },
   );
-  const responsive = authoredNode(
+  const percentSized = authoredNode(
     { display: 'block' },
     {
-      maxWidth: authoredValue('clamp(20rem, 80vw, 70rem)'),
-      minWidth: authoredValue('280px', '(min-width: 768px)'),
+      maxWidth: authoredValue('100%'),
+      minWidth: authoredValue('33.5%'),
       width: authoredValue('50%'),
     },
     { height: 300, width: 600 },
   );
 
-  expect(websiteStructureLayoutProps(sized)).toMatchObject({
+  expect(websiteStructureLayoutProps(pixelSized)).toMatchObject({
     maxWidth: 1140,
     minWidth: 280,
     width: 320,
   });
+  expect(websiteStructureLayoutProps(percentSized)).toMatchObject({
+    maxWidth: '100%',
+    minWidth: '33.5%',
+    width: '50%',
+  });
+});
+
+test('never projects conditional, computed or unresolvable authored sizes', () => {
+  const responsive = authoredNode(
+    { display: 'block' },
+    {
+      maxWidth: authoredValue('clamp(20rem, 80vw, 70rem)'),
+      minWidth: authoredValue('50%', '(min-width: 768px)'),
+      width: authoredValue('calc(50% - 1rem)'),
+    },
+    { height: 300, width: 600 },
+  );
+
   for (const name of ['maxWidth', 'minWidth', 'width']) {
     expect(websiteStructureLayoutProps(responsive)).not.toHaveProperty(name);
   }
@@ -109,4 +127,74 @@ test('ignores a conditional or unknown flex share and gap', () => {
 
   expect(websiteStructureLayoutProps(node)).not.toHaveProperty('flex');
   expect(websiteStructureLayoutProps(node)).not.toHaveProperty('gap');
+});
+
+test('keeps the intrinsic proportion of an image whose authored height is auto instead of a frozen height', () => {
+  const portrait = {
+    ...authoredNode(
+      { display: 'inline-block' },
+      { height: authoredValue('auto'), width: authoredValue('95%') },
+      { height: 260, width: 520 },
+    ),
+    media: mediaOf('image'),
+  };
+  const props = websiteStructureLayoutProps(portrait);
+
+  expect(props).toMatchObject({ aspectRatio: 2, width: '95%' });
+  expect(props).not.toHaveProperty('height');
+});
+
+test('does not derive a proportion without authored auto height on replaced media', () => {
+  const fixed = {
+    ...authoredNode(
+      { display: 'block' },
+      { height: authoredValue('120px') },
+      { height: 120, width: 240 },
+    ),
+    media: mediaOf('image'),
+  };
+  const conditional = {
+    ...authoredNode(
+      { display: 'block' },
+      { height: authoredValue('auto', '(min-width: 768px)') },
+      { height: 120, width: 240 },
+    ),
+    media: mediaOf('image'),
+  };
+  const box = authoredNode(
+    { display: 'block' },
+    { height: authoredValue('auto') },
+    { height: 120, width: 240 },
+  );
+
+  expect(websiteStructureLayoutProps(fixed)).toMatchObject({ height: 120 });
+  expect(websiteStructureLayoutProps(fixed)).not.toHaveProperty('aspectRatio');
+  expect(websiteStructureLayoutProps(conditional)).not.toHaveProperty('aspectRatio');
+  expect(websiteStructureLayoutProps(box)).not.toHaveProperty('aspectRatio');
+});
+
+test('does not derive a proportion from a box that was constrained away from its authored size', () => {
+  const squeezed = {
+    ...authoredNode(
+      { display: 'block' },
+      { height: authoredValue('auto'), width: authoredValue('127.5px') },
+      { height: 128, width: 22 },
+    ),
+    media: mediaOf('image'),
+  };
+  const stretched = {
+    ...authoredNode(
+      { alignSelf: 'stretch', display: 'block' },
+      { height: authoredValue('auto') },
+      { height: 400, width: 100 },
+    ),
+    media: mediaOf('image'),
+  };
+
+  for (const node of [squeezed, stretched]) {
+    expect(websiteStructureLayoutProps(node)).not.toHaveProperty('aspectRatio');
+    expect(websiteStructureLayoutProps(node)).toMatchObject({
+      height: node.observations[0]?.rect?.height,
+    });
+  }
 });

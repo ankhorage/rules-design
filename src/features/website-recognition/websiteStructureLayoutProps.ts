@@ -1,5 +1,6 @@
 import type { SerializableValue } from '@ankhorage/contracts';
 import type {
+  WebsiteAuthoredStyle,
   WebsiteAuthoredValue,
   WebsiteComputedCss,
   WebsiteObservedNode,
@@ -41,10 +42,15 @@ export function websiteStructureLayoutProps(
   if (observation === undefined || observation.css === null || observation.rect === null) return {};
   const { authored, css, rect } = observation;
   const authoredProps = websiteStructureAuthoredProps(authored);
-  // An authored aspect ratio determines the height that the measured replaced box would freeze.
   const measuredRect = hasMeasuredMedia(node) ? rect : null;
+  const proportion = intrinsicProportion(authored, css, measuredRect);
+  // An authored or intrinsic proportion determines the height that the measured box would freeze.
+  const keepsMeasuredHeight = !Object.hasOwn(authoredProps, 'aspectRatio') && proportion === null;
   return {
-    ...boxProps(css, measuredRect, !Object.hasOwn(authoredProps, 'aspectRatio')),
+    ...boxProps(css, measuredRect, keepsMeasuredHeight),
+    ...(Object.hasOwn(authoredProps, 'aspectRatio') || proportion === null
+      ? {}
+      : { aspectRatio: proportion }),
     ...flexProps(css, authored?.layout.gap, () =>
       websiteStructureSpansContentWidth(node, descendants, 'column'),
     ),
@@ -56,6 +62,38 @@ export function websiteStructureLayoutProps(
 /*** Recognizes replaced media, whose measured box is its rendered size rather than a flow-layout result. */
 function hasMeasuredMedia(node: WebsiteObservedNode): boolean {
   return node.media.some((media) => media.kind === 'image' || media.kind === 'video');
+}
+
+/*** Reads the proportion a replaced box keeps when its height is authored as `auto` and no aspect ratio overrides it.
+ *
+ * CSS defines that box's height as its width divided by the intrinsic ratio, so the measured
+ * width-to-height quotient is the intrinsic proportion. It is only evidence while the box was not
+ * constrained otherwise: an authored pixel width must match the measured width, and a cross-axis
+ * stretch would size the height independently of the width.
+ */
+function intrinsicProportion(
+  authored: undefined | WebsiteAuthoredStyle,
+  css: WebsiteComputedCss,
+  rect: null | { readonly height: number; readonly width: number },
+): null | number {
+  const { aspectRatio, height, width } = authored?.layout ?? {};
+  const isAutoHeight =
+    height?.status === 'authored' && height.condition === null && height.value.trim() === 'auto';
+  if (!isAutoHeight || aspectRatio?.status !== 'unknown' || rect === null || rect.height <= 0)
+    return null;
+  const authoredPixels = width === undefined ? null : pixelsOf(width);
+  const isConsistent =
+    css.alignSelf !== 'stretch' &&
+    (authoredPixels === null || Math.abs(authoredPixels - rect.width) < 0.5);
+  return isConsistent ? rect.width / rect.height : null;
+}
+
+/*** Reads an unconditional authored pixel length. */
+function pixelsOf(value: WebsiteAuthoredValue): null | number {
+  const match = /^(\d+(?:\.\d+)?)px$/u.exec(
+    value.status === 'authored' && value.condition === null ? value.value.trim() : '',
+  );
+  return match?.[1] === undefined ? null : Number(match[1]);
 }
 
 /*** Maps uniform spacing and, only when supplied for replaced media, its measured dimensions. */
