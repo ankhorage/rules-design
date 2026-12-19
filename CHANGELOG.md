@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.2
+
+### Patch Changes
+
+- 869de03: Project source-authored divider side borders onto canonical ZORA props without inventing fallback colors.
+
 ## 0.17.1
 
 ### Patch Changes
