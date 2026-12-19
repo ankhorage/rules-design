@@ -7,6 +7,7 @@ import {
 } from '../../../test/fixtures/websiteAuthoredLayout';
 
 import { componentCandidates } from './websiteStructureCompositeProps.ts';
+import { consumesDescendantContent } from './websiteStructureContentConsumption.ts';
 import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.ts';
 
 test('preserves exact heading and link typography without deriving visual heading semantics', () => {
@@ -46,11 +47,6 @@ test('preserves published divider and SVG icon evidence without fabricating a so
 
   expect(componentCandidates(dividerWithAuthoredBorder, 'Divider', [])).toEqual({
     color: 'rgb(10, 20, 30)',
-    maxHeight: 2,
-    maxWidth: 320,
-    minHeight: 2,
-    minWidth: 320,
-    orientation: 'horizontal',
     position: 'relative',
     thickness: 2,
   });
@@ -62,6 +58,14 @@ test('preserves published divider and SVG icon evidence without fabricating a so
       type: 'Icon',
     },
   ]);
+});
+
+test('keeps source leaves when title-and-description composites would lose heading or line-break semantics', () => {
+  const heading = { ...layoutNode({}), dom: { ...layoutNode({}).dom, tagName: 'h3' } };
+  const lineBreak = { ...layoutNode({}), dom: { ...layoutNode({}).dom, tagName: 'br' } };
+
+  expect(consumesDescendantContent('SectionHeader', { title: 'Heading' }, [heading])).toBe(false);
+  expect(consumesDescendantContent('Hero', { title: 'Heading' }, [lineBreak])).toBe(false);
 });
 
 function withAuthoredDivider(node: ReturnType<typeof authoredNode>) {

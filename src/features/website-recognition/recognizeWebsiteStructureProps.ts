@@ -1,6 +1,10 @@
-import type { WebsiteObservedNode, WebsiteRecognizedProp } from '@ankhorage/contracts/website';
+import type {
+  WebsiteComputedCss,
+  WebsiteObservedNode,
+  WebsiteRecognizedProp,
+} from '@ankhorage/contracts/website';
 
-/*** Retains text runs, links, media references, and heading level as source-linked structural props. */
+/*** Retains source-linked structural and computed design evidence for later canonical projection. */
 export function recognizeWebsiteStructureProps(
   node: WebsiteObservedNode,
 ): readonly WebsiteRecognizedProp[] {
@@ -28,7 +32,66 @@ export function recognizeWebsiteStructureProps(
     ...(links.length === 0 ? [] : [recognizedProp('links', links)]),
     ...(media.length === 0 ? [] : [recognizedProp('media', media)]),
     ...(headingLevel === null ? [] : [recognizedProp('level', headingLevel)]),
+    ...computedDesignProps(node),
   ];
+}
+
+const DESIGN_PROPERTIES = [
+  'borderRadius',
+  'boxShadow',
+  'color',
+  'fontFamily',
+  'fontSize',
+  'fontWeight',
+  'gap',
+  'letterSpacing',
+  'lineHeight',
+  'margin',
+  'padding',
+  'textAlign',
+] as const satisfies readonly (keyof WebsiteComputedCss)[];
+
+/*** Retains complete available computed declarations instead of reducing design evidence to text alone. */
+function computedDesignProps(node: WebsiteObservedNode): readonly WebsiteRecognizedProp[] {
+  const css = node.observations.find(
+    (observation) => observation.availability.status === 'available' && observation.css !== null,
+  )?.css;
+  return css === undefined || css === null
+    ? []
+    : DESIGN_PROPERTIES.map((name) => recognizedProp(name, computedValue(css, name)));
+}
+
+/*** Converts the contract's structured CSS edges to a serializable recognition value. */
+function computedValue(
+  css: WebsiteComputedCss,
+  name: (typeof DESIGN_PROPERTIES)[number],
+): WebsiteRecognizedProp['value'] {
+  switch (name) {
+    case 'borderRadius':
+      return css.borderRadius;
+    case 'boxShadow':
+      return css.boxShadow;
+    case 'color':
+      return css.color;
+    case 'fontFamily':
+      return css.fontFamily;
+    case 'fontSize':
+      return css.fontSize;
+    case 'fontWeight':
+      return css.fontWeight;
+    case 'gap':
+      return css.gap;
+    case 'letterSpacing':
+      return css.letterSpacing;
+    case 'lineHeight':
+      return css.lineHeight;
+    case 'margin':
+      return { ...css.margin };
+    case 'padding':
+      return { ...css.padding };
+    case 'textAlign':
+      return css.textAlign;
+  }
 }
 
 /*** Creates one serializable recognition prop while retaining the exact source value. */

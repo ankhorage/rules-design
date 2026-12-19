@@ -176,13 +176,46 @@ function observedCandidates(
   sourceChildren: readonly WebsiteObservedNode[],
   breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): Readonly<Record<string, SerializableValue>> {
+  const layout = websiteStructureLayoutProps(node, sourceChildren, breakpoints);
   return {
     ...textCandidates(node, componentType, sourceChildren),
     ...mediaCandidates(node, sourceChildren),
     ...linkCandidates(node, sourceChildren),
     ...progressCandidates(node),
-    ...websiteStructureLayoutProps(node, sourceChildren, breakpoints),
+    ...componentLayoutProps(componentType, layout),
     ...componentCandidates(node, componentType, sourceChildren),
+  };
+}
+
+/*** Maps authored divider dimensions to its canonical bounds without freezing one capture rectangle. */
+function componentLayoutProps(
+  componentType: string,
+  layout: Readonly<Record<string, SerializableValue>>,
+): Readonly<Record<string, SerializableValue>> {
+  if (componentType !== 'Divider') return layout;
+  const { height, maxHeight, maxWidth, minHeight, minWidth, width, ...remaining } = layout;
+  return {
+    ...remaining,
+    ...(Object.hasOwn(layout, 'minWidth')
+      ? { minWidth }
+      : Object.hasOwn(layout, 'width')
+        ? { minWidth: width }
+        : {}),
+    ...(Object.hasOwn(layout, 'maxWidth')
+      ? { maxWidth }
+      : Object.hasOwn(layout, 'width')
+        ? { maxWidth: width }
+        : {}),
+    ...(Object.hasOwn(layout, 'minHeight')
+      ? { minHeight }
+      : Object.hasOwn(layout, 'height')
+        ? { minHeight: height }
+        : {}),
+    ...(Object.hasOwn(layout, 'maxHeight')
+      ? { maxHeight }
+      : Object.hasOwn(layout, 'height')
+        ? { maxHeight: height }
+        : {}),
   };
 }
 

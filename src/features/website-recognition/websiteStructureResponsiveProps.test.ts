@@ -204,6 +204,46 @@ test('projects responsive authored View direction, wrap, alignment, and justific
   });
 });
 
+test('preserves source-resolved mobile wrapping instead of the desktop computed default', () => {
+  const node = viewportNode(
+    [
+      ['desktop', authoredValue('100%')],
+      ['mobile', authoredValue('100%', MOBILE)],
+    ],
+    {},
+    { display: 'flex', flexWrap: 'nowrap' },
+  );
+  const responsiveWrap = {
+    ...node,
+    observations: node.observations.map((item) => ({
+      ...item,
+      authored: item.authored && {
+        ...item.authored,
+        layout: {
+          ...item.authored.layout,
+          flexWrap:
+            item.viewportId === 'mobile'
+              ? authoredValue('var(--flex-wrap)', null, {
+                  condition: MOBILE,
+                  status: 'resolved',
+                  value: 'wrap',
+                })
+              : authoredValue('var(--flex-wrap)', null, {
+                  condition: null,
+                  status: 'resolved',
+                  value: 'nowrap',
+                }),
+        },
+      },
+    })),
+  };
+
+  expect(websiteStructureLayoutProps(responsiveWrap, [], BREAKPOINTS).wrap).toEqual({
+    base: 'wrap',
+    md: 'nowrap',
+  });
+});
+
 /*** Looks up one published prop schema by component and prop name. */
 function schemaOf(type: string, prop: string) {
   const component = Object.entries(ZORA_COMPONENT_META).find(([name]) => name === type)?.[1];

@@ -28,8 +28,15 @@ function compositeTextPreservesDescendants(descendants: readonly WebsiteObserved
     (descendant) =>
       descendant.media.length === 0 &&
       descendant.links.length === 0 &&
-      !isActionElement(descendant.dom.tagName),
+      !isActionElement(descendant.dom.tagName) &&
+      !isCompositeSemanticLeaf(descendant.dom.tagName),
   );
+}
+
+/*** Identifies source leaves whose semantics or inline structure a title-and-description composite cannot retain. */
+function isCompositeSemanticLeaf(tagName: string): boolean {
+  const tag = tagName.toLowerCase();
+  return tag === 'br' || tag === 'a' || /^h[1-6]$/u.test(tag);
 }
 
 /*** Confirms that RichText HTML retains every descendant's captured textual content and no media or unrepresentable action. */
