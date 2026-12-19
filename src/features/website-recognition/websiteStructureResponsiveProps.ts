@@ -32,6 +32,25 @@ const PIXEL_LENGTH = /^(\d+(?:\.\d+)?)px$/u;
 const PERCENT_LENGTH = /^(?:\d+(?:\.\d+)?|\.\d+)%$/u;
 const ZERO_BASIS = /^0(?:px|%)?$/u;
 const UNPROVEN: Measure = { range: null, value: null };
+const ALIGN_ITEMS = new Map([
+  ['baseline', 'baseline'],
+  ['center', 'center'],
+  ['end', 'flex-end'],
+  ['flex-end', 'flex-end'],
+  ['flex-start', 'flex-start'],
+  ['start', 'flex-start'],
+  ['stretch', 'stretch'],
+]);
+const JUSTIFY_CONTENT = new Map([
+  ['center', 'center'],
+  ['end', 'flex-end'],
+  ['flex-end', 'flex-end'],
+  ['flex-start', 'flex-start'],
+  ['space-around', 'space-around'],
+  ['space-between', 'space-between'],
+  ['space-evenly', 'space-evenly'],
+  ['start', 'flex-start'],
+]);
 
 /*** Projects authored width bounds, flex share and gaps as scalars or per-Surface-breakpoint values.
  *
@@ -48,6 +67,13 @@ export function websiteStructureResponsiveProps(
     ['minWidth', fold(observations, (item) => single(item.authored?.layout.minWidth, inlineSize))],
     ['maxWidth', fold(observations, (item) => single(item.authored?.layout.maxWidth, inlineSize))],
     ['flex', fold(observations, (item) => flexShare(item.authored))],
+    [
+      'direction',
+      flexLayout(observations, (item) => item.authored?.layout.flexDirection, direction),
+    ],
+    ['wrap', flexLayout(observations, (item) => item.authored?.layout.flexWrap, wrap)],
+    ['align', flexLayout(observations, (item) => item.authored?.layout.alignItems, align)],
+    ['justify', flexLayout(observations, (item) => item.authored?.layout.justifyContent, justify)],
   ];
   return {
     ...Object.fromEntries(
@@ -55,6 +81,17 @@ export function websiteStructureResponsiveProps(
     ),
     ...gapProps(observations),
   };
+}
+
+/*** Folds authored flex-container declarations only while every observed viewport remains a flex container. */
+function flexLayout(
+  observations: readonly ResponsiveObservation[],
+  authoredValue: (observation: ResponsiveObservation) => undefined | WebsiteAuthoredValue,
+  parse: (literal: string) => null | SerializableValue,
+): SerializableValue | undefined {
+  return fold(observations, (item) =>
+    containerKind(item.css) === 'flex' ? single(authoredValue(item), parse) : UNPROVEN,
+  );
 }
 
 /*** Folds one authored reader over every observed viewport. */
@@ -98,6 +135,26 @@ function inlineSize(literal: string): null | number | string {
   if (PERCENT_LENGTH.test(literal)) return literal;
   const pixels = PIXEL_LENGTH.exec(literal)?.[1];
   return pixels === undefined ? null : Number(pixels);
+}
+
+/*** Maps the authored flex directions accepted by the canonical View contract. */
+function direction(literal: string): null | string {
+  return literal === 'row' || literal === 'column' ? literal : null;
+}
+
+/*** Maps the authored wrapping modes accepted by the canonical View contract. */
+function wrap(literal: string): null | string {
+  return literal === 'nowrap' || literal === 'wrap' ? literal : null;
+}
+
+/*** Maps authored cross-axis alignment without reinterpreting unsupported CSS values. */
+function align(literal: string): null | string {
+  return ALIGN_ITEMS.get(literal) ?? null;
+}
+
+/*** Maps authored main-axis justification without reinterpreting unsupported CSS values. */
+function justify(literal: string): null | string {
+  return JUSTIFY_CONTENT.get(literal) ?? null;
 }
 
 /*** Maps the flex share that an authored `flex: <n>` states exactly: grow n, shrink 1, zero basis. */

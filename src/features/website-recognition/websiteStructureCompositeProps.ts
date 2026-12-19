@@ -1,6 +1,11 @@
 import type { SerializableValue } from '@ankhorage/contracts';
-import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
+import type {
+  WebsiteAuthoredDivider,
+  WebsiteNodeObservation,
+  WebsiteObservedNode,
+} from '@ankhorage/contracts/website';
 
+import { websiteAuthoredLiteral } from './websiteAuthoredLiteral.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 
 /*** Derives component-specific props from the existing source-backed hierarchy. */
@@ -66,13 +71,46 @@ function canonicalFontWeight(value: string): string | undefined {
   ]).get(value);
 }
 
-/*** Maps a measured divider boundary only through its published color and numeric thickness props. */
+/*** Maps Divider geometry, placement, and authored border facts only through published canonical props. */
 function dividerProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
-  const css = availableCss(node);
-  if (css === null) return {};
-  const thickness = pixelNumber(css.borderWidth);
+  const observation = node.observations.find(
+    (candidate) => candidate.availability.status === 'available' && candidate.css !== null,
+  );
+  if (observation?.css === null || observation === undefined) return {};
+  const { authored, css, rect } = observation;
+  const divider = authoredDividerProps(authored?.divider);
   return {
-    ...(isTransparent(css.borderColor) ? {} : { color: css.borderColor }),
+    ...dividerGeometry(rect),
+    ...(css.position === 'absolute' || css.position === 'relative' || css.position === 'static'
+      ? { position: css.position }
+      : {}),
+    ...divider,
+  };
+}
+
+/*** Preserves a separator's observed line bounds only when both dimensions are positive. */
+function dividerGeometry(
+  rect: null | { readonly height: number; readonly width: number },
+): Readonly<Record<string, SerializableValue>> {
+  if (rect === null || rect.height <= 0 || rect.width <= 0) return {};
+  return {
+    maxHeight: rect.height,
+    maxWidth: rect.width,
+    minHeight: rect.height,
+    minWidth: rect.width,
+    orientation: rect.width >= rect.height ? 'horizontal' : 'vertical',
+  };
+}
+
+/*** Projects only unconditional solid authored borders because Divider cannot represent other border styles. */
+function authoredDividerProps(
+  divider: undefined | WebsiteAuthoredDivider,
+): Readonly<Record<string, SerializableValue>> {
+  if (websiteAuthoredLiteral(divider?.style) !== 'solid') return {};
+  const color = websiteAuthoredLiteral(divider?.color);
+  const thickness = pixelNumber(websiteAuthoredLiteral(divider?.width) ?? '');
+  return {
+    ...(color === null || isTransparent(color) ? {} : { color }),
     ...(thickness === null ? {} : { thickness }),
   };
 }

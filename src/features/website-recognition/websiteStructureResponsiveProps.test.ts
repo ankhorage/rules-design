@@ -155,6 +155,55 @@ test('projects responsive flex share and gaps with the published prop shapes', (
   });
 });
 
+test('projects responsive authored View direction, wrap, alignment, and justification', () => {
+  const node = viewportNode(
+    [
+      ['desktop', authoredValue('100%')],
+      ['mobile', authoredValue('100%', MOBILE)],
+    ],
+    {},
+    { display: 'flex' },
+  );
+  const responsiveLayout = (condition: null | string, values: Record<string, string>) => ({
+    alignItems: authoredValue(values.alignItems, condition),
+    flexDirection: authoredValue(values.flexDirection, condition),
+    flexWrap: authoredValue(values.flexWrap, condition),
+    justifyContent: authoredValue(values.justifyContent, condition),
+  });
+  const authored = {
+    ...node,
+    observations: node.observations.map((item) => ({
+      ...item,
+      authored: item.authored && {
+        ...item.authored,
+        layout: {
+          ...item.authored.layout,
+          ...(item.viewportId === 'mobile'
+            ? responsiveLayout(MOBILE, {
+                alignItems: 'start',
+                flexDirection: 'column',
+                flexWrap: 'nowrap',
+                justifyContent: 'center',
+              })
+            : responsiveLayout(null, {
+                alignItems: 'center',
+                flexDirection: 'row',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+              })),
+        },
+      },
+    })),
+  };
+
+  expect(websiteStructureLayoutProps(authored, [], BREAKPOINTS)).toMatchObject({
+    align: { base: 'flex-start', md: 'center' },
+    direction: { base: 'column', md: 'row' },
+    justify: { base: 'center', md: 'space-between' },
+    wrap: { base: 'nowrap', md: 'wrap' },
+  });
+});
+
 /*** Looks up one published prop schema by component and prop name. */
 function schemaOf(type: string, prop: string) {
   const component = Object.entries(ZORA_COMPONENT_META).find(([name]) => name === type)?.[1];

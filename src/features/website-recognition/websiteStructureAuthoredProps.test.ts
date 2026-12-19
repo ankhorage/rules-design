@@ -10,6 +10,7 @@ import {
 } from '../../../test/fixtures/websiteAuthoredLayout';
 
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.ts';
+import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.ts';
 
 test('projects a background only from its authored origin, never from equal colors', () => {
   const red = 'rgb(217, 51, 58)';
@@ -20,7 +21,15 @@ test('projects a background only from its authored origin, never from equal colo
   ).toMatchObject({ bg: red });
   for (const origin of [
     { kind: 'transparent' },
-    { kind: 'theme', reference: '--surface' },
+    {
+      declaration: authoredValue('var(--surface)', null, {
+        condition: null,
+        status: 'resolved',
+        value: '#ffffff',
+      }),
+      kind: 'theme',
+      reference: '--surface',
+    },
     { kind: 'unknown' },
   ] satisfies WebsiteBackgroundOrigin[]) {
     expect(
@@ -28,6 +37,34 @@ test('projects a background only from its authored origin, never from equal colo
     ).not.toHaveProperty('bg');
   }
   expect(websiteStructureLayoutProps(layoutNode(css))).not.toHaveProperty('bg');
+});
+
+test('keeps a theme-dependent card background out of bg so the active theme can resolve it', () => {
+  const theme = {
+    declaration: authoredValue('var(--card-surface)', null, {
+      condition: null,
+      status: 'resolved',
+      value: '#ffffff',
+    }),
+    kind: 'theme' as const,
+    reference: '--card-surface',
+  };
+
+  const themedCard = authoredNode({ backgroundColor: 'rgb(255, 255, 255)' }, {}, undefined, theme);
+  const explicitCard = authoredNode({ backgroundColor: 'rgb(255, 255, 255)' }, {}, undefined, {
+    kind: 'explicit',
+    value: 'rgb(255, 255, 255)',
+  });
+
+  expect(websiteStructureLayoutProps(themedCard)).not.toHaveProperty('bg');
+  expect(
+    assembleWebsiteStructureUiNode(explicitCard, 'Card', [], [], new Map())[0]?.props,
+  ).toMatchObject({
+    bg: 'rgb(255, 255, 255)',
+  });
+  expect(
+    assembleWebsiteStructureUiNode(themedCard, 'Card', [], [], new Map())[0]?.props,
+  ).not.toHaveProperty('bg');
 });
 
 test('keeps an explicit background even when it equals the computed parent color', () => {
