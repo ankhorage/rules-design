@@ -567,9 +567,14 @@
       <small>19 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureCompositeProps.test.ts">
+      src/features/website-recognition/websiteStructureCompositeProps.test.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureCompositeProps.ts">
       src/features/website-recognition/websiteStructureCompositeProps.ts
-      <small>24 functions</small>
+      <small>26 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureContentConsumption.ts">
@@ -624,12 +629,12 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureResponsiveProps.test.ts">
       src/features/website-recognition/websiteStructureResponsiveProps.test.ts
-      <small>4 functions</small>
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureResponsiveProps.ts">
       src/features/website-recognition/websiteStructureResponsiveProps.ts
-      <small>10 functions</small>
+      <small>15 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureSemantics.ts">
@@ -1193,10 +1198,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/website-recognition/websiteResponsiveCondition.ts</code></p>
     <p><strong>Exports:</strong> <code>foldResponsiveMeasures</code>, <code>ResponsiveMeasure</code></p>
-  </article><article class="item" data-search="src/features/website-recognition/websiteStructureAuthoredProps.test.ts src/features/website-recognition/websiteStructureLayoutProps.ts test/fixtures/websiteAuthoredLayout.ts">
+  </article><article class="item" data-search="src/features/website-recognition/websiteStructureAuthoredProps.test.ts src/features/website-recognition/websiteStructureLayoutProps.ts src/features/website-recognition/websiteStructureProjection.ts test/fixtures/websiteAuthoredLayout.ts">
     <h3>src/features/website-recognition/websiteStructureAuthoredProps.test.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/website-recognition/websiteStructureLayoutProps.ts</code>, <code>test/fixtures/websiteAuthoredLayout.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/website-recognition/websiteStructureLayoutProps.ts</code>, <code>src/features/website-recognition/websiteStructureProjection.ts</code>, <code>test/fixtures/websiteAuthoredLayout.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/features/website-recognition/websiteStructureAuthoredProps.ts src/features/website-recognition/websiteAuthoredLiteral.ts websiteStructureAuthoredProps">
     <h3>src/features/website-recognition/websiteStructureAuthoredProps.ts</h3>
@@ -1213,10 +1218,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/website-recognition/websiteStructureCompositeProps.ts</code>, <code>src/features/website-recognition/websiteStructureProjection.ts</code>, <code>test/fixtures/websiteAuthoredLayout.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/features/website-recognition/websiteStructureCompositeProps.ts src/features/website-recognition/websiteStructureMixedContent.ts componentCandidates componentCandidatesForObservation">
+  </article><article class="item" data-search="src/features/website-recognition/websiteStructureCompositeProps.ts src/features/website-recognition/websiteAuthoredLiteral.ts src/features/website-recognition/websiteStructureMixedContent.ts componentCandidates componentCandidatesForObservation">
     <h3>src/features/website-recognition/websiteStructureCompositeProps.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/website-recognition/websiteStructureMixedContent.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/website-recognition/websiteAuthoredLiteral.ts</code>, <code>src/features/website-recognition/websiteStructureMixedContent.ts</code></p>
     <p><strong>Exports:</strong> <code>componentCandidates</code>, <code>componentCandidatesForObservation</code></p>
   </article><article class="item" data-search="src/features/website-recognition/websiteStructureContentConsumption.ts consumesDescendantContent">
     <h3>src/features/website-recognition/websiteStructureContentConsumption.ts</h3>
@@ -2892,6 +2897,7 @@
   module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts[&quot;src/features/website-recognition/websiteStructureAuthoredProps.test.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureLayoutProps_ts
+  module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureProjection_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_ts[&quot;src/features/website-recognition/websiteStructureAuthoredProps.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureAuthoredProps_ts
@@ -2908,6 +2914,7 @@
   module_src_features_website_recognition_websiteStructureCompositeProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts[&quot;src/features/website-recognition/websiteStructureCompositeProps.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureCompositeProps_ts
+  module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureContentConsumption_ts[&quot;src/features/website-recognition/websiteStructureContentConsumption.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureContentConsumption_ts
@@ -3438,6 +3445,7 @@
   module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts[&quot;src/features/website-recognition/websiteStructureAuthoredProps.test.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureLayoutProps_ts
+  module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureProjection_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_ts[&quot;src/features/website-recognition/websiteStructureAuthoredProps.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureAuthoredProps_ts
@@ -3454,6 +3462,7 @@
   module_src_features_website_recognition_websiteStructureCompositeProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts[&quot;src/features/website-recognition/websiteStructureCompositeProps.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureCompositeProps_ts
+  module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureContentConsumption_ts[&quot;src/features/website-recognition/websiteStructureContentConsumption.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureContentConsumption_ts
@@ -3923,6 +3932,7 @@
   module_src_features_website_recognition_recognizeWebsiteStructure_ts --&gt; module_src_features_website_recognition_websiteStructureTreeNodes_ts
   module_src_features_website_recognition_websiteResponsiveFold_ts --&gt; module_src_features_website_recognition_websiteResponsiveCondition_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureLayoutProps_ts
+  module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureProjection_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_ts --&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
   module_src_features_website_recognition_websiteStructureClassification_ts --&gt; module_src_features_website_recognition_createWebsiteRecognitionRuleSet_ts
@@ -3931,6 +3941,7 @@
   module_src_features_website_recognition_websiteStructureCompositeProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureCompositeProps_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureProjection_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
+  module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureFlexFill_test_ts --&gt; module_src_features_website_recognition_websiteStructureFlexFill_ts
   module_src_features_website_recognition_websiteStructureFlexFill_test_ts --&gt; module_test_fixtures_websiteRecognition_ts
@@ -4323,6 +4334,7 @@
   module_src_features_website_recognition_recognizeWebsiteStructure_ts --&gt; module_src_features_website_recognition_websiteStructureTreeNodes_ts
   module_src_features_website_recognition_websiteResponsiveFold_ts --&gt; module_src_features_website_recognition_websiteResponsiveCondition_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureLayoutProps_ts
+  module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureProjection_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_websiteStructureAuthoredProps_ts --&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
   module_src_features_website_recognition_websiteStructureClassification_ts --&gt; module_src_features_website_recognition_createWebsiteRecognitionRuleSet_ts
@@ -4331,6 +4343,7 @@
   module_src_features_website_recognition_websiteStructureCompositeProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureCompositeProps_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureProjection_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
+  module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureFlexFill_test_ts --&gt; module_src_features_website_recognition_websiteStructureFlexFill_ts
   module_src_features_website_recognition_websiteStructureFlexFill_test_ts --&gt; module_test_fixtures_websiteRecognition_ts
@@ -8173,7 +8186,7 @@ a breakpoint with a different value leaves the prop absent.</p>
       <h2>src/features/website-recognition/websiteStructureAuthoredProps.test.ts</h2>
       <article class="item" data-search="resolved src/features/website-recognition/websiteStructureAuthoredProps.test.ts ">
     <h3>resolved</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureAuthoredProps.test.ts:203:9</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureAuthoredProps.test.ts:240:9</code></p>
     <p class="empty">No description available.</p>
     
   </article>
@@ -8305,127 +8318,147 @@ pixels or computed colors.</p>
     
   </article>
     </section>
+  </section><section id="view-src-features-website-recognition-websitestructurecompositeprops-test-ts" class="view" data-view="src/features/website-recognition/websiteStructureCompositeProps.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/website-recognition/websiteStructureCompositeProps.test.ts</h2>
+      <article class="item" data-search="withAuthoredDivider src/features/website-recognition/websiteStructureCompositeProps.test.ts ">
+    <h3>withAuthoredDivider</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.test.ts:67:1</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article>
+    </section>
   </section><section id="view-src-features-website-recognition-websitestructurecompositeprops-ts" class="view" data-view="src/features/website-recognition/websiteStructureCompositeProps.ts" hidden>
     <section class="panel">
       <h2>src/features/website-recognition/websiteStructureCompositeProps.ts</h2>
       <article class="item" data-search="componentCandidates src/features/website-recognition/websiteStructureCompositeProps.ts Derives component-specific props from the existing source-backed hierarchy.">
     <h3>componentCandidates</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:7:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:12:1</code></p>
     <p>Derives component-specific props from the existing source-backed hierarchy.</p>
     
   </article><article class="item" data-search="headingProps src/features/website-recognition/websiteStructureCompositeProps.ts Preserves heading semantics separately from directly representable visual typography.">
     <h3>headingProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:26:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:31:1</code></p>
     <p>Preserves heading semantics separately from directly representable visual typography.</p>
     
   </article><article class="item" data-search="textStyleProps src/features/website-recognition/websiteStructureCompositeProps.ts Retains only typography literals whose published enum values have an exact computed-CSS equivalent.">
     <h3>textStyleProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:32:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:37:1</code></p>
     <p>Retains only typography literals whose published enum values have an exact computed-CSS equivalent.</p>
     
   </article><article class="item" data-search="linkTextStyleProps src/features/website-recognition/websiteStructureCompositeProps.ts Retains link weight only, because link typography does not publish heading alignment or italic props.">
     <h3>linkTextStyleProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:50:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:55:1</code></p>
     <p>Retains link weight only, because link typography does not publish heading alignment or italic props.</p>
     
   </article><article class="item" data-search="canonicalFontWeight src/features/website-recognition/websiteStructureCompositeProps.ts Maps only exact browser-computed numeric weights to the published weight vocabulary.">
     <h3>canonicalFontWeight</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:60:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:65:1</code></p>
     <p>Maps only exact browser-computed numeric weights to the published weight vocabulary.</p>
     
-  </article><article class="item" data-search="dividerProps src/features/website-recognition/websiteStructureCompositeProps.ts Maps a measured divider boundary only through its published color and numeric thickness props.">
+  </article><article class="item" data-search="dividerProps src/features/website-recognition/websiteStructureCompositeProps.ts Maps Divider geometry, placement, and authored border facts only through published canonical props.">
     <h3>dividerProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:70:1</code></p>
-    <p>Maps a measured divider boundary only through its published color and numeric thickness props.</p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:75:1</code></p>
+    <p>Maps Divider geometry, placement, and authored border facts only through published canonical props.</p>
+    
+  </article><article class="item" data-search="dividerGeometry src/features/website-recognition/websiteStructureCompositeProps.ts Preserves a separator&#39;s observed line bounds only when both dimensions are positive.">
+    <h3>dividerGeometry</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:92:1</code></p>
+    <p>Preserves a separator&#39;s observed line bounds only when both dimensions are positive.</p>
+    
+  </article><article class="item" data-search="authoredDividerProps src/features/website-recognition/websiteStructureCompositeProps.ts Projects only unconditional solid authored borders because Divider cannot represent other border styles.">
+    <h3>authoredDividerProps</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:106:1</code></p>
+    <p>Projects only unconditional solid authored borders because Divider cannot represent other border styles.</p>
     
   </article><article class="item" data-search="iconProps src/features/website-recognition/websiteStructureCompositeProps.ts Retains image-backed icon appearance only when its square measured size is exact evidence.">
     <h3>iconProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:81:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:119:1</code></p>
     <p>Retains image-backed icon appearance only when its square measured size is exact evidence.</p>
     
   </article><article class="item" data-search="headingLevel src/features/website-recognition/websiteStructureCompositeProps.ts Reads native heading semantics without treating visual text styling as a heading level.">
     <h3>headingLevel</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:94:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:132:1</code></p>
     <p>Reads native heading semantics without treating visual text styling as a heading level.</p>
     
   </article><article class="item" data-search="availableCss src/features/website-recognition/websiteStructureCompositeProps.ts Retrieves one complete computed style from available source evidence.">
     <h3>availableCss</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:100:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:138:1</code></p>
     <p>Retrieves one complete computed style from available source evidence.</p>
     
   </article><article class="item" data-search="pixelNumber src/features/website-recognition/websiteStructureCompositeProps.ts Parses the exact numeric pixel form accepted by canonical thickness props.">
     <h3>pixelNumber</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:109:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:147:1</code></p>
     <p>Parses the exact numeric pixel form accepted by canonical thickness props.</p>
     
   </article><article class="item" data-search="isTransparent src/features/website-recognition/websiteStructureCompositeProps.ts Rejects transparent browser color literals without assigning an unobserved fallback.">
     <h3>isTransparent</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:115:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:153:1</code></p>
     <p>Rejects transparent browser color literals without assigning an unobserved fallback.</p>
     
   </article><article class="item" data-search="componentCandidatesForObservation src/features/website-recognition/websiteStructureCompositeProps.ts Projects viewport-specific component evidence without fabricating a cross-viewport default.">
     <h3>componentCandidatesForObservation</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:120:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:158:1</code></p>
     <p>Projects viewport-specific component evidence without fabricating a cross-viewport default.</p>
     
   </article><article class="item" data-search="gridProps src/features/website-recognition/websiteStructureCompositeProps.ts Emits grid columns only when measured CSS establishes a fixed count.">
     <h3>gridProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:129:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:167:1</code></p>
     <p>Emits grid columns only when measured CSS establishes a fixed count.</p>
     
   </article><article class="item" data-search="gridColumnCount src/features/website-recognition/websiteStructureCompositeProps.ts Reads a fixed column count from a measured grid template.">
     <h3>gridColumnCount</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:147:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:185:1</code></p>
     <p>Reads a fixed column count from a measured grid template.</p>
     
   </article><article class="item" data-search="topLevelGridTracks src/features/website-recognition/websiteStructureCompositeProps.ts Splits browser-computed grid tracks only at whitespace outside CSS function syntax.">
     <h3>topLevelGridTracks</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:155:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:193:1</code></p>
     <p>Splits browser-computed grid tracks only at whitespace outside CSS function syntax.</p>
     
   </article><article class="item" data-search="dataTableProps src/features/website-recognition/websiteStructureCompositeProps.ts Extracts DataTable rows and columns only from semantic table descendants.">
     <h3>dataTableProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:175:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:213:1</code></p>
     <p>Extracts DataTable rows and columns only from semantic table descendants.</p>
     
   </article><article class="item" data-search="tableField src/features/website-recognition/websiteStructureCompositeProps.ts Makes a deterministic field identifier from observed header text.">
     <h3>tableField</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:192:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:230:1</code></p>
     <p>Makes a deterministic field identifier from observed header text.</p>
     
   </article><article class="item" data-search="tableRow src/features/website-recognition/websiteStructureCompositeProps.ts Builds a row only when its directly observed cells match the observed headers.">
     <h3>tableRow</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:202:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:240:1</code></p>
     <p>Builds a row only when its directly observed cells match the observed headers.</p>
     
   </article><article class="item" data-search="productCardProps src/features/website-recognition/websiteStructureCompositeProps.ts Maps observed product text and image evidence to ProductCard content props.">
     <h3>productCardProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:218:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:256:1</code></p>
     <p>Maps observed product text and image evidence to ProductCard content props.</p>
     
   </article><article class="item" data-search="metricCardProps src/features/website-recognition/websiteStructureCompositeProps.ts Maps one labeled observed measurement to MetricCard props.">
     <h3>metricCardProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:236:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:274:1</code></p>
     <p>Maps one labeled observed measurement to MetricCard props.</p>
     
   </article><article class="item" data-search="compositeTextProps src/features/website-recognition/websiteStructureCompositeProps.ts Projects observed heading and copy descendants into named composite content.">
     <h3>compositeTextProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:246:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:284:1</code></p>
     <p>Projects observed heading and copy descendants into named composite content.</p>
     
   </article><article class="item" data-search="descendantText src/features/website-recognition/websiteStructureCompositeProps.ts Reconstructs one composite field from its complete observed descendant hierarchy.">
     <h3>descendantText</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:260:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:298:1</code></p>
     <p>Reconstructs one composite field from its complete observed descendant hierarchy.</p>
     
   </article><article class="item" data-search="tabProps src/features/website-recognition/websiteStructureCompositeProps.ts Retains explicit tab values without deriving state from document order.">
     <h3>tabProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:268:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:306:1</code></p>
     <p>Retains explicit tab values without deriving state from document order.</p>
     
   </article><article class="item" data-search="nodeText src/features/website-recognition/websiteStructureCompositeProps.ts Reads captured text without adding separators not present in source.">
     <h3>nodeText</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:284:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureCompositeProps.ts:322:1</code></p>
     <p>Reads captured text without adding separators not present in source.</p>
     
   </article>
@@ -8911,14 +8944,19 @@ stretch would size the height independently of the width.</p>
     <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.test.ts:129:9</code></p>
     <p class="empty">No description available.</p>
     
+  </article><article class="item" data-search="responsiveLayout src/features/website-recognition/websiteStructureResponsiveProps.test.ts ">
+    <h3>responsiveLayout</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.test.ts:167:9</code></p>
+    <p class="empty">No description available.</p>
+    
   </article><article class="item" data-search="schemaOf src/features/website-recognition/websiteStructureResponsiveProps.test.ts Looks up one published prop schema by component and prop name.">
     <h3>schemaOf</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.test.ts:159:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.test.ts:208:1</code></p>
     <p>Looks up one published prop schema by component and prop name.</p>
     
   </article><article class="item" data-search="accepts src/features/website-recognition/websiteStructureResponsiveProps.test.ts ">
     <h3>accepts</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.test.ts:166:9</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.test.ts:215:9</code></p>
     <p class="empty">No description available.</p>
     
   </article>
@@ -8928,7 +8966,7 @@ stretch would size the height independently of the width.</p>
       <h2>src/features/website-recognition/websiteStructureResponsiveProps.ts</h2>
       <article class="item" data-search="websiteStructureResponsiveProps src/features/website-recognition/websiteStructureResponsiveProps.ts Projects authored width bounds, flex share and gaps as scalars or per-Surface-breakpoint values.&#10;&#10;Every observed viewport contributes its authored declaration together with the media condition it&#10;applies under, including the conditions of the custom properties a `var()` was resolved through. A&#10;value that is identical for every breakpoint stays a scalar. Conditions that Surface breakpoints&#10;cannot express leave the prop absent instead of being reinterpreted.">
     <h3>websiteStructureResponsiveProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:43:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:62:1</code></p>
     <p>Projects authored width bounds, flex share and gaps as scalars or per-Surface-breakpoint values.
 
 Every observed viewport contributes its authored declaration together with the media condition it
@@ -8936,49 +8974,74 @@ applies under, including the conditions of the custom properties a `var()` was r
 value that is identical for every breakpoint stays a scalar. Conditions that Surface breakpoints
 cannot express leave the prop absent instead of being reinterpreted.</p>
     
+  </article><article class="item" data-search="flexLayout src/features/website-recognition/websiteStructureResponsiveProps.ts Folds authored flex-container declarations only while every observed viewport remains a flex container.">
+    <h3>flexLayout</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:87:1</code></p>
+    <p>Folds authored flex-container declarations only while every observed viewport remains a flex container.</p>
+    
   </article><article class="item" data-search="fold src/features/website-recognition/websiteStructureResponsiveProps.ts Folds one authored reader over every observed viewport.">
     <h3>fold</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:61:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:98:1</code></p>
     <p>Folds one authored reader over every observed viewport.</p>
     
   </article><article class="item" data-search="reading src/features/website-recognition/websiteStructureResponsiveProps.ts Reads an authored declaration&#39;s literal and the width range of its own and its substituted conditions, or null when unproven.">
     <h3>reading</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:74:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:111:1</code></p>
     <p>Reads an authored declaration&#39;s literal and the width range of its own and its substituted conditions, or null when unproven.</p>
     
   </article><article class="item" data-search="single src/features/website-recognition/websiteStructureResponsiveProps.ts Maps one authored declaration through a literal parser into a measure.">
     <h3>single</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:88:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:125:1</code></p>
     <p>Maps one authored declaration through a literal parser into a measure.</p>
     
   </article><article class="item" data-search="inlineSize src/features/website-recognition/websiteStructureResponsiveProps.ts Reads an authored inline size: a pixel number, or a percentage in the canonical string form the published `spacing` size type accepts.">
     <h3>inlineSize</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:97:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:134:1</code></p>
     <p>Reads an authored inline size: a pixel number, or a percentage in the canonical string form the published `spacing` size type accepts.</p>
+    
+  </article><article class="item" data-search="direction src/features/website-recognition/websiteStructureResponsiveProps.ts Maps the authored flex directions accepted by the canonical View contract.">
+    <h3>direction</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:141:1</code></p>
+    <p>Maps the authored flex directions accepted by the canonical View contract.</p>
+    
+  </article><article class="item" data-search="wrap src/features/website-recognition/websiteStructureResponsiveProps.ts Maps the authored wrapping modes accepted by the canonical View contract.">
+    <h3>wrap</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:146:1</code></p>
+    <p>Maps the authored wrapping modes accepted by the canonical View contract.</p>
+    
+  </article><article class="item" data-search="align src/features/website-recognition/websiteStructureResponsiveProps.ts Maps authored cross-axis alignment without reinterpreting unsupported CSS values.">
+    <h3>align</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:151:1</code></p>
+    <p>Maps authored cross-axis alignment without reinterpreting unsupported CSS values.</p>
+    
+  </article><article class="item" data-search="justify src/features/website-recognition/websiteStructureResponsiveProps.ts Maps authored main-axis justification without reinterpreting unsupported CSS values.">
+    <h3>justify</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:156:1</code></p>
+    <p>Maps authored main-axis justification without reinterpreting unsupported CSS values.</p>
     
   </article><article class="item" data-search="flexShare src/features/website-recognition/websiteStructureResponsiveProps.ts Maps the flex share that an authored `flex: &lt;n&gt;` states exactly: grow n, shrink 1, zero basis.">
     <h3>flexShare</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:104:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:161:1</code></p>
     <p>Maps the flex share that an authored `flex: &lt;n&gt;` states exactly: grow n, shrink 1, zero basis.</p>
     
   </article><article class="item" data-search="gapProps src/features/website-recognition/websiteStructureResponsiveProps.ts Projects authored gaps of flex and grid containers; equal axes stay `gap`, differing axes become per-axis props.">
     <h3>gapProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:129:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:186:1</code></p>
     <p>Projects authored gaps of flex and grid containers; equal axes stay `gap`, differing axes become per-axis props.</p>
     
   </article><article class="item" data-search="axis src/features/website-recognition/websiteStructureResponsiveProps.ts ">
     <h3>axis</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:134:9</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:191:9</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="containerKind src/features/website-recognition/websiteStructureResponsiveProps.ts Reads the flex or grid kind of a container from its computed display.">
     <h3>containerKind</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:150:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:207:1</code></p>
     <p>Reads the flex or grid kind of a container from its computed display.</p>
     
   </article><article class="item" data-search="axisGap src/features/website-recognition/websiteStructureResponsiveProps.ts Reads one axis of an authored gap through the canonical gap projection.">
     <h3>axisGap</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:156:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:213:1</code></p>
     <p>Reads one axis of an authored gap through the canonical gap projection.</p>
     
   </article>

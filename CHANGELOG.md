@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0
+
+### Minor Changes
+
+- 73108b9: Project published authored website style evidence into canonical responsive View and Divider props while preserving theme-dependent Card backgrounds and source-linked SVG Icon references.
+
 ## 0.16.1
 
 ### Patch Changes
