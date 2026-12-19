@@ -1,0 +1,122 @@
+import { expect, test } from 'bun:test';
+
+import { authoredNode, authoredValue } from '../../../test/fixtures/websiteAuthoredLayout';
+
+import { websiteStructureDividerProps } from './websiteStructureDividerProps.ts';
+import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.ts';
+
+test('projects Pixel Brandworks authored border-top evidence without measured-divider reconstruction', () => {
+  const divider = withSide(
+    authoredNode({}, {}),
+    'top',
+    border('var(--pixel-red)', 'var(--separator-width)', 'solid'),
+    [],
+  );
+
+  expect(websiteStructureDividerProps(divider)).toEqual({
+    color: '#d9333a',
+    orientation: 'horizontal',
+    thickness: 2,
+  });
+});
+
+test('preserves one authored divider projection with existing authored relative width bounds', () => {
+  const divider = withSide(
+    authoredNode({}, { maxWidth: authoredValue('100%'), minWidth: authoredValue('40%') }),
+    'left',
+    border('#d9333a', '2px', 'solid'),
+    [],
+  );
+
+  expect(websiteStructureDividerProps(divider)).toEqual({
+    color: '#d9333a',
+    orientation: 'vertical',
+    thickness: 2,
+  });
+  expect(assembleWebsiteStructureUiNode(divider, 'Divider', [], [], new Map())).toMatchObject([
+    {
+      props: { maxWidth: '100%', minWidth: '40%' },
+      type: 'Divider',
+    },
+  ]);
+});
+
+test('does not turn conditional, theme-dependent, transparent, or container-border evidence into a divider color', () => {
+  const conditional = withSide(
+    authoredNode({}, {}),
+    'top',
+    {
+      color: authoredValue('#d9333a', '@media (max-width: 767px)'),
+      style: authoredValue('solid'),
+      width: authoredValue('2px'),
+    },
+    [],
+  );
+  const themed = withSide(authoredNode({}, {}), 'top', border('var(--pixel-red)', '2px', 'solid'), [
+    'dark',
+    'light',
+  ]);
+  const transparent = withSide(
+    authoredNode({}, {}),
+    'top',
+    border('transparent', '2px', 'solid'),
+    [],
+  );
+  const container = withSides(authoredNode({}, {}), {
+    bottom: border('#d9333a', '2px', 'solid'),
+    top: border('#d9333a', '2px', 'solid'),
+  });
+
+  for (const node of [conditional, themed, transparent, container]) {
+    expect(websiteStructureDividerProps(node)).toEqual({});
+  }
+});
+
+function border(color: string, width: string, style: string) {
+  return {
+    color: authoredValue(
+      color,
+      null,
+      color.startsWith('var(')
+        ? { condition: null, status: 'resolved' as const, value: '#d9333a' }
+        : undefined,
+    ),
+    style: authoredValue(style),
+    width: authoredValue(
+      width,
+      null,
+      width.startsWith('var(')
+        ? { condition: null, status: 'resolved' as const, value: '2px' }
+        : undefined,
+    ),
+  };
+}
+
+function withSide(
+  node: ReturnType<typeof authoredNode>,
+  side: 'bottom' | 'left' | 'right' | 'top',
+  value: ReturnType<typeof border>,
+  variants: readonly ('dark' | 'light')[],
+) {
+  return withSides(node, { [side]: value }, variants);
+}
+
+function withSides(
+  node: ReturnType<typeof authoredNode>,
+  sides: NonNullable<
+    NonNullable<(typeof node.observations)[number]['authored']>['divider']['sides']
+  >,
+  variants: null | readonly ('dark' | 'light')[] = null,
+) {
+  return {
+    ...node,
+    observations: node.observations.map((observation) => ({
+      ...observation,
+      authored: observation.authored && {
+        ...observation.authored,
+        colorScheme: { ...observation.authored.colorScheme, variants },
+        divider: { ...observation.authored.divider, sides },
+      },
+    })),
+  };
+}

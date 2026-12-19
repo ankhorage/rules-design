@@ -1,11 +1,7 @@
 import type { SerializableValue } from '@ankhorage/contracts';
-import type {
-  WebsiteAuthoredDivider,
-  WebsiteNodeObservation,
-  WebsiteObservedNode,
-} from '@ankhorage/contracts/website';
+import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
-import { websiteAuthoredLiteral } from './websiteAuthoredLiteral.js';
+import { websiteStructureDividerProps } from './websiteStructureDividerProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 
 /*** Derives component-specific props from the existing source-backed hierarchy. */
@@ -71,17 +67,15 @@ function canonicalFontWeight(value: string): string | undefined {
   ]).get(value);
 }
 
-/*** Maps Divider geometry, placement, and authored border facts only through published canonical props. */
+/*** Maps Divider placement and authored border facts only through published canonical props. */
 function dividerProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
   const observation = node.observations.find(
     (candidate) => candidate.availability.status === 'available' && candidate.css !== null,
   );
   if (observation?.css === null || observation === undefined) return {};
-  const { authored } = observation;
-  const divider = authoredDividerProps(authored?.divider);
   return {
     ...dividerPosition(node),
-    ...divider,
+    ...websiteStructureDividerProps(node),
   };
 }
 
@@ -100,19 +94,6 @@ function dividerPosition(node: WebsiteObservedNode): Readonly<Record<string, Ser
     : {};
 }
 
-/*** Projects only unconditional solid authored borders because Divider cannot represent other border styles. */
-function authoredDividerProps(
-  divider: undefined | WebsiteAuthoredDivider,
-): Readonly<Record<string, SerializableValue>> {
-  if (websiteAuthoredLiteral(divider?.style) !== 'solid') return {};
-  const color = websiteAuthoredLiteral(divider?.color);
-  const thickness = pixelNumber(websiteAuthoredLiteral(divider?.width) ?? '');
-  return {
-    ...(color === null || isTransparent(color) ? {} : { color }),
-    ...(thickness === null ? {} : { thickness }),
-  };
-}
-
 /*** Retains image-backed icon appearance only when its square measured size is exact evidence. */
 function iconProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
   const observation = node.observations.find(
@@ -124,6 +105,11 @@ function iconProps(node: WebsiteObservedNode): Readonly<Record<string, Serializa
     ...(isTransparent(css.color) ? {} : { color: css.color }),
     ...(rect !== null && rect.width === rect.height && rect.width > 0 ? { size: rect.width } : {}),
   };
+}
+
+/*** Rejects transparent browser color literals without assigning an unobserved fallback. */
+function isTransparent(value: string): boolean {
+  return value === 'transparent' || /^rgba\([^)]*,\s*0\s*\)$/u.test(value);
 }
 
 /*** Reads native heading semantics without treating visual text styling as a heading level. */
@@ -139,17 +125,6 @@ function availableCss(node: WebsiteObservedNode) {
       (observation) => observation.availability.status === 'available' && observation.css !== null,
     )?.css ?? null
   );
-}
-
-/*** Parses the exact numeric pixel form accepted by canonical thickness props. */
-function pixelNumber(value: string): null | number {
-  const match = /^(\d+(?:\.\d+)?)px$/u.exec(value);
-  return match?.[1] === undefined ? null : Number(match[1]);
-}
-
-/*** Rejects transparent browser color literals without assigning an unobserved fallback. */
-function isTransparent(value: string): boolean {
-  return value === 'transparent' || /^rgba\([^)]*,\s*0\s*\)$/u.test(value);
 }
 
 /*** Projects viewport-specific component evidence without fabricating a cross-viewport default. */
