@@ -1,6 +1,10 @@
 import { expect, test } from 'bun:test';
 
-import { layoutNode } from '../../../test/fixtures/websiteAuthoredLayout';
+import {
+  authoredNode,
+  authoredValue,
+  layoutNode,
+} from '../../../test/fixtures/websiteAuthoredLayout';
 
 import { componentCandidates } from './websiteStructureCompositeProps.ts';
 import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.ts';
@@ -20,8 +24,13 @@ test('preserves exact heading and link typography without deriving visual headin
   expect(componentCandidates(typography, 'Link', [])).toEqual({ weight: 'semiBold' });
 });
 
-test('preserves published divider and icon evidence without fabricating a source', () => {
-  const divider = layoutNode({ borderColor: 'rgb(10, 20, 30)', borderWidth: '2px' });
+test('preserves published divider and SVG icon evidence without fabricating a source', () => {
+  const divider = authoredNode(
+    { borderColor: 'rgb(10, 20, 30)', borderWidth: '2px', position: 'relative' },
+    {},
+    { height: 2, width: 320 },
+  );
+  const dividerWithAuthoredBorder = withAuthoredDivider(divider);
   const icon = {
     ...layoutNode({ color: 'rgb(1, 2, 3)' }, { height: 24, width: 24 }),
     media: [
@@ -35,8 +44,14 @@ test('preserves published divider and icon evidence without fabricating a source
     ],
   };
 
-  expect(componentCandidates(divider, 'Divider', [])).toEqual({
+  expect(componentCandidates(dividerWithAuthoredBorder, 'Divider', [])).toEqual({
     color: 'rgb(10, 20, 30)',
+    maxHeight: 2,
+    maxWidth: 320,
+    minHeight: 2,
+    minWidth: 320,
+    orientation: 'horizontal',
+    position: 'relative',
     thickness: 2,
   });
   expect(componentCandidates(icon, 'Icon', [])).toEqual({ color: 'rgb(1, 2, 3)', size: 24 });
@@ -48,3 +63,20 @@ test('preserves published divider and icon evidence without fabricating a source
     },
   ]);
 });
+
+function withAuthoredDivider(node: ReturnType<typeof authoredNode>) {
+  return {
+    ...node,
+    observations: node.observations.map((observation) => ({
+      ...observation,
+      authored: observation.authored && {
+        ...observation.authored,
+        divider: {
+          color: authoredValue('rgb(10, 20, 30)'),
+          style: authoredValue('solid'),
+          width: authoredValue('2px'),
+        },
+      },
+    })),
+  };
+}
