@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.1
+
+### Patch Changes
+
+- 716480d: Preserve source-backed responsive layout, theme color, typography, and semantic content evidence in website recognition.
+
 ## 0.17.0
 
 ### Minor Changes
