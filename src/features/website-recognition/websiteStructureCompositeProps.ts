@@ -77,29 +77,27 @@ function dividerProps(node: WebsiteObservedNode): Readonly<Record<string, Serial
     (candidate) => candidate.availability.status === 'available' && candidate.css !== null,
   );
   if (observation?.css === null || observation === undefined) return {};
-  const { authored, css, rect } = observation;
+  const { authored } = observation;
   const divider = authoredDividerProps(authored?.divider);
   return {
-    ...dividerGeometry(rect),
-    ...(css.position === 'absolute' || css.position === 'relative' || css.position === 'static'
-      ? { position: css.position }
-      : {}),
+    ...dividerPosition(node),
     ...divider,
   };
 }
 
-/*** Preserves a separator's observed line bounds only when both dimensions are positive. */
-function dividerGeometry(
-  rect: null | { readonly height: number; readonly width: number },
-): Readonly<Record<string, SerializableValue>> {
-  if (rect === null || rect.height <= 0 || rect.width <= 0) return {};
-  return {
-    maxHeight: rect.height,
-    maxWidth: rect.width,
-    minHeight: rect.height,
-    minWidth: rect.width,
-    orientation: rect.width >= rect.height ? 'horizontal' : 'vertical',
-  };
+/*** Keeps computed placement only when every available source observation agrees. */
+function dividerPosition(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
+  const positions = node.observations.flatMap((observation) =>
+    observation.availability.status === 'available' && observation.css !== null
+      ? [observation.css.position]
+      : [],
+  );
+  const [position] = positions;
+  return positions.length > 0 &&
+    positions.every((candidate) => candidate === position) &&
+    (position === 'absolute' || position === 'relative' || position === 'static')
+    ? { position }
+    : {};
 }
 
 /*** Projects only unconditional solid authored borders because Divider cannot represent other border styles. */

@@ -67,6 +67,35 @@ test('keeps a theme-dependent card background out of bg so the active theme can 
   ).not.toHaveProperty('bg');
 });
 
+test('projects a source-inspected theme color when no alternate scheme can replace it', () => {
+  const node = authoredNode({ backgroundColor: 'rgb(217, 51, 58)' }, {}, undefined, {
+    declaration: authoredValue('var(--brand-red)', null, {
+      condition: null,
+      status: 'resolved',
+      value: '#d9333a',
+    }),
+    kind: 'theme',
+    reference: '--brand-red',
+  });
+  const [observation] = node.observations;
+  if (observation.authored === undefined)
+    throw new Error('Fixture node must carry authored style.');
+  const stableTheme = {
+    ...node,
+    observations: [
+      {
+        ...observation,
+        authored: {
+          ...observation.authored,
+          colorScheme: { ...observation.authored.colorScheme, variants: [] },
+        },
+      },
+    ],
+  };
+
+  expect(websiteStructureLayoutProps(stableTheme)).toMatchObject({ bg: '#d9333a' });
+});
+
 test('keeps an explicit background even when it equals the computed parent color', () => {
   const white = 'rgb(255, 255, 255)';
   const parent = authoredNode({ backgroundColor: white }, {}, undefined, {
