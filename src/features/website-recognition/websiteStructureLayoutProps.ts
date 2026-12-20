@@ -32,6 +32,22 @@ const JUSTIFY_CONTENT = new Map([
   ['start', 'flex-start'],
 ]);
 const GRID_TRACK = /^\d+(?:\.\d+)?px$/u;
+const COMPUTED_CSS_BASES = new Map<string, (css: WebsiteComputedCss) => unknown>([
+  ['align', (css) => css.alignItems],
+  ['borderColor', (css) => css.borderColor],
+  ['borderWidth', (css) => css.borderWidth],
+  ['columnGap', (css) => css.gap],
+  ['cols', (css) => css.gridTemplateColumns],
+  ['direction', (css) => css.flexDirection],
+  ['gap', (css) => css.gap],
+  ['justify', (css) => css.justifyContent],
+  ['m', (css) => css.margin],
+  ['p', (css) => css.padding],
+  ['padding', (css) => css.padding],
+  ['radius', (css) => css.borderRadius],
+  ['rowGap', (css) => css.gap],
+  ['wrap', (css) => css.flexWrap],
+]);
 
 /*** Projects directly compatible measured layout evidence without translating it into design tokens.
  *
@@ -51,33 +67,87 @@ export function websiteStructureLayoutProps(
   const authoredProps = websiteStructureAuthoredProps(authored);
   const measuredRect = hasMeasuredMedia(node) ? rect : null;
   const proportion = intrinsicProportion(authored, css, measuredRect);
+  const responsiveObservations = node.observations.flatMap((item) =>
+    item.availability.status === 'available' &&
+    item.css !== null &&
+    item.rect !== null &&
+    item.stateId === observation.stateId
+      ? [
+          {
+            authored: item.authored,
+            breakpoint: breakpoints.get(item.viewportId) ?? null,
+            css: item.css,
+            rect: item.rect,
+          },
+        ]
+      : [],
+  );
+  const responsiveProps = websiteStructureResponsiveProps(responsiveObservations);
   // An authored or intrinsic proportion determines the height that the measured box would freeze.
   const keepsMeasuredHeight = !Object.hasOwn(authoredProps, 'aspectRatio') && proportion === null;
+  const computedProps = stableComputedProps(
+    {
+      ...boxProps(css, measuredRect, keepsMeasuredHeight),
+      ...flexProps(css, () => websiteStructureSpansContentWidth(node, descendants, 'column')),
+      ...surfaceProps(css),
+    },
+    responsiveObservations,
+  );
   return {
-    ...boxProps(css, measuredRect, keepsMeasuredHeight),
+    ...computedProps,
     ...(Object.hasOwn(authoredProps, 'aspectRatio') || proportion === null
       ? {}
       : { aspectRatio: proportion }),
-    ...flexProps(css, () => websiteStructureSpansContentWidth(node, descendants, 'column')),
-    ...surfaceProps(css),
     ...authoredProps,
-    ...websiteStructureResponsiveProps(
-      node.observations.flatMap((item) =>
-        item.availability.status === 'available' &&
-        item.css !== null &&
-        item.rect !== null &&
-        item.stateId === observation.stateId
-          ? [
-              {
-                authored: item.authored,
-                breakpoint: breakpoints.get(item.viewportId) ?? null,
-                css: item.css,
-              },
-            ]
-          : [],
-      ),
-    ),
+    ...responsiveProps,
   };
+}
+
+/*** Drops a first-capture computed value when the same source state changes between captured viewports.
+ *
+ * A responsive authored projection may replace such a value. When it cannot, retaining the first
+ * measured value would turn a responsive source rule into an invented scalar.
+ */
+function stableComputedProps(
+  props: Readonly<Record<string, SerializableValue>>,
+  observations: readonly {
+    readonly authored: undefined | WebsiteAuthoredStyle;
+    readonly breakpoint: null | SurfaceBreakpoint;
+    readonly css: WebsiteComputedCss;
+    readonly rect: { readonly height: number; readonly width: number };
+  }[],
+): Readonly<Record<string, SerializableValue>> {
+  return Object.fromEntries(
+    Object.entries(props).filter(([name]) => hasStableComputedValue(name, observations)),
+  );
+}
+
+/*** Checks whether every captured viewport reports the same CSS basis for one computed projection. */
+function hasStableComputedValue(
+  name: string,
+  observations: readonly {
+    readonly authored: undefined | WebsiteAuthoredStyle;
+    readonly breakpoint: null | SurfaceBreakpoint;
+    readonly css: WebsiteComputedCss;
+    readonly rect: { readonly height: number; readonly width: number };
+  }[],
+): boolean {
+  const values = observations.map(({ css, rect }) => computedBasis(name, css, rect));
+  const [first] = values;
+  return (
+    first === undefined || values.every((value) => JSON.stringify(value) === JSON.stringify(first))
+  );
+}
+
+/*** Selects the captured CSS field that owns each scalar layout projection. */
+function computedBasis(
+  name: string,
+  css: WebsiteComputedCss,
+  rect: { readonly height: number; readonly width: number },
+): unknown {
+  if (name === 'width') return rect.width;
+  if (name === 'height') return rect.height;
+  return COMPUTED_CSS_BASES.get(name)?.(css);
 }
 
 /*** Recognizes replaced media, whose measured box is its rendered size rather than a flow-layout result. */
