@@ -62,6 +62,16 @@ const JUSTIFY_CONTENT = new Map([
 export function websiteStructureResponsiveProps(
   observations: readonly ResponsiveObservation[],
 ): Readonly<Record<string, SerializableValue>> {
+  return {
+    ...Object.fromEntries(responsiveLayoutEntries(observations)),
+    ...gapProps(observations),
+  };
+}
+
+/*** Collects the direct width, flex-share and flex-container layout projections. */
+function responsiveLayoutEntries(
+  observations: readonly ResponsiveObservation[],
+): readonly (readonly [string, SerializableValue])[] {
   const folded: readonly (readonly [string, SerializableValue | undefined])[] = [
     ['width', fold(observations, (item) => single(item.authored?.layout.width, inlineSize))],
     ['minWidth', fold(observations, (item) => single(item.authored?.layout.minWidth, inlineSize))],
@@ -69,40 +79,76 @@ export function websiteStructureResponsiveProps(
     ['flex', fold(observations, (item) => flexShare(item.authored))],
     [
       'direction',
-      flexLayout(observations, (item) => item.authored?.layout.flexDirection, direction),
+      flexLayout(
+        observations,
+        (item) => item.authored?.layout.flexDirection,
+        (item) => item.css.flexDirection,
+        direction,
+      ),
     ],
-    ['wrap', flexLayout(observations, (item) => item.authored?.layout.flexWrap, wrap)],
-    ['align', flexLayout(observations, (item) => item.authored?.layout.alignItems, align)],
-    ['justify', flexLayout(observations, (item) => item.authored?.layout.justifyContent, justify)],
+    [
+      'wrap',
+      flexLayout(
+        observations,
+        (item) => item.authored?.layout.flexWrap,
+        (item) => item.css.flexWrap,
+        wrap,
+      ),
+    ],
+    [
+      'align',
+      flexLayout(
+        observations,
+        (item) => item.authored?.layout.alignItems,
+        (item) => item.css.alignItems,
+        align,
+      ),
+    ],
+    [
+      'justify',
+      flexLayout(
+        observations,
+        (item) => item.authored?.layout.justifyContent,
+        (item) => item.css.justifyContent,
+        justify,
+      ),
+    ],
   ];
-  return {
-    ...Object.fromEntries(
-      folded.flatMap(([name, value]) => (value === undefined ? [] : [[name, value]])),
-    ),
-    ...gapProps(observations),
-  };
+  return folded.flatMap(([name, value]) => (value === undefined ? [] : [[name, value]]));
 }
 
 /*** Folds authored flex-container declarations only while every observed viewport remains a flex container. */
 function flexLayout(
   observations: readonly ResponsiveObservation[],
   authoredValue: (observation: ResponsiveObservation) => undefined | WebsiteAuthoredValue,
+  computedValue: (observation: ResponsiveObservation) => string,
   parse: (literal: string) => null | SerializableValue,
 ): SerializableValue | undefined {
-  return fold(observations, (item) =>
-    containerKind(item.css) === 'flex' ? single(authoredValue(item), parse) : UNPROVEN,
-  );
+  const authored = observations.map((item) => single(authoredValue(item), parse));
+  // A responsive authored override can deliberately rely on the flex initial value at wider
+  // viewports. Preserve that measured baseline only when at least one valid authored declaration
+  // proves the property participates in the responsive source rule; computed values alone remain
+  // scalar evidence owned by websiteStructureLayoutProps.
+  if (!authored.some((item) => item.value !== null && item.range !== null)) return undefined;
+  return fold(observations, (item, index) => {
+    if (containerKind(item.css) !== 'flex') return UNPROVEN;
+    const explicit = authored.at(index);
+    if (explicit !== undefined && explicit.value !== null && explicit.range !== null)
+      return explicit;
+    const value = parse(computedValue(item));
+    return value === null ? UNPROVEN : { range: { max: Number.POSITIVE_INFINITY, min: 0 }, value };
+  });
 }
 
 /*** Folds one authored reader over every observed viewport. */
 function fold(
   observations: readonly ResponsiveObservation[],
-  read: (observation: ResponsiveObservation) => Measure,
+  read: (observation: ResponsiveObservation, index: number) => Measure,
 ): SerializableValue | undefined {
   return foldResponsiveMeasures(
-    observations.map((observation) => ({
+    observations.map((observation, index) => ({
       breakpoint: observation.breakpoint,
-      ...read(observation),
+      ...read(observation, index),
     })),
   );
 }

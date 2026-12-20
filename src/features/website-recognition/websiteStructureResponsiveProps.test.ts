@@ -5,7 +5,7 @@ import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
 import { authoredNode, authoredValue } from '../../../test/fixtures/websiteAuthoredLayout';
 
-import { websiteViewportBreakpoints } from './websiteResponsiveCondition.ts';
+import { parseWidthCondition, websiteViewportBreakpoints } from './websiteResponsiveCondition.ts';
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.ts';
 import { matchesCanonicalPropSchema } from './websiteStructureProjectionValidation.ts';
 
@@ -201,6 +201,47 @@ test('projects responsive authored View direction, wrap, alignment, and justific
     direction: { base: 'column', md: 'row' },
     justify: { base: 'center', md: 'space-between' },
     wrap: { base: 'nowrap', md: 'wrap' },
+  });
+});
+
+test('keeps an authored mobile direction when wider flex viewports use the measured initial row', () => {
+  const unknown = { status: 'unknown' } as const;
+  const node = viewportNode(
+    [
+      ['desktop', authoredValue('100%')],
+      ['tablet', authoredValue('100%')],
+      ['mobile', authoredValue('100%', '@media only screen and (max-width: 767px)')],
+    ],
+    {},
+    { display: 'flex', flexDirection: 'row' },
+  );
+  const responsiveDirection = {
+    ...node,
+    observations: node.observations.map((item) => ({
+      ...item,
+      authored: item.authored && {
+        ...item.authored,
+        layout: {
+          ...item.authored.layout,
+          flexDirection:
+            item.viewportId === 'mobile'
+              ? authoredValue('column', '@media (max-width: 767px)')
+              : unknown,
+        },
+      },
+    })),
+  };
+
+  expect(websiteStructureLayoutProps(responsiveDirection, [], BREAKPOINTS).direction).toEqual({
+    base: 'column',
+    md: 'row',
+  });
+});
+
+test('accepts an only screen width condition without inventing a breakpoint', () => {
+  expect(parseWidthCondition('@media only screen and (max-width: 767px)')).toEqual({
+    max: 767,
+    min: 0,
   });
 });
 
