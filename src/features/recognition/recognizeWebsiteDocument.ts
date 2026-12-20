@@ -23,6 +23,7 @@ import { recognizeWebsiteStructure } from '../website-recognition/recognizeWebsi
 import { createWebsiteAssetIndex } from './createWebsiteAssetIndex.js';
 import { qualifyWebsiteRecognitionProps } from './qualifyWebsiteRecognitionProps.js';
 import { recognizeWebsiteDesignProperties } from './recognizeWebsiteDesignProperties.js';
+import { recognizeWebsiteFontGlyphs } from './recognizeWebsiteFontGlyphs.js';
 import { validateWebsiteObservationDocument } from './validateWebsiteObservationDocument.js';
 import {
   websiteDesignBaseProperties,
@@ -35,6 +36,7 @@ export function recognizeWebsiteDocument(
 ): WebsiteRecognitionDocument {
   validateWebsiteObservationDocument(document);
   const design = recognizeWebsiteDesignProperties(document);
+  const glyphs = recognizeWebsiteFontGlyphs(document, sourceIdentity);
   const pages = recognizeWebsiteStructure(document).map((page) => {
     const observedPage = observedPageFor(document, page.id);
     const assembled = assemblePage(page, observedPage, design.nodes);
@@ -44,6 +46,7 @@ export function recognizeWebsiteDocument(
   return {
     designTokens: design.tokenCandidates.map(assembleDesignToken),
     documentId: `recognition:${document.documentId}`,
+    ...(glyphs.length === 0 ? {} : { glyphs }),
     media: assembleMedia(document),
     navigation: document.pages.flatMap((page) =>
       page.navigation.map((item) => ({
@@ -204,14 +207,38 @@ function uniqueSerializableValues(
 
 /*** Rebuilds the canonical tree so node IDs and props agree with the assembled node mapping. */
 function assembleUiNode(node: UiNode, pageId: string): UiNode {
+  const props = qualifyFontGlyphSource(node, pageId);
   return {
     ...(node.children === undefined
       ? {}
       : { children: node.children.map((child) => assembleUiNode(child, pageId)) }),
     id: sourceIdentity(pageId, node.id),
-    ...(node.props === undefined ? {} : { props: node.props }),
+    ...(props === undefined ? {} : { props }),
     type: node.type,
   };
+}
+
+/*** Qualifies the explicit FontGlyph observation source without changing its verified font identity. */
+function qualifyFontGlyphSource(node: UiNode, pageId: string): Record<string, unknown> | undefined {
+  if (node.type !== 'FontGlyph' || node.props === undefined) return node.props;
+  const { observation } = node.props;
+  return isSourceObservation(observation)
+    ? {
+        ...node.props,
+        observation: { ...observation, sourceRef: sourceIdentity(pageId, observation.sourceRef) },
+      }
+    : node.props;
+}
+
+/*** Narrows only the source field required to qualify a public FontGlyph observation. */
+function isSourceObservation(value: unknown): value is { readonly sourceRef: string } {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    'sourceRef' in value &&
+    typeof value.sourceRef === 'string'
+  );
 }
 
 /*** Converts role-free factual token candidates to the published, source-qualified token contract. */

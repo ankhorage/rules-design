@@ -3,6 +3,7 @@ import { evaluateRules } from '@ankhorage/rules';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
 import { createWebsiteRecognitionRuleSet } from './createWebsiteRecognitionRuleSet.js';
+import { websiteFontGlyphEvidence } from './websiteFontGlyphEvidence.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 import { recognizeWebsiteStructureSemanticComponentType } from './websiteStructureSemantics.js';
 
@@ -16,10 +17,25 @@ export function recognizeWebsiteStructureComponentType(
   if (evidence.availableObservation === null) return 'Unknown';
   const { css } = evidence.availableObservation;
   if (css === null) return 'Unknown';
+  if (isStandaloneFontGlyph(node)) return canonicalComponentType('FontGlyph');
   if (evidence.hasDividerEvidence) return canonicalComponentType('Divider');
   const semanticType = recognizeWebsiteStructureSemanticComponentType(node, parent);
   if (semanticType !== null) return semanticType;
   return recognizeMeasuredComponentType(node, parent, childNodesByParent, css.display);
+}
+
+/*** Recognizes only an unambiguous, non-semantic icon-font source without decomposing normal text. */
+function isStandaloneFontGlyph(node: WebsiteObservedNode): boolean {
+  const tagName = node.dom.tagName.toLowerCase();
+  return (
+    websiteFontGlyphEvidence(node).length === 1 &&
+    node.links.length === 0 &&
+    node.textRuns.every((run) => run.text.trim() === '') &&
+    !semanticTextTags.has(tagName) &&
+    Object.entries(node.dom.attributes).every(
+      ([name, value]) => !name.startsWith('aria-') || (name === 'aria-hidden' && value === 'true'),
+    )
+  );
 }
 
 /*** Orders composite evidence from specific component ownership to generic layout recognition. */
@@ -215,6 +231,7 @@ const canonicalZoraComponents = new Set(
     'Card',
     'DataTable',
     'Divider',
+    'FontGlyph',
     'Grid',
     'Heading',
     'Hero',
@@ -237,3 +254,17 @@ const canonicalZoraComponents = new Set(
     Object.values(ZORA_COMPONENT_META).some((component) => component.name === name),
   ),
 );
+
+const semanticTextTags = new Set([
+  'a',
+  'button',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'label',
+  'p',
+  'strong',
+]);

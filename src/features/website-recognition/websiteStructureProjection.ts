@@ -8,6 +8,7 @@ import { componentCandidates } from './websiteStructureCompositeProps.js';
 import { consumesDescendantContent } from './websiteStructureContentConsumption.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 import { websiteStructureFlexFill } from './websiteStructureFlexFill.js';
+import { websiteStructureFontGlyphProps } from './websiteStructureFontGlyphProps.js';
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { matchesCanonicalPropSchema } from './websiteStructureProjectionValidation.js';
@@ -21,6 +22,7 @@ const canonicalTypes = new Set([
   'Card',
   'DataTable',
   'Divider',
+  'FontGlyph',
   'Grid',
   'Heading',
   'Hero',
@@ -156,6 +158,7 @@ function canonicalProps(
 ): Readonly<Record<string, SerializableValue>> {
   const component = zoraComponentMeta(componentType);
   if (component === null) return {};
+  if (componentType === 'FontGlyph') return websiteStructureFontGlyphProps(node);
   return Object.fromEntries(
     Object.entries(observedCandidates(node, componentType, sourceChildren, breakpoints)).flatMap(
       ([name, value]) => {
@@ -176,6 +179,7 @@ function observedCandidates(
   sourceChildren: readonly WebsiteObservedNode[],
   breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): Readonly<Record<string, SerializableValue>> {
+  if (componentType === 'FontGlyph') return websiteStructureFontGlyphProps(node);
   const layout = websiteStructureLayoutProps(node, sourceChildren, breakpoints);
   return {
     ...textCandidates(node, componentType, sourceChildren),
