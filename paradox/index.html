@@ -664,7 +664,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureResponsiveProps.ts">
       src/features/website-recognition/websiteStructureResponsiveProps.ts
-      <small>15 functions</small>
+      <small>16 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureSemantics.ts">
@@ -8429,13 +8429,13 @@ computed capture pixels.</p>
     <p class="muted"><code>src/features/website-recognition/websiteResponsiveCondition.ts:42:1</code></p>
     <p>Indexes the observed viewports by the Surface breakpoint their width falls into.</p>
     
-  </article><article class="item" data-search="parseWidthCondition src/features/website-recognition/websiteResponsiveCondition.ts Parses an authored condition into the width range it states, or null when Surface cannot express it.&#10;&#10;Only `@media` conditions made of pixel `min-width` and `max-width` features, optionally preceded by&#10;the `screen` or `all` media type, are representable. The documented Elementor 1025px/1024px split is&#10;aligned to Surface `lg`; every other condition, such as container queries, `@supports`, other media&#10;features or non-pixel units, stays unrepresentable instead of being reinterpreted.">
+  </article><article class="item" data-search="parseWidthCondition src/features/website-recognition/websiteResponsiveCondition.ts Parses an authored condition into the width range it states, or null when Surface cannot express it.&#10;&#10;Only `@media` conditions made of pixel `min-width` and `max-width` features, optionally preceded by&#10;the `screen` or `all` media type (with the standard `only` modifier), are representable. The documented Elementor 1025px/1024px split is&#10;aligned to Surface `lg`; every other condition, such as container queries, `@supports`, other media&#10;features or non-pixel units, stays unrepresentable instead of being reinterpreted.">
     <h3>parseWidthCondition</h3>
     <p class="muted"><code>src/features/website-recognition/websiteResponsiveCondition.ts:60:1</code></p>
     <p>Parses an authored condition into the width range it states, or null when Surface cannot express it.
 
 Only `@media` conditions made of pixel `min-width` and `max-width` features, optionally preceded by
-the `screen` or `all` media type, are representable. The documented Elementor 1025px/1024px split is
+the `screen` or `all` media type (with the standard `only` modifier), are representable. The documented Elementor 1025px/1024px split is
 aligned to Surface `lg`; every other condition, such as container queries, `@supports`, other media
 features or non-pixel units, stays unrepresentable instead of being reinterpreted.</p>
     
@@ -9374,12 +9374,12 @@ stretch would size the height independently of the width.</p>
     
   </article><article class="item" data-search="schemaOf src/features/website-recognition/websiteStructureResponsiveProps.test.ts Looks up one published prop schema by component and prop name.">
     <h3>schemaOf</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.test.ts:248:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.test.ts:289:1</code></p>
     <p>Looks up one published prop schema by component and prop name.</p>
     
   </article><article class="item" data-search="accepts src/features/website-recognition/websiteStructureResponsiveProps.test.ts ">
     <h3>accepts</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.test.ts:255:9</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.test.ts:296:9</code></p>
     <p class="empty">No description available.</p>
     
   </article>
@@ -9397,74 +9397,79 @@ applies under, including the conditions of the custom properties a `var()` was r
 value that is identical for every breakpoint stays a scalar. Conditions that Surface breakpoints
 cannot express leave the prop absent instead of being reinterpreted.</p>
     
+  </article><article class="item" data-search="responsiveLayoutEntries src/features/website-recognition/websiteStructureResponsiveProps.ts Collects the direct width, flex-share and flex-container layout projections.">
+    <h3>responsiveLayoutEntries</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:72:1</code></p>
+    <p>Collects the direct width, flex-share and flex-container layout projections.</p>
+    
   </article><article class="item" data-search="flexLayout src/features/website-recognition/websiteStructureResponsiveProps.ts Folds authored flex-container declarations only while every observed viewport remains a flex container.">
     <h3>flexLayout</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:87:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:121:1</code></p>
     <p>Folds authored flex-container declarations only while every observed viewport remains a flex container.</p>
     
   </article><article class="item" data-search="fold src/features/website-recognition/websiteStructureResponsiveProps.ts Folds one authored reader over every observed viewport.">
     <h3>fold</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:98:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:144:1</code></p>
     <p>Folds one authored reader over every observed viewport.</p>
     
   </article><article class="item" data-search="reading src/features/website-recognition/websiteStructureResponsiveProps.ts Reads an authored declaration&#39;s literal and the width range of its own and its substituted conditions, or null when unproven.">
     <h3>reading</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:111:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:157:1</code></p>
     <p>Reads an authored declaration&#39;s literal and the width range of its own and its substituted conditions, or null when unproven.</p>
     
   </article><article class="item" data-search="single src/features/website-recognition/websiteStructureResponsiveProps.ts Maps one authored declaration through a literal parser into a measure.">
     <h3>single</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:125:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:171:1</code></p>
     <p>Maps one authored declaration through a literal parser into a measure.</p>
     
   </article><article class="item" data-search="inlineSize src/features/website-recognition/websiteStructureResponsiveProps.ts Reads an authored inline size: a pixel number, or a percentage in the canonical string form the published `spacing` size type accepts.">
     <h3>inlineSize</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:134:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:180:1</code></p>
     <p>Reads an authored inline size: a pixel number, or a percentage in the canonical string form the published `spacing` size type accepts.</p>
     
   </article><article class="item" data-search="direction src/features/website-recognition/websiteStructureResponsiveProps.ts Maps the authored flex directions accepted by the canonical View contract.">
     <h3>direction</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:141:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:187:1</code></p>
     <p>Maps the authored flex directions accepted by the canonical View contract.</p>
     
   </article><article class="item" data-search="wrap src/features/website-recognition/websiteStructureResponsiveProps.ts Maps the authored wrapping modes accepted by the canonical View contract.">
     <h3>wrap</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:146:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:192:1</code></p>
     <p>Maps the authored wrapping modes accepted by the canonical View contract.</p>
     
   </article><article class="item" data-search="align src/features/website-recognition/websiteStructureResponsiveProps.ts Maps authored cross-axis alignment without reinterpreting unsupported CSS values.">
     <h3>align</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:151:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:197:1</code></p>
     <p>Maps authored cross-axis alignment without reinterpreting unsupported CSS values.</p>
     
   </article><article class="item" data-search="justify src/features/website-recognition/websiteStructureResponsiveProps.ts Maps authored main-axis justification without reinterpreting unsupported CSS values.">
     <h3>justify</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:156:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:202:1</code></p>
     <p>Maps authored main-axis justification without reinterpreting unsupported CSS values.</p>
     
   </article><article class="item" data-search="flexShare src/features/website-recognition/websiteStructureResponsiveProps.ts Maps the flex share that an authored `flex: &lt;n&gt;` states exactly: grow n, shrink 1, zero basis.">
     <h3>flexShare</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:161:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:207:1</code></p>
     <p>Maps the flex share that an authored `flex: &lt;n&gt;` states exactly: grow n, shrink 1, zero basis.</p>
     
   </article><article class="item" data-search="gapProps src/features/website-recognition/websiteStructureResponsiveProps.ts Projects authored gaps of flex and grid containers; equal axes stay `gap`, differing axes become per-axis props.">
     <h3>gapProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:186:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:232:1</code></p>
     <p>Projects authored gaps of flex and grid containers; equal axes stay `gap`, differing axes become per-axis props.</p>
     
   </article><article class="item" data-search="axis src/features/website-recognition/websiteStructureResponsiveProps.ts ">
     <h3>axis</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:191:9</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:237:9</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="containerKind src/features/website-recognition/websiteStructureResponsiveProps.ts Reads the flex or grid kind of a container from its computed display.">
     <h3>containerKind</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:207:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:253:1</code></p>
     <p>Reads the flex or grid kind of a container from its computed display.</p>
     
   </article><article class="item" data-search="axisGap src/features/website-recognition/websiteStructureResponsiveProps.ts Reads one axis of an authored gap through the canonical gap projection.">
     <h3>axisGap</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:213:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:259:1</code></p>
     <p>Reads one axis of an authored gap through the canonical gap projection.</p>
     
   </article>

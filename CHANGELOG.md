@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.2
+
+### Patch Changes
+
+- 1f4f316: Preserve authored responsive flex layout baselines and standard only screen conditions.
+
 ## 0.18.1
 
 ### Patch Changes
