@@ -272,7 +272,7 @@ Recognizes exact design properties from validated website observations without e
 
 Kind: `function`
 Module: `src/features/recognition/recognizeWebsiteDocument.ts`
-Source: `src/features/recognition/recognizeWebsiteDocument.ts:33:1`
+Source: `src/features/recognition/recognizeWebsiteDocument.ts:34:1`
 
 Assembles the public website recognition contract from structural and factual design recognition.
 

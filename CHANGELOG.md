@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0
+
+### Minor Changes
+
+- 8c6c7d8: Project verified website font glyph evidence to canonical ZORA FontGlyph nodes without replacing semantic text or unverified sources.
+
 ## 0.17.2
 
 ### Patch Changes

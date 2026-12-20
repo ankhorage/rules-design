@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.17.2",
+      "value": "v0.18.0",
       "color": "cb3837"
     },
     {
@@ -595,6 +595,7 @@
         "src/features/recognition/createWebsiteAssetIndex.ts",
         "src/features/recognition/qualifyWebsiteRecognitionProps.ts",
         "src/features/recognition/recognizeWebsiteDesignProperties.ts",
+        "src/features/recognition/recognizeWebsiteFontGlyphs.ts",
         "src/features/recognition/validateWebsiteObservationDocument.ts",
         "src/features/recognition/websiteDesignPropertyVariants.ts",
         "src/features/website-recognition/recognizeWebsiteSiteChrome.ts",
@@ -604,6 +605,25 @@
       ],
       "exports": [
         "recognizeWebsiteDocument"
+      ]
+    },
+    {
+      "path": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/recognizeWebsiteDocument.ts",
+        "test/fixtures/websiteObservationDocument.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/recognition/recognizeWebsiteFontGlyphs.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteFontGlyphEvidence.ts"
+      ],
+      "exports": [
+        "recognizeWebsiteFontGlyphs"
       ]
     },
     {
@@ -1122,6 +1142,16 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/websiteFontGlyph.ts"
+      ],
+      "exports": [
+        "websiteFontGlyphEvidence"
+      ]
+    },
+    {
       "path": "src/features/website-recognition/websiteResponsiveCondition.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1172,6 +1202,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-recognition/createWebsiteRecognitionRuleSet.ts",
+        "src/features/website-recognition/websiteFontGlyphEvidence.ts",
         "src/features/website-recognition/websiteStructureEvidence.ts",
         "src/features/website-recognition/websiteStructureSemantics.ts"
       ],
@@ -1259,6 +1290,16 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteFontGlyphEvidence.ts"
+      ],
+      "exports": [
+        "websiteStructureFontGlyphProps"
+      ]
+    },
+    {
       "path": "src/features/website-recognition/websiteStructureGapProps.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1307,6 +1348,7 @@
         "src/features/website-recognition/websiteStructureContentConsumption.ts",
         "src/features/website-recognition/websiteStructureEvidence.ts",
         "src/features/website-recognition/websiteStructureFlexFill.ts",
+        "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
         "src/features/website-recognition/websiteStructureLayoutProps.ts",
         "src/features/website-recognition/websiteStructureMixedContent.ts",
         "src/features/website-recognition/websiteStructureProjectionValidation.ts"
@@ -1531,6 +1573,14 @@
         "WebsiteDesignSourceReference",
         "WebsiteDesignTokenCandidate",
         "WebsiteDesignUnresolvedObservation"
+      ]
+    },
+    {
+      "path": "src/types/websiteFontGlyph.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "WebsiteFontGlyphEvidence"
       ]
     },
     {
@@ -2514,7 +2564,7 @@
       "modulePath": "src/features/recognition/recognizeWebsiteDocument.ts",
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -5910,7 +5960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -5921,7 +5971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 65,
+        "line": 68,
         "column": 1
       }
     },
@@ -5932,7 +5982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 75,
+        "line": 78,
         "column": 1
       }
     },
@@ -5943,7 +5993,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 94,
+        "line": 97,
         "column": 1
       }
     },
@@ -5954,7 +6004,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 140,
+        "line": 143,
         "column": 1
       }
     },
@@ -5965,7 +6015,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 153,
+        "line": 156,
         "column": 1
       }
     },
@@ -5976,7 +6026,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 166,
+        "line": 169,
         "column": 1
       }
     },
@@ -5987,7 +6037,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 179,
+        "line": 182,
         "column": 1
       }
     },
@@ -5998,7 +6048,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 192,
+        "line": 195,
         "column": 1
       }
     },
@@ -6009,7 +6059,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 199,
+        "line": 202,
         "column": 1
       }
     },
@@ -6020,7 +6070,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 206,
+        "line": 209,
+        "column": 1
+      }
+    },
+    {
+      "name": "qualifyFontGlyphSource",
+      "description": "Qualifies the explicit FontGlyph observation source without changing its verified font identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "line": 222,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSourceObservation",
+      "description": "Narrows only the source field required to qualify a public FontGlyph observation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "line": 234,
         "column": 1
       }
     },
@@ -6031,7 +6103,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 218,
+        "line": 245,
         "column": 1
       }
     },
@@ -6042,7 +6114,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 231,
+        "line": 258,
         "column": 1
       }
     },
@@ -6053,7 +6125,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 256,
+        "line": 283,
         "column": 1
       }
     },
@@ -6064,7 +6136,84 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 290,
+        "line": 317,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectRecognizedGlyph",
+      "description": "Asserts the aggregate recognition keeps every verified source observation of one font glyph.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectProjectedFontGlyph",
+      "description": "Asserts the renderable node selects the one exact standalone source observation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "fontGlyphDocument",
+      "description": "Creates verified, unresolved, and semantic font-glyph evidence from one existing complete fixture.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "glyphNode",
+      "description": "Creates source-backed glyph evidence with either a verified or unresolved font association.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "line": 128,
+        "column": 1
+      }
+    },
+    {
+      "name": "findUiNode",
+      "description": "Finds a source-qualified renderable node without treating a missing node as an assertion failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "line": 174,
+        "column": 1
+      }
+    },
+    {
+      "name": "recognizeWebsiteFontGlyphs",
+      "description": "Groups verified source-bound font glyph evidence without naming, converting, or replacing it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "uniqueObservations",
+      "description": "Removes exact duplicate captures while retaining every distinct viewport, state, and source observation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.ts",
+        "line": 39,
         "column": 1
       }
     },
@@ -9270,6 +9419,17 @@
       }
     },
     {
+      "name": "websiteFontGlyphEvidence",
+      "description": "Retains only visible glyph evidence whose font association was explicitly verified by the producer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "websiteViewportBreakpoints",
       "description": "Indexes the observed viewports by the Surface breakpoint their width falls into.",
       "see": [],
@@ -9463,7 +9623,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 10,
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "isStandaloneFontGlyph",
+      "description": "Recognizes only an unambiguous, non-semantic icon-font source without decomposing normal text.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "line": 28,
         "column": 1
       }
     },
@@ -9474,7 +9645,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 26,
+        "line": 42,
         "column": 1
       }
     },
@@ -9485,7 +9656,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 52,
+        "line": 68,
         "column": 1
       }
     },
@@ -9496,7 +9667,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 57,
+        "line": 73,
         "column": 1
       }
     },
@@ -9507,7 +9678,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 70,
+        "line": 86,
         "column": 1
       }
     },
@@ -9518,7 +9689,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 74,
+        "line": 90,
         "column": 9
       }
     },
@@ -9529,7 +9700,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 84,
+        "line": 100,
         "column": 1
       }
     },
@@ -9540,7 +9711,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 90,
+        "line": 106,
         "column": 1
       }
     },
@@ -9551,7 +9722,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 102,
+        "line": 118,
         "column": 1
       }
     },
@@ -9562,7 +9733,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 113,
+        "line": 129,
         "column": 1
       }
     },
@@ -9573,7 +9744,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 121,
+        "line": 137,
         "column": 1
       }
     },
@@ -9584,7 +9755,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 131,
+        "line": 147,
         "column": 1
       }
     },
@@ -9595,7 +9766,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 142,
+        "line": 158,
         "column": 1
       }
     },
@@ -9606,7 +9777,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 151,
+        "line": 167,
         "column": 1
       }
     },
@@ -9617,7 +9788,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 165,
+        "line": 181,
         "column": 1
       }
     },
@@ -9628,7 +9799,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 178,
+        "line": 194,
         "column": 1
       }
     },
@@ -9639,7 +9810,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 183,
+        "line": 199,
         "column": 1
       }
     },
@@ -9650,7 +9821,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 190,
+        "line": 206,
         "column": 1
       }
     },
@@ -9661,7 +9832,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureClassification.ts",
-        "line": 195,
+        "line": 211,
         "column": 1
       }
     },
@@ -10392,6 +10563,17 @@
       }
     },
     {
+      "name": "websiteStructureFontGlyphProps",
+      "description": "Projects the uniquely selected verified font glyph without inferring an icon name, SVG, or font URL.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "websiteStructureGapProps",
       "description": "Splits a computed `gap` shorthand (`row-gap column-gap`) into the axis-specific canonical props.\n\nA single value or two equal values stay the scalar `gap`; differing axes become `rowGap` plus the\ncolumn axis, which Flex names `columnGap` and Grid names `colGap`. Only the canonical column\nproperty of the given container kind is emitted, never both. Unresolved `normal` axes and\nvalues that are not plain lengths are omitted instead of being passed on as a shorthand string.",
       "see": [],
@@ -10706,7 +10888,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 44,
+        "line": 46,
         "column": 1
       }
     },
@@ -10717,7 +10899,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 87,
+        "line": 89,
         "column": 1
       }
     },
@@ -10728,7 +10910,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 104,
+        "line": 106,
         "column": 1
       }
     },
@@ -10739,7 +10921,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 122,
+        "line": 124,
         "column": 1
       }
     },
@@ -10750,7 +10932,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 135,
+        "line": 137,
         "column": 1
       }
     },
@@ -10761,7 +10943,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 142,
+        "line": 144,
         "column": 1
       }
     },
@@ -10772,7 +10954,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 151,
+        "line": 153,
         "column": 1
       }
     },
@@ -10783,7 +10965,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 173,
+        "line": 176,
         "column": 1
       }
     },
@@ -10794,7 +10976,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 191,
+        "line": 195,
         "column": 1
       }
     },
@@ -10805,7 +10987,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 223,
+        "line": 227,
         "column": 1
       }
     },
@@ -10816,7 +10998,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 250,
+        "line": 254,
         "column": 1
       }
     },
@@ -10827,7 +11009,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 269,
+        "line": 273,
         "column": 1
       }
     },
@@ -10838,7 +11020,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 276,
+        "line": 280,
         "column": 1
       }
     },
@@ -10849,7 +11031,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 293,
+        "line": 297,
         "column": 1
       }
     },
@@ -10860,7 +11042,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 303,
+        "line": 307,
         "column": 1
       }
     },
@@ -10871,7 +11053,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 309,
+        "line": 313,
         "column": 1
       }
     },
@@ -10882,7 +11064,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 317,
+        "line": 321,
         "column": 1
       }
     },
@@ -10893,7 +11075,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 324,
+        "line": 328,
         "column": 1
       }
     },
@@ -10904,7 +11086,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 329,
+        "line": 333,
         "column": 1
       }
     },
@@ -12073,6 +12255,11 @@
       },
       {
         "fromPath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "toPath": "src/features/recognition/recognizeWebsiteFontGlyphs.ts",
+        "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/recognizeWebsiteDocument.ts",
         "toPath": "src/features/recognition/validateWebsiteObservationDocument.ts",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
       },
@@ -12080,6 +12267,21 @@
         "fromPath": "src/features/recognition/recognizeWebsiteDocument.ts",
         "toPath": "src/features/recognition/websiteDesignPropertyVariants.ts",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "toPath": "test/fixtures/websiteObservationDocument.ts",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "toPath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/recognizeWebsiteFontGlyphs.ts",
+        "toPath": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.ts"
       },
       {
         "fromPath": "src/features/recognition/tokenCandidates.ts",
@@ -12572,6 +12774,11 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts"
       },
       {
+        "fromPath": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
+        "toPath": "src/types/websiteFontGlyph.ts",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.ts"
+      },
+      {
         "fromPath": "src/features/website-recognition/websiteResponsiveFold.ts",
         "toPath": "src/features/website-recognition/websiteResponsiveCondition.ts",
         "sourcePath": "src/features/website-recognition/websiteResponsiveFold.ts"
@@ -12599,6 +12806,11 @@
       {
         "fromPath": "src/features/website-recognition/websiteStructureClassification.ts",
         "toPath": "src/features/website-recognition/createWebsiteRecognitionRuleSet.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "toPath": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
       },
       {
@@ -12677,6 +12889,11 @@
         "sourcePath": "src/features/website-recognition/websiteStructureFlexFill.ts"
       },
       {
+        "fromPath": "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
+        "toPath": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureFontGlyphProps.ts"
+      },
+      {
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
         "toPath": "test/fixtures/websiteAuthoredLayout.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts"
@@ -12739,6 +12956,11 @@
       {
         "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
         "toPath": "src/features/website-recognition/websiteStructureFlexFill.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "toPath": "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
@@ -16054,6 +16276,12 @@
       },
       {
         "fromSymbol": "recognizeWebsiteDocument",
+        "toSymbol": "recognizeWebsiteFontGlyphs",
+        "callExpression": "recognizeWebsiteFontGlyphs",
+        "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
+      },
+      {
+        "fromSymbol": "recognizeWebsiteDocument",
         "toSymbol": "recognizeWebsiteStructure",
         "callExpression": "recognizeWebsiteStructure",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
@@ -16179,6 +16407,12 @@
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
       },
       {
+        "fromSymbol": "assembleUiNode",
+        "toSymbol": "qualifyFontGlyphSource",
+        "callExpression": "qualifyFontGlyphSource",
+        "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
+      },
+      {
         "fromSymbol": "src/features/recognition/recognizeWebsiteDocument.ts",
         "toSymbol": "assembleUiNode",
         "callExpression": "assembleUiNode",
@@ -16186,6 +16420,18 @@
       },
       {
         "fromSymbol": "assembleUiNode",
+        "toSymbol": "sourceIdentity",
+        "callExpression": "sourceIdentity",
+        "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
+      },
+      {
+        "fromSymbol": "qualifyFontGlyphSource",
+        "toSymbol": "isSourceObservation",
+        "callExpression": "isSourceObservation",
+        "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
+      },
+      {
+        "fromSymbol": "qualifyFontGlyphSource",
         "toSymbol": "sourceIdentity",
         "callExpression": "sourceIdentity",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
@@ -16207,6 +16453,90 @@
         "toSymbol": "first",
         "callExpression": "first",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "toSymbol": "recognizeWebsiteDocument",
+        "callExpression": "recognizeWebsiteDocument",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "toSymbol": "fontGlyphDocument",
+        "callExpression": "fontGlyphDocument",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "toSymbol": "findUiNode",
+        "callExpression": "findUiNode",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "toSymbol": "expectRecognizedGlyph",
+        "callExpression": "expectRecognizedGlyph",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "toSymbol": "expectProjectedFontGlyph",
+        "callExpression": "expectProjectedFontGlyph",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "expectRecognizedGlyph",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "expectProjectedFontGlyph",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "fontGlyphDocument",
+        "toSymbol": "websiteObservationDocumentFixture",
+        "callExpression": "websiteObservationDocumentFixture",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "fontGlyphDocument",
+        "toSymbol": "glyphNode",
+        "callExpression": "glyphNode",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteFontGlyphs.ts",
+        "toSymbol": "websiteFontGlyphEvidence",
+        "callExpression": "websiteFontGlyphEvidence",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteFontGlyphs.ts",
+        "toSymbol": "qualifySourceRef",
+        "callExpression": "qualifySourceRef",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteFontGlyphs.ts",
+        "toSymbol": "uniqueObservations",
+        "callExpression": "uniqueObservations",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.ts"
       },
       {
         "fromSymbol": "src/features/recognition/tokenCandidates.ts",
@@ -19312,6 +19642,12 @@
       },
       {
         "fromSymbol": "recognizeWebsiteStructureComponentType",
+        "toSymbol": "isStandaloneFontGlyph",
+        "callExpression": "isStandaloneFontGlyph",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "recognizeWebsiteStructureComponentType",
         "toSymbol": "canonicalComponentType",
         "callExpression": "canonicalComponentType",
         "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
@@ -19326,6 +19662,12 @@
         "fromSymbol": "recognizeWebsiteStructureComponentType",
         "toSymbol": "recognizeMeasuredComponentType",
         "callExpression": "recognizeMeasuredComponentType",
+        "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
+      },
+      {
+        "fromSymbol": "isStandaloneFontGlyph",
+        "toSymbol": "websiteFontGlyphEvidence",
+        "callExpression": "websiteFontGlyphEvidence",
         "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
       },
       {
@@ -20073,6 +20415,12 @@
         "sourcePath": "src/features/website-recognition/websiteStructureFlexFill.ts"
       },
       {
+        "fromSymbol": "websiteStructureFontGlyphProps",
+        "toSymbol": "websiteFontGlyphEvidence",
+        "callExpression": "websiteFontGlyphEvidence",
+        "sourcePath": "src/features/website-recognition/websiteStructureFontGlyphProps.ts"
+      },
+      {
         "fromSymbol": "websiteStructureGapProps",
         "toSymbol": "isLength",
         "callExpression": "isLength",
@@ -20404,6 +20752,12 @@
       },
       {
         "fromSymbol": "canonicalProps",
+        "toSymbol": "websiteStructureFontGlyphProps",
+        "callExpression": "websiteStructureFontGlyphProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "canonicalProps",
         "toSymbol": "observedCandidates",
         "callExpression": "observedCandidates",
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
@@ -20412,6 +20766,12 @@
         "fromSymbol": "src/features/website-recognition/websiteStructureProjection.ts",
         "toSymbol": "matchesCanonicalPropSchema",
         "callExpression": "matchesCanonicalPropSchema",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "observedCandidates",
+        "toSymbol": "websiteStructureFontGlyphProps",
+        "callExpression": "websiteStructureFontGlyphProps",
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
