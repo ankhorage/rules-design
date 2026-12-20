@@ -53,7 +53,7 @@ export function websiteViewportBreakpoints(
 /*** Parses an authored condition into the width range it states, or null when Surface cannot express it.
  *
  * Only `@media` conditions made of pixel `min-width` and `max-width` features, optionally preceded by
- * the `screen` or `all` media type, are representable. The documented Elementor 1025px/1024px split is
+ * the `screen` or `all` media type (with the standard `only` modifier), are representable. The documented Elementor 1025px/1024px split is
  * aligned to Surface `lg`; every other condition, such as container queries, `@supports`, other media
  * features or non-pixel units, stays unrepresentable instead of being reinterpreted.
  */
@@ -84,7 +84,7 @@ function parseMediaRule(rule: string): null | WidthRange {
   const bounds = text
     .split(/\s+and\s+/iu)
     .map((part) => part.trim())
-    .filter((part) => !/^(?:all|screen)$/iu.test(part))
+    .filter((part) => !/^(?:only\s+)?(?:all|screen)$/iu.test(part))
     .map((feature) => WIDTH_FEATURE.exec(feature));
   const ranges = bounds.map((bound) => (bound === null ? null : boundRange(bound)));
   return ranges.some((range) => range === null)
