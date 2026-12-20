@@ -6,7 +6,7 @@ import type { WebsiteFontGlyphEvidence } from '../../types/websiteFontGlyph.js';
 export function websiteFontGlyphEvidence(
   node: WebsiteObservedNode,
 ): readonly WebsiteFontGlyphEvidence[] {
-  return node.observations.flatMap((captured) =>
+  const evidence = node.observations.flatMap((captured) =>
     captured.availability.status !== 'available'
       ? []
       : (captured.glyphs ?? []).flatMap((glyph) => {
@@ -36,4 +36,22 @@ export function websiteFontGlyphEvidence(
           ];
         }),
   );
+  return [...new Map(evidence.map((glyph) => [fontGlyphKey(glyph), glyph])).values()];
+}
+
+/*** Identifies one source glyph whose visual font evidence is identical across responsive viewports. */
+function fontGlyphKey(glyph: WebsiteFontGlyphEvidence): string {
+  const { font, glyph: character, observation } = glyph;
+  return JSON.stringify({
+    character,
+    color: observation.color,
+    fontFamily: observation.fontFamily,
+    fontSize: observation.fontSize,
+    fontStyle: observation.fontStyle,
+    fontWeight: observation.fontWeight,
+    mediaId: font.mediaId,
+    pseudo: observation.pseudo,
+    sourceRef: observation.sourceRef,
+    stateId: observation.stateId,
+  });
 }
