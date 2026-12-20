@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.18.0",
+      "value": "v0.18.1",
       "color": "cb3837"
     },
     {
@@ -1142,6 +1142,16 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteFontGlyphEvidence.ts",
+        "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
+        "test/fixtures/websiteAuthoredLayout.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1329,6 +1339,15 @@
       "exports": [
         "websiteStructureLayoutProps"
       ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "test/fixtures/websiteAuthoredLayout.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/website-recognition/websiteStructureMixedContent.ts",
@@ -9430,6 +9449,17 @@
       }
     },
     {
+      "name": "fontGlyphKey",
+      "description": "Identifies one source glyph whose visual font evidence is identical across responsive viewports.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
       "name": "websiteViewportBreakpoints",
       "description": "Indexes the observed viewports by the Surface breakpoint their width falls into.",
       "see": [],
@@ -10613,7 +10643,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 41,
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "stableComputedProps",
+      "description": "Drops a first-capture computed value when the same source state changes between captured viewports.\n\nA responsive authored projection may replace such a value. When it cannot, retaining the first\nmeasured value would turn a responsive source rule into an invented scalar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "line": 111,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasStableComputedValue",
+      "description": "Checks whether every captured viewport reports the same CSS basis for one computed projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "line": 126,
+        "column": 1
+      }
+    },
+    {
+      "name": "computedBasis",
+      "description": "Selects the captured CSS field that owns each scalar layout projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "line": 143,
         "column": 1
       }
     },
@@ -10624,7 +10687,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 84,
+        "line": 154,
         "column": 1
       }
     },
@@ -10635,7 +10698,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 95,
+        "line": 165,
         "column": 1
       }
     },
@@ -10646,7 +10709,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 112,
+        "line": 182,
         "column": 1
       }
     },
@@ -10657,7 +10720,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 118,
+        "line": 188,
         "column": 1
       }
     },
@@ -10668,7 +10731,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 136,
+        "line": 206,
         "column": 1
       }
     },
@@ -10679,7 +10742,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 160,
+        "line": 230,
         "column": 1
       }
     },
@@ -10690,7 +10753,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 171,
+        "line": 241,
         "column": 1
       }
     },
@@ -10701,7 +10764,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 179,
+        "line": 249,
         "column": 1
       }
     },
@@ -10712,7 +10775,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 189,
+        "line": 259,
         "column": 1
       }
     },
@@ -10723,7 +10786,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 195,
+        "line": 265,
         "column": 1
       }
     },
@@ -10734,7 +10797,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 201,
+        "line": 271,
         "column": 1
       }
     },
@@ -10745,7 +10808,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 206,
+        "line": 276,
         "column": 1
       }
     },
@@ -12774,6 +12837,21 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts"
       },
       {
+        "fromPath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "toPath": "test/fixtures/websiteAuthoredLayout.ts",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "toPath": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
+      },
+      {
         "fromPath": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
         "toPath": "src/types/websiteFontGlyph.ts",
         "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.ts"
@@ -12927,6 +13005,16 @@
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
         "toPath": "src/features/website-recognition/websiteStructureSpansContentWidth.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts",
+        "toPath": "test/fixtures/websiteAuthoredLayout.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
@@ -19503,6 +19591,42 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "toSymbol": "authoredNode",
+        "callExpression": "authoredNode",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "toSymbol": "websiteFontGlyphEvidence",
+        "callExpression": "websiteFontGlyphEvidence",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "toSymbol": "websiteStructureFontGlyphProps",
+        "callExpression": "websiteStructureFontGlyphProps",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
+        "toSymbol": "fontGlyphKey",
+        "callExpression": "fontGlyphKey",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.ts"
+      },
+      {
         "fromSymbol": "src/features/website-recognition/websiteResponsiveCondition.ts",
         "toSymbol": "intersectRanges",
         "callExpression": "intersectRanges",
@@ -20500,6 +20624,18 @@
       },
       {
         "fromSymbol": "websiteStructureLayoutProps",
+        "toSymbol": "websiteStructureResponsiveProps",
+        "callExpression": "websiteStructureResponsiveProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureLayoutProps",
+        "toSymbol": "stableComputedProps",
+        "callExpression": "stableComputedProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureLayoutProps",
         "toSymbol": "boxProps",
         "callExpression": "boxProps",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
@@ -20523,9 +20659,15 @@
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
-        "fromSymbol": "websiteStructureLayoutProps",
-        "toSymbol": "websiteStructureResponsiveProps",
-        "callExpression": "websiteStructureResponsiveProps",
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toSymbol": "hasStableComputedValue",
+        "callExpression": "hasStableComputedValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toSymbol": "computedBasis",
+        "callExpression": "computedBasis",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
@@ -20587,6 +20729,36 @@
         "toSymbol": "isTransparent",
         "callExpression": "isTransparent",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts",
+        "toSymbol": "layoutNode",
+        "callExpression": "layoutNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts",
+        "toSymbol": "mediaOf",
+        "callExpression": "mediaOf",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts",
+        "toSymbol": "websiteStructureLayoutProps",
+        "callExpression": "websiteStructureLayoutProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts"
       },
       {
         "fromSymbol": "websiteStructureMixedContent",

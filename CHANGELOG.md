@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.1
+
+### Patch Changes
+
+- 6add930: Preserve responsive layout and verified font glyph evidence.
+
 ## 0.18.0
 
 ### Minor Changes
