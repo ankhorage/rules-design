@@ -59,7 +59,7 @@ export function recognizeWebsiteDocument(
   };
 }
 
-/*** Retains only source-observed current-page colors on their page-qualified navigation item. */
+/*** Retains only source-observed current-page evidence on its page-qualified navigation item. */
 function recognizeWebsiteNavigation(
   document: WebsiteObservationDocument,
 ): WebsiteRecognitionDocument['navigation'] {
@@ -69,7 +69,13 @@ function recognizeWebsiteNavigation(
       label: item.label,
       sourceRef: sourceIdentity(page.id, item.sourceRef),
       url: item.url,
+      ...(item.currentPageBackground === undefined
+        ? {}
+        : { currentPageBackground: item.currentPageBackground }),
       ...(item.currentPageColor === undefined ? {} : { currentPageColor: item.currentPageColor }),
+      ...(item.currentPageTextDecoration === undefined
+        ? {}
+        : { currentPageTextDecoration: item.currentPageTextDecoration }),
     })),
   );
 }

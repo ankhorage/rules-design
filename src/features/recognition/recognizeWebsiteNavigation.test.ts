@@ -1,21 +1,32 @@
 import { expect, test } from 'bun:test';
 
-import type { WebsiteObservationDocument } from '@ankhorage/contracts/website';
+import type {
+  WebsiteNavigationItem,
+  WebsiteObservationDocument,
+} from '@ankhorage/contracts/website';
 
 import { websiteObservationDocumentFixture } from '../../../test/fixtures/websiteObservationDocument';
 
 import { recognizeWebsiteDocument } from './recognizeWebsiteDocument';
 
-test('retains source-bound current-page navigation colors across page aggregation', () => {
+test('retains source-bound current-page navigation evidence across page aggregation', () => {
   expect(recognizeWebsiteDocument(navigationDocument()).navigation).toEqual([
-    navigationItem('home', 'Home', 'home', '/', 'rgb(10, 20, 30)'),
+    navigationItem('home', 'Home', 'home', '/', {
+      currentPageBackground: { kind: 'transparent' },
+      currentPageColor: 'rgb(10, 20, 30)',
+      currentPageTextDecoration: { condition: null, status: 'authored', value: 'none' },
+    }),
     navigationItem('home', 'Pricing', 'pricing', '/pricing'),
     navigationItem('pricing', 'Home', 'home', '/'),
-    navigationItem('pricing', 'Pricing', 'pricing', '/pricing', 'rgb(40, 50, 60)'),
+    navigationItem('pricing', 'Pricing', 'pricing', '/pricing', {
+      currentPageBackground: { kind: 'explicit', value: 'rgb(40, 50, 60)' },
+      currentPageColor: 'rgb(40, 50, 60)',
+      currentPageTextDecoration: { status: 'unknown' },
+    }),
   ]);
 });
 
-/*** Creates page-specific active-link observations without inventing an inactive color. */
+/*** Creates page-specific active-link observations without inventing inactive evidence. */
 function navigationDocument(): WebsiteObservationDocument {
   const document = websiteObservationDocumentFixture();
   const [home, pricing] = document.pages;
@@ -25,7 +36,18 @@ function navigationDocument(): WebsiteObservationDocument {
       {
         ...home,
         navigation: [
-          navigationItem('home', 'Home', 'home', '/', 'rgb(10, 20, 30)', false),
+          navigationItem(
+            'home',
+            'Home',
+            'home',
+            '/',
+            {
+              currentPageBackground: { kind: 'transparent' },
+              currentPageColor: 'rgb(10, 20, 30)',
+              currentPageTextDecoration: { condition: null, status: 'authored', value: 'none' },
+            },
+            false,
+          ),
           navigationItem('home', 'Pricing', 'pricing', '/pricing', undefined, false),
         ],
       },
@@ -33,7 +55,18 @@ function navigationDocument(): WebsiteObservationDocument {
         ...pricing,
         navigation: [
           navigationItem('pricing', 'Home', 'home', '/', undefined, false),
-          navigationItem('pricing', 'Pricing', 'pricing', '/pricing', 'rgb(40, 50, 60)', false),
+          navigationItem(
+            'pricing',
+            'Pricing',
+            'pricing',
+            '/pricing',
+            {
+              currentPageBackground: { kind: 'explicit', value: 'rgb(40, 50, 60)' },
+              currentPageColor: 'rgb(40, 50, 60)',
+              currentPageTextDecoration: { status: 'unknown' },
+            },
+            false,
+          ),
         ],
       },
     ],
@@ -46,7 +79,10 @@ function navigationItem(
   label: string,
   id: string,
   path: string,
-  currentPageColor?: string,
+  currentPageEvidence?: Pick<
+    WebsiteNavigationItem,
+    'currentPageBackground' | 'currentPageColor' | 'currentPageTextDecoration'
+  >,
   qualified = true,
 ) {
   const item = {
@@ -57,5 +93,5 @@ function navigationItem(
       : `#main-nav > a[href="${path}"]`,
     url: `https://example.test${path === '/' ? '/' : path}`,
   };
-  return currentPageColor === undefined ? item : { ...item, currentPageColor };
+  return currentPageEvidence === undefined ? item : { ...item, ...currentPageEvidence };
 }
