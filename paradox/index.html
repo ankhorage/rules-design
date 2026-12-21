@@ -329,7 +329,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/recognition/recognizeWebsiteFontGlyphs.test.ts">
       src/features/recognition/recognizeWebsiteFontGlyphs.test.ts
-      <small>5 functions</small>
+      <small>9 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/recognition/recognizeWebsiteFontGlyphs.ts">
@@ -599,7 +599,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureContentConsumption.ts">
       src/features/website-recognition/websiteStructureContentConsumption.ts
-      <small>6 functions</small>
+      <small>7 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureDividerProps.test.ts">
@@ -1288,10 +1288,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/website-recognition/websiteStructureDividerProps.ts</code>, <code>src/features/website-recognition/websiteStructureMixedContent.ts</code></p>
     <p><strong>Exports:</strong> <code>componentCandidates</code>, <code>componentCandidatesForObservation</code></p>
-  </article><article class="item" data-search="src/features/website-recognition/websiteStructureContentConsumption.ts consumesDescendantContent">
+  </article><article class="item" data-search="src/features/website-recognition/websiteStructureContentConsumption.ts src/features/website-recognition/websiteFontGlyphEvidence.ts consumesDescendantContent">
     <h3>src/features/website-recognition/websiteStructureContentConsumption.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Dependencies:</strong> <code>src/features/website-recognition/websiteFontGlyphEvidence.ts</code></p>
     <p><strong>Exports:</strong> <code>consumesDescendantContent</code></p>
   </article><article class="item" data-search="src/features/website-recognition/websiteStructureDividerProps.test.ts src/features/website-recognition/websiteStructureDividerProps.ts src/features/website-recognition/websiteStructureProjection.ts test/fixtures/websiteAuthoredLayout.ts">
     <h3>src/features/website-recognition/websiteStructureDividerProps.test.ts</h3>
@@ -3034,6 +3034,7 @@
   module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureContentConsumption_ts[&quot;src/features/website-recognition/websiteStructureContentConsumption.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureContentConsumption_ts
+  module_src_features_website_recognition_websiteStructureContentConsumption_ts --&gt; module_src_features_website_recognition_websiteFontGlyphEvidence_ts
   module_src_features_website_recognition_websiteStructureDividerProps_test_ts[&quot;src/features/website-recognition/websiteStructureDividerProps.test.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureDividerProps_test_ts
   module_src_features_website_recognition_websiteStructureDividerProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureDividerProps_ts
@@ -3626,6 +3627,7 @@
   module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
   module_src_features_website_recognition_websiteStructureContentConsumption_ts[&quot;src/features/website-recognition/websiteStructureContentConsumption.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureContentConsumption_ts
+  module_src_features_website_recognition_websiteStructureContentConsumption_ts --&gt; module_src_features_website_recognition_websiteFontGlyphEvidence_ts
   module_src_features_website_recognition_websiteStructureDividerProps_test_ts[&quot;src/features/website-recognition/websiteStructureDividerProps.test.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteStructureDividerProps_test_ts
   module_src_features_website_recognition_websiteStructureDividerProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureDividerProps_ts
@@ -4146,6 +4148,7 @@
   module_src_features_website_recognition_websiteStructureCompositeProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureDividerProps_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
+  module_src_features_website_recognition_websiteStructureContentConsumption_ts --&gt; module_src_features_website_recognition_websiteFontGlyphEvidence_ts
   module_src_features_website_recognition_websiteStructureDividerProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureDividerProps_ts
   module_src_features_website_recognition_websiteStructureDividerProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureProjection_ts
   module_src_features_website_recognition_websiteStructureDividerProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
@@ -4581,6 +4584,7 @@
   module_src_features_website_recognition_websiteStructureCompositeProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureDividerProps_ts
   module_src_features_website_recognition_websiteStructureCompositeProps_ts --&gt; module_src_features_website_recognition_websiteStructureMixedContent_ts
+  module_src_features_website_recognition_websiteStructureContentConsumption_ts --&gt; module_src_features_website_recognition_websiteFontGlyphEvidence_ts
   module_src_features_website_recognition_websiteStructureDividerProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureDividerProps_ts
   module_src_features_website_recognition_websiteStructureDividerProps_test_ts --&gt; module_src_features_website_recognition_websiteStructureProjection_ts
   module_src_features_website_recognition_websiteStructureDividerProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
@@ -6731,17 +6735,37 @@
     
   </article><article class="item" data-search="fontGlyphDocument src/features/recognition/recognizeWebsiteFontGlyphs.test.ts Creates verified, unresolved, and semantic font-glyph evidence from one existing complete fixture.">
     <h3>fontGlyphDocument</h3>
-    <p class="muted"><code>src/features/recognition/recognizeWebsiteFontGlyphs.test.ts:95:1</code></p>
+    <p class="muted"><code>src/features/recognition/recognizeWebsiteFontGlyphs.test.ts:113:1</code></p>
     <p>Creates verified, unresolved, and semantic font-glyph evidence from one existing complete fixture.</p>
     
   </article><article class="item" data-search="glyphNode src/features/recognition/recognizeWebsiteFontGlyphs.test.ts Creates source-backed glyph evidence with either a verified or unresolved font association.">
     <h3>glyphNode</h3>
-    <p class="muted"><code>src/features/recognition/recognizeWebsiteFontGlyphs.test.ts:128:1</code></p>
+    <p class="muted"><code>src/features/recognition/recognizeWebsiteFontGlyphs.test.ts:146:1</code></p>
     <p>Creates source-backed glyph evidence with either a verified or unresolved font association.</p>
+    
+  </article><article class="item" data-search="contactGlyphDocument src/features/recognition/recognizeWebsiteFontGlyphs.test.ts Creates the concrete source shape where text-owning parents contain visible icon-font descendants.">
+    <h3>contactGlyphDocument</h3>
+    <p class="muted"><code>src/features/recognition/recognizeWebsiteFontGlyphs.test.ts:192:1</code></p>
+    <p>Creates the concrete source shape where text-owning parents contain visible icon-font descendants.</p>
+    
+  </article><article class="item" data-search="contactGlyphNodes src/features/recognition/recognizeWebsiteFontGlyphs.test.ts Creates the three verified contact glyphs beneath their observed text-owning source nodes.">
+    <h3>contactGlyphNodes</h3>
+    <p class="muted"><code>src/features/recognition/recognizeWebsiteFontGlyphs.test.ts:214:1</code></p>
+    <p>Creates the three verified contact glyphs beneath their observed text-owning source nodes.</p>
+    
+  </article><article class="item" data-search="textOwnerNode src/features/recognition/recognizeWebsiteFontGlyphs.test.ts Creates one text-owning source node without manufacturing a visual child.">
+    <h3>textOwnerNode</h3>
+    <p class="muted"><code>src/features/recognition/recognizeWebsiteFontGlyphs.test.ts:247:1</code></p>
+    <p>Creates one text-owning source node without manufacturing a visual child.</p>
+    
+  </article><article class="item" data-search="contactGlyphNode src/features/recognition/recognizeWebsiteFontGlyphs.test.ts Creates verified Font Awesome contact glyph evidence exactly beneath its source owner.">
+    <h3>contactGlyphNode</h3>
+    <p class="muted"><code>src/features/recognition/recognizeWebsiteFontGlyphs.test.ts:268:1</code></p>
+    <p>Creates verified Font Awesome contact glyph evidence exactly beneath its source owner.</p>
     
   </article><article class="item" data-search="findUiNode src/features/recognition/recognizeWebsiteFontGlyphs.test.ts Finds a source-qualified renderable node without treating a missing node as an assertion failure.">
     <h3>findUiNode</h3>
-    <p class="muted"><code>src/features/recognition/recognizeWebsiteFontGlyphs.test.ts:174:1</code></p>
+    <p class="muted"><code>src/features/recognition/recognizeWebsiteFontGlyphs.test.ts:307:1</code></p>
     <p>Finds a source-qualified renderable node without treating a missing node as an assertion failure.</p>
     
   </article>
@@ -8834,32 +8858,37 @@ pixels or computed colors.</p>
       <h2>src/features/website-recognition/websiteStructureContentConsumption.ts</h2>
       <article class="item" data-search="consumesDescendantContent src/features/website-recognition/websiteStructureContentConsumption.ts Keeps leaf component identities when their observed descendants are fully represented by props.">
     <h3>consumesDescendantContent</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:5:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:7:1</code></p>
     <p>Keeps leaf component identities when their observed descendants are fully represented by props.</p>
     
   </article><article class="item" data-search="compositeTextPreservesDescendants src/features/website-recognition/websiteStructureContentConsumption.ts Confirms that composite text props retain all descendant text without suppressing interaction or media.">
     <h3>compositeTextPreservesDescendants</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:26:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:28:1</code></p>
     <p>Confirms that composite text props retain all descendant text without suppressing interaction or media.</p>
     
   </article><article class="item" data-search="isCompositeSemanticLeaf src/features/website-recognition/websiteStructureContentConsumption.ts Identifies source leaves whose semantics or inline structure a title-and-description composite cannot retain.">
     <h3>isCompositeSemanticLeaf</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:37:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:40:1</code></p>
     <p>Identifies source leaves whose semantics or inline structure a title-and-description composite cannot retain.</p>
     
   </article><article class="item" data-search="richTextPreservesDescendants src/features/website-recognition/websiteStructureContentConsumption.ts Confirms that RichText HTML retains every descendant&#39;s captured textual content and no media or unrepresentable action.">
     <h3>richTextPreservesDescendants</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:43:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:46:1</code></p>
     <p>Confirms that RichText HTML retains every descendant&#39;s captured textual content and no media or unrepresentable action.</p>
     
   </article><article class="item" data-search="plainTextPreservesDescendants src/features/website-recognition/websiteStructureContentConsumption.ts Confirms that a string-only component retains textual descendants without media or interaction.">
     <h3>plainTextPreservesDescendants</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:50:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:56:1</code></p>
     <p>Confirms that a string-only component retains textual descendants without media or interaction.</p>
+    
+  </article><article class="item" data-search="hasVerifiedFontGlyph src/features/website-recognition/websiteStructureContentConsumption.ts Identifies a verified visual descendant that text props cannot represent.">
+    <h3>hasVerifiedFontGlyph</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:67:1</code></p>
+    <p>Identifies a verified visual descendant that text props cannot represent.</p>
     
   </article><article class="item" data-search="isActionElement src/features/website-recognition/websiteStructureContentConsumption.ts Identifies native elements whose behavior cannot be represented by the canonical text props.">
     <h3>isActionElement</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:60:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureContentConsumption.ts:72:1</code></p>
     <p>Identifies native elements whose behavior cannot be represented by the canonical text props.</p>
     
   </article>

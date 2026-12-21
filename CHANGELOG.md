@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.4
+
+### Patch Changes
+
+- a62efdd: Retain verified source-linked FontGlyph descendants when text projections cannot represent them.
+
 ## 0.18.3
 
 ### Patch Changes

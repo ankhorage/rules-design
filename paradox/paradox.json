@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.18.3",
+      "value": "v0.18.4",
       "color": "cb3837"
     },
     {
@@ -1255,7 +1255,9 @@
     {
       "path": "src/features/website-recognition/websiteStructureContentConsumption.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/website-recognition/websiteFontGlyphEvidence.ts"
+      ],
       "exports": [
         "consumesDescendantContent"
       ]
@@ -6208,7 +6210,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
-        "line": 95,
+        "line": 113,
         "column": 1
       }
     },
@@ -6219,7 +6221,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
-        "line": 128,
+        "line": 146,
+        "column": 1
+      }
+    },
+    {
+      "name": "contactGlyphDocument",
+      "description": "Creates the concrete source shape where text-owning parents contain visible icon-font descendants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "line": 192,
+        "column": 1
+      }
+    },
+    {
+      "name": "contactGlyphNodes",
+      "description": "Creates the three verified contact glyphs beneath their observed text-owning source nodes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "line": 214,
+        "column": 1
+      }
+    },
+    {
+      "name": "textOwnerNode",
+      "description": "Creates one text-owning source node without manufacturing a visual child.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "line": 247,
+        "column": 1
+      }
+    },
+    {
+      "name": "contactGlyphNode",
+      "description": "Creates verified Font Awesome contact glyph evidence exactly beneath its source owner.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "line": 268,
         "column": 1
       }
     },
@@ -6230,7 +6276,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
-        "line": 174,
+        "line": 307,
         "column": 1
       }
     },
@@ -10190,7 +10236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 5,
+        "line": 7,
         "column": 1
       }
     },
@@ -10201,7 +10247,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 26,
+        "line": 28,
         "column": 1
       }
     },
@@ -10212,7 +10258,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 37,
+        "line": 40,
         "column": 1
       }
     },
@@ -10223,7 +10269,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 43,
+        "line": 46,
         "column": 1
       }
     },
@@ -10234,7 +10280,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 50,
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasVerifiedFontGlyph",
+      "description": "Identifies a verified visual descendant that text props cannot represent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
+        "line": 67,
         "column": 1
       }
     },
@@ -10245,7 +10302,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 60,
+        "line": 72,
         "column": 1
       }
     },
@@ -12993,6 +13050,11 @@
         "fromPath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
         "toPath": "src/features/website-recognition/websiteStructureMixedContent.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
+        "toPath": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureContentConsumption.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureDividerProps.test.ts",
@@ -16666,6 +16728,12 @@
         "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
       },
       {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts",
+        "toSymbol": "contactGlyphDocument",
+        "callExpression": "contactGlyphDocument",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
         "fromSymbol": "fontGlyphDocument",
         "toSymbol": "websiteObservationDocumentFixture",
         "callExpression": "websiteObservationDocumentFixture",
@@ -16675,6 +16743,30 @@
         "fromSymbol": "fontGlyphDocument",
         "toSymbol": "glyphNode",
         "callExpression": "glyphNode",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "contactGlyphDocument",
+        "toSymbol": "fontGlyphDocument",
+        "callExpression": "fontGlyphDocument",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "contactGlyphDocument",
+        "toSymbol": "textOwnerNode",
+        "callExpression": "textOwnerNode",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "contactGlyphDocument",
+        "toSymbol": "contactGlyphNodes",
+        "callExpression": "contactGlyphNodes",
+        "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
+      },
+      {
+        "fromSymbol": "contactGlyphNodes",
+        "toSymbol": "contactGlyphNode",
+        "callExpression": "contactGlyphNode",
         "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.test.ts"
       },
       {
@@ -20297,6 +20389,12 @@
       },
       {
         "fromSymbol": "src/features/website-recognition/websiteStructureContentConsumption.ts",
+        "toSymbol": "hasVerifiedFontGlyph",
+        "callExpression": "hasVerifiedFontGlyph",
+        "sourcePath": "src/features/website-recognition/websiteStructureContentConsumption.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureContentConsumption.ts",
         "toSymbol": "isActionElement",
         "callExpression": "isActionElement",
         "sourcePath": "src/features/website-recognition/websiteStructureContentConsumption.ts"
@@ -20305,6 +20403,12 @@
         "fromSymbol": "src/features/website-recognition/websiteStructureContentConsumption.ts",
         "toSymbol": "isCompositeSemanticLeaf",
         "callExpression": "isCompositeSemanticLeaf",
+        "sourcePath": "src/features/website-recognition/websiteStructureContentConsumption.ts"
+      },
+      {
+        "fromSymbol": "hasVerifiedFontGlyph",
+        "toSymbol": "websiteFontGlyphEvidence",
+        "callExpression": "websiteFontGlyphEvidence",
         "sourcePath": "src/features/website-recognition/websiteStructureContentConsumption.ts"
       },
       {
