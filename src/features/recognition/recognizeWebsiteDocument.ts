@@ -48,12 +48,7 @@ export function recognizeWebsiteDocument(
     documentId: `recognition:${document.documentId}`,
     ...(glyphs.length === 0 ? {} : { glyphs }),
     media: assembleMedia(document),
-    navigation: document.pages.flatMap((page) =>
-      page.navigation.map((item) => ({
-        ...item,
-        sourceRef: sourceIdentity(page.id, item.sourceRef),
-      })),
-    ),
+    navigation: recognizeWebsiteNavigation(document),
     observedDocumentId: document.documentId,
     pages,
     recognizedAt: document.collectedAt,
@@ -62,6 +57,21 @@ export function recognizeWebsiteDocument(
     siteChrome: recognizeWebsiteSiteChrome(document, pages),
     source: document.source,
   };
+}
+
+/*** Retains only source-observed current-page colors on their page-qualified navigation item. */
+function recognizeWebsiteNavigation(
+  document: WebsiteObservationDocument,
+): WebsiteRecognitionDocument['navigation'] {
+  return document.pages.flatMap((page) =>
+    page.navigation.map((item) => ({
+      id: item.id,
+      label: item.label,
+      sourceRef: sourceIdentity(page.id, item.sourceRef),
+      url: item.url,
+      ...(item.currentPageColor === undefined ? {} : { currentPageColor: item.currentPageColor }),
+    })),
+  );
 }
 
 /*** Finds the validated observed page required to join a structural recognition. */
