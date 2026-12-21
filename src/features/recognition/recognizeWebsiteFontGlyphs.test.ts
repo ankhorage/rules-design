@@ -91,6 +91,24 @@ test('does not project unverified or semantically owned glyph evidence to FontGl
   expect(findUiNode(page.root, '["home","#text-link"]')?.type).not.toBe('FontGlyph');
 });
 
+test('retains verified source-linked font glyph descendants of RichText and Link nodes', () => {
+  const recognition = recognizeWebsiteDocument(contactGlyphDocument());
+  const [page] = recognition.pages;
+
+  expect(findUiNode(page.root, '["home","#contact-phone-icon"]')).toMatchObject({
+    props: { font: { mediaId: 'font:awesome-free' }, glyph: '\\uf3cd' },
+    type: 'FontGlyph',
+  });
+  expect(findUiNode(page.root, '["home","#contact-address-icon"]')).toMatchObject({
+    props: { font: { mediaId: 'font:awesome-brands' }, glyph: '\\uf27c' },
+    type: 'FontGlyph',
+  });
+  expect(findUiNode(page.root, '["home","#contact-inbox-icon"]')).toMatchObject({
+    props: { font: { mediaId: 'font:awesome-free' }, glyph: '\\uf01c' },
+    type: 'FontGlyph',
+  });
+});
+
 /*** Creates verified, unresolved, and semantic font-glyph evidence from one existing complete fixture. */
 function fontGlyphDocument(): WebsiteObservationDocument {
   const document = websiteObservationDocumentFixture();
@@ -167,6 +185,121 @@ function glyphNode(
     sourceRef,
     textRuns: [],
     ...overrides,
+  };
+}
+
+/*** Creates the concrete source shape where text-owning parents contain visible icon-font descendants. */
+function contactGlyphDocument(): WebsiteObservationDocument {
+  const document = fontGlyphDocument();
+  const [home, ...remainingPages] = document.pages;
+  const [{ observations }] = home.nodes;
+  const [observation] = observations;
+  const contactLabel = textOwnerNode('#contact-label', 'span', 'Phone and address', observation);
+  const inboxLink = textOwnerNode('#contact-inbox', 'a', 'Inbox', observation, {
+    links: [{ label: 'Inbox', sourceRef: '#contact-inbox', url: 'https://example.test/inbox' }],
+  });
+  return {
+    ...document,
+    pages: [
+      {
+        ...home,
+        nodes: [...home.nodes, contactLabel, inboxLink, ...contactGlyphNodes(observation)],
+      },
+      ...remainingPages,
+    ],
+  };
+}
+
+/*** Creates the three verified contact glyphs beneath their observed text-owning source nodes. */
+function contactGlyphNodes(observation: WebsiteNodeObservation) {
+  return [
+    contactGlyphNode(
+      '#contact-phone-icon',
+      '#contact-label',
+      observation,
+      '\\uf3cd',
+      'font:awesome-free',
+      'Font Awesome 5 Free',
+      '900',
+    ),
+    contactGlyphNode(
+      '#contact-address-icon',
+      '#contact-label',
+      observation,
+      '\\uf27c',
+      'font:awesome-brands',
+      'Font Awesome 5 Brands',
+      '400',
+    ),
+    contactGlyphNode(
+      '#contact-inbox-icon',
+      '#contact-inbox',
+      observation,
+      '\\uf01c',
+      'font:awesome-free',
+      'Font Awesome 5 Free',
+      '900',
+    ),
+  ];
+}
+
+/*** Creates one text-owning source node without manufacturing a visual child. */
+function textOwnerNode(
+  sourceRef: string,
+  tagName: string,
+  text: string,
+  observation: WebsiteNodeObservation,
+  overrides: Partial<WebsiteObservationDocument['pages'][number]['nodes'][number]> = {},
+) {
+  return {
+    ancestorSourceRefs: [],
+    dom: { attributes: {}, childIndex: 0, tagName },
+    links: [],
+    media: [],
+    observations: [observation],
+    parentSourceRef: null,
+    sourceRef,
+    textRuns: [{ end: text.length, sourceRef: `${sourceRef}:text`, start: 0, text }],
+    ...overrides,
+  };
+}
+
+/*** Creates verified Font Awesome contact glyph evidence exactly beneath its source owner. */
+function contactGlyphNode(
+  sourceRef: string,
+  parentSourceRef: string,
+  observation: WebsiteNodeObservation,
+  glyph: string,
+  mediaId: string,
+  fontFamily: string,
+  fontWeight: string,
+) {
+  return {
+    ancestorSourceRefs: [parentSourceRef],
+    dom: { attributes: { 'aria-hidden': 'true' }, childIndex: 0, tagName: 'i' },
+    links: [],
+    media: [],
+    observations: [
+      {
+        ...observation,
+        glyphs: [
+          {
+            color: 'rgb(217, 51, 58)',
+            fontFamily,
+            fontSize: '35px',
+            fontSource: { asset: { mediaId }, status: 'verified' as const },
+            fontStyle: 'normal',
+            fontWeight,
+            glyph,
+            pseudo: '::before' as const,
+            sourceRef: `${sourceRef}::before`,
+          },
+        ],
+      },
+    ],
+    parentSourceRef,
+    sourceRef,
+    textRuns: [],
   };
 }
 
