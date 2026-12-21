@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.3
+
+### Patch Changes
+
+- 088c7a8: Retain source-bound current-page navigation colors in website recognition.
+
 ## 0.18.2
 
 ### Patch Changes

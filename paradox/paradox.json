@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.18.2",
+      "value": "v0.18.3",
       "color": "cb3837"
     },
     {
@@ -625,6 +625,15 @@
       "exports": [
         "recognizeWebsiteFontGlyphs"
       ]
+    },
+    {
+      "path": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/recognizeWebsiteDocument.ts",
+        "test/fixtures/websiteObservationDocument.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/recognition/tokenCandidates.ts",
@@ -5984,13 +5993,24 @@
       }
     },
     {
+      "name": "recognizeWebsiteNavigation",
+      "description": "Retains only source-observed current-page colors on their page-qualified navigation item.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
       "name": "observedPageFor",
       "description": "Finds the validated observed page required to join a structural recognition.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 68,
+        "line": 78,
         "column": 1
       }
     },
@@ -6001,7 +6021,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 78,
+        "line": 88,
         "column": 1
       }
     },
@@ -6012,7 +6032,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 97,
+        "line": 107,
         "column": 1
       }
     },
@@ -6023,7 +6043,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 143,
+        "line": 153,
         "column": 1
       }
     },
@@ -6034,7 +6054,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 156,
+        "line": 166,
         "column": 1
       }
     },
@@ -6045,7 +6065,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 169,
+        "line": 179,
         "column": 1
       }
     },
@@ -6056,7 +6076,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 182,
+        "line": 192,
         "column": 1
       }
     },
@@ -6067,7 +6087,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 195,
+        "line": 205,
         "column": 1
       }
     },
@@ -6078,7 +6098,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 202,
+        "line": 212,
         "column": 1
       }
     },
@@ -6089,7 +6109,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 209,
+        "line": 219,
         "column": 1
       }
     },
@@ -6100,7 +6120,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 222,
+        "line": 232,
         "column": 1
       }
     },
@@ -6111,7 +6131,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 234,
+        "line": 244,
         "column": 1
       }
     },
@@ -6122,7 +6142,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 245,
+        "line": 255,
         "column": 1
       }
     },
@@ -6133,7 +6153,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 258,
+        "line": 268,
         "column": 1
       }
     },
@@ -6144,7 +6164,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 283,
+        "line": 293,
         "column": 1
       }
     },
@@ -6155,7 +6175,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 317,
+        "line": 327,
         "column": 1
       }
     },
@@ -6233,6 +6253,28 @@
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteFontGlyphs.ts",
         "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "navigationDocument",
+      "description": "Creates page-specific active-link observations without inventing an inactive color.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "navigationItem",
+      "description": "Creates either observed input or page-qualified recognized navigation evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
+        "line": 44,
         "column": 1
       }
     },
@@ -12358,6 +12400,16 @@
         "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.ts"
       },
       {
+        "fromPath": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
+        "toPath": "test/fixtures/websiteObservationDocument.ts",
+        "sourcePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
+        "toPath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "sourcePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts"
+      },
+      {
         "fromPath": "src/features/recognition/tokenCandidates.ts",
         "toPath": "src/types/websiteDesignRecognition.ts",
         "sourcePath": "src/features/recognition/tokenCandidates.ts"
@@ -16410,15 +16462,21 @@
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
       },
       {
-        "fromSymbol": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "toSymbol": "sourceIdentity",
-        "callExpression": "sourceIdentity",
+        "fromSymbol": "recognizeWebsiteDocument",
+        "toSymbol": "recognizeWebsiteNavigation",
+        "callExpression": "recognizeWebsiteNavigation",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
       },
       {
         "fromSymbol": "recognizeWebsiteDocument",
         "toSymbol": "recognizeWebsiteSiteChrome",
         "callExpression": "recognizeWebsiteSiteChrome",
+        "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "toSymbol": "sourceIdentity",
+        "callExpression": "sourceIdentity",
         "sourcePath": "src/features/recognition/recognizeWebsiteDocument.ts"
       },
       {
@@ -16636,6 +16694,48 @@
         "toSymbol": "uniqueObservations",
         "callExpression": "uniqueObservations",
         "sourcePath": "src/features/recognition/recognizeWebsiteFontGlyphs.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
+        "toSymbol": "recognizeWebsiteDocument",
+        "callExpression": "recognizeWebsiteDocument",
+        "sourcePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
+        "toSymbol": "navigationDocument",
+        "callExpression": "navigationDocument",
+        "sourcePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
+        "toSymbol": "navigationItem",
+        "callExpression": "navigationItem",
+        "sourcePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "navigationDocument",
+        "toSymbol": "websiteObservationDocumentFixture",
+        "callExpression": "websiteObservationDocumentFixture",
+        "sourcePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "navigationDocument",
+        "toSymbol": "navigationItem",
+        "callExpression": "navigationItem",
+        "sourcePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts"
       },
       {
         "fromSymbol": "src/features/recognition/tokenCandidates.ts",
