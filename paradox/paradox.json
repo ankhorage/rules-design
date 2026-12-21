@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.18.4",
+      "value": "v0.18.5",
       "color": "cb3837"
     },
     {
@@ -5996,7 +5996,7 @@
     },
     {
       "name": "recognizeWebsiteNavigation",
-      "description": "Retains only source-observed current-page colors on their page-qualified navigation item.",
+      "description": "Retains only source-observed current-page evidence on its page-qualified navigation item.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -6012,7 +6012,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 78,
+        "line": 84,
         "column": 1
       }
     },
@@ -6023,7 +6023,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 88,
+        "line": 94,
         "column": 1
       }
     },
@@ -6034,7 +6034,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 107,
+        "line": 113,
         "column": 1
       }
     },
@@ -6045,7 +6045,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 153,
+        "line": 159,
         "column": 1
       }
     },
@@ -6056,7 +6056,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 166,
+        "line": 172,
         "column": 1
       }
     },
@@ -6067,7 +6067,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 179,
+        "line": 185,
         "column": 1
       }
     },
@@ -6078,7 +6078,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 192,
+        "line": 198,
         "column": 1
       }
     },
@@ -6089,7 +6089,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 205,
+        "line": 211,
         "column": 1
       }
     },
@@ -6100,7 +6100,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 212,
+        "line": 218,
         "column": 1
       }
     },
@@ -6111,7 +6111,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 219,
+        "line": 225,
         "column": 1
       }
     },
@@ -6122,7 +6122,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 232,
+        "line": 238,
         "column": 1
       }
     },
@@ -6133,7 +6133,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 244,
+        "line": 250,
         "column": 1
       }
     },
@@ -6144,7 +6144,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 255,
+        "line": 261,
         "column": 1
       }
     },
@@ -6155,7 +6155,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 268,
+        "line": 274,
         "column": 1
       }
     },
@@ -6166,7 +6166,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 293,
+        "line": 299,
         "column": 1
       }
     },
@@ -6177,7 +6177,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.ts",
-        "line": 327,
+        "line": 333,
         "column": 1
       }
     },
@@ -6304,12 +6304,12 @@
     },
     {
       "name": "navigationDocument",
-      "description": "Creates page-specific active-link observations without inventing an inactive color.",
+      "description": "Creates page-specific active-link observations without inventing inactive evidence.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
-        "line": 19,
+        "line": 30,
         "column": 1
       }
     },
@@ -6320,7 +6320,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteNavigation.test.ts",
-        "line": 44,
+        "line": 77,
         "column": 1
       }
     },

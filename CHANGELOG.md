@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.5
+
+### Patch Changes
+
+- 465a33d: Retain source-qualified current-page navigation background and text-decoration evidence.
+
 ## 0.18.4
 
 ### Patch Changes
