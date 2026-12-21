@@ -1,6 +1,8 @@
 import type { SerializableValue } from '@ankhorage/contracts';
 import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
 
+import { websiteFontGlyphEvidence } from './websiteFontGlyphEvidence.js';
+
 /*** Keeps leaf component identities when their observed descendants are fully represented by props. */
 export function consumesDescendantContent(
   componentType: string,
@@ -28,6 +30,7 @@ function compositeTextPreservesDescendants(descendants: readonly WebsiteObserved
     (descendant) =>
       descendant.media.length === 0 &&
       descendant.links.length === 0 &&
+      !hasVerifiedFontGlyph(descendant) &&
       !isActionElement(descendant.dom.tagName) &&
       !isCompositeSemanticLeaf(descendant.dom.tagName),
   );
@@ -42,7 +45,10 @@ function isCompositeSemanticLeaf(tagName: string): boolean {
 /*** Confirms that RichText HTML retains every descendant's captured textual content and no media or unrepresentable action. */
 function richTextPreservesDescendants(descendants: readonly WebsiteObservedNode[]): boolean {
   return descendants.every(
-    (descendant) => descendant.media.length === 0 && !isActionElement(descendant.dom.tagName),
+    (descendant) =>
+      descendant.media.length === 0 &&
+      !hasVerifiedFontGlyph(descendant) &&
+      !isActionElement(descendant.dom.tagName),
   );
 }
 
@@ -52,8 +58,14 @@ function plainTextPreservesDescendants(descendants: readonly WebsiteObservedNode
     (descendant) =>
       descendant.media.length === 0 &&
       descendant.links.length === 0 &&
+      !hasVerifiedFontGlyph(descendant) &&
       !isActionElement(descendant.dom.tagName),
   );
+}
+
+/*** Identifies a verified visual descendant that text props cannot represent. */
+function hasVerifiedFontGlyph(descendant: WebsiteObservedNode): boolean {
+  return websiteFontGlyphEvidence(descendant).length > 0;
 }
 
 /*** Identifies native elements whose behavior cannot be represented by the canonical text props. */
