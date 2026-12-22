@@ -1,3 +1,4 @@
+import type { SerializableValue } from '@ankhorage/contracts';
 import type { WebsiteObservedNode, WebsiteRecognizedProp } from '@ankhorage/contracts/website';
 
 import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
@@ -23,7 +24,7 @@ export function createWebsiteStructureTreeNode(
     componentType,
     confidence: confidenceFor(componentType),
     id: node.sourceRef,
-    props: [...props, ...mixedContentOrderProps(node, sourceChildren)],
+    props: [...props, ...mixedContentProps(node, sourceChildren)],
     responsive: responsiveProps(node, componentType),
     sourceRefs,
     status: unresolved ? 'unresolved' : 'recognized',
@@ -38,21 +39,46 @@ export function createWebsiteStructureTreeNode(
   };
 }
 
-/*** Retains the absence of complete direct-text and element order evidence without discarding captured content. */
-function mixedContentOrderProps(
+/*** Retains mixed-content ordering and inline-link evidence without adding unvalidated UiNode props. */
+function mixedContentProps(
   node: WebsiteObservedNode,
   sourceChildren: readonly WebsiteObservedNode[],
 ): readonly WebsiteRecognizedProp[] {
   const content = websiteStructureMixedContent(node, sourceChildren);
-  return content.exact
-    ? []
-    : [
-        {
-          name: 'mixedContentOrder',
-          originalValues: ['uncertain'],
-          value: 'uncertain',
-        },
-      ];
+  const inlineLinks = inlineLinkValues(content.inlineLinks);
+  return [
+    ...(content.exact
+      ? []
+      : [
+          {
+            name: 'mixedContentOrder',
+            originalValues: ['uncertain'],
+            value: 'uncertain',
+          },
+        ]),
+    ...(inlineLinks.length === 0
+      ? []
+      : [
+          {
+            name: 'inlineLinks',
+            originalValues: [inlineLinks],
+            value: inlineLinks,
+          },
+        ]),
+  ];
+}
+
+/*** Converts source-linked inline links to the recognition contract's portable value vocabulary. */
+function inlineLinkValues(
+  inlineLinks: ReturnType<typeof websiteStructureMixedContent>['inlineLinks'],
+): readonly SerializableValue[] {
+  return inlineLinks.map(({ href, sourceRef, text }) =>
+    Object.fromEntries([
+      ['href', href],
+      ['sourceRef', sourceRef],
+      ['text', text],
+    ]),
+  );
 }
 
 /*** Retains each measured responsive component override in the published recognition contract. */

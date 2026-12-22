@@ -31,7 +31,7 @@ const canonicalTypes = new Set([
   'Link',
   'MetricCard',
   'ProductCard',
-  'Progress',
+  'ProgressBar',
   'RichText',
   'SectionHeader',
   'Tab',
@@ -50,7 +50,7 @@ export function assembleWebsiteStructureUiNode(
   children: readonly RecognizedTreeNode[],
   breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): readonly UiNode[] {
-  if (componentType === 'Progress') return progressUiNodes(node, sourceChildren, breakpoints);
+  if (componentType === 'ProgressBar') return progressUiNodes(node, sourceChildren, breakpoints);
   const childNodes = websiteStructureFlexFill(
     node,
     sourceChildren,
@@ -67,7 +67,7 @@ export function assembleWebsiteStructureUiNode(
     consumesChildren || acceptsChildren(canonicalType, childNodes) ? canonicalType : 'View';
   const emittedChildren = consumesChildren
     ? []
-    : childNodes.some((child) => child.type === 'Progress')
+    : childNodes.some((child) => child.type === 'ProgressBar')
       ? acceptedChildren(type, childNodes)
       : childNodes;
   const retainsChildren = acceptsChildren(type, emittedChildren);
@@ -91,12 +91,12 @@ function progressUiNodes(
   sourceChildren: readonly WebsiteObservedNode[],
   breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): readonly UiNode[] {
-  const props = canonicalProps(node, 'Progress', sourceChildren, breakpoints);
+  const props = canonicalProps(node, 'ProgressBar', sourceChildren, breakpoints);
   return [
     {
       ...(Object.keys(props).length > 0 ? { props } : {}),
       id: node.sourceRef,
-      type: 'Progress',
+      type: 'ProgressBar',
     },
     ...progressLabelNodes(sourceChildren, breakpoints),
   ];
@@ -286,7 +286,8 @@ function linkCandidates(
   const { attributes } = node.dom;
   const reconstructedLabel = websiteStructureMixedContent(node, sourceChildren).text;
   return {
-    children: link.label?.trim() === '' ? reconstructedLabel.trim() : link.label,
+    children:
+      link.label === null || link.label.trim() === '' ? reconstructedLabel.trim() : link.label,
     ...(attributes.download === '' || attributes.download === 'true' ? { download: true } : {}),
     href: link.url,
     target: attributes.target,
@@ -329,7 +330,7 @@ function acceptsChildren(componentType: string, children: readonly UiNode[]): bo
   return acceptedChildren(componentType, children).length === children.length;
 }
 
-/*** Retains only published child identities when an owner-blocked Progress has visible siblings. */
+/*** Retains only published child identities when an owner-blocked ProgressBar has visible siblings. */
 function acceptedChildren(componentType: string, children: readonly UiNode[]): UiNode[] {
   const component = zoraComponentMeta(componentType);
   return component === null
