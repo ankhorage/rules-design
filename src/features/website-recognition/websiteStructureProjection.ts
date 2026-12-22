@@ -65,11 +65,7 @@ export function assembleWebsiteStructureUiNode(
   );
   const type =
     consumesChildren || acceptsChildren(canonicalType, childNodes) ? canonicalType : 'View';
-  const emittedChildren = consumesChildren
-    ? []
-    : childNodes.some((child) => child.type === 'ProgressBar')
-      ? acceptedChildren(type, childNodes)
-      : childNodes;
+  const emittedChildren = consumesChildren ? [] : childNodes;
   const retainsChildren = acceptsChildren(type, emittedChildren);
   const props =
     type === canonicalType
@@ -330,7 +326,7 @@ function acceptsChildren(componentType: string, children: readonly UiNode[]): bo
   return acceptedChildren(componentType, children).length === children.length;
 }
 
-/*** Retains only published child identities when an owner-blocked ProgressBar has visible siblings. */
+/*** Retains only the child identities published by a component's composition contract. */
 function acceptedChildren(componentType: string, children: readonly UiNode[]): UiNode[] {
   const component = zoraComponentMeta(componentType);
   return component === null

@@ -62,7 +62,7 @@ test('projects fixed responsive grids and consumes leaf descendants into canonic
   });
 });
 
-test('retains canonical progress, nested link labels, and inline-link evidence mappings', () => {
+test('retains canonical progress, nested link labels, and uncertain inline-link evidence', () => {
   const recognition = recognizeWebsiteDocument(websiteRecognitionProgressLinksDocument());
   const [page] = recognition.pages;
   expectProgressAndLinkRecognition(page);
@@ -70,8 +70,30 @@ test('retains canonical progress, nested link labels, and inline-link evidence m
 
 /*** Asserts canonical projection and source-linked evidence for the focused recognition regression. */
 function expectProgressAndLinkRecognition(page: WebsitePageRecognition): void {
+  expectProgressRecognition(page);
+  expectLinkRecognition(page);
+}
+
+/*** Asserts ARIA-backed progress values and nested visible-label source order. */
+function expectProgressRecognition(page: WebsitePageRecognition): void {
   const progress = findUiNode(page.root, '["home","#progress"]');
-  const progressLabel = findUiNode(page.root, '["home","#progress > label"]');
+  const progressLabel = findUiNode(page.root, '["home","#progress > fill > label"]');
+  expect(progress).toMatchObject({
+    props: { max: 10, value: 7 },
+    type: 'ProgressBar',
+  });
+  expect(progressLabel).toMatchObject({ props: { html: 'Skill progress' }, type: 'RichText' });
+  expect(
+    page.nodes.filter((node) => node.id.startsWith('["home","#progress')).map((node) => node.id),
+  ).toEqual([
+    '["home","#progress"]',
+    '["home","#progress > fill"]',
+    '["home","#progress > fill > label"]',
+  ]);
+}
+
+/*** Asserts link labels and uncertain inline-link evidence without a style-binding claim. */
+function expectLinkRecognition(page: WebsitePageRecognition): void {
   const nestedLabelLink = findUiNode(page.root, '["home","#nested-label-link"]');
   const richText = findUiNode(page.root, '["home","#rich-text-with-link"]');
   const richTextRecognition = page.nodes.find(
@@ -80,20 +102,11 @@ function expectProgressAndLinkRecognition(page: WebsitePageRecognition): void {
   const inlineLinkRecognition = page.nodes.find(
     (node) => node.id === '["home","#rich-text-with-link > a"]',
   );
-
-  expect(progress).toMatchObject({
-    props: { max: 10, value: 7 },
-    type: 'ProgressBar',
-  });
-  expect(progressLabel).toMatchObject({ props: { html: 'Skill progress' }, type: 'RichText' });
   expect(nestedLabelLink).toMatchObject({
     props: { children: 'Nested label', href: 'https://example.test/nested' },
     type: 'Link',
   });
-  expect(richText).toMatchObject({
-    props: { html: 'Read <a href="https://example.test/docs">the docs</a> first.' },
-    type: 'RichText',
-  });
+  expect(richText).toMatchObject({ type: 'RichText' });
   expect(richTextRecognition?.props).toContainEqual({
     name: 'inlineLinks',
     originalValues: [
@@ -113,6 +126,14 @@ function expectProgressAndLinkRecognition(page: WebsitePageRecognition): void {
       },
     ],
   });
+  expect(richTextRecognition?.props).toContainEqual({
+    name: 'mixedContentOrder',
+    originalValues: ['uncertain'],
+    value: 'uncertain',
+  });
+  expect(richTextRecognition?.props.some((prop) => prop.name === 'inlineLinkStyleBinding')).toBe(
+    false,
+  );
   expect(
     inlineLinkRecognition?.props.some(
       (prop) => prop.name === 'color' && prop.value === 'rgb(217, 51, 58)',

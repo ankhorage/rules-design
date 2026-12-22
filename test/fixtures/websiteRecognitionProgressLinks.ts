@@ -14,7 +14,7 @@ export function websiteRecognitionProgressLinksDocument(): WebsiteObservationDoc
   };
 }
 
-/*** Creates one source-backed progress node and its visible label. */
+/*** Creates a semantic progressbar with a decorative fill and nested visible label. */
 function progressNodes(source: WebsiteObservedNode): readonly WebsiteObservedNode[] {
   return [
     {
@@ -28,11 +28,22 @@ function progressNodes(source: WebsiteObservedNode): readonly WebsiteObservedNod
     },
     {
       ...source,
-      dom: { attributes: {}, childIndex: 0, domChildIndex: 0, tagName: 'span' },
+      dom: { attributes: {}, childIndex: 0, domChildIndex: 0, tagName: 'div' },
       parentSourceRef: '#progress',
-      sourceRef: '#progress > label',
+      sourceRef: '#progress > fill',
+    },
+    {
+      ...source,
+      dom: { attributes: {}, childIndex: 0, domChildIndex: 0, tagName: 'span' },
+      parentSourceRef: '#progress > fill',
+      sourceRef: '#progress > fill > label',
       textRuns: [
-        { end: 14, sourceRef: '#progress > label:text', start: 0, text: 'Skill progress' },
+        {
+          end: 14,
+          sourceRef: '#progress > fill > label:text',
+          start: 0,
+          text: 'Skill progress',
+        },
       ],
     },
   ];
@@ -61,7 +72,7 @@ function nestedLinkNodes(source: WebsiteObservedNode): readonly WebsiteObservedN
   ];
 }
 
-/*** Creates ordered RichText parts with a source-linked inline link carrying distinct style evidence. */
+/*** Creates uncertain-order RichText parts with source-linked inline-link evidence. */
 function richTextLinkNodes(source: WebsiteObservedNode): readonly WebsiteObservedNode[] {
   const styledObservations = source.observations.map((observation) => ({
     ...observation,
@@ -75,14 +86,12 @@ function richTextLinkNodes(source: WebsiteObservedNode): readonly WebsiteObserve
       sourceRef: '#rich-text-with-link',
       textRuns: [
         {
-          domChildIndex: 0,
           end: 5,
           sourceRef: '#rich-text-with-link:text-1',
           start: 0,
           text: 'Read ',
         },
         {
-          domChildIndex: 2,
           end: 12,
           sourceRef: '#rich-text-with-link:text-2',
           start: 5,
