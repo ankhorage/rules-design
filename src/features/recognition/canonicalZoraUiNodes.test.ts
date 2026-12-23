@@ -102,22 +102,21 @@ function expectProgressAndLinkRecognition(page: WebsitePageRecognition): void {
   expectLinkRecognition(page);
 }
 
-/*** Asserts ARIA-backed progress values and nested visible-label source order. */
+/*** Asserts ARIA-backed progress values and one canonical copy of the proven inside label. */
 function expectProgressRecognition(page: WebsitePageRecognition): void {
   const progress = findUiNode(page.root, '["home","#progress"]');
-  const progressLabel = findUiNode(page.root, '["home","#progress > fill > label"]');
-  expect(progress).toMatchObject({
-    props: { max: 10, value: 7 },
+  expect(progress).toEqual({
+    id: '["home","#progress"]',
+    props: { label: 'Skill progress', labelPlacement: 'inside', max: 10, value: 7 },
     type: 'ProgressBar',
   });
-  expect(progressLabel).toMatchObject({ props: { html: 'Skill progress' }, type: 'RichText' });
+  expect(findUiNode(page.root, '["home","#progress > fill > label"]')).toBeUndefined();
   expect(
     page.nodes.filter((node) => node.id.startsWith('["home","#progress')).map((node) => node.id),
-  ).toEqual([
-    '["home","#progress"]',
-    '["home","#progress > fill"]',
-    '["home","#progress > fill > label"]',
-  ]);
+  ).toEqual(['["home","#progress"]', '["home","#progress > fill > label"]']);
+  expect(
+    page.nodes.find((node) => node.id === '["home","#progress > fill > label"]')?.sourceRefs,
+  ).toEqual(['["home","#progress > fill"]', '["home","#progress > fill > label"]']);
 }
 
 /*** Asserts link labels and uncertain inline-link evidence without a style-binding claim. */

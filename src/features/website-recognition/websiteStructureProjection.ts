@@ -11,6 +11,8 @@ import { websiteStructureFlexFill } from './websiteStructureFlexFill.js';
 import { websiteStructureFontGlyphProps } from './websiteStructureFontGlyphProps.js';
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
+import { websiteStructureProgressLabel } from './websiteStructureProgressLabel.js';
+import { websiteStructureProgressValues } from './websiteStructureProgressValues.js';
 import { matchesCanonicalPropSchema } from './websiteStructureProjectionValidation.js';
 
 const canonicalTypes = new Set([
@@ -81,20 +83,31 @@ export function assembleWebsiteStructureUiNode(
   ];
 }
 
-/*** Projects a semantic progress value and its visible source labels as separate canonical siblings. */
+/*** Projects a semantic progressbar leaf, consuming only a label proven to render inside it. */
 function progressUiNodes(
   node: WebsiteObservedNode,
   sourceChildren: readonly WebsiteObservedNode[],
   breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): readonly UiNode[] {
-  const props = canonicalProps(node, 'ProgressBar', sourceChildren, breakpoints);
+  const inside = websiteStructureProgressLabel(node, sourceChildren);
+  const labelProps: Readonly<Record<string, SerializableValue>> =
+    inside === null ? {} : { label: inside.text, labelPlacement: 'inside' };
+  const consumesLabel = consumesDescendantContent('ProgressBar', labelProps, sourceChildren);
+  const props = {
+    ...Object.fromEntries(
+      Object.entries(canonicalProps(node, 'ProgressBar', sourceChildren, breakpoints)).filter(
+        ([name]) => name !== 'label',
+      ),
+    ),
+    ...(consumesLabel ? labelProps : {}),
+  };
   return [
     {
       ...(Object.keys(props).length > 0 ? { props } : {}),
       id: node.sourceRef,
       type: 'ProgressBar',
     },
-    ...progressLabelNodes(sourceChildren, breakpoints),
+    ...(consumesLabel ? [] : progressLabelNodes(sourceChildren, breakpoints)),
   ];
 }
 
@@ -181,7 +194,7 @@ function observedCandidates(
     ...textCandidates(node, componentType, sourceChildren),
     ...mediaCandidates(node, sourceChildren),
     ...linkCandidates(node, sourceChildren),
-    ...progressCandidates(node),
+    ...websiteStructureProgressValues(node, semanticAttributes(node)),
     ...componentLayoutProps(componentType, layout),
     ...componentCandidates(node, componentType, sourceChildren),
   };
@@ -288,22 +301,6 @@ function linkCandidates(
     href: link.url,
     target: attributes.target,
   };
-}
-
-/*** Extracts numeric ARIA or native progress values from source semantics. */
-function progressCandidates(
-  node: WebsiteObservedNode,
-): Readonly<Record<string, SerializableValue>> {
-  const semantic = semanticAttributes(node);
-  const value = numericValue(semantic['aria-valuenow'] ?? node.dom.attributes.value);
-  const max = numericValue(semantic['aria-valuemax'] ?? node.dom.attributes.max);
-  return { ...(max === undefined ? {} : { max }), ...(value === undefined ? {} : { value }) };
-}
-
-/*** Accepts only exact numeric semantic values. */
-function numericValue(value: boolean | null | number | string | undefined): number | undefined {
-  if (typeof value === 'number') return Number.isFinite(value) ? value : undefined;
-  return typeof value === 'string' && /^-?\d+(?:\.\d+)?$/u.test(value) ? Number(value) : undefined;
 }
 
 /*** Retrieves available semantic attributes without mixing unavailable observations. */

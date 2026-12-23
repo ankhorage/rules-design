@@ -20,6 +20,7 @@ function progressNodes(source: WebsiteObservedNode): readonly WebsiteObservedNod
     {
       ...source,
       dom: { attributes: {}, childIndex: 30, tagName: 'div' },
+      media: [],
       observations: source.observations.map((observation) => ({
         ...observation,
         semanticAttributes: { 'aria-valuemax': '10', 'aria-valuenow': '7', role: 'progressbar' },
@@ -29,12 +30,14 @@ function progressNodes(source: WebsiteObservedNode): readonly WebsiteObservedNod
     {
       ...source,
       dom: { attributes: {}, childIndex: 0, domChildIndex: 0, tagName: 'div' },
+      media: [],
       parentSourceRef: '#progress',
       sourceRef: '#progress > fill',
     },
     {
       ...source,
       dom: { attributes: {}, childIndex: 0, domChildIndex: 0, tagName: 'span' },
+      media: [],
       parentSourceRef: '#progress > fill',
       sourceRef: '#progress > fill > label',
       textRuns: [
