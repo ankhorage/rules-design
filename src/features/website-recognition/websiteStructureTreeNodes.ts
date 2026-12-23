@@ -1,5 +1,9 @@
 import type { SerializableValue } from '@ankhorage/contracts';
-import type { WebsiteObservedNode, WebsiteRecognizedProp } from '@ankhorage/contracts/website';
+import type {
+  WebsiteObservedNode,
+  WebsiteRecognizedNode,
+  WebsiteRecognizedProp,
+} from '@ankhorage/contracts/website';
 
 import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
 import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
@@ -20,32 +24,41 @@ export function createWebsiteStructureTreeNode(
   renderable = true,
 ): RecognizedTreeNode {
   const unresolved = componentType === 'Unknown';
+  const uiNodes = renderable
+    ? assembleWebsiteStructureUiNode(node, componentType, sourceChildren, children, breakpoints)
+    : [];
+  const ownsInlineLinks = uiNodes.some(
+    (uiNode) => uiNode.id === node.sourceRef && uiNode.type === 'RichText',
+  );
   const recognizedNode = {
     componentType,
     confidence: confidenceFor(componentType),
     id: node.sourceRef,
-    props: [...props, ...mixedContentProps(node, sourceChildren)],
+    props: [...props, ...mixedContentProps(node, sourceChildren, ownsInlineLinks)],
     responsive: responsiveProps(node, componentType),
     sourceRefs,
     status: unresolved ? 'unresolved' : 'recognized',
     unresolved: unresolved ? { reason: unresolvedReason, sourceRefs } : null,
   } as const;
+  const descendants = children.flatMap((child) => child.nodes);
   return {
     node: recognizedNode,
-    nodes: [recognizedNode, ...children.flatMap((child) => child.nodes)],
-    uiNodes: renderable
-      ? assembleWebsiteStructureUiNode(node, componentType, sourceChildren, children, breakpoints)
-      : [],
+    nodes: [
+      recognizedNode,
+      ...(ownsInlineLinks ? descendants.map(withoutInlineLinks) : descendants),
+    ],
+    uiNodes,
   };
 }
 
-/*** Retains mixed-content ordering and inline-link evidence without adding unvalidated UiNode props. */
+/*** Retains mixed-content ordering, and inline-link evidence only on the RichText that renders the links. */
 function mixedContentProps(
   node: WebsiteObservedNode,
   sourceChildren: readonly WebsiteObservedNode[],
+  ownsInlineLinks: boolean,
 ): readonly WebsiteRecognizedProp[] {
   const content = websiteStructureMixedContent(node, sourceChildren);
-  const inlineLinks = inlineLinkValues(content.inlineLinks);
+  const inlineLinks = ownsInlineLinks ? inlineLinkValues(content.inlineLinks) : [];
   return [
     ...(content.exact
       ? []
@@ -66,6 +79,11 @@ function mixedContentProps(
           },
         ]),
   ];
+}
+
+/*** Releases a consumed descendant's inline-link evidence to the enclosing RichText that renders it. */
+function withoutInlineLinks(node: WebsiteRecognizedNode): WebsiteRecognizedNode {
+  return { ...node, props: node.props.filter((prop) => prop.name !== 'inlineLinks') };
 }
 
 /*** Converts source-linked inline links to the recognition contract's portable value vocabulary. */

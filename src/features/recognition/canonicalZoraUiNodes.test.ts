@@ -10,6 +10,7 @@ import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
 import observationDocument from '../../../test/fixtures/website-recognition-observation.v1.json' with { type: 'json' };
 import { websiteObservationDocumentFixture } from '../../../test/fixtures/websiteObservationDocument';
+import { websiteRecognitionNestedInlineLinksDocument } from '../../../test/fixtures/websiteRecognitionNestedInlineLinks';
 import { websiteRecognitionProgressLinksDocument } from '../../../test/fixtures/websiteRecognitionProgressLinks';
 
 import { recognizeWebsiteDocument } from './recognizeWebsiteDocument';
@@ -66,6 +67,33 @@ test('retains canonical progress, nested link labels, and uncertain inline-link 
   const recognition = recognizeWebsiteDocument(websiteRecognitionProgressLinksDocument());
   const [page] = recognition.pages;
   expectProgressAndLinkRecognition(page);
+});
+
+test('gives inline-link evidence only to the emitted RichText that owns the ordered content', () => {
+  const [page] = recognizeWebsiteDocument(websiteRecognitionNestedInlineLinksDocument()).pages;
+  const owners = page.nodes.filter((node) =>
+    node.props.some((prop) => prop.name === 'inlineLinks'),
+  );
+
+  expect(owners.map((node) => node.id)).toEqual(['["home","#copy"]']);
+  expect(owners[0].props.find((prop) => prop.name === 'inlineLinks')?.value).toEqual([
+    {
+      href: 'https://example.test/first',
+      sourceRef: '["home","#copy > a.first"]',
+      text: 'first',
+    },
+    {
+      href: 'https://example.test/second',
+      sourceRef: '["home","#copy > span > a.second"]',
+      text: 'second',
+    },
+  ]);
+  expect(findUiNode(page.root, '["home","#copy"]')).toMatchObject({
+    props: {
+      html: 'Read <a href="https://example.test/first">first</a> then <a href="https://example.test/second">second</a>',
+    },
+    type: 'RichText',
+  });
 });
 
 /*** Asserts canonical projection and source-linked evidence for the focused recognition regression. */
