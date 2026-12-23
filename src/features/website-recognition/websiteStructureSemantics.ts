@@ -61,7 +61,7 @@ const textElements = new Set([
 const roleComponentTypes = new Map<string, CanonicalSemanticComponentType>([
   ['grid', 'DataTable'],
   ['navigation', 'Nav'],
-  ['progressbar', 'Progress'],
+  ['progressbar', 'ProgressBar'],
   ['separator', 'Divider'],
   ['table', 'DataTable'],
   ['tablist', 'TabList'],
@@ -85,7 +85,7 @@ const tagComponentTypes = new Map<string, CanonicalSemanticComponentType>([
   ['menu', 'List'],
   ['nav', 'Nav'],
   ['ol', 'List'],
-  ['progress', 'Progress'],
+  ['progress', 'ProgressBar'],
   ['section', 'Section'],
   ['summary', 'RichText'],
   ['table', 'DataTable'],

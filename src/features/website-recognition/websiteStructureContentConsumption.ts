@@ -19,6 +19,8 @@ export function consumesDescendantContent(
       typeof props.href === 'string' &&
       plainTextPreservesDescendants(sourceChildren)
     );
+  if (componentType === 'ProgressBar')
+    return typeof props.label === 'string' && plainTextPreservesDescendants(sourceChildren);
   if (componentType === 'Hero' || componentType === 'SectionHeader')
     return typeof props.title === 'string' && compositeTextPreservesDescendants(sourceChildren);
   return false;
