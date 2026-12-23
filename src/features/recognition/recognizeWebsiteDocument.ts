@@ -20,6 +20,7 @@ import { recognizeWebsiteSiteChrome } from '../website-recognition/recognizeWebs
 import { recognizeWebsiteSkipLinks } from '../website-recognition/recognizeWebsiteSkipLinks.js';
 import { recognizeWebsiteStructure } from '../website-recognition/recognizeWebsiteStructure.js';
 
+import { collectWebsiteDesignProperties } from './collectWebsiteDesignProperties.js';
 import { createWebsiteAssetIndex } from './createWebsiteAssetIndex.js';
 import { qualifyWebsiteRecognitionProps } from './qualifyWebsiteRecognitionProps.js';
 import { recognizeWebsiteDesignProperties } from './recognizeWebsiteDesignProperties.js';
@@ -123,13 +124,7 @@ function assembleNode(
   const inheritedDesign = design.filter((candidate) => candidate.sourceRef !== node.id);
   const baseViewportId = page.viewports[0]?.id;
   const baseStateId = page.states[0]?.id;
-  const designProperties = [...ownerDesign, ...inheritedDesign].flatMap((candidate) => [
-    ...candidate.colors,
-    ...candidate.typography,
-    ...candidate.layout,
-    ...candidate.animation,
-    ...candidate.responsive,
-  ]);
+  const designProperties = collectWebsiteDesignProperties(ownerDesign, inheritedDesign);
   return {
     ...node,
     id: sourceIdentity(page.id, node.id),

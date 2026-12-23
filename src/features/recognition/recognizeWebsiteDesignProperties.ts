@@ -90,7 +90,10 @@ function recognizeNode(pageId: string, node: WebsiteObservedNode): WebsiteDesign
   return {
     sourceRef: node.sourceRef,
     pageId,
-    colors: cssObservations(pageId, node, colorProperties),
+    colors: [
+      ...cssObservations(pageId, node, colorProperties),
+      ...foregroundOriginObservations(pageId, node),
+    ],
     typography: cssObservations(pageId, node, typographyProperties),
     layout: cssObservations(pageId, node, layoutProperties),
     responsive: responsiveObservations(pageId, node),
@@ -99,6 +102,31 @@ function recognizeNode(pageId: string, node: WebsiteObservedNode): WebsiteDesign
     media: node.media,
     unresolved: [...unresolvedObservations(pageId, node), ...animation.unresolved],
   };
+}
+
+/*** Retains each authored foreground origin verbatim beside, never derived from, the computed paint.
+ * Theme, explicit, inherited and unknown origins stay distinct; absent evidence records nothing.
+ */
+function foregroundOriginObservations(
+  pageId: string,
+  node: WebsiteObservedNode,
+): readonly WebsiteDesignPropertyObservation[] {
+  return node.observations.flatMap((observation) => {
+    const foreground = observation.authored?.foreground;
+    return foreground === undefined
+      ? []
+      : [
+          {
+            name: 'foregroundOrigin',
+            value: foreground,
+            viewportId: observation.viewportId,
+            stateId: observation.stateId,
+            sourceRef: node.sourceRef,
+            pageId,
+            provenance: observation.provenance,
+          },
+        ];
+  });
 }
 
 /*** Projects exact available computed CSS values while retaining viewport, state, and provenance. */

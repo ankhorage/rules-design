@@ -1,0 +1,162 @@
+import { expect, test } from 'bun:test';
+
+import type { WebsiteForegroundOrigin, WebsiteNodeObservation } from '@ankhorage/contracts/website';
+
+import { websiteObservationDocumentFixture } from '../../../test/fixtures/websiteObservationDocument';
+
+import type { WebsiteDesignRecognition } from '../../types/websiteDesignRecognition';
+
+import { recognizeWebsiteDesignProperties } from './recognizeWebsiteDesignProperties';
+import { recognizeWebsiteDocument } from './recognizeWebsiteDocument';
+
+const theme: WebsiteForegroundOrigin = {
+  declaration: {
+    condition: null,
+    resolved: { condition: null, status: 'resolved', value: '#c00' },
+    status: 'authored',
+    value: 'var(--text)',
+  },
+  kind: 'theme',
+  reference: '--text',
+};
+const origins: readonly WebsiteForegroundOrigin[] = [
+  { kind: 'explicit', value: 'rgb(255, 0, 0)' },
+  { kind: 'inherited' },
+  theme,
+  { kind: 'unknown' },
+];
+
+test.each(origins)('retains $kind foreground origin without touching computed paint', (origin) => {
+  const baseline = recognizeWebsiteDesignProperties(websiteObservationDocumentFixture());
+  const recognition = recognizeWebsiteDesignProperties(documentWith({ '#inherited': origin }));
+  const node = recognition.nodes.find((candidate) => candidate.sourceRef === '#inherited');
+  const retained = node?.colors.filter((property) => property.name === 'foregroundOrigin');
+
+  expect(retained?.length).toBeGreaterThan(0);
+  expect(retained?.every((property) => property.value === origin)).toBe(true);
+  const otherEvidence: WebsiteDesignRecognition['nodes'] = recognition.nodes.map((candidate) => ({
+    ...candidate,
+    colors: candidate.colors.filter((property) => property.name !== 'foregroundOrigin'),
+  }));
+  expect(otherEvidence).toEqual(baseline.nodes);
+  expect(recognition.tokenCandidates).toEqual(baseline.tokenCandidates);
+});
+
+test('records nothing for absent evidence, whether or not other authored facts exist', () => {
+  const recognition = recognizeWebsiteDesignProperties(documentWith({ '#inherited': undefined }));
+
+  expect(JSON.stringify(recognition)).not.toContain('foregroundOrigin');
+});
+
+test('carries foreground origin into assembled node properties', () => {
+  const recognition = recognizeWebsiteDocument(documentWith({ '#inherited': theme }));
+  const node = recognition.pages
+    .flatMap((page) => page.nodes)
+    .find((candidate) => candidate.id === JSON.stringify(['home', '#inherited']));
+
+  expect(node?.props.find((property) => property.name === 'foregroundOrigin')?.value).toEqual(
+    theme,
+  );
+});
+
+test('never lends a folded wrapper origin to an owner without evidence', () => {
+  const absent = assembledHeading(undefined);
+  const inherited = assembledHeading({ kind: 'inherited' });
+
+  expect(absent.sourceRefs).toContain(JSON.stringify(['home', '#wrapper']));
+  expect(absent.props.map((property) => property.name)).not.toContain('foregroundOrigin');
+  expect(inherited.props.find((property) => property.name === 'foregroundOrigin')?.value).toEqual({
+    kind: 'inherited',
+  });
+});
+
+/*** Assembles a heading that absorbs its explicitly colored transparent wrapper. */
+function assembledHeading(foreground: undefined | WebsiteForegroundOrigin) {
+  const document = websiteObservationDocumentFixture();
+  const [page] = document.pages;
+  const source = page.nodes.find((node) => node.sourceRef === '#inherited');
+  if (source === undefined) throw new Error('Missing fixture node.');
+  const textNode = (
+    sourceRef: string,
+    tagName: string,
+    text: string,
+    origin: undefined | WebsiteForegroundOrigin,
+  ) => ({
+    ...source,
+    dom: { ...source.dom, childIndex: 20, tagName },
+    observations: source.observations.map((observation) => ({
+      ...observation,
+      authored: authored(origin),
+    })),
+    sourceRef,
+    textRuns: [{ end: text.length, sourceRef: `${sourceRef}:text`, start: 0, text }],
+  });
+  const wrapper = textNode('#wrapper', 'div', '', { kind: 'explicit', value: 'red' });
+  const heading = {
+    ...textNode('#heading', 'h2', 'Title', foreground),
+    ancestorSourceRefs: ['#wrapper'],
+    parentSourceRef: '#wrapper',
+  };
+  const recognition = recognizeWebsiteDocument({
+    ...document,
+    pages: [{ ...page, nodes: [...page.nodes, { ...wrapper, textRuns: [] }, heading] }],
+  });
+  const node = recognition.pages[0]?.nodes.find(
+    (candidate) => candidate.id === JSON.stringify(['home', '#heading']),
+  );
+  if (node === undefined) throw new Error('Missing assembled heading.');
+  return node;
+}
+
+/*** Adds authored evidence to the named fixture nodes, with an omitted origin left truly absent. */
+function documentWith(foregrounds: Readonly<Record<string, undefined | WebsiteForegroundOrigin>>) {
+  const document = websiteObservationDocumentFixture();
+  return {
+    ...document,
+    pages: document.pages.map((page) => ({
+      ...page,
+      nodes: page.nodes.map((node) =>
+        node.sourceRef in foregrounds
+          ? {
+              ...node,
+              observations: node.observations.map((observation) => ({
+                ...observation,
+                authored: authored(foregrounds[node.sourceRef]),
+              })),
+            }
+          : node,
+      ),
+    })),
+  };
+}
+
+/*** Builds authored evidence whose facts other than the foreground are all unobserved. */
+function authored(
+  foreground: undefined | WebsiteForegroundOrigin,
+): NonNullable<WebsiteNodeObservation['authored']> {
+  const value = { status: 'unknown' } as const;
+  return {
+    background: { kind: 'unknown' },
+    colorScheme: { declared: value, emulated: 'unknown', variants: null },
+    divider: { color: value, style: value, width: value },
+    ...(foreground === undefined ? {} : { foreground }),
+    layout: {
+      alignItems: value,
+      aspectRatio: value,
+      flexBasis: value,
+      flexDirection: value,
+      flexGrow: value,
+      flexShrink: value,
+      flexWrap: value,
+      gap: value,
+      gridTemplateColumns: value,
+      height: value,
+      justifyContent: value,
+      maxWidth: value,
+      minWidth: value,
+      objectFit: value,
+      objectPosition: value,
+      width: value,
+    },
+  };
+}
