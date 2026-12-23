@@ -3,7 +3,6 @@ import { expect, test } from 'bun:test';
 import type { WebsiteForegroundOrigin, WebsiteNodeObservation } from '@ankhorage/contracts/website';
 
 import { websiteObservationDocumentFixture } from '../../../test/fixtures/websiteObservationDocument';
-
 import type { WebsiteDesignRecognition } from '../../types/websiteDesignRecognition';
 
 import { recognizeWebsiteDesignProperties } from './recognizeWebsiteDesignProperties';
