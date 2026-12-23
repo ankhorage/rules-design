@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.8
+
+### Patch Changes
+
+- 22d2972: Retain authored foreground-origin evidence as a `foregroundOrigin` recognition design property, so
+  explicit, inherited, theme and unknown origins stay distinct from each other, from absent evidence
+  and from the computed foreground paint. Requires `@ankhorage/contracts@30.1.0`.
+
 ## 0.18.7
 
 ### Patch Changes
