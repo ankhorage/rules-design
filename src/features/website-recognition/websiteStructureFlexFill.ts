@@ -4,6 +4,7 @@ import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
 import { websiteStructureSpansContentWidth } from './websiteStructureSpansContentWidth.js';
 
 const FLEX_FILL_TYPES = new Set(['Grid', 'View']);
+const AUTHORED_FLEX_PROPS = new Set(['flex', 'flexBasis', 'flexGrow', 'flexShrink']);
 
 /*** Gives the only in-flow child of a flex row the full-width share its measured box proves. */
 export function websiteStructureFlexFill(
@@ -17,7 +18,7 @@ export function websiteStructureFlexFill(
     : childNodes.map((child) =>
         child.id === only.sourceRef &&
         FLEX_FILL_TYPES.has(child.type) &&
-        child.props?.flex === undefined
+        !Object.keys(child.props ?? {}).some((name) => AUTHORED_FLEX_PROPS.has(name))
           ? { ...child, props: { ...child.props, flex: 1 } }
           : child,
       );

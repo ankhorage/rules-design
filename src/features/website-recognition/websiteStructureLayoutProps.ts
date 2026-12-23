@@ -7,6 +7,7 @@ import type {
 } from '@ankhorage/contracts/website';
 
 import { websiteAuthoredLiteral } from './websiteAuthoredLiteral.js';
+import { websiteContainerKind } from './websiteContainerKind.js';
 import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { websiteStructureAuthoredProps } from './websiteStructureAuthoredProps.js';
 import { websiteStructureResponsiveProps } from './websiteStructureResponsiveProps.js';
@@ -33,20 +34,20 @@ const JUSTIFY_CONTENT = new Map([
 ]);
 const GRID_TRACK = /^\d+(?:\.\d+)?px$/u;
 const COMPUTED_CSS_BASES = new Map<string, (css: WebsiteComputedCss) => unknown>([
-  ['align', (css) => css.alignItems],
+  ['align', (css) => [websiteContainerKind(css), css.alignItems]],
   ['borderColor', (css) => css.borderColor],
   ['borderWidth', (css) => css.borderWidth],
   ['columnGap', (css) => css.gap],
   ['cols', (css) => css.gridTemplateColumns],
-  ['direction', (css) => css.flexDirection],
+  ['direction', (css) => [websiteContainerKind(css), css.flexDirection]],
   ['gap', (css) => css.gap],
-  ['justify', (css) => css.justifyContent],
+  ['justify', (css) => [websiteContainerKind(css), css.justifyContent]],
   ['m', (css) => css.margin],
   ['p', (css) => css.padding],
   ['padding', (css) => css.padding],
   ['radius', (css) => css.borderRadius],
   ['rowGap', (css) => css.gap],
-  ['wrap', (css) => css.flexWrap],
+  ['wrap', (css) => [websiteContainerKind(css), css.flexWrap]],
 ]);
 
 /*** Projects directly compatible measured layout evidence without translating it into design tokens.
