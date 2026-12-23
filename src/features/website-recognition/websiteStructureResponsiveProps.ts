@@ -5,6 +5,7 @@ import type {
   WebsiteComputedCss,
 } from '@ankhorage/contracts/website';
 
+import { websiteContainerKind } from './websiteContainerKind.js';
 import {
   intersectRanges,
   parseWidthCondition,
@@ -21,7 +22,7 @@ export interface ResponsiveObservation {
   readonly css: WebsiteComputedCss;
 }
 
-type Measure = Pick<ResponsiveMeasure, 'range' | 'value'>;
+type Measure = Pick<ResponsiveMeasure, 'inactive' | 'range' | 'value'>;
 
 interface Reading {
   readonly literal: string;
@@ -32,6 +33,10 @@ const PIXEL_LENGTH = /^(\d+(?:\.\d+)?)px$/u;
 const PERCENT_LENGTH = /^(?:\d+(?:\.\d+)?|\.\d+)%$/u;
 const ZERO_BASIS = /^0(?:px|%)?$/u;
 const UNPROVEN: Measure = { range: null, value: null };
+const INACTIVE: Measure = { inactive: true, range: null, value: null };
+const EQUAL_TRACK = /^(?:1fr|minmax\(\s*0(?:px)?\s*,\s*1fr\s*\))$/u;
+const REPEATED_TRACK = /^repeat\(\s*([1-9]\d*)\s*,\s*(.+)\)$/u;
+const TRACK_SEPARATOR = /\s+(?![^(]*\))/u;
 const ALIGN_ITEMS = new Map([
   ['baseline', 'baseline'],
   ['center', 'center'],
@@ -52,23 +57,26 @@ const JUSTIFY_CONTENT = new Map([
   ['start', 'flex-start'],
 ]);
 
-/*** Projects authored width bounds, flex share and gaps as scalars or per-Surface-breakpoint values.
+/*** Projects authored width bounds, flex-item values, containers, grid columns and gaps as scalars or per-Surface-breakpoint values.
  *
  * Every observed viewport contributes its authored declaration together with the media condition it
  * applies under, including the conditions of the custom properties a `var()` was resolved through. A
  * value that is identical for every breakpoint stays a scalar. Conditions that Surface breakpoints
- * cannot express leave the prop absent instead of being reinterpreted.
+ * cannot express leave the prop absent instead of being reinterpreted. Container controls are only
+ * stated for viewports where the node is such a container; other layout modes stay unset.
  */
 export function websiteStructureResponsiveProps(
   observations: readonly ResponsiveObservation[],
 ): Readonly<Record<string, SerializableValue>> {
   return {
     ...Object.fromEntries(responsiveLayoutEntries(observations)),
+    ...flexItemProps(observations),
+    ...gridColumnProps(observations),
     ...gapProps(observations),
   };
 }
 
-/*** Collects the direct width, flex-share and flex-container layout projections. */
+/*** Collects the direct width and flex-container layout projections. */
 function responsiveLayoutEntries(
   observations: readonly ResponsiveObservation[],
 ): readonly (readonly [string, SerializableValue])[] {
@@ -76,7 +84,6 @@ function responsiveLayoutEntries(
     ['width', fold(observations, (item) => single(item.authored?.layout.width, inlineSize))],
     ['minWidth', fold(observations, (item) => single(item.authored?.layout.minWidth, inlineSize))],
     ['maxWidth', fold(observations, (item) => single(item.authored?.layout.maxWidth, inlineSize))],
-    ['flex', fold(observations, (item) => flexShare(item.authored))],
     [
       'direction',
       flexLayout(
@@ -117,7 +124,7 @@ function responsiveLayoutEntries(
   return folded.flatMap(([name, value]) => (value === undefined ? [] : [[name, value]]));
 }
 
-/*** Folds authored flex-container declarations only while every observed viewport remains a flex container. */
+/*** Folds flex-container controls over the viewports where the node is a flex container. */
 function flexLayout(
   observations: readonly ResponsiveObservation[],
   authoredValue: (observation: ResponsiveObservation) => undefined | WebsiteAuthoredValue,
@@ -127,11 +134,14 @@ function flexLayout(
   const authored = observations.map((item) => single(authoredValue(item), parse));
   // A responsive authored override can deliberately rely on the flex initial value at wider
   // viewports. Preserve that measured baseline only when at least one valid authored declaration
-  // proves the property participates in the responsive source rule; computed values alone remain
-  // scalar evidence owned by websiteStructureLayoutProps.
-  if (!authored.some((item) => item.value !== null && item.range !== null)) return undefined;
+  // proves the property participates in the responsive source rule, or the display mode itself
+  // changes between viewports; computed values of a stable container remain scalar evidence owned
+  // by websiteStructureLayoutProps.
+  const participates = authored.some((item) => item.value !== null && item.range !== null);
+  const changesMode = observations.some((item) => websiteContainerKind(item.css) !== 'flex');
+  if (!participates && !changesMode) return undefined;
   return fold(observations, (item, index) => {
-    if (containerKind(item.css) !== 'flex') return UNPROVEN;
+    if (websiteContainerKind(item.css) !== 'flex') return INACTIVE;
     const explicit = authored.at(index);
     if (explicit !== undefined && explicit.value !== null && explicit.range !== null)
       return explicit;
@@ -176,9 +186,10 @@ function single(
   return read === null ? UNPROVEN : { range: read.range, value: parse(read.literal) };
 }
 
-/*** Reads an authored inline size: a pixel number, or a percentage in the canonical string form the published `spacing` size type accepts. */
+/*** Reads an authored size: a pixel number or zero, or `auto` or a percentage in the canonical string form the published `spacing` size type accepts. */
 function inlineSize(literal: string): null | number | string {
-  if (PERCENT_LENGTH.test(literal)) return literal;
+  if (literal === 'auto' || PERCENT_LENGTH.test(literal)) return literal;
+  if (literal === '0') return 0;
   const pixels = PIXEL_LENGTH.exec(literal)?.[1];
   return pixels === undefined ? null : Number(pixels);
 }
@@ -201,6 +212,52 @@ function align(literal: string): null | string {
 /*** Maps authored main-axis justification without reinterpreting unsupported CSS values. */
 function justify(literal: string): null | string {
   return JUSTIFY_CONTENT.get(literal) ?? null;
+}
+
+/*** Projects the flex share shorthand when it is exact everywhere, otherwise each authored flex-item value on its own. */
+function flexItemProps(
+  observations: readonly ResponsiveObservation[],
+): Readonly<Record<string, SerializableValue>> {
+  const flex = fold(observations, (item) => flexShare(item.authored));
+  if (flex !== undefined) return { flex };
+  const items = [
+    [
+      'flexBasis',
+      fold(observations, (item) => single(item.authored?.layout.flexBasis, inlineSize)),
+    ],
+    ['flexGrow', fold(observations, (item) => single(item.authored?.layout.flexGrow, factor))],
+    ['flexShrink', fold(observations, (item) => single(item.authored?.layout.flexShrink, factor))],
+  ] as const;
+  return Object.fromEntries(
+    items.flatMap(([name, value]) => (value === undefined ? [] : [[name, value]])),
+  );
+}
+
+/*** Reads a non-negative authored flex factor, keeping an explicit zero. */
+function factor(literal: string): null | number {
+  const value = Number(literal);
+  return literal !== '' && Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+/*** Projects authored equal-width grid columns over the viewports where the node is a grid. */
+function gridColumnProps(
+  observations: readonly ResponsiveObservation[],
+): Readonly<Record<string, SerializableValue>> {
+  const cols = fold(observations, (item) =>
+    websiteContainerKind(item.css) === 'grid'
+      ? single(item.authored?.layout.gridTemplateColumns, equalColumns)
+      : INACTIVE,
+  );
+  return cols === undefined ? {} : { cols };
+}
+
+/*** Counts authored equal fraction tracks, the only column templates the published `cols` count states exactly. */
+function equalColumns(literal: string): null | number {
+  const repeated = REPEATED_TRACK.exec(literal);
+  if (repeated !== null)
+    return EQUAL_TRACK.test(repeated.at(2)?.trim() ?? '') ? Number(repeated.at(1)) : null;
+  const tracks = literal.split(TRACK_SEPARATOR);
+  return tracks.every((track) => EQUAL_TRACK.test(track)) ? tracks.length : null;
 }
 
 /*** Maps the flex share that an authored `flex: <n>` states exactly: grow n, shrink 1, zero basis. */
@@ -232,12 +289,14 @@ function flexShare(authored: undefined | WebsiteAuthoredStyle): Measure {
 function gapProps(
   observations: readonly ResponsiveObservation[],
 ): Readonly<Record<string, SerializableValue>> {
-  const kind = containerKind(observations.at(0)?.css);
-  if (kind === null) return {};
+  const kind = observations
+    .map((item) => websiteContainerKind(item.css))
+    .find((item) => item !== null);
+  if (kind === undefined) return {};
   const axis = (name: 'column' | 'row') =>
     fold(observations, (item) =>
-      containerKind(item.css) === null
-        ? UNPROVEN
+      websiteContainerKind(item.css) === null
+        ? INACTIVE
         : single(item.authored?.layout.gap, (literal) => axisGap(literal, kind, name)),
     );
   const row = axis('row');
@@ -247,12 +306,6 @@ function gapProps(
     ...(row === undefined ? {} : { rowGap: row }),
     ...(column === undefined ? {} : { [kind === 'grid' ? 'colGap' : 'columnGap']: column }),
   };
-}
-
-/*** Reads the flex or grid kind of a container from its computed display. */
-function containerKind(css: undefined | WebsiteComputedCss): 'flex' | 'grid' | null {
-  if (css?.display === 'flex' || css?.display === 'inline-flex') return 'flex';
-  return css?.display === 'grid' || css?.display === 'inline-grid' ? 'grid' : null;
 }
 
 /*** Reads one axis of an authored gap through the canonical gap projection. */

@@ -17,7 +17,7 @@ const OBJECT_FIT = new Map([
  * Only unconditional declarations whose literal, or proven `var()` resolution, the published props
  * can express exactly are projected. These props carry no per-viewport condition, so conditional
  * declarations stay absent rather than becoming unconditional values; unresolved and unknown
- * declarations stay absent too. Width bounds, flex share and gaps are projected per breakpoint by
+ * declarations stay absent too. Width bounds, flex-item values, grid columns and gaps are projected per breakpoint by
  * `websiteStructureResponsiveProps`. No value is derived from measured capture
  * pixels or computed colors.
  */

@@ -14,6 +14,8 @@ export interface ResponsiveMeasure {
   readonly range: null | WidthRange;
   /** Null when the viewport states no provable value for the property. */
   readonly value: null | SerializableValue;
+  /** True when the property has no effect at this viewport, so no value may reach it. */
+  readonly inactive?: boolean;
 }
 
 interface UsableMeasure {
@@ -33,16 +35,20 @@ interface Resolved {
  * A value applies from its breakpoint upwards, so only the breakpoints where it changes are emitted.
  * An observed viewport wins at its own breakpoint; other breakpoints take the most specific range that
  * fully contains them. Ambiguity, a gap after the first known breakpoint, or a range that cuts through
- * a breakpoint with a different value leaves the prop absent.
+ * a breakpoint with a different value leaves the prop absent. A viewport where the property is
+ * inactive stays unset, which is only expressible below the first breakpoint that carries a value.
  */
 export function foldResponsiveMeasures(
   measures: readonly ResponsiveMeasure[],
 ): SerializableValue | undefined {
-  const usable = measures.flatMap(usableMeasure);
-  if (measures.length === 0 || usable.length !== measures.length) return undefined;
-  const resolved: readonly Resolved[] = SURFACE_BREAKPOINTS.map((name) => ({
+  const active = measures.filter((measure) => measure.inactive !== true);
+  const usable = active.flatMap(usableMeasure);
+  if (active.length === 0 || usable.length !== active.length) return undefined;
+  const unsetThrough = highestInactive(measures);
+  if (unsetThrough === null) return undefined;
+  const resolved: readonly Resolved[] = SURFACE_BREAKPOINTS.map((name, index) => ({
     name,
-    value: resolveBreakpoint(name, usable),
+    value: index > unsetThrough ? resolveBreakpoint(name, usable) : undefined,
   }));
   const first = resolved.findIndex((entry) => entry.value !== undefined);
   const known = resolved.slice(first);
@@ -58,6 +64,23 @@ export function foldResponsiveMeasures(
         : [],
     ),
   );
+}
+
+/*** Finds the highest breakpoint index where the property is inactive, -1 when it is active everywhere.
+ *
+ * A value cannot be unset again further up, so null reports an active viewport below that index or an
+ * inactive viewport without a breakpoint.
+ */
+function highestInactive(measures: readonly ResponsiveMeasure[]): null | number {
+  const indexes = (inactive: boolean) =>
+    measures.flatMap((measure) =>
+      (measure.inactive === true) === inactive && measure.breakpoint !== null
+        ? [SURFACE_BREAKPOINTS.indexOf(measure.breakpoint)]
+        : [],
+    );
+  const unplaced = measures.some((item) => item.inactive === true && item.breakpoint === null);
+  const highest = Math.max(-1, ...indexes(true));
+  return unplaced || indexes(false).some((index) => index < highest) ? null : highest;
 }
 
 /*** Places one reading on the breakpoints its range fully covers; a reading that cannot hold at its own breakpoint is dropped. */
