@@ -11,6 +11,8 @@ import { websiteStructureFlexFill } from './websiteStructureFlexFill.js';
 import { websiteStructureFontGlyphProps } from './websiteStructureFontGlyphProps.js';
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
+import { websiteStructureProgressLabel } from './websiteStructureProgressLabel.js';
+import { websiteStructureProgressValues } from './websiteStructureProgressValues.js';
 import { matchesCanonicalPropSchema } from './websiteStructureProjectionValidation.js';
 
 const canonicalTypes = new Set([
@@ -31,7 +33,7 @@ const canonicalTypes = new Set([
   'Link',
   'MetricCard',
   'ProductCard',
-  'Progress',
+  'ProgressBar',
   'RichText',
   'SectionHeader',
   'Tab',
@@ -50,7 +52,7 @@ export function assembleWebsiteStructureUiNode(
   children: readonly RecognizedTreeNode[],
   breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): readonly UiNode[] {
-  if (componentType === 'Progress') return progressUiNodes(node, sourceChildren, breakpoints);
+  if (componentType === 'ProgressBar') return progressUiNodes(node, sourceChildren, breakpoints);
   const childNodes = websiteStructureFlexFill(
     node,
     sourceChildren,
@@ -65,11 +67,7 @@ export function assembleWebsiteStructureUiNode(
   );
   const type =
     consumesChildren || acceptsChildren(canonicalType, childNodes) ? canonicalType : 'View';
-  const emittedChildren = consumesChildren
-    ? []
-    : childNodes.some((child) => child.type === 'Progress')
-      ? acceptedChildren(type, childNodes)
-      : childNodes;
+  const emittedChildren = consumesChildren ? [] : childNodes;
   const retainsChildren = acceptsChildren(type, emittedChildren);
   const props =
     type === canonicalType
@@ -85,20 +83,31 @@ export function assembleWebsiteStructureUiNode(
   ];
 }
 
-/*** Projects a semantic progress value and its visible source labels as separate canonical siblings. */
+/*** Projects a semantic progressbar leaf, consuming only a label proven to render inside it. */
 function progressUiNodes(
   node: WebsiteObservedNode,
   sourceChildren: readonly WebsiteObservedNode[],
   breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
 ): readonly UiNode[] {
-  const props = canonicalProps(node, 'Progress', sourceChildren, breakpoints);
+  const inside = websiteStructureProgressLabel(node, sourceChildren);
+  const labelProps: Readonly<Record<string, SerializableValue>> =
+    inside === null ? {} : { label: inside.text, labelPlacement: 'inside' };
+  const consumesLabel = consumesDescendantContent('ProgressBar', labelProps, sourceChildren);
+  const props = {
+    ...Object.fromEntries(
+      Object.entries(canonicalProps(node, 'ProgressBar', sourceChildren, breakpoints)).filter(
+        ([name]) => name !== 'label',
+      ),
+    ),
+    ...(consumesLabel ? labelProps : {}),
+  };
   return [
     {
       ...(Object.keys(props).length > 0 ? { props } : {}),
       id: node.sourceRef,
-      type: 'Progress',
+      type: 'ProgressBar',
     },
-    ...progressLabelNodes(sourceChildren, breakpoints),
+    ...(consumesLabel ? [] : progressLabelNodes(sourceChildren, breakpoints)),
   ];
 }
 
@@ -185,7 +194,7 @@ function observedCandidates(
     ...textCandidates(node, componentType, sourceChildren),
     ...mediaCandidates(node, sourceChildren),
     ...linkCandidates(node, sourceChildren),
-    ...progressCandidates(node),
+    ...websiteStructureProgressValues(node, semanticAttributes(node)),
     ...componentLayoutProps(componentType, layout),
     ...componentCandidates(node, componentType, sourceChildren),
   };
@@ -286,27 +295,12 @@ function linkCandidates(
   const { attributes } = node.dom;
   const reconstructedLabel = websiteStructureMixedContent(node, sourceChildren).text;
   return {
-    children: link.label?.trim() === '' ? reconstructedLabel.trim() : link.label,
+    children:
+      link.label === null || link.label.trim() === '' ? reconstructedLabel.trim() : link.label,
     ...(attributes.download === '' || attributes.download === 'true' ? { download: true } : {}),
     href: link.url,
     target: attributes.target,
   };
-}
-
-/*** Extracts numeric ARIA or native progress values from source semantics. */
-function progressCandidates(
-  node: WebsiteObservedNode,
-): Readonly<Record<string, SerializableValue>> {
-  const semantic = semanticAttributes(node);
-  const value = numericValue(semantic['aria-valuenow'] ?? node.dom.attributes.value);
-  const max = numericValue(semantic['aria-valuemax'] ?? node.dom.attributes.max);
-  return { ...(max === undefined ? {} : { max }), ...(value === undefined ? {} : { value }) };
-}
-
-/*** Accepts only exact numeric semantic values. */
-function numericValue(value: boolean | null | number | string | undefined): number | undefined {
-  if (typeof value === 'number') return Number.isFinite(value) ? value : undefined;
-  return typeof value === 'string' && /^-?\d+(?:\.\d+)?$/u.test(value) ? Number(value) : undefined;
 }
 
 /*** Retrieves available semantic attributes without mixing unavailable observations. */
@@ -329,7 +323,7 @@ function acceptsChildren(componentType: string, children: readonly UiNode[]): bo
   return acceptedChildren(componentType, children).length === children.length;
 }
 
-/*** Retains only published child identities when an owner-blocked Progress has visible siblings. */
+/*** Retains only the child identities published by a component's composition contract. */
 function acceptedChildren(componentType: string, children: readonly UiNode[]): UiNode[] {
   const component = zoraComponentMeta(componentType);
   return component === null

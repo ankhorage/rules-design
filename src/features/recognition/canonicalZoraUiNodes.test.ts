@@ -1,11 +1,17 @@
 import { expect, test } from 'bun:test';
 
 import type { UiNode } from '@ankhorage/contracts';
-import type { WebsiteObservationDocument, WebsiteObservedNode } from '@ankhorage/contracts/website';
+import type {
+  WebsiteObservationDocument,
+  WebsiteObservedNode,
+  WebsitePageRecognition,
+} from '@ankhorage/contracts/website';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
 import observationDocument from '../../../test/fixtures/website-recognition-observation.v1.json' with { type: 'json' };
 import { websiteObservationDocumentFixture } from '../../../test/fixtures/websiteObservationDocument';
+import { websiteRecognitionNestedInlineLinksDocument } from '../../../test/fixtures/websiteRecognitionNestedInlineLinks';
+import { websiteRecognitionProgressLinksDocument } from '../../../test/fixtures/websiteRecognitionProgressLinks';
 
 import { recognizeWebsiteDocument } from './recognizeWebsiteDocument';
 
@@ -56,6 +62,111 @@ test('projects fixed responsive grids and consumes leaf descendants into canonic
     value: '1fr',
   });
 });
+
+test('retains canonical progress, nested link labels, and uncertain inline-link evidence', () => {
+  const recognition = recognizeWebsiteDocument(websiteRecognitionProgressLinksDocument());
+  const [page] = recognition.pages;
+  expectProgressAndLinkRecognition(page);
+});
+
+test('gives inline-link evidence only to the emitted RichText that owns the ordered content', () => {
+  const [page] = recognizeWebsiteDocument(websiteRecognitionNestedInlineLinksDocument()).pages;
+  const owners = page.nodes.filter((node) =>
+    node.props.some((prop) => prop.name === 'inlineLinks'),
+  );
+
+  expect(owners.map((node) => node.id)).toEqual(['["home","#copy"]']);
+  expect(owners[0].props.find((prop) => prop.name === 'inlineLinks')?.value).toEqual([
+    {
+      href: 'https://example.test/first',
+      sourceRef: '["home","#copy > a.first"]',
+      text: 'first',
+    },
+    {
+      href: 'https://example.test/second',
+      sourceRef: '["home","#copy > span > a.second"]',
+      text: 'second',
+    },
+  ]);
+  expect(findUiNode(page.root, '["home","#copy"]')).toMatchObject({
+    props: {
+      html: 'Read <a href="https://example.test/first">first</a> then <a href="https://example.test/second">second</a>',
+    },
+    type: 'RichText',
+  });
+});
+
+/*** Asserts canonical projection and source-linked evidence for the focused recognition regression. */
+function expectProgressAndLinkRecognition(page: WebsitePageRecognition): void {
+  expectProgressRecognition(page);
+  expectLinkRecognition(page);
+}
+
+/*** Asserts ARIA-backed progress values and one canonical copy of the proven inside label. */
+function expectProgressRecognition(page: WebsitePageRecognition): void {
+  const progress = findUiNode(page.root, '["home","#progress"]');
+  expect(progress).toEqual({
+    id: '["home","#progress"]',
+    props: { label: 'Skill progress', labelPlacement: 'inside', max: 10, value: 7 },
+    type: 'ProgressBar',
+  });
+  expect(findUiNode(page.root, '["home","#progress > fill > label"]')).toBeUndefined();
+  expect(
+    page.nodes.filter((node) => node.id.startsWith('["home","#progress')).map((node) => node.id),
+  ).toEqual(['["home","#progress"]', '["home","#progress > fill > label"]']);
+  expect(
+    page.nodes.find((node) => node.id === '["home","#progress > fill > label"]')?.sourceRefs,
+  ).toEqual(['["home","#progress > fill"]', '["home","#progress > fill > label"]']);
+}
+
+/*** Asserts link labels and uncertain inline-link evidence without a style-binding claim. */
+function expectLinkRecognition(page: WebsitePageRecognition): void {
+  const nestedLabelLink = findUiNode(page.root, '["home","#nested-label-link"]');
+  const richText = findUiNode(page.root, '["home","#rich-text-with-link"]');
+  const richTextRecognition = page.nodes.find(
+    (node) => node.id === '["home","#rich-text-with-link"]',
+  );
+  const inlineLinkRecognition = page.nodes.find(
+    (node) => node.id === '["home","#rich-text-with-link > a"]',
+  );
+  expect(nestedLabelLink).toMatchObject({
+    props: { children: 'Nested label', href: 'https://example.test/nested' },
+    type: 'Link',
+  });
+  expect(richText).toMatchObject({ type: 'RichText' });
+  expect(richTextRecognition?.props).toContainEqual({
+    name: 'inlineLinks',
+    originalValues: [
+      [
+        {
+          href: 'https://example.test/docs',
+          sourceRef: '["home","#rich-text-with-link > a"]',
+          text: 'the docs',
+        },
+      ],
+    ],
+    value: [
+      {
+        href: 'https://example.test/docs',
+        sourceRef: '["home","#rich-text-with-link > a"]',
+        text: 'the docs',
+      },
+    ],
+  });
+  expect(richTextRecognition?.props).toContainEqual({
+    name: 'mixedContentOrder',
+    originalValues: ['uncertain'],
+    value: 'uncertain',
+  });
+  expect(richTextRecognition?.props.some((prop) => prop.name === 'inlineLinkStyleBinding')).toBe(
+    false,
+  );
+  expect(
+    inlineLinkRecognition?.props.some(
+      (prop) => prop.name === 'color' && prop.value === 'rgb(217, 51, 58)',
+    ),
+  ).toBe(true);
+}
 
 /*** Verifies every emitted renderable type, prop value, and child against published ZORA metadata. */
 function isCanonicalZoraTree(node: UiNode): boolean {

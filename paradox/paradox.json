@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.18.5",
+      "value": "v0.18.6",
       "color": "cb3837"
     },
     {
@@ -516,7 +516,9 @@
       "dependencies": [
         "src/features/recognition/recognizeWebsiteDocument.ts",
         "test/fixtures/website-recognition-observation.v1.json",
-        "test/fixtures/websiteObservationDocument.ts"
+        "test/fixtures/websiteObservationDocument.ts",
+        "test/fixtures/websiteRecognitionNestedInlineLinks.ts",
+        "test/fixtures/websiteRecognitionProgressLinks.ts"
       ],
       "exports": []
     },
@@ -1369,6 +1371,34 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/recognizeWebsiteDocument.ts",
+        "test/fixtures/websiteRecognitionProgressLinks.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteStructureEvidence.ts",
+        "src/features/website-recognition/websiteStructureMixedContent.ts"
+      ],
+      "exports": [
+        "websiteStructureProgressLabel"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureProgressValues.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "websiteStructureProgressValues"
+      ]
+    },
+    {
       "path": "src/features/website-recognition/websiteStructureProjection.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1381,6 +1411,8 @@
         "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
         "src/features/website-recognition/websiteStructureLayoutProps.ts",
         "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "src/features/website-recognition/websiteStructureProgressValues.ts",
         "src/features/website-recognition/websiteStructureProjectionValidation.ts"
       ],
       "exports": [
@@ -1739,6 +1771,26 @@
         "createWebsiteRegionDocument",
         "createWebsiteRegionFallbackDocument",
         "sourceRefsFor"
+      ]
+    },
+    {
+      "path": "test/fixtures/websiteRecognitionNestedInlineLinks.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "test/fixtures/websiteObservationDocument.ts"
+      ],
+      "exports": [
+        "websiteRecognitionNestedInlineLinksDocument"
+      ]
+    },
+    {
+      "path": "test/fixtures/websiteRecognitionProgressLinks.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "test/fixtures/websiteObservationDocument.ts"
+      ],
+      "exports": [
+        "websiteRecognitionProgressLinksDocument"
       ]
     }
   ],
@@ -5456,13 +5508,46 @@
       }
     },
     {
+      "name": "expectProgressAndLinkRecognition",
+      "description": "Asserts canonical projection and source-linked evidence for the focused recognition regression.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectProgressRecognition",
+      "description": "Asserts ARIA-backed progress values and one canonical copy of the proven inside label.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectLinkRecognition",
+      "description": "Asserts link labels and uncertain inline-link evidence without a style-binding claim.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
+        "line": 123,
+        "column": 1
+      }
+    },
+    {
       "name": "isCanonicalZoraTree",
       "description": "Verifies every emitted renderable type, prop value, and child against published ZORA metadata.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 61,
+        "line": 172,
         "column": 1
       }
     },
@@ -5473,7 +5558,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 75,
+        "line": 186,
         "column": 1
       }
     },
@@ -5484,7 +5569,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 80,
+        "line": 191,
         "column": 1
       }
     },
@@ -5495,7 +5580,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 106,
+        "line": 217,
         "column": 1
       }
     },
@@ -5506,7 +5591,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 117,
+        "line": 228,
         "column": 1
       }
     },
@@ -5517,7 +5602,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 159,
+        "line": 270,
         "column": 1
       }
     },
@@ -5528,7 +5613,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
-        "line": 180,
+        "line": 291,
         "column": 1
       }
     },
@@ -10247,7 +10332,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 28,
+        "line": 30,
         "column": 1
       }
     },
@@ -10258,7 +10343,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 40,
+        "line": 42,
         "column": 1
       }
     },
@@ -10269,7 +10354,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 46,
+        "line": 48,
         "column": 1
       }
     },
@@ -10280,7 +10365,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 56,
+        "line": 58,
         "column": 1
       }
     },
@@ -10291,7 +10376,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 67,
+        "line": 69,
         "column": 1
       }
     },
@@ -10302,7 +10387,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureContentConsumption.ts",
-        "line": 72,
+        "line": 74,
         "column": 1
       }
     },
@@ -10929,7 +11014,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "line": 30,
+        "line": 37,
         "column": 1
       }
     },
@@ -10940,7 +11025,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "line": 46,
+        "line": 53,
         "column": 1
       }
     },
@@ -10951,7 +11036,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "line": 79,
+        "line": 87,
         "column": 1
       }
     },
@@ -10962,7 +11047,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "line": 97,
+        "line": 105,
         "column": 1
       }
     },
@@ -10973,7 +11058,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "line": 102,
+        "line": 110,
         "column": 1
       }
     },
@@ -10984,7 +11069,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "line": 107,
+        "line": 115,
         "column": 1
       }
     },
@@ -10995,7 +11080,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "line": 131,
+        "line": 139,
         "column": 1
       }
     },
@@ -11006,7 +11091,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "line": 144,
+        "line": 152,
+        "column": 1
+      }
+    },
+    {
+      "name": "inlineLinksFor",
+      "description": "Retains inline-link source identities in semantic order so their recognition evidence remains addressable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "line": 165,
         "column": 1
       }
     },
@@ -11017,7 +11113,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "line": 157,
+        "line": 181,
         "column": 1
       }
     },
@@ -11028,7 +11124,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "line": 169,
+        "line": 193,
         "column": 1
       }
     },
@@ -11039,7 +11135,139 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "line": 177,
+        "line": 201,
+        "column": 1
+      }
+    },
+    {
+      "name": "progressSiblings",
+      "description": "Recognizes the progress fixture with one source node replaced.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "moved",
+      "description": "Shifts every captured box horizontally.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "resized",
+      "description": "Replaces every captured width.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "find",
+      "description": "Finds a renderable node by source identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "websiteStructureProgressLabel",
+      "description": "Selects the one text node whose measured boxes prove it is rendered inside its progressbar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "containersOf",
+      "description": "Lists the elements from the label's parent through the progressbar, or null for broken lineage.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRenderedInside",
+      "description": "Requires containment in every viewport and state that renders either the label or the progressbar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "name": "matching",
+      "description": "Finds the same viewport and state so responsive captures are never mixed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRendered",
+      "description": "Applies the shared visibility evidence to one capture of a node.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 85,
+        "column": 1
+      }
+    },
+    {
+      "name": "contains",
+      "description": "Compares measured boxes with a one-pixel allowance for subpixel layout rounding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 96,
+        "column": 1
+      }
+    },
+    {
+      "name": "websiteStructureProgressValues",
+      "description": "Extracts numeric ARIA or native progress values from source semantics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressValues.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "numericValue",
+      "description": "Accepts only exact numeric semantic values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressValues.ts",
+        "line": 14,
         "column": 1
       }
     },
@@ -11050,18 +11278,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 46,
+        "line": 48,
         "column": 1
       }
     },
     {
       "name": "progressUiNodes",
-      "description": "Projects a semantic progress value and its visible source labels as separate canonical siblings.",
+      "description": "Projects a semantic progressbar leaf, consuming only a label proven to render inside it.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 89,
+        "line": 87,
         "column": 1
       }
     },
@@ -11072,7 +11300,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 106,
+        "line": 115,
         "column": 1
       }
     },
@@ -11083,7 +11311,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 124,
+        "line": 133,
         "column": 1
       }
     },
@@ -11094,7 +11322,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 137,
+        "line": 146,
         "column": 1
       }
     },
@@ -11105,7 +11333,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 144,
+        "line": 153,
         "column": 1
       }
     },
@@ -11116,7 +11344,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 153,
+        "line": 162,
         "column": 1
       }
     },
@@ -11127,7 +11355,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 176,
+        "line": 185,
         "column": 1
       }
     },
@@ -11138,7 +11366,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 195,
+        "line": 204,
         "column": 1
       }
     },
@@ -11149,7 +11377,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 227,
+        "line": 236,
         "column": 1
       }
     },
@@ -11160,7 +11388,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 254,
+        "line": 263,
         "column": 1
       }
     },
@@ -11171,7 +11399,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 273,
+        "line": 282,
         "column": 1
       }
     },
@@ -11182,29 +11410,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 280,
-        "column": 1
-      }
-    },
-    {
-      "name": "progressCandidates",
-      "description": "Extracts numeric ARIA or native progress values from source semantics.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 297,
-        "column": 1
-      }
-    },
-    {
-      "name": "numericValue",
-      "description": "Accepts only exact numeric semantic values.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 307,
+        "line": 289,
         "column": 1
       }
     },
@@ -11215,7 +11421,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 313,
+        "line": 307,
         "column": 1
       }
     },
@@ -11226,7 +11432,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 321,
+        "line": 315,
         "column": 1
       }
     },
@@ -11237,18 +11443,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 328,
+        "line": 322,
         "column": 1
       }
     },
     {
       "name": "acceptedChildren",
-      "description": "Retains only published child identities when an owner-blocked Progress has visible siblings.",
+      "description": "Retains only the child identities published by a component's composition contract.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 333,
+        "line": 327,
         "column": 1
       }
     },
@@ -11710,18 +11916,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 10,
+        "line": 15,
         "column": 1
       }
     },
     {
-      "name": "mixedContentOrderProps",
-      "description": "Retains the absence of complete direct-text and element order evidence without discarding captured content.",
+      "name": "mixedContentProps",
+      "description": "Retains mixed-content ordering, and inline-link evidence only on the RichText that renders the links.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 42,
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "withoutInlineLinks",
+      "description": "Releases a consumed descendant's inline-link evidence to the enclosing RichText that renders it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
+        "line": 85,
+        "column": 1
+      }
+    },
+    {
+      "name": "inlineLinkValues",
+      "description": "Converts source-linked inline links to the recognition contract's portable value vocabulary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
+        "line": 90,
         "column": 1
       }
     },
@@ -11732,7 +11960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 59,
+        "line": 103,
         "column": 1
       }
     },
@@ -11743,7 +11971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 79,
+        "line": 123,
         "column": 1
       }
     }
@@ -11955,6 +12183,16 @@
         "fromPath": "test/fixtures/websiteAuthoredLayout.ts",
         "toPath": "test/fixtures/websiteRecognition.ts",
         "sourcePath": "test/fixtures/websiteAuthoredLayout.ts"
+      },
+      {
+        "fromPath": "test/fixtures/websiteRecognitionNestedInlineLinks.ts",
+        "toPath": "test/fixtures/websiteObservationDocument.ts",
+        "sourcePath": "test/fixtures/websiteRecognitionNestedInlineLinks.ts"
+      },
+      {
+        "fromPath": "test/fixtures/websiteRecognitionProgressLinks.ts",
+        "toPath": "test/fixtures/websiteObservationDocument.ts",
+        "sourcePath": "test/fixtures/websiteRecognitionProgressLinks.ts"
       },
       {
         "fromPath": "src/cli/commands/documentValidation.test.ts",
@@ -12319,6 +12557,16 @@
       {
         "fromPath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
         "toPath": "test/fixtures/websiteObservationDocument.ts",
+        "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
+        "toPath": "test/fixtures/websiteRecognitionNestedInlineLinks.ts",
+        "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/canonicalZoraUiNodes.test.ts",
+        "toPath": "test/fixtures/websiteRecognitionProgressLinks.ts",
         "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
       },
       {
@@ -13142,6 +13390,26 @@
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts"
       },
       {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toPath": "test/fixtures/websiteRecognitionProgressLinks.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toPath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toPath": "src/features/website-recognition/websiteStructureEvidence.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toPath": "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
         "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
         "toPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
@@ -13184,6 +13452,16 @@
       {
         "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
         "toPath": "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProgressValues.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
@@ -13996,6 +14274,54 @@
         "toSymbol": "edges",
         "callExpression": "edges",
         "sourcePath": "test/fixtures/websiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "websiteRecognitionNestedInlineLinksDocument",
+        "toSymbol": "websiteObservationDocumentFixture",
+        "callExpression": "websiteObservationDocumentFixture",
+        "sourcePath": "test/fixtures/websiteRecognitionNestedInlineLinks.ts"
+      },
+      {
+        "fromSymbol": "websiteRecognitionNestedInlineLinksDocument",
+        "toSymbol": "paragraphNodes",
+        "callExpression": "paragraphNodes",
+        "sourcePath": "test/fixtures/websiteRecognitionNestedInlineLinks.ts"
+      },
+      {
+        "fromSymbol": "paragraphNodes",
+        "toSymbol": "anchorNode",
+        "callExpression": "anchorNode",
+        "sourcePath": "test/fixtures/websiteRecognitionNestedInlineLinks.ts"
+      },
+      {
+        "fromSymbol": "websiteRecognitionProgressLinksDocument",
+        "toSymbol": "websiteObservationDocumentFixture",
+        "callExpression": "websiteObservationDocumentFixture",
+        "sourcePath": "test/fixtures/websiteRecognitionProgressLinks.ts"
+      },
+      {
+        "fromSymbol": "websiteRecognitionProgressLinksDocument",
+        "toSymbol": "progressAndLinkNodes",
+        "callExpression": "progressAndLinkNodes",
+        "sourcePath": "test/fixtures/websiteRecognitionProgressLinks.ts"
+      },
+      {
+        "fromSymbol": "progressAndLinkNodes",
+        "toSymbol": "progressNodes",
+        "callExpression": "progressNodes",
+        "sourcePath": "test/fixtures/websiteRecognitionProgressLinks.ts"
+      },
+      {
+        "fromSymbol": "progressAndLinkNodes",
+        "toSymbol": "nestedLinkNodes",
+        "callExpression": "nestedLinkNodes",
+        "sourcePath": "test/fixtures/websiteRecognitionProgressLinks.ts"
+      },
+      {
+        "fromSymbol": "progressAndLinkNodes",
+        "toSymbol": "richTextLinkNodes",
+        "callExpression": "richTextLinkNodes",
+        "sourcePath": "test/fixtures/websiteRecognitionProgressLinks.ts"
       },
       {
         "fromSymbol": "src/cli/commands/documentValidation.test.ts",
@@ -16041,6 +16367,60 @@
         "fromSymbol": "src/features/recognition/canonicalZoraUiNodes.test.ts",
         "toSymbol": "findUiNode",
         "callExpression": "findUiNode",
+        "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/canonicalZoraUiNodes.test.ts",
+        "toSymbol": "websiteRecognitionProgressLinksDocument",
+        "callExpression": "websiteRecognitionProgressLinksDocument",
+        "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/canonicalZoraUiNodes.test.ts",
+        "toSymbol": "expectProgressAndLinkRecognition",
+        "callExpression": "expectProgressAndLinkRecognition",
+        "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/canonicalZoraUiNodes.test.ts",
+        "toSymbol": "websiteRecognitionNestedInlineLinksDocument",
+        "callExpression": "websiteRecognitionNestedInlineLinksDocument",
+        "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
+      },
+      {
+        "fromSymbol": "expectProgressAndLinkRecognition",
+        "toSymbol": "expectProgressRecognition",
+        "callExpression": "expectProgressRecognition",
+        "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
+      },
+      {
+        "fromSymbol": "expectProgressAndLinkRecognition",
+        "toSymbol": "expectLinkRecognition",
+        "callExpression": "expectLinkRecognition",
+        "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
+      },
+      {
+        "fromSymbol": "expectProgressRecognition",
+        "toSymbol": "findUiNode",
+        "callExpression": "findUiNode",
+        "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
+      },
+      {
+        "fromSymbol": "expectProgressRecognition",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
+      },
+      {
+        "fromSymbol": "expectLinkRecognition",
+        "toSymbol": "findUiNode",
+        "callExpression": "findUiNode",
+        "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
+      },
+      {
+        "fromSymbol": "expectLinkRecognition",
+        "toSymbol": "expect",
+        "callExpression": "expect",
         "sourcePath": "src/features/recognition/canonicalZoraUiNodes.test.ts"
       },
       {
@@ -21019,6 +21399,12 @@
       },
       {
         "fromSymbol": "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "toSymbol": "inlineLinksFor",
+        "callExpression": "inlineLinksFor",
+        "sourcePath": "src/features/website-recognition/websiteStructureMixedContent.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureMixedContent.ts",
         "toSymbol": "textFor",
         "callExpression": "textFor",
         "sourcePath": "src/features/website-recognition/websiteStructureMixedContent.ts"
@@ -21046,6 +21432,132 @@
         "toSymbol": "inlineFormattingTag",
         "callExpression": "inlineFormattingTag",
         "sourcePath": "src/features/website-recognition/websiteStructureMixedContent.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "moved",
+        "callExpression": "moved",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "resized",
+        "callExpression": "resized",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "progressSiblings",
+        "callExpression": "progressSiblings",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "websiteRecognitionProgressLinksDocument",
+        "callExpression": "websiteRecognitionProgressLinksDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "recognizeWebsiteDocument",
+        "callExpression": "recognizeWebsiteDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "find",
+        "callExpression": "find",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "progressSiblings",
+        "toSymbol": "websiteRecognitionProgressLinksDocument",
+        "callExpression": "websiteRecognitionProgressLinksDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "progressSiblings",
+        "toSymbol": "recognizeWebsiteDocument",
+        "callExpression": "recognizeWebsiteDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "change",
+        "callExpression": "change",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "progressSiblings",
+        "toSymbol": "find",
+        "callExpression": "find",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toSymbol": "isRendered",
+        "callExpression": "isRendered",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureProgressLabel",
+        "toSymbol": "containersOf",
+        "callExpression": "containersOf",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureProgressLabel",
+        "toSymbol": "isRenderedInside",
+        "callExpression": "isRenderedInside",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureProgressLabel",
+        "toSymbol": "websiteStructureMixedContent",
+        "callExpression": "websiteStructureMixedContent",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "containersOf",
+        "toSymbol": "containersOf",
+        "callExpression": "containersOf",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toSymbol": "matching",
+        "callExpression": "matching",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toSymbol": "contains",
+        "callExpression": "contains",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "isRendered",
+        "toSymbol": "websiteStructureEvidence",
+        "callExpression": "websiteStructureEvidence",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureProgressValues",
+        "toSymbol": "numericValue",
+        "callExpression": "numericValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressValues.ts"
       },
       {
         "fromSymbol": "assembleWebsiteStructureUiNode",
@@ -21084,9 +21596,15 @@
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
-        "fromSymbol": "assembleWebsiteStructureUiNode",
-        "toSymbol": "acceptedChildren",
-        "callExpression": "acceptedChildren",
+        "fromSymbol": "progressUiNodes",
+        "toSymbol": "websiteStructureProgressLabel",
+        "callExpression": "websiteStructureProgressLabel",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "progressUiNodes",
+        "toSymbol": "consumesDescendantContent",
+        "callExpression": "consumesDescendantContent",
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
@@ -21187,8 +21705,14 @@
       },
       {
         "fromSymbol": "observedCandidates",
-        "toSymbol": "progressCandidates",
-        "callExpression": "progressCandidates",
+        "toSymbol": "websiteStructureProgressValues",
+        "callExpression": "websiteStructureProgressValues",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "observedCandidates",
+        "toSymbol": "semanticAttributes",
+        "callExpression": "semanticAttributes",
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
@@ -21225,18 +21749,6 @@
         "fromSymbol": "linkCandidates",
         "toSymbol": "websiteStructureMixedContent",
         "callExpression": "websiteStructureMixedContent",
-        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
-      },
-      {
-        "fromSymbol": "progressCandidates",
-        "toSymbol": "semanticAttributes",
-        "callExpression": "semanticAttributes",
-        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
-      },
-      {
-        "fromSymbol": "progressCandidates",
-        "toSymbol": "numericValue",
-        "callExpression": "numericValue",
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
@@ -21583,14 +22095,20 @@
       },
       {
         "fromSymbol": "createWebsiteStructureTreeNode",
+        "toSymbol": "assembleWebsiteStructureUiNode",
+        "callExpression": "assembleWebsiteStructureUiNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
+      },
+      {
+        "fromSymbol": "createWebsiteStructureTreeNode",
         "toSymbol": "confidenceFor",
         "callExpression": "confidenceFor",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {
         "fromSymbol": "createWebsiteStructureTreeNode",
-        "toSymbol": "mixedContentOrderProps",
-        "callExpression": "mixedContentOrderProps",
+        "toSymbol": "mixedContentProps",
+        "callExpression": "mixedContentProps",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {
@@ -21600,15 +22118,15 @@
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {
-        "fromSymbol": "createWebsiteStructureTreeNode",
-        "toSymbol": "assembleWebsiteStructureUiNode",
-        "callExpression": "assembleWebsiteStructureUiNode",
+        "fromSymbol": "mixedContentProps",
+        "toSymbol": "websiteStructureMixedContent",
+        "callExpression": "websiteStructureMixedContent",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {
-        "fromSymbol": "mixedContentOrderProps",
-        "toSymbol": "websiteStructureMixedContent",
-        "callExpression": "websiteStructureMixedContent",
+        "fromSymbol": "mixedContentProps",
+        "toSymbol": "inlineLinkValues",
+        "callExpression": "inlineLinkValues",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {

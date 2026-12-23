@@ -11,6 +11,13 @@ export function websiteStructureMixedContent(
 interface WebsiteStructureMixedContent {
   readonly exact: boolean;
   readonly html: string;
+  readonly inlineLinks: readonly WebsiteStructureInlineLink[];
+  readonly text: string;
+}
+
+interface WebsiteStructureInlineLink {
+  readonly href: string;
+  readonly sourceRef: string;
   readonly text: string;
 }
 
@@ -71,6 +78,7 @@ function mixedContentFor(
   return {
     exact,
     html: ordered.map((part) => htmlFor(part, childContent)).join(''),
+    inlineLinks: ordered.flatMap((part) => inlineLinksFor(part, childContent)),
     text: ordered.map((part) => textFor(part, childContent)).join(''),
   };
 }
@@ -151,6 +159,22 @@ function htmlFor(
   if (part.kind === 'text') return escapeHtml(part.text);
   const content = childContent.find(({ node }) => node === part.node)?.content.html ?? '';
   return inlineHtml(part.node, content);
+}
+
+/*** Retains inline-link source identities in semantic order so their recognition evidence remains addressable. */
+function inlineLinksFor(
+  part: MixedContentPart,
+  childContent: readonly {
+    readonly content: WebsiteStructureMixedContent;
+    readonly node: WebsiteObservedNode;
+  }[],
+): readonly WebsiteStructureInlineLink[] {
+  if (part.kind === 'text') return [];
+  const content = childContent.find(({ node }) => node === part.node)?.content;
+  const descendants = content?.inlineLinks ?? [];
+  const link = part.node.links.at(0);
+  if (part.node.dom.tagName.toLowerCase() !== 'a' || link === undefined) return descendants;
+  return [{ href: link.url, sourceRef: link.sourceRef, text: content?.text ?? '' }, ...descendants];
 }
 
 /*** Renders direct inline semantics that the RichText HTML value can represent completely. */
