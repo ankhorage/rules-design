@@ -41,6 +41,15 @@ test('preserves one authored divider projection with existing authored relative 
   ]);
 });
 
+test('never paints the measured divider line a second time as a box border', () => {
+  const node = authoredNode({ borderColor: 'rgb(217, 51, 58)', borderWidth: '1px' }, {});
+  const [divider] = assembleWebsiteStructureUiNode(node, 'Divider', [], [], new Map());
+
+  expect(divider.type).toBe('Divider');
+  expect(Object.keys(divider.props ?? {})).not.toContain('borderColor');
+  expect(Object.keys(divider.props ?? {})).not.toContain('borderWidth');
+});
+
 test('does not turn conditional, theme-dependent, transparent, or container-border evidence into a divider color', () => {
   const conditional = withSide(
     authoredNode({}, {}),

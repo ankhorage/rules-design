@@ -31,6 +31,8 @@ test('projects fixed responsive grids and consumes leaf descendants into canonic
   const heading = findUiNode(page.root, '["home","#heading-with-child"]');
 
   expect(grid?.props).toEqual({
+    borderColor: 'rgb(229, 231, 235)',
+    borderWidth: 1,
     cols: 3,
     gap: '34px',
     m: '16px',
