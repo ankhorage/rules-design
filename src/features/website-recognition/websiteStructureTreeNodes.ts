@@ -10,6 +10,7 @@ import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { componentCandidatesForObservation } from './websiteStructureCompositeProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.js';
+import { websiteStructureViewportColorProps } from './websiteStructureViewportColorProps.js';
 
 /*** Creates a recognized tree node and retains all descendant source mappings. */
 export function createWebsiteStructureTreeNode(
@@ -30,11 +31,14 @@ export function createWebsiteStructureTreeNode(
   const ownsInlineLinks = uiNodes.some(
     (uiNode) => uiNode.id === node.sourceRef && uiNode.type === 'RichText',
   );
+  const colorProps = uiNodes
+    .filter((uiNode) => uiNode.id === node.sourceRef)
+    .flatMap((uiNode) => websiteStructureViewportColorProps(node, uiNode.type));
   const recognizedNode = {
     componentType,
     confidence: confidenceFor(componentType),
     id: node.sourceRef,
-    props: [...props, ...mixedContentProps(node, sourceChildren, ownsInlineLinks)],
+    props: [...props, ...mixedContentProps(node, sourceChildren, ownsInlineLinks), ...colorProps],
     responsive: responsiveProps(node, componentType),
     sourceRefs,
     status: unresolved ? 'unresolved' : 'recognized',

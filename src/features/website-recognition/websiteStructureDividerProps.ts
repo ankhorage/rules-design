@@ -6,6 +6,7 @@ import type {
 } from '@ankhorage/contracts/website';
 
 import { websiteAuthoredLiteral } from './websiteAuthoredLiteral.js';
+import { websiteStructureColorObservations } from './websiteStructureColorObservations.js';
 
 type DividerOrientation = 'horizontal' | 'vertical';
 
@@ -25,20 +26,30 @@ const SIDE_ORIENTATIONS = new Map<
   ['top', 'horizontal'],
 ]);
 
-/*** Projects one consistently authored physical divider border through published ZORA Divider props. */
+/*** Projects one consistently authored physical divider border through published ZORA Divider props.
+ * Viewports are compared within one observed state and color scheme.
+ */
 export function websiteStructureDividerProps(
   node: WebsiteObservedNode,
 ): Readonly<Record<string, SerializableValue>> {
-  const authored = node.observations.flatMap((observation) =>
-    observation.availability.status === 'available' && observation.css !== null
-      ? [observation.authored]
-      : [],
+  const authored = websiteStructureColorObservations(node).map(
+    (observation) => observation.authored,
   );
   if (authored.length === 0) return {};
   const sideEvidence = authored.map((style) => style?.divider.sides);
   return sideEvidence.every((sides) => sides === undefined)
-    ? legacyDividerProps(authored.at(0)?.divider)
+    ? sharedLegacyDividerProps(authored)
     : projectedSideProps(authored, sideEvidence);
+}
+
+/*** Requires every comparable viewport to state the same unsided divider color and thickness. */
+function sharedLegacyDividerProps(
+  authored: readonly (undefined | WebsiteAuthoredStyle)[],
+): Readonly<Record<string, SerializableValue>> {
+  const projections = authored.map((style) => legacyDividerProps(style?.divider));
+  const [first = {}] = projections;
+  const shared = JSON.stringify(first);
+  return projections.every((projection) => JSON.stringify(projection) === shared) ? first : {};
 }
 
 /*** Retains the pre-side contract projection for documents whose divider evidence has not changed. */

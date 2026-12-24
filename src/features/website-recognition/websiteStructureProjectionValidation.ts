@@ -25,7 +25,8 @@ export function matchesCanonicalPropSchema(
   schema: (typeof ZORA_COMPONENT_META)[string]['props'][string],
 ): boolean {
   const context = { definitions: schema.definitions, nodes };
-  return schema.responsive === true && isBreakpointRecord(value)
+  // Component colors have no per-viewport form, whatever a schema declares.
+  return schema.responsive === true && schema.type !== 'color' && isBreakpointRecord(value)
     ? Object.values(value).every((entry) => matchesValueSchema(context, entry, schema))
     : matchesValueSchema(context, value, schema);
 }
