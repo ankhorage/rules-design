@@ -58,6 +58,22 @@ test('carries foreground origin into assembled node properties', () => {
   );
 });
 
+test('keeps observed paint and its provenance where the component accepts only color roles', () => {
+  const document = documentWith({ '#inherited': theme });
+  const design = recognizeWebsiteDesignProperties(document);
+  const observed = design.nodes
+    .find((node) => node.sourceRef === '#inherited')
+    ?.colors.find((property) => property.name === 'color');
+  const heading = assembledHeading(theme);
+  const [page] = recognizeWebsiteDocument(document).pages;
+
+  expect(observed?.provenance).toBeDefined();
+  expect(heading.props.map((property) => property.name)).toContain('color');
+  expect(JSON.stringify(page.root)).not.toContain('"color"');
+  expect(JSON.stringify(page.root)).not.toContain('--text');
+  expect(design.tokenCandidates.map((token) => token.property)).not.toContain('foregroundOrigin');
+});
+
 test('never lends a folded wrapper origin to an owner without evidence', () => {
   const absent = assembledHeading(undefined);
   const inherited = assembledHeading({ kind: 'inherited' });

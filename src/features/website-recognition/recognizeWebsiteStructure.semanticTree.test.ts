@@ -104,7 +104,7 @@ const expectedSemanticTree: unknown = {
                   type: 'Card',
                 },
               ],
-              props: { m: '0px', p: '0px' },
+              props: { borderColor: 'rgb(0, 0, 0)', borderWidth: 0, m: '0px', p: '0px' },
               type: 'Grid',
             },
             {

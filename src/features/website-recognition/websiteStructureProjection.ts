@@ -4,6 +4,7 @@ import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
 import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
 import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
+import { websiteStructureComponentLayoutProps } from './websiteStructureComponentLayoutProps.js';
 import { componentCandidates } from './websiteStructureCompositeProps.js';
 import { consumesDescendantContent } from './websiteStructureContentConsumption.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
@@ -195,40 +196,8 @@ function observedCandidates(
     ...mediaCandidates(node, sourceChildren),
     ...linkCandidates(node, sourceChildren),
     ...websiteStructureProgressValues(node, semanticAttributes(node)),
-    ...componentLayoutProps(componentType, layout),
+    ...websiteStructureComponentLayoutProps(componentType, layout),
     ...componentCandidates(node, componentType, sourceChildren),
-  };
-}
-
-/*** Maps authored divider dimensions to its canonical bounds without freezing one capture rectangle. */
-function componentLayoutProps(
-  componentType: string,
-  layout: Readonly<Record<string, SerializableValue>>,
-): Readonly<Record<string, SerializableValue>> {
-  if (componentType !== 'Divider') return layout;
-  const { height, maxHeight, maxWidth, minHeight, minWidth, width, ...remaining } = layout;
-  return {
-    ...remaining,
-    ...(Object.hasOwn(layout, 'minWidth')
-      ? { minWidth }
-      : Object.hasOwn(layout, 'width')
-        ? { minWidth: width }
-        : {}),
-    ...(Object.hasOwn(layout, 'maxWidth')
-      ? { maxWidth }
-      : Object.hasOwn(layout, 'width')
-        ? { maxWidth: width }
-        : {}),
-    ...(Object.hasOwn(layout, 'minHeight')
-      ? { minHeight }
-      : Object.hasOwn(layout, 'height')
-        ? { minHeight: height }
-        : {}),
-    ...(Object.hasOwn(layout, 'maxHeight')
-      ? { maxHeight }
-      : Object.hasOwn(layout, 'height')
-        ? { maxHeight: height }
-        : {}),
   };
 }
 
