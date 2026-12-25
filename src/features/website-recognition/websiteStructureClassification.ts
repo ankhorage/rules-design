@@ -46,7 +46,6 @@ function recognizeMeasuredComponentType(
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
   display: string,
 ): string {
-  const evidence = websiteStructureEvidence(node);
   const children = childNodesByParent.get(node.sourceRef) ?? [];
   const descendants = descendantNodes(node, childNodesByParent);
   if (isTabs(children)) return canonicalComponentType('Tabs');
