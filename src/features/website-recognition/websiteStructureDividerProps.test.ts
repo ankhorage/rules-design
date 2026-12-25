@@ -62,10 +62,9 @@ test('does not turn conditional, theme-dependent, unknown, or container-border e
     [],
   );
   const red = border('var(--pixel-red)', '2px', 'solid');
-  const themed = withSide(
+  const themed = withSides(
     authoredNode({}, {}),
-    'top',
-    { ...red, color: { ...red.color, scheme: { status: 'dependent' as const } } },
+    { top: { ...red, color: { ...red.color, scheme: { status: 'dependent' } } } },
     ['dark', 'light'],
   );
   const unknown = withSide(
