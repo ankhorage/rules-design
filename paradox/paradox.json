@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.21.1",
+      "value": "v0.22.0",
       "color": "cb3837"
     },
     {
@@ -1468,6 +1468,37 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/websiteStructureProgressAnimation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteStructureProgressFill.ts"
+      ],
+      "exports": [
+        "websiteStructureProgressAnimation"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureProgressColorProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteStructureColorObservations.ts",
+        "src/features/website-recognition/websiteStructureProgressFill.ts"
+      ],
+      "exports": [
+        "websiteStructureProgressColorProps"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureProgressFill.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteStructureProgressValues.ts"
+      ],
+      "exports": [
+        "websiteStructureProgressFill"
+      ]
+    },
+    {
       "path": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1486,6 +1517,15 @@
       "exports": [
         "websiteStructureProgressLabel"
       ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/recognizeWebsiteDocument.ts",
+        "test/fixtures/websiteRecognitionProgressLinks.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/website-recognition/websiteStructureProgressValues.ts",
@@ -1509,6 +1549,7 @@
         "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
         "src/features/website-recognition/websiteStructureLayoutProps.ts",
         "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "src/features/website-recognition/websiteStructureProgressAnimation.ts",
         "src/features/website-recognition/websiteStructureProgressLabel.ts",
         "src/features/website-recognition/websiteStructureProgressValues.ts",
         "src/features/website-recognition/websiteStructureProjectionValidation.ts"
@@ -1620,6 +1661,7 @@
         "src/features/website-recognition/websiteResponsiveCondition.ts",
         "src/features/website-recognition/websiteStructureCompositeProps.ts",
         "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "src/features/website-recognition/websiteStructureProgressColorProps.ts",
         "src/features/website-recognition/websiteStructureProjection.ts",
         "src/features/website-recognition/websiteStructureViewportColorProps.ts"
       ],
@@ -11625,6 +11667,149 @@
       }
     },
     {
+      "name": "websiteStructureProgressAnimation",
+      "description": "States `animated` only when the source both declares a fill motion and was observed moving.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressAnimation.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "declaresMotion",
+      "description": "Recognizes a width transition with a duration, or a keyframe animation, on the fill.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressAnimation.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "movesWidth",
+      "description": "Reads one computed transition entry: its property and a duration above zero.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressAnimation.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "runs",
+      "description": "Recognizes a named computed animation with a duration above zero.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressAnimation.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "wasObservedMoving",
+      "description": "Requires two different fill widths within one viewport, which layout alone does not produce.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressAnimation.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "websiteStructureProgressColorProps",
+      "description": "Keeps the source fill and track colors of a progressbar as evidence of its two color props.\n\nThe published ProgressBar colors name a semantic role or a theme swatch. A captured paint proves\nneither, so no prop value is chosen: each proven paint is recorded with its origin for a consumer\nthat owns theme definitions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressColorProps.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "paintEvidence",
+      "description": "Records every captured paint of one source box as unresolved evidence of one color prop.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressColorProps.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPainted",
+      "description": "Recognizes a flat paint; transparency and images state no color.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressColorProps.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "websiteStructureProgressFill",
+      "description": "Selects the descendant proven to be the fill: its width states the progressbar's own fraction.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "progressFraction",
+      "description": "Reads the filled share the source semantics announce; a full or empty bar identifies no fill.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "authorsFraction",
+      "description": "Accepts an authored percentage width that equals the announced share.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "line": 37,
+        "column": 1
+      }
+    },
+    {
+      "name": "measuresFraction",
+      "description": "Accepts a box measured at the announced share of the progressbar in the same capture.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "matching",
+      "description": "Finds the same viewport and state so responsive captures are never mixed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
       "name": "animatedProgress",
       "description": "Recognizes a progressbar captured before its fill animation, with states observing only the bar.",
       "see": [],
@@ -11823,6 +12008,61 @@
       }
     },
     {
+      "name": "observed",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "line": 32,
+        "column": 9
+      }
+    },
+    {
+      "name": "recognizeProgress",
+      "description": "Recognizes the progress fixture with painted boxes and two captured fill widths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "captured",
+      "description": "Captures one painted box before and after its activation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "at",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "line": 70,
+        "column": 9
+      }
+    },
+    {
+      "name": "find",
+      "description": "Finds one emitted UiNode by its page-qualified identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
       "name": "websiteStructureProgressValues",
       "description": "Extracts numeric ARIA or native progress values from source semantics.",
       "see": [],
@@ -11851,7 +12091,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -11862,7 +12102,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 88,
+        "line": 89,
         "column": 1
       }
     },
@@ -11873,7 +12113,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 116,
+        "line": 117,
         "column": 1
       }
     },
@@ -11884,7 +12124,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 134,
+        "line": 135,
         "column": 1
       }
     },
@@ -11895,7 +12135,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 147,
+        "line": 148,
         "column": 1
       }
     },
@@ -11906,7 +12146,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 154,
+        "line": 155,
         "column": 1
       }
     },
@@ -11917,7 +12157,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 163,
+        "line": 164,
         "column": 1
       }
     },
@@ -11928,7 +12168,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 186,
+        "line": 187,
         "column": 1
       }
     },
@@ -11939,7 +12179,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 205,
+        "line": 209,
         "column": 1
       }
     },
@@ -11950,7 +12190,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 232,
+        "line": 236,
         "column": 1
       }
     },
@@ -11961,7 +12201,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 251,
+        "line": 255,
         "column": 1
       }
     },
@@ -11972,7 +12212,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 258,
+        "line": 262,
         "column": 1
       }
     },
@@ -11983,7 +12223,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 276,
+        "line": 280,
         "column": 1
       }
     },
@@ -11994,7 +12234,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 284,
+        "line": 288,
         "column": 1
       }
     },
@@ -12005,7 +12245,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 291,
+        "line": 295,
         "column": 1
       }
     },
@@ -12016,7 +12256,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjection.ts",
-        "line": 296,
+        "line": 300,
         "column": 1
       }
     },
@@ -12698,7 +12938,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -12709,7 +12949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 59,
+        "line": 65,
         "column": 1
       }
     },
@@ -12720,7 +12960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 89,
+        "line": 95,
         "column": 1
       }
     },
@@ -12731,7 +12971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 94,
+        "line": 100,
         "column": 1
       }
     },
@@ -12742,7 +12982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 107,
+        "line": 113,
         "column": 1
       }
     },
@@ -12753,7 +12993,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 127,
+        "line": 133,
         "column": 1
       }
     },
@@ -14429,6 +14669,26 @@
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutResponsiveFallback.test.ts"
       },
       {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressAnimation.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressAnimation.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressColorProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureColorObservations.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressColorProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressColorProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressColorProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProgressValues.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressFill.ts"
+      },
+      {
         "fromPath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
         "toPath": "test/fixtures/websiteRecognitionProgressLinks.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
@@ -14447,6 +14707,16 @@
         "fromPath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
         "toPath": "src/features/website-recognition/websiteStructureMixedContent.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "toPath": "test/fixtures/websiteRecognitionProgressLinks.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "toPath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
@@ -14496,6 +14766,11 @@
       {
         "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
         "toPath": "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProjection.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProgressAnimation.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
@@ -14616,6 +14891,11 @@
       {
         "fromPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
         "toPath": "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProgressColorProps.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {
@@ -22933,6 +23213,72 @@
         "sourcePath": "src/features/website-recognition/websiteStructureMixedContent.ts"
       },
       {
+        "fromSymbol": "websiteStructureProgressAnimation",
+        "toSymbol": "websiteStructureProgressFill",
+        "callExpression": "websiteStructureProgressFill",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressAnimation.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureProgressAnimation",
+        "toSymbol": "declaresMotion",
+        "callExpression": "declaresMotion",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressAnimation.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureProgressAnimation",
+        "toSymbol": "wasObservedMoving",
+        "callExpression": "wasObservedMoving",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressAnimation.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureProgressColorProps",
+        "toSymbol": "websiteStructureProgressFill",
+        "callExpression": "websiteStructureProgressFill",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressColorProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureProgressColorProps",
+        "toSymbol": "paintEvidence",
+        "callExpression": "paintEvidence",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressColorProps.ts"
+      },
+      {
+        "fromSymbol": "paintEvidence",
+        "toSymbol": "websiteStructureColorObservations",
+        "callExpression": "websiteStructureColorObservations",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressColorProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureProgressFill",
+        "toSymbol": "progressFraction",
+        "callExpression": "progressFraction",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressFill.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "toSymbol": "authorsFraction",
+        "callExpression": "authorsFraction",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressFill.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "toSymbol": "measuresFraction",
+        "callExpression": "measuresFraction",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressFill.ts"
+      },
+      {
+        "fromSymbol": "progressFraction",
+        "toSymbol": "websiteStructureProgressValues",
+        "callExpression": "websiteStructureProgressValues",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressFill.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "toSymbol": "matching",
+        "callExpression": "matching",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressFill.ts"
+      },
+      {
         "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
         "toSymbol": "moved",
         "callExpression": "moved",
@@ -23137,6 +23483,66 @@
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "toSymbol": "recognizeProgress",
+        "callExpression": "recognizeProgress",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "toSymbol": "observed",
+        "callExpression": "observed",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
+      },
+      {
+        "fromSymbol": "recognizeProgress",
+        "toSymbol": "websiteRecognitionProgressLinksDocument",
+        "callExpression": "websiteRecognitionProgressLinksDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "toSymbol": "captured",
+        "callExpression": "captured",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
+      },
+      {
+        "fromSymbol": "recognizeProgress",
+        "toSymbol": "recognizeWebsiteDocument",
+        "callExpression": "recognizeWebsiteDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
+      },
+      {
+        "fromSymbol": "recognizeProgress",
+        "toSymbol": "find",
+        "callExpression": "find",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
+      },
+      {
+        "fromSymbol": "captured",
+        "toSymbol": "at",
+        "callExpression": "at",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressProjection.test.ts",
+        "toSymbol": "find",
+        "callExpression": "find",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressProjection.test.ts"
+      },
+      {
         "fromSymbol": "websiteStructureProgressValues",
         "toSymbol": "numericValue",
         "callExpression": "numericValue",
@@ -23296,6 +23702,12 @@
         "fromSymbol": "observedCandidates",
         "toSymbol": "semanticAttributes",
         "callExpression": "semanticAttributes",
+        "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
+      },
+      {
+        "fromSymbol": "observedCandidates",
+        "toSymbol": "websiteStructureProgressAnimation",
+        "callExpression": "websiteStructureProgressAnimation",
         "sourcePath": "src/features/website-recognition/websiteStructureProjection.ts"
       },
       {
@@ -23902,6 +24314,12 @@
         "fromSymbol": "src/features/website-recognition/websiteStructureTreeNodes.ts",
         "toSymbol": "websiteStructureViewportColorProps",
         "callExpression": "websiteStructureViewportColorProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureTreeNodes.ts",
+        "toSymbol": "websiteStructureProgressColorProps",
+        "callExpression": "websiteStructureProgressColorProps",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {
