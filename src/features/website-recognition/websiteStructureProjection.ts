@@ -12,6 +12,7 @@ import { websiteStructureFlexFill } from './websiteStructureFlexFill.js';
 import { websiteStructureFontGlyphProps } from './websiteStructureFontGlyphProps.js';
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
+import { websiteStructureProgressAnimation } from './websiteStructureProgressAnimation.js';
 import { websiteStructureProgressLabel } from './websiteStructureProgressLabel.js';
 import { websiteStructureProgressValues } from './websiteStructureProgressValues.js';
 import { matchesCanonicalPropSchema } from './websiteStructureProjectionValidation.js';
@@ -196,6 +197,9 @@ function observedCandidates(
     ...mediaCandidates(node, sourceChildren),
     ...linkCandidates(node, sourceChildren),
     ...websiteStructureProgressValues(node, semanticAttributes(node)),
+    ...(componentType === 'ProgressBar'
+      ? websiteStructureProgressAnimation(node, sourceChildren)
+      : {}),
     ...websiteStructureComponentLayoutProps(componentType, layout),
     ...componentCandidates(node, componentType, sourceChildren),
   };
