@@ -4,6 +4,8 @@ import type {
   WebsiteRecognizedProp,
 } from '@ankhorage/contracts/website';
 
+import { websiteStructureDividerProps } from './websiteStructureDividerProps.js';
+
 /*** Retains source-linked structural and computed design evidence for later canonical projection. */
 export function recognizeWebsiteStructureProps(
   node: WebsiteObservedNode,
@@ -33,7 +35,22 @@ export function recognizeWebsiteStructureProps(
     ...(media.length === 0 ? [] : [recognizedProp('media', media)]),
     ...(headingLevel === null ? [] : [recognizedProp('level', headingLevel)]),
     ...computedDesignProps(node),
+    ...topBorderProps(node),
   ];
+}
+
+/*** Retains a border the source authored on the top edge only, which no all-sides border prop can state. */
+function topBorderProps(node: WebsiteObservedNode): readonly WebsiteRecognizedProp[] {
+  const authoredTopOnly = node.observations
+    .filter((observation) => observation.availability.status === 'available')
+    .every(
+      (observation) => Object.keys(observation.authored?.divider.sides ?? {}).join() === 'top',
+    );
+  if (!authoredTopOnly) return [];
+  const { color, thickness } = websiteStructureDividerProps(node);
+  return typeof color === 'string' && typeof thickness === 'number'
+    ? [recognizedProp('borderTopColor', color), recognizedProp('borderTopWidth', `${thickness}px`)]
+    : [];
 }
 
 const DESIGN_PROPERTIES = [
