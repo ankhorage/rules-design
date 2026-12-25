@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.22.0
+
+### Minor Changes
+
+- ac2f920: Project `ProgressBar.animated` only when the source fill declares a width, transform or keyframe motion and was observed moving. Keep the source fill and track paints as evidence of `color` and `trackColor`, which name theme colors that a captured paint does not prove. Requires ZORA 36.1.0.
+
+## 0.21.1
+
+### Patch Changes
+
+- 8d7a4c7: A button hidden by `display: none` in every captured viewport and state no longer appears as a visible empty View. It stays as source evidence; buttons shown anywhere are unchanged.
+
 ## 0.21.0
 
 ### Minor Changes

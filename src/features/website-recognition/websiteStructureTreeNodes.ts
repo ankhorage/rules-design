@@ -9,6 +9,7 @@ import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
 import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { componentCandidatesForObservation } from './websiteStructureCompositeProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
+import { websiteStructureProgressColorProps } from './websiteStructureProgressColorProps.js';
 import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.js';
 import { websiteStructureViewportColorProps } from './websiteStructureViewportColorProps.js';
 
@@ -33,7 +34,12 @@ export function createWebsiteStructureTreeNode(
   );
   const colorProps = uiNodes
     .filter((uiNode) => uiNode.id === node.sourceRef)
-    .flatMap((uiNode) => websiteStructureViewportColorProps(node, uiNode.type));
+    .flatMap((uiNode) => [
+      ...websiteStructureViewportColorProps(node, uiNode.type),
+      ...(uiNode.type === 'ProgressBar'
+        ? websiteStructureProgressColorProps(node, sourceChildren)
+        : []),
+    ]);
   const recognizedNode = {
     componentType,
     confidence: confidenceFor(componentType),

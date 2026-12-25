@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/rules-design",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "description": "Declarative catalog for reusable design rules.",
   "keywords": [
     "ankhorage",
@@ -103,7 +103,7 @@
     "@ankhorage/contracts": "31.1.0",
     "@ankhorage/rules": "^0.7.0",
     "@ankhorage/utility": "^1.14.0",
-    "@ankhorage/zora": "36.0.0"
+    "@ankhorage/zora": "36.1.0"
   },
   "devDependencies": {
     "@ankhorage/devtools": "^2.12.20",
