@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.23.0",
+      "value": "v0.24.0",
       "color": "cb3837"
     },
     {
@@ -1655,6 +1655,16 @@
       "exports": [
         "websiteStructureSchemeBoundColor"
       ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteStructureDividerProps.ts",
+        "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "test/fixtures/websiteAuthoredLayout.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/website-recognition/websiteStructureSemantics.ts",
@@ -6681,7 +6691,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteForegroundOrigin.test.ts",
-        "line": 89,
+        "line": 131,
         "column": 1
       }
     },
@@ -6692,7 +6702,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteForegroundOrigin.test.ts",
-        "line": 94,
+        "line": 136,
         "column": 9
       }
     },
@@ -6703,7 +6713,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteForegroundOrigin.test.ts",
-        "line": 127,
+        "line": 169,
         "column": 1
       }
     },
@@ -6714,7 +6724,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteForegroundOrigin.test.ts",
-        "line": 149,
+        "line": 191,
         "column": 1
       }
     },
@@ -10223,7 +10233,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
-        "line": 269,
+        "line": 270,
         "column": 9
       }
     },
@@ -10256,7 +10266,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 56,
+        "line": 55,
         "column": 1
       }
     },
@@ -10267,7 +10277,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
-        "line": 62,
+        "line": 61,
         "column": 1
       }
     },
@@ -11004,7 +11014,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.test.ts",
-        "line": 149,
+        "line": 157,
         "column": 1
       }
     },
@@ -11015,7 +11025,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.test.ts",
-        "line": 169,
+        "line": 180,
         "column": 1
       }
     },
@@ -11026,7 +11036,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.test.ts",
-        "line": 178,
+        "line": 189,
         "column": 1
       }
     },
@@ -11037,7 +11047,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -11048,7 +11058,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 46,
+        "line": 47,
         "column": 1
       }
     },
@@ -11059,7 +11069,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 62,
+        "line": 63,
         "column": 1
       }
     },
@@ -11070,18 +11080,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 73,
+        "line": 74,
         "column": 1
       }
     },
     {
-      "name": "borderColor",
-      "description": "Reads a proven border color, transparency included, without treating an unresolved or alternate theme value as a literal.",
+      "name": "dividerColor",
+      "description": "Reads a proven line color, transparency included; a theme color needs its own invariant verdict.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 93,
+        "line": 94,
         "column": 1
       }
     },
@@ -11092,7 +11102,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 104,
+        "line": 101,
         "column": 1
       }
     },
@@ -12919,6 +12929,28 @@
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureSchemeBoundColor.ts",
         "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "background",
+      "description": "Projects a themed surface carrying one scheme verdict.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "line",
+      "description": "Projects a themed top line carrying one scheme verdict.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts",
+        "line": 50,
         "column": 1
       }
     },
@@ -15052,6 +15084,21 @@
         "fromPath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
         "toPath": "src/features/website-recognition/websiteStructureGapProps.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts",
+        "toPath": "test/fixtures/websiteAuthoredLayout.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureDividerProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureSemantics.ts",
@@ -18843,15 +18890,15 @@
         "sourcePath": "src/features/recognition/recognizeWebsiteForegroundOrigin.test.ts"
       },
       {
-        "fromSymbol": "assembledHeading",
-        "toSymbol": "websiteObservationDocumentFixture",
-        "callExpression": "websiteObservationDocumentFixture",
-        "sourcePath": "src/features/recognition/recognizeWebsiteForegroundOrigin.test.ts"
-      },
-      {
         "fromSymbol": "src/features/recognition/recognizeWebsiteForegroundOrigin.test.ts",
         "toSymbol": "authored",
         "callExpression": "authored",
+        "sourcePath": "src/features/recognition/recognizeWebsiteForegroundOrigin.test.ts"
+      },
+      {
+        "fromSymbol": "assembledHeading",
+        "toSymbol": "websiteObservationDocumentFixture",
+        "callExpression": "websiteObservationDocumentFixture",
         "sourcePath": "src/features/recognition/recognizeWebsiteForegroundOrigin.test.ts"
       },
       {
@@ -22888,6 +22935,12 @@
       },
       {
         "fromSymbol": "legacyDividerProps",
+        "toSymbol": "dividerColor",
+        "callExpression": "dividerColor",
+        "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
+      },
+      {
+        "fromSymbol": "legacyDividerProps",
         "toSymbol": "pixelNumber",
         "callExpression": "pixelNumber",
         "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
@@ -22900,8 +22953,8 @@
       },
       {
         "fromSymbol": "sideProjection",
-        "toSymbol": "borderColor",
-        "callExpression": "borderColor",
+        "toSymbol": "dividerColor",
+        "callExpression": "dividerColor",
         "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
       },
       {
@@ -22911,7 +22964,7 @@
         "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
       },
       {
-        "fromSymbol": "borderColor",
+        "fromSymbol": "dividerColor",
         "toSymbol": "websiteAuthoredLiteral",
         "callExpression": "websiteAuthoredLiteral",
         "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
@@ -24565,6 +24618,66 @@
         "toSymbol": "declarations",
         "callExpression": "declarations",
         "sourcePath": "src/features/website-recognition/websiteStructureSchemeBoundColor.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts",
+        "toSymbol": "authoredValue",
+        "callExpression": "authoredValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts",
+        "toSymbol": "background",
+        "callExpression": "background",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts",
+        "toSymbol": "line",
+        "callExpression": "line",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
+      },
+      {
+        "fromSymbol": "background",
+        "toSymbol": "websiteStructureLayoutProps",
+        "callExpression": "websiteStructureLayoutProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
+      },
+      {
+        "fromSymbol": "background",
+        "toSymbol": "authoredNode",
+        "callExpression": "authoredNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
+      },
+      {
+        "fromSymbol": "line",
+        "toSymbol": "authoredNode",
+        "callExpression": "authoredNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
+      },
+      {
+        "fromSymbol": "line",
+        "toSymbol": "authoredValue",
+        "callExpression": "authoredValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
+      },
+      {
+        "fromSymbol": "line",
+        "toSymbol": "websiteStructureDividerProps",
+        "callExpression": "websiteStructureDividerProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeProjection.test.ts"
       },
       {
         "fromSymbol": "recognizeWebsiteStructureSemanticComponentType",
