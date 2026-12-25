@@ -30,7 +30,9 @@ function declaresMotion(fill: WebsiteObservedNode): boolean {
 
 /*** Reads one computed transition entry: its property and a duration above zero. */
 function movesWidth(entry: string): boolean {
-  const [property = ''] = entry.trim().split(/\s+/u);
+  const [first = ''] = entry.trim().split(/\s+/u);
+  // Browsers may omit the default `all` from the shorthand, leaving the duration first.
+  const property = /^\.?\d/u.test(first) ? 'all' : first;
   return WIDTH_MOTION.has(property) && Number(DURATION.exec(entry)?.[1] ?? 0) > 0;
 }
 

@@ -15,6 +15,10 @@ test('projects a fill that declares a width transition and was observed growing'
   expect(progress.ui?.props).toMatchObject({ animated: true, max: 10, value: 7 });
 });
 
+test('reads an omitted transition property as the default all', () => {
+  expect(recognizeProgress('0.6s', [0, 70]).ui?.props).toMatchObject({ animated: true });
+});
+
 test.each([
   ['declares no duration', 'all 0s ease 0s', [0, 70]],
   ['transitions only its color', 'background-color 1s ease 0s', [0, 70]],
