@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.0
+
+### Minor Changes
+
+- 0e13167: Keep authored `auto`, percentage and length margins instead of the captured pixel margins.
+
 ## 0.20.2
 
 ### Patch Changes

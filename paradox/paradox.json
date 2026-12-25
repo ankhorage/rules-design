@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.20.2",
+      "value": "v0.21.0",
       "color": "cb3837"
     },
     {
@@ -1163,6 +1163,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-recognition/websiteAuthoredLiteral.ts",
+        "src/features/website-recognition/websiteStructureAuthoredMargin.ts",
         "src/features/website-recognition/websiteStructureDividerProps.ts"
       ],
       "exports": [
@@ -1230,6 +1231,27 @@
       "exports": [
         "foldResponsiveMeasures",
         "ResponsiveMeasure"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
+        "src/features/website-recognition/websiteStructureAuthoredMargin.ts",
+        "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "test/fixtures/websiteAuthoredLayout.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureAuthoredMargin.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteAuthoredLiteral.ts"
+      ],
+      "exports": [
+        "websiteStructureAuthoredMargin"
       ]
     },
     {
@@ -1399,6 +1421,7 @@
         "src/features/website-recognition/websiteAuthoredLiteral.ts",
         "src/features/website-recognition/websiteContainerKind.ts",
         "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "src/features/website-recognition/websiteStructureAuthoredMargin.ts",
         "src/features/website-recognition/websiteStructureAuthoredProps.ts",
         "src/features/website-recognition/websiteStructureColorObservations.ts",
         "src/features/website-recognition/websiteStructureResponsiveProps.ts",
@@ -9786,7 +9809,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -9797,7 +9820,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 44,
+        "line": 45,
         "column": 1
       }
     },
@@ -9808,18 +9831,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 62,
+        "line": 63,
         "column": 1
       }
     },
     {
       "name": "computedDesignProps",
-      "description": "Retains complete available computed declarations instead of reducing design evidence to text alone.",
+      "description": "Retains complete available computed declarations instead of reducing design evidence to text alone.\nMargin sides with authored placement evidence keep that declaration instead of the capture pixels.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 91,
+        "line": 94,
         "column": 1
       }
     },
@@ -9830,7 +9853,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 101,
+        "line": 107,
         "column": 1
       }
     },
@@ -9841,7 +9864,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 134,
+        "line": 140,
         "column": 1
       }
     },
@@ -9852,7 +9875,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 142,
+        "line": 148,
         "column": 1
       }
     },
@@ -10062,6 +10085,28 @@
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteResponsiveFold.ts",
         "line": 126,
+        "column": 1
+      }
+    },
+    {
+      "name": "declared",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "line": 9,
+        "column": 7
+      }
+    },
+    {
+      "name": "websiteStructureAuthoredMargin",
+      "description": "Reads the margin sides whose unconditional authored literal states placement the computed capture\nvalue cannot: `auto` and percentages resolve to pixels of the captured window only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureAuthoredMargin.ts",
+        "line": 14,
         "column": 1
       }
     },
@@ -11150,7 +11195,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 62,
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "declaresOtherMargin",
+      "description": "Detects authored placement, such as `auto`, that an inline computed margin would override.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "line": 116,
         "column": 1
       }
     },
@@ -11161,7 +11217,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 114,
+        "line": 129,
         "column": 1
       }
     },
@@ -11172,7 +11228,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 130,
+        "line": 145,
         "column": 1
       }
     },
@@ -11183,7 +11239,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 150,
+        "line": 165,
         "column": 1
       }
     },
@@ -11194,7 +11250,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 161,
+        "line": 176,
         "column": 1
       }
     },
@@ -11205,7 +11261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 178,
+        "line": 193,
         "column": 1
       }
     },
@@ -11216,7 +11272,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 189,
+        "line": 204,
         "column": 1
       }
     },
@@ -11227,7 +11283,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 200,
+        "line": 215,
         "column": 1
       }
     },
@@ -11238,7 +11294,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 217,
+        "line": 232,
         "column": 1
       }
     },
@@ -11249,7 +11305,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 223,
+        "line": 238,
         "column": 1
       }
     },
@@ -11260,7 +11316,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 241,
+        "line": 256,
         "column": 1
       }
     },
@@ -11271,7 +11327,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 265,
+        "line": 280,
         "column": 1
       }
     },
@@ -11282,7 +11338,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 276,
+        "line": 291,
         "column": 1
       }
     },
@@ -11293,7 +11349,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 284,
+        "line": 299,
         "column": 1
       }
     },
@@ -11304,7 +11360,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 294,
+        "line": 309,
         "column": 1
       }
     },
@@ -11315,7 +11371,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 300,
+        "line": 315,
         "column": 1
       }
     },
@@ -11326,7 +11382,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 306,
+        "line": 321,
         "column": 1
       }
     },
@@ -11337,7 +11393,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 311,
+        "line": 326,
         "column": 1
       }
     },
@@ -14015,6 +14071,11 @@
       },
       {
         "fromPath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureAuthoredMargin.ts",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
         "toPath": "src/features/website-recognition/websiteStructureDividerProps.ts",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
       },
@@ -14047,6 +14108,31 @@
         "fromPath": "src/features/website-recognition/websiteResponsiveFold.ts",
         "toPath": "src/features/website-recognition/websiteResponsiveCondition.ts",
         "sourcePath": "src/features/website-recognition/websiteResponsiveFold.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toPath": "test/fixtures/websiteAuthoredLayout.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toPath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureAuthoredMargin.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureAuthoredMargin.ts",
+        "toPath": "src/features/website-recognition/websiteAuthoredLiteral.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
@@ -14201,6 +14287,11 @@
       {
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
         "toPath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureAuthoredMargin.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
@@ -21261,6 +21352,12 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
       },
       {
+        "fromSymbol": "computedDesignProps",
+        "toSymbol": "websiteStructureAuthoredMargin",
+        "callExpression": "websiteStructureAuthoredMargin",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
+      },
+      {
         "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
         "toSymbol": "recognizedProp",
         "callExpression": "recognizedProp",
@@ -21373,6 +21470,60 @@
         "toSymbol": "splitBreakpoints",
         "callExpression": "splitBreakpoints",
         "sourcePath": "src/features/website-recognition/websiteResponsiveFold.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toSymbol": "websiteStructureAuthoredMargin",
+        "callExpression": "websiteStructureAuthoredMargin",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toSymbol": "declared",
+        "callExpression": "declared",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toSymbol": "authoredNode",
+        "callExpression": "authoredNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toSymbol": "authoredValue",
+        "callExpression": "authoredValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toSymbol": "recognizeWebsiteStructureProps",
+        "callExpression": "recognizeWebsiteStructureProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts",
+        "toSymbol": "websiteStructureLayoutProps",
+        "callExpression": "websiteStructureLayoutProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredMargin.ts",
+        "toSymbol": "websiteAuthoredLiteral",
+        "callExpression": "websiteAuthoredLiteral",
+        "sourcePath": "src/features/website-recognition/websiteStructureAuthoredMargin.ts"
       },
       {
         "fromSymbol": "src/features/website-recognition/websiteStructureAuthoredProps.test.ts",
@@ -22398,6 +22549,18 @@
         "fromSymbol": "websiteStructureLayoutProps",
         "toSymbol": "surfaceProps",
         "callExpression": "surfaceProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureLayoutProps",
+        "toSymbol": "declaresOtherMargin",
+        "callExpression": "declaresOtherMargin",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toSymbol": "websiteStructureAuthoredMargin",
+        "callExpression": "websiteStructureAuthoredMargin",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
