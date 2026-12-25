@@ -4,6 +4,7 @@ import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/con
 import { websiteStructureColorObservations } from './websiteStructureColorObservations.js';
 import { websiteStructureDividerProps } from './websiteStructureDividerProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
+import { websiteStructureSchemeBoundColor } from './websiteStructureSchemeBoundColor.js';
 
 /*** Derives component-specific props from the existing source-backed hierarchy. */
 export function componentCandidates(
@@ -108,9 +109,15 @@ function iconProps(node: WebsiteObservedNode): Readonly<Record<string, Serializa
   };
 }
 
-/*** Checks that no comparable viewport paints the foreground differently. */
+/*** Checks that no comparable viewport paints the foreground differently or binds it to a scheme. */
 function sharesForeground(node: WebsiteObservedNode, color: string): boolean {
-  return websiteStructureColorObservations(node).every((item) => item.css?.color === color);
+  const observations = websiteStructureColorObservations(node);
+  return (
+    observations.every((item) => item.css?.color === color) &&
+    !websiteStructureSchemeBoundColor(observations, ({ foreground }) =>
+      foreground?.kind === 'theme' ? [foreground.declaration] : [],
+    )
+  );
 }
 
 /*** Rejects transparent browser color literals without assigning an unobserved fallback. */

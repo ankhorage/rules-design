@@ -64,7 +64,7 @@ function legacyDividerProps(divider: undefined | WebsiteAuthoredStyle['divider']
   const color = websiteAuthoredLiteral(divider?.color);
   const thickness = pixelNumber(websiteAuthoredLiteral(divider?.width) ?? '');
   return {
-    ...(color === null || isTransparent(color) ? {} : { color }),
+    ...(color === null ? {} : { color }),
     ...(thickness === null ? {} : { thickness }),
   };
 }
@@ -89,7 +89,7 @@ function sideProjection(authored: undefined | WebsiteAuthoredStyle): DividerProp
   };
 }
 
-/*** Reads a proven border color without treating an unresolved or alternate theme value as a literal. */
+/*** Reads a proven border color, transparency included, without treating an unresolved or alternate theme value as a literal. */
 function borderColor(
   border: WebsiteAuthoredBorder,
   colorSchemeVariants: WebsiteAuthoredStyle['colorScheme']['variants'],
@@ -97,11 +97,7 @@ function borderColor(
   const color = websiteAuthoredLiteral(border.color);
   const usesCustomProperty =
     border.color.status === 'authored' && border.color.value.includes('var(');
-  return color === null ||
-    isTransparent(color) ||
-    (usesCustomProperty && colorSchemeVariants?.length !== 0)
-    ? null
-    : color;
+  return usesCustomProperty && colorSchemeVariants?.length !== 0 ? null : color;
 }
 
 /*** Parses the positive pixel thickness the published Divider contract accepts. */
@@ -109,9 +105,4 @@ function pixelNumber(value: string): null | number {
   const match = /^(\d+(?:\.\d+)?)px$/u.exec(value);
   const thickness = match?.[1] === undefined ? null : Number(match[1]);
   return thickness === null || thickness <= 0 ? null : thickness;
-}
-
-/*** Rejects transparent colors instead of allowing a renderer default to invent a visible divider. */
-function isTransparent(value: string): boolean {
-  return value === 'transparent' || /^rgba\([^)]*,\s*0\s*\)$/u.test(value);
 }

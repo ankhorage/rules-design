@@ -50,7 +50,7 @@ test('never paints the measured divider line a second time as a box border', () 
   expect(Object.keys(divider.props ?? {})).not.toContain('borderWidth');
 });
 
-test('does not turn conditional, theme-dependent, transparent, or container-border evidence into a divider color', () => {
+test('does not turn conditional, theme-dependent, unknown, or container-border evidence into a divider color', () => {
   const conditional = withSide(
     authoredNode({}, {}),
     'top',
@@ -65,10 +65,10 @@ test('does not turn conditional, theme-dependent, transparent, or container-bord
     'dark',
     'light',
   ]);
-  const transparent = withSide(
+  const unknown = withSide(
     authoredNode({}, {}),
     'top',
-    border('transparent', '2px', 'solid'),
+    { ...border('transparent', '2px', 'solid'), color: { status: 'unknown' } },
     [],
   );
   const container = withSides(authoredNode({}, {}), {
@@ -76,7 +76,7 @@ test('does not turn conditional, theme-dependent, transparent, or container-bord
     top: border('#d9333a', '2px', 'solid'),
   });
 
-  for (const node of [conditional, themed, transparent]) {
+  for (const node of [conditional, themed, unknown]) {
     expect(websiteStructureDividerProps(node)).toEqual({
       orientation: 'horizontal',
       thickness: 2,
@@ -105,6 +105,45 @@ test('keeps each side property that every observation proves when others differ'
 
     expect(websiteStructureDividerProps(node)).toEqual(expected);
   }
+});
+
+test('keeps explicit transparency literally, apart from unknown and differing colors', () => {
+  for (const color of ['transparent', 'rgba(0, 0, 0, 0)', 'rgb(0 0 0 / 0%)', '#0000']) {
+    const sided = withSide(authoredNode({}, {}), 'left', border(color, '2px', 'solid'), []);
+    const base = authoredNode({}, {});
+    const unsided = {
+      ...base,
+      observations: base.observations.map((observation) => ({
+        ...observation,
+        authored: observation.authored && {
+          ...observation.authored,
+          divider: border(color, '2px', 'solid'),
+        },
+      })),
+    };
+
+    expect(websiteStructureDividerProps(sided)).toEqual({
+      color,
+      orientation: 'vertical',
+      thickness: 2,
+    });
+    expect(websiteStructureDividerProps(unsided)).toEqual({ color, thickness: 2 });
+    expect(assembleWebsiteStructureUiNode(sided, 'Divider', [], [], new Map())).toMatchObject([
+      { props: { color }, type: 'Divider' },
+    ]);
+  }
+
+  const first = withSides(authoredNode({}, {}), { top: border('transparent', '2px', 'solid') });
+  const [second] = withSides(authoredNode({}, {}), {
+    top: border('#d9333a', '2px', 'solid'),
+  }).observations;
+
+  expect(
+    websiteStructureDividerProps({
+      ...first,
+      observations: [...first.observations, { ...second, viewportId: 'other' }],
+    }),
+  ).toEqual({ orientation: 'horizontal', thickness: 2 });
 });
 
 function border(color: string, width: string, style: string) {

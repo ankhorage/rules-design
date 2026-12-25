@@ -13,6 +13,7 @@ import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { websiteStructureAuthoredProps } from './websiteStructureAuthoredProps.js';
 import { websiteStructureColorObservations } from './websiteStructureColorObservations.js';
 import { websiteStructureResponsiveProps } from './websiteStructureResponsiveProps.js';
+import { websiteStructureSchemeBoundColor } from './websiteStructureSchemeBoundColor.js';
 import { websiteStructureSpansContentWidth } from './websiteStructureSpansContentWidth.js';
 
 const ALIGN_ITEMS = new Map([
@@ -139,9 +140,20 @@ function stableComputedProps(
   return Object.fromEntries(
     Object.entries(props).filter(([name]) =>
       name === 'borderColor'
-        ? new Set(colorObservations.map((item) => item.css?.borderColor)).size < 2
+        ? sharesBorderColor(colorObservations)
         : hasStableComputedValue(name, observations),
     ),
+  );
+}
+
+/*** Checks that no comparable viewport paints the border differently or binds it to a scheme. */
+function sharesBorderColor(observations: readonly WebsiteNodeObservation[]): boolean {
+  return (
+    new Set(observations.map((item) => item.css?.borderColor)).size < 2 &&
+    !websiteStructureSchemeBoundColor(observations, ({ divider }) => [
+      divider.color,
+      ...Object.values(divider.sides ?? {}).map((side) => side.color),
+    ])
   );
 }
 

@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type {
+  WebsiteAuthoredValue,
   WebsiteNodeObservation,
   WebsiteObservationDocument,
   WebsiteObservedNode,
@@ -161,6 +162,72 @@ test('promotes no color of one scheme and reports a scheme difference as such', 
     ['viewport-2', BLUE],
     ['viewport-3', BLUE],
   ]);
+});
+
+/*** Adds authored border and foreground declarations to every observation of one painted color. */
+function declared(node: WebsiteObservedNode, declaration: WebsiteAuthoredValue) {
+  return {
+    ...node,
+    observations: node.observations.map((observation) => ({
+      ...observation,
+      authored: observation.authored && {
+        ...observation.authored,
+        background: { kind: 'unknown' as const },
+        colorScheme: { ...observation.authored.colorScheme, variants: ['dark' as const] },
+        divider: { ...observation.authored.divider, color: declaration },
+        foreground: { declaration, kind: 'theme' as const, reference: 'fg' },
+      },
+    })),
+  };
+}
+
+test('promotes no single-scheme color whose own declaration depends on the scheme', () => {
+  const dark = '@media (prefers-color-scheme: dark)';
+  const cases = [
+    authoredValue(BLUE, dark),
+    authoredValue('var(--fg)', null, { condition: dark, status: 'resolved', value: BLUE }),
+    authoredValue('light-dark(red, blue)'),
+    authoredValue('var(--fg)', null, {
+      condition: null,
+      status: 'resolved',
+      value: 'light-dark(red, blue)',
+    }),
+  ];
+
+  for (const declaration of cases) {
+    const { box, icon } = projected(
+      declared(painted([{ color: BLUE, scheme: 'dark' }]), declaration),
+    );
+
+    expect(box).not.toHaveProperty('borderColor');
+    expect(box).toMatchObject({ borderWidth: 1 });
+    expect(icon).not.toHaveProperty('color');
+  }
+});
+
+test('keeps a single-scheme color that no own declaration binds to a scheme', () => {
+  const cases = [
+    authoredValue(RED),
+    authoredValue(RED, '@media (max-width: 767px)'),
+    authoredValue('var(--fg)', null, { condition: null, status: 'resolved', value: RED }),
+  ];
+
+  for (const declaration of cases) {
+    const { box, icon } = projected(declared(painted([{ color: RED }]), declaration));
+
+    expect(box).toMatchObject({ borderColor: RED });
+    expect(icon).toMatchObject({ color: RED });
+  }
+});
+
+test('keeps a scheme-conditioned color that both schemes were observed to share', () => {
+  const node = painted([{ color: RED }, { color: RED, scheme: 'dark' }]);
+  const { box, icon } = projected(
+    declared(node, authoredValue(RED, '@media (prefers-color-scheme: dark)')),
+  );
+
+  expect(box).toMatchObject({ borderColor: RED });
+  expect(icon).toMatchObject({ color: RED });
 });
 
 test('reports a viewport difference within one scheme as a viewport difference', () => {
