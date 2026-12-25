@@ -1,5 +1,7 @@
 import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
+import { websiteStructureBackgroundImage } from './websiteStructureBackgroundImage.js';
+
 /*** Collects deterministic DOM, accessibility, CSS, media, and content evidence for classification. */
 export function websiteStructureEvidence(
   node: WebsiteObservedNode,
@@ -182,6 +184,7 @@ function isTransparentWrapper(
 ): boolean {
   const tagName = node.dom.tagName.toLowerCase();
   return (
+    websiteStructureBackgroundImage(node) === null &&
     children.length === 1 &&
     node.links.length === 0 &&
     node.media.length === 0 &&

@@ -4,6 +4,7 @@ import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
 import { createWebsiteRecognitionRuleSet } from './createWebsiteRecognitionRuleSet.js';
 import { websiteFontGlyphEvidence } from './websiteFontGlyphEvidence.js';
+import { websiteStructureBackgroundImage } from './websiteStructureBackgroundImage.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 import { recognizeWebsiteStructureSemanticComponentType } from './websiteStructureSemantics.js';
 
@@ -45,7 +46,6 @@ function recognizeMeasuredComponentType(
   childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
   display: string,
 ): string {
-  const evidence = websiteStructureEvidence(node);
   const children = childNodesByParent.get(node.sourceRef) ?? [];
   const descendants = descendantNodes(node, childNodesByParent);
   if (isTabs(children)) return canonicalComponentType('Tabs');
@@ -58,10 +58,26 @@ function recognizeMeasuredComponentType(
   if (isMetricCard(node, parent, childNodesByParent, descendants))
     return canonicalComponentType('MetricCard');
   if (isHero(node, children)) return canonicalComponentType('Hero');
-  if (isCard(node, parent, childNodesByParent)) return canonicalComponentType('Card');
-  if (isSectionHeader(children)) return canonicalComponentType('SectionHeader');
+  return recognizeBoxComponentType(node, parent, childNodesByParent, display);
+}
+
+/*** Separates a Card surface from section headers, grids and plain Views. */
+function recognizeBoxComponentType(
+  node: WebsiteObservedNode,
+  parent: null | WebsiteObservedNode,
+  childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
+  display: string,
+): string {
+  // Only View publishes background layers, so a proven background image is never projected as a Card.
+  const hasBackgroundImage = websiteStructureBackgroundImage(node) !== null;
+  if (!hasBackgroundImage && isCard(node, parent, childNodesByParent))
+    return canonicalComponentType('Card');
+  if (isSectionHeader(childNodesByParent.get(node.sourceRef) ?? []))
+    return canonicalComponentType('SectionHeader');
   if (display.includes('grid')) return canonicalComponentType('Grid');
-  return evidence.hasVisualRole ? canonicalComponentType('View') : 'Unknown';
+  return hasBackgroundImage || websiteStructureEvidence(node).hasVisualRole
+    ? canonicalComponentType('View')
+    : 'Unknown';
 }
 
 /*** Limits emitted identities to the requested published ZORA metadata entries. */
