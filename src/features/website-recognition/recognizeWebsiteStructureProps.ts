@@ -5,6 +5,7 @@ import type {
 } from '@ankhorage/contracts/website';
 
 import { websiteAuthoredLiteral } from './websiteAuthoredLiteral.js';
+import { websiteStructureAuthoredMargin } from './websiteStructureAuthoredMargin.js';
 import { websiteStructureDividerProps } from './websiteStructureDividerProps.js';
 
 /*** Retains source-linked structural and computed design evidence for later canonical projection. */
@@ -87,14 +88,19 @@ const DESIGN_PROPERTIES = [
   'textAlign',
 ] as const satisfies readonly (keyof WebsiteComputedCss)[];
 
-/*** Retains complete available computed declarations instead of reducing design evidence to text alone. */
+/*** Retains complete available computed declarations instead of reducing design evidence to text alone.
+ * Margin sides with authored placement evidence keep that declaration instead of the capture pixels.
+ */
 function computedDesignProps(node: WebsiteObservedNode): readonly WebsiteRecognizedProp[] {
-  const css = node.observations.find(
-    (observation) => observation.availability.status === 'available' && observation.css !== null,
-  )?.css;
-  return css === undefined || css === null
-    ? []
-    : DESIGN_PROPERTIES.map((name) => recognizedProp(name, computedValue(css, name)));
+  const observation = node.observations.find(
+    (item) => item.availability.status === 'available' && item.css !== null,
+  );
+  const css = observation?.css;
+  if (css === undefined || css === null) return [];
+  const margin = { ...css.margin, ...websiteStructureAuthoredMargin(observation?.authored) };
+  return DESIGN_PROPERTIES.map((name) =>
+    recognizedProp(name, computedValue({ ...css, margin }, name)),
+  );
 }
 
 /*** Converts the contract's structured CSS edges to a serializable recognition value. */

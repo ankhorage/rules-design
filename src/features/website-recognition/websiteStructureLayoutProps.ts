@@ -10,6 +10,7 @@ import type {
 import { websiteAuthoredLiteral } from './websiteAuthoredLiteral.js';
 import { websiteContainerKind } from './websiteContainerKind.js';
 import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
+import { websiteStructureAuthoredMargin } from './websiteStructureAuthoredMargin.js';
 import { websiteStructureAuthoredProps } from './websiteStructureAuthoredProps.js';
 import { websiteStructureColorObservations } from './websiteStructureColorObservations.js';
 import { websiteStructureResponsiveProps } from './websiteStructureResponsiveProps.js';
@@ -91,7 +92,7 @@ export function websiteStructureLayoutProps(
   const responsiveProps = websiteStructureResponsiveProps(responsiveObservations);
   // An authored or intrinsic proportion determines the height that the measured box would freeze.
   const keepsMeasuredHeight = !Object.hasOwn(authoredProps, 'aspectRatio') && proportion === null;
-  const computedProps = stableComputedProps(
+  const computedProps: Record<string, SerializableValue> = stableComputedProps(
     {
       ...boxProps(css, measuredRect, keepsMeasuredHeight),
       ...flexProps(css, () => websiteStructureSpansContentWidth(node, descendants, 'column')),
@@ -100,6 +101,7 @@ export function websiteStructureLayoutProps(
     responsiveObservations,
     colorObservations,
   );
+  if (declaresOtherMargin(css, responsiveObservations)) delete computedProps.m;
   return {
     ...computedProps,
     ...(Object.hasOwn(authoredProps, 'aspectRatio') || proportion === null
@@ -108,6 +110,19 @@ export function websiteStructureLayoutProps(
     ...authoredProps,
     ...responsiveProps,
   };
+}
+
+/*** Detects authored placement, such as `auto`, that an inline computed margin would override. */
+function declaresOtherMargin(
+  css: WebsiteComputedCss,
+  observations: readonly { readonly authored: undefined | WebsiteAuthoredStyle }[],
+): boolean {
+  const computed = new Map(Object.entries(css.margin));
+  return observations.some(({ authored }) =>
+    Object.entries(websiteStructureAuthoredMargin(authored)).some(
+      ([side, value]) => computed.get(side) !== value,
+    ),
+  );
 }
 
 /*** Keeps an authored background only when every comparable viewport proves that exact color. */
