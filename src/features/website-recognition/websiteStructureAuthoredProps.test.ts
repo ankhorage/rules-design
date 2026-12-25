@@ -76,6 +76,7 @@ test('projects a source-inspected theme color when no alternate scheme can repla
     }),
     kind: 'theme',
     reference: '--brand-red',
+    scheme: { status: 'invariant' },
   });
   const [observation] = node.observations;
   if (observation.authored === undefined)

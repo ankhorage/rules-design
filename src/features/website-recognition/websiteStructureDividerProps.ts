@@ -1,6 +1,7 @@
 import type { SerializableValue } from '@ankhorage/contracts';
 import type {
   WebsiteAuthoredBorder,
+  WebsiteAuthoredColor,
   WebsiteAuthoredStyle,
   WebsiteObservedNode,
 } from '@ankhorage/contracts/website';
@@ -61,7 +62,7 @@ function sharedDividerProps(
 /*** Retains the pre-side contract projection for documents whose divider evidence has not changed. */
 function legacyDividerProps(divider: undefined | WebsiteAuthoredStyle['divider']): DividerProps {
   if (websiteAuthoredLiteral(divider?.style) !== 'solid') return {};
-  const color = websiteAuthoredLiteral(divider?.color);
+  const color = dividerColor(divider?.color);
   const thickness = pixelNumber(websiteAuthoredLiteral(divider?.width) ?? '');
   return {
     ...(color === null ? {} : { color }),
@@ -80,7 +81,7 @@ function sideProjection(authored: undefined | WebsiteAuthoredStyle): DividerProp
   const [side, border] = entry;
   if (websiteAuthoredLiteral(border.style) !== 'solid') return {};
   const orientation = SIDE_ORIENTATIONS.get(side);
-  const color = borderColor(border, authored.colorScheme.variants);
+  const color = dividerColor(border.color);
   const thickness = pixelNumber(websiteAuthoredLiteral(border.width) ?? '');
   return {
     ...(color === null ? {} : { color }),
@@ -89,15 +90,11 @@ function sideProjection(authored: undefined | WebsiteAuthoredStyle): DividerProp
   };
 }
 
-/*** Reads a proven border color, transparency included, without treating an unresolved or alternate theme value as a literal. */
-function borderColor(
-  border: WebsiteAuthoredBorder,
-  colorSchemeVariants: WebsiteAuthoredStyle['colorScheme']['variants'],
-): null | string {
-  const color = websiteAuthoredLiteral(border.color);
-  const usesCustomProperty =
-    border.color.status === 'authored' && border.color.value.includes('var(');
-  return usesCustomProperty && colorSchemeVariants?.length !== 0 ? null : color;
+/*** Reads a proven line color, transparency included; a theme color needs its own invariant verdict. */
+function dividerColor(color: undefined | WebsiteAuthoredColor): null | string {
+  if (color?.status !== 'authored') return null;
+  if (color.value.includes('var(') && color.scheme?.status !== 'invariant') return null;
+  return websiteAuthoredLiteral(color);
 }
 
 /*** Parses the positive pixel thickness the published Divider contract accepts. */

@@ -61,10 +61,13 @@ test('does not turn conditional, theme-dependent, unknown, or container-border e
     },
     [],
   );
-  const themed = withSide(authoredNode({}, {}), 'top', border('var(--pixel-red)', '2px', 'solid'), [
-    'dark',
-    'light',
-  ]);
+  const red = border('var(--pixel-red)', '2px', 'solid');
+  const themed = withSide(
+    authoredNode({}, {}),
+    'top',
+    { ...red, color: { ...red.color, scheme: { status: 'dependent' as const } } },
+    ['dark', 'light'],
+  );
   const unknown = withSide(
     authoredNode({}, {}),
     'top',
@@ -147,14 +150,17 @@ test('keeps explicit transparency literally, apart from unknown and differing co
 });
 
 function border(color: string, width: string, style: string) {
+  const declared = authoredValue(
+    color,
+    null,
+    color.startsWith('var(')
+      ? { condition: null, status: 'resolved' as const, value: '#d9333a' }
+      : undefined,
+  );
   return {
-    color: authoredValue(
-      color,
-      null,
-      color.startsWith('var(')
-        ? { condition: null, status: 'resolved' as const, value: '#d9333a' }
-        : undefined,
-    ),
+    color: color.startsWith('var(')
+      ? { ...declared, scheme: { status: 'invariant' as const } }
+      : declared,
     style: authoredValue(style),
     width: authoredValue(
       width,

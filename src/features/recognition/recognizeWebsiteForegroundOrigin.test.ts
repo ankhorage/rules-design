@@ -85,6 +85,48 @@ test('never lends a folded wrapper origin to an owner without evidence', () => {
   });
 });
 
+test('keeps samples that differ only in their scheme verdict', () => {
+  const dependent: WebsiteForegroundOrigin = { ...theme, scheme: { status: 'dependent' } };
+  const invariant: WebsiteForegroundOrigin = { ...theme, scheme: { status: 'invariant' } };
+  const document = documentWith({ '#inherited': dependent });
+  const [page] = document.pages;
+  const nodes = page.nodes.map((node) => ({
+    ...node,
+    observations:
+      node.sourceRef === '#inherited'
+        ? node.observations.flatMap((observation) => [
+            observation,
+            { ...observation, authored: authored(invariant), stateId: 'focus' },
+          ])
+        : node.observations,
+  }));
+  const states = [...page.states, { id: 'focus', name: 'Focus' }];
+  const retained = recognizeWebsiteDesignProperties({
+    ...document,
+    pages: [{ ...page, nodes, states }],
+  })
+    .nodes.find((candidate) => candidate.sourceRef === '#inherited')
+    ?.colors.filter((property) => property.name === 'foregroundOrigin')
+    .map((property) => property.value);
+
+  expect(retained).toContainEqual(dependent);
+  expect(retained).toContainEqual(invariant);
+});
+
+test('keeps the scheme verdict of a folded wrapper beside its owner', () => {
+  const dependent: WebsiteForegroundOrigin = {
+    kind: 'explicit',
+    scheme: { status: 'dependent' },
+    value: 'red',
+  };
+  const origin = assembledHeading(dependent).props.find(
+    (property) => property.name === 'foregroundOrigin',
+  );
+
+  expect(JSON.stringify(origin)).toContain('"scheme":{"status":"dependent"}');
+  expect(JSON.stringify(origin?.originalValues)).toContain('{"kind":"explicit","value":"red"}');
+});
+
 /*** Assembles a heading that absorbs its explicitly colored transparent wrapper. */
 function assembledHeading(foreground: undefined | WebsiteForegroundOrigin) {
   const document = websiteObservationDocumentFixture();
