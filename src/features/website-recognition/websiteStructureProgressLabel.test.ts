@@ -61,6 +61,116 @@ test('does not promote unmeasured progressbar text into the inside label', () =>
   expect(find(recognized.root, `["home","${bar}"]`)?.props).toEqual({ max: 10, value: 7 });
 });
 
+test('consumes the announced label while its animated fill still measures zero wide', () => {
+  const children = animatedProgress({});
+
+  expect(children.progress?.props).toEqual({
+    label: 'Skill progress',
+    labelPlacement: 'inside',
+    max: 10,
+    value: 7,
+  });
+  expect(children.label).toBeUndefined();
+});
+
+test.each([
+  ['the progressbar does not announce', { valueText: '70% (Something else)' }],
+  ['renders outside the progressbar line', { label: (node: WebsiteObservedNode) => dropped(node) }],
+  [
+    'is interactive',
+    {
+      label: (node: WebsiteObservedNode) => ({
+        ...node,
+        links: [{ label: null, sourceRef: label, url: 'https://example.test/skill' }],
+      }),
+    },
+  ],
+  [
+    'sits in a hidden fill',
+    { fill: (node: WebsiteObservedNode) => styled(node, { opacity: '0' }) },
+  ],
+  [
+    'carries media',
+    {
+      label: (node: WebsiteObservedNode) => ({
+        ...node,
+        media: [
+          {
+            alt: null,
+            assetId: 'icon',
+            kind: 'image' as const,
+            sourceRef: label,
+            url: 'https://example.test/icon.png',
+          },
+        ],
+      }),
+    },
+  ],
+] as const)('keeps a separate label that %s under a zero-width fill', (_case, change) => {
+  const children = animatedProgress(change);
+
+  expect(children.progress?.props).toEqual({ max: 10, value: 7 });
+  expect(children.label).toBeDefined();
+});
+
+/*** Recognizes a progressbar captured before its fill animation, with states observing only the bar. */
+function animatedProgress(change: {
+  readonly valueText?: string;
+  readonly fill?: (node: WebsiteObservedNode) => WebsiteObservedNode;
+  readonly label?: (node: WebsiteObservedNode) => WebsiteObservedNode;
+}): { readonly label: UiNode | undefined; readonly progress: UiNode | undefined } {
+  const document = websiteRecognitionProgressLinksDocument();
+  const [page] = document.pages;
+  const nodes = page.nodes.map((node) => {
+    if (node.sourceRef === bar)
+      return {
+        ...node,
+        dom: {
+          ...node.dom,
+          attributes: { 'aria-valuetext': change.valueText ?? '70% (Skill progress)' },
+        },
+        observations: [
+          ...node.observations,
+          ...node.observations.map((observation) => ({ ...observation, stateId: 'triggered' })),
+        ],
+      };
+    if (node.sourceRef === fill) return (change.fill ?? ((item) => item))(resized(node, 0));
+    return node.sourceRef === label ? (change.label ?? ((item) => item))(node) : node;
+  });
+  const states = [...page.states, { id: 'triggered', name: 'Triggered' }];
+  const [recognized] = recognizeWebsiteDocument({
+    ...document,
+    pages: [{ ...page, nodes, states }],
+  }).pages;
+  return {
+    label: find(recognized.root, `["home","${label}"]`),
+    progress: find(recognized.root, `["home","${bar}"]`),
+  };
+}
+
+/*** Moves every captured box below the progressbar. */
+function dropped(node: WebsiteObservedNode): WebsiteObservedNode {
+  return {
+    ...node,
+    observations: node.observations.map((observation) => ({
+      ...observation,
+      rect:
+        observation.rect === null ? null : { ...observation.rect, y: observation.rect.y + 10_000 },
+    })),
+  };
+}
+
+/*** Overrides computed style in every capture. */
+function styled(node: WebsiteObservedNode, css: { readonly opacity: string }): WebsiteObservedNode {
+  return {
+    ...node,
+    observations: node.observations.map((observation) => ({
+      ...observation,
+      css: observation.css === null ? null : { ...observation.css, ...css },
+    })),
+  };
+}
+
 /*** Recognizes the progress fixture with one source node replaced. */
 function progressSiblings(
   sourceRef: string,
