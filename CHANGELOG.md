@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0
+
+### Minor Changes
+
+- 196d7d0: Recognition projects a source-proven CSS background image onto `View.backgroundLayers`, including its intrinsic size and position. Requires ZORA 36.2.1.
+
 ## 0.22.0
 
 ### Minor Changes
