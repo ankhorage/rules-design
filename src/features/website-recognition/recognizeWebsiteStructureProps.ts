@@ -4,6 +4,7 @@ import type {
   WebsiteRecognizedProp,
 } from '@ankhorage/contracts/website';
 
+import { websiteAuthoredLiteral } from './websiteAuthoredLiteral.js';
 import { websiteStructureDividerProps } from './websiteStructureDividerProps.js';
 
 /*** Retains source-linked structural and computed design evidence for later canonical projection. */
@@ -39,18 +40,36 @@ export function recognizeWebsiteStructureProps(
   ];
 }
 
-/*** Retains a border the source authored on the top edge only, which no all-sides border prop can state. */
+/*** Retains a border the source paints on the top edge only, which no all-sides border prop can state. */
 function topBorderProps(node: WebsiteObservedNode): readonly WebsiteRecognizedProp[] {
-  const authoredTopOnly = node.observations
-    .filter((observation) => observation.availability.status === 'available')
-    .every(
-      (observation) => Object.keys(observation.authored?.divider.sides ?? {}).join() === 'top',
-    );
-  if (!authoredTopOnly) return [];
-  const { color, thickness } = websiteStructureDividerProps(node);
+  const painted = {
+    ...node,
+    observations: node.observations
+      .filter((observation) => observation.availability.status === 'available')
+      .map(withPaintedSides),
+  };
+  const topOnly = painted.observations.every(
+    (observation) => Object.keys(observation.authored?.divider.sides ?? {}).join() === 'top',
+  );
+  if (!topOnly) return [];
+  const { color, thickness } = websiteStructureDividerProps(painted);
   return typeof color === 'string' && typeof thickness === 'number'
     ? [recognizedProp('borderTopColor', color), recognizedProp('borderTopWidth', `${thickness}px`)]
     : [];
+}
+
+/*** Drops the sides authored with a zero width, which paint nothing. */
+function withPaintedSides(
+  observation: WebsiteObservedNode['observations'][number],
+): WebsiteObservedNode['observations'][number] {
+  const { authored } = observation;
+  if (authored?.divider.sides === undefined) return observation;
+  const sides = Object.fromEntries(
+    Object.entries(authored.divider.sides).filter(
+      ([, border]) => !/^0(?:px)?$/u.test(websiteAuthoredLiteral(border.width) ?? ''),
+    ),
+  );
+  return { ...observation, authored: { ...authored, divider: { ...authored.divider, sides } } };
 }
 
 const DESIGN_PROPERTIES = [

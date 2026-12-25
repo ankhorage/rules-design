@@ -39,7 +39,9 @@ test('retains a border authored on the top edge only, and nothing for other side
     style: authoredValue('solid'),
     width: authoredValue('1px'),
   };
-  const bordered = (sides: { readonly bottom?: typeof side; readonly top?: typeof side }) => {
+  const unpainted = { ...side, width: authoredValue('0px') };
+  type Sides = Partial<Record<'bottom' | 'left' | 'right' | 'top', typeof side>>;
+  const bordered = (sides: Sides) => {
     const node = authoredNode({}, {});
     return {
       ...node,
@@ -63,6 +65,9 @@ test('retains a border authored on the top edge only, and nothing for other side
     borderTopColor: 'rgb(62, 72, 88)',
     borderTopWidth: '1px',
   });
+  expect(
+    values(bordered({ bottom: unpainted, left: unpainted, right: unpainted, top: side })),
+  ).toEqual({ borderTopColor: 'rgb(62, 72, 88)', borderTopWidth: '1px' });
   expect(values(bordered({ bottom: side }))).toEqual({});
   expect(values(bordered({ bottom: side, top: side }))).toEqual({});
 });
