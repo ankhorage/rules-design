@@ -100,10 +100,10 @@
   "dependencies": {
     "@ankhorage/ankh": "^0.13.25",
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "30.2.0",
+    "@ankhorage/contracts": "31.0.0",
     "@ankhorage/rules": "^0.7.0",
     "@ankhorage/utility": "^1.14.0",
-    "@ankhorage/zora": "35.0.1"
+    "@ankhorage/zora": "36.0.0"
   },
   "devDependencies": {
     "@ankhorage/devtools": "^2.12.20",

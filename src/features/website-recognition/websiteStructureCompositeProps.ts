@@ -1,8 +1,10 @@
 import type { SerializableValue } from '@ankhorage/contracts';
 import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
+import { websiteStructureColorObservations } from './websiteStructureColorObservations.js';
 import { websiteStructureDividerProps } from './websiteStructureDividerProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
+import { websiteStructureSchemeBoundColor } from './websiteStructureSchemeBoundColor.js';
 
 /*** Derives component-specific props from the existing source-backed hierarchy. */
 export function componentCandidates(
@@ -94,7 +96,7 @@ function dividerPosition(node: WebsiteObservedNode): Readonly<Record<string, Ser
     : {};
 }
 
-/*** Retains image-backed icon appearance only when its square measured size is exact evidence. */
+/*** Retains image-backed icon appearance: a color every comparable viewport shares, and an exact square size. */
 function iconProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
   const observation = node.observations.find(
     (candidate) => candidate.availability.status === 'available' && candidate.css !== null,
@@ -102,9 +104,20 @@ function iconProps(node: WebsiteObservedNode): Readonly<Record<string, Serializa
   if (observation?.css === null || observation === undefined) return {};
   const { css, rect } = observation;
   return {
-    ...(isTransparent(css.color) ? {} : { color: css.color }),
+    ...(isTransparent(css.color) || !sharesForeground(node, css.color) ? {} : { color: css.color }),
     ...(rect !== null && rect.width === rect.height && rect.width > 0 ? { size: rect.width } : {}),
   };
+}
+
+/*** Checks that no comparable viewport paints the foreground differently or binds it to a scheme. */
+function sharesForeground(node: WebsiteObservedNode, color: string): boolean {
+  const observations = websiteStructureColorObservations(node);
+  return (
+    observations.every((item) => item.css?.color === color) &&
+    !websiteStructureSchemeBoundColor(observations, ({ foreground }) =>
+      foreground?.kind === 'theme' ? [foreground.declaration] : [],
+    )
+  );
 }
 
 /*** Rejects transparent browser color literals without assigning an unobserved fallback. */

@@ -3,6 +3,7 @@ import type {
   WebsiteAuthoredStyle,
   WebsiteAuthoredValue,
   WebsiteComputedCss,
+  WebsiteNodeObservation,
   WebsiteObservedNode,
 } from '@ankhorage/contracts/website';
 
@@ -10,7 +11,9 @@ import { websiteAuthoredLiteral } from './websiteAuthoredLiteral.js';
 import { websiteContainerKind } from './websiteContainerKind.js';
 import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { websiteStructureAuthoredProps } from './websiteStructureAuthoredProps.js';
+import { websiteStructureColorObservations } from './websiteStructureColorObservations.js';
 import { websiteStructureResponsiveProps } from './websiteStructureResponsiveProps.js';
+import { websiteStructureSchemeBoundColor } from './websiteStructureSchemeBoundColor.js';
 import { websiteStructureSpansContentWidth } from './websiteStructureSpansContentWidth.js';
 
 const ALIGN_ITEMS = new Map([
@@ -35,7 +38,6 @@ const JUSTIFY_CONTENT = new Map([
 const GRID_TRACK = /^\d+(?:\.\d+)?px$/u;
 const COMPUTED_CSS_BASES = new Map<string, (css: WebsiteComputedCss) => unknown>([
   ['align', (css) => [websiteContainerKind(css), css.alignItems]],
-  ['borderColor', (css) => css.borderColor],
   ['borderWidth', (css) => css.borderWidth],
   ['columnGap', (css) => css.gap],
   ['cols', (css) => css.gridTemplateColumns],
@@ -53,7 +55,9 @@ const COMPUTED_CSS_BASES = new Map<string, (css: WebsiteComputedCss) => unknown>
 /*** Projects directly compatible measured layout evidence without translating it into design tokens.
  *
  * Width bounds, flex share and gaps are authored evidence of every observed viewport of the primary
- * state, placed on the Surface breakpoint of that viewport's width.
+ * state, placed on the Surface breakpoint of that viewport's width. Colors have no per-viewport or
+ * per-scheme form: `bg` and `borderColor` are projected only when every viewport and color scheme of
+ * that state proves the same one.
  */
 export function websiteStructureLayoutProps(
   node: WebsiteObservedNode,
@@ -65,7 +69,8 @@ export function websiteStructureLayoutProps(
   );
   if (observation === undefined || observation.css === null || observation.rect === null) return {};
   const { authored, css, rect } = observation;
-  const authoredProps = websiteStructureAuthoredProps(authored);
+  const colorObservations = websiteStructureColorObservations(node, observation);
+  const authoredProps = stableAuthoredProps(authored, colorObservations);
   const measuredRect = hasMeasuredMedia(node) ? rect : null;
   const proportion = intrinsicProportion(authored, css, measuredRect);
   const responsiveObservations = node.observations.flatMap((item) =>
@@ -93,6 +98,7 @@ export function websiteStructureLayoutProps(
       ...surfaceProps(css),
     },
     responsiveObservations,
+    colorObservations,
   );
   return {
     ...computedProps,
@@ -102,6 +108,18 @@ export function websiteStructureLayoutProps(
     ...authoredProps,
     ...responsiveProps,
   };
+}
+
+/*** Keeps an authored background only when every comparable viewport proves that exact color. */
+function stableAuthoredProps(
+  authored: undefined | WebsiteAuthoredStyle,
+  observations: readonly WebsiteNodeObservation[],
+): Readonly<Record<string, SerializableValue>> {
+  const props = websiteStructureAuthoredProps(authored);
+  const { bg, ...rest } = props;
+  return observations.every((item) => websiteStructureAuthoredProps(item.authored).bg === bg)
+    ? props
+    : rest;
 }
 
 /*** Drops a first-capture computed value when the same source state changes between captured viewports.
@@ -117,9 +135,25 @@ function stableComputedProps(
     readonly css: WebsiteComputedCss;
     readonly rect: { readonly height: number; readonly width: number };
   }[],
+  colorObservations: readonly WebsiteNodeObservation[],
 ): Readonly<Record<string, SerializableValue>> {
   return Object.fromEntries(
-    Object.entries(props).filter(([name]) => hasStableComputedValue(name, observations)),
+    Object.entries(props).filter(([name]) =>
+      name === 'borderColor'
+        ? sharesBorderColor(colorObservations)
+        : hasStableComputedValue(name, observations),
+    ),
+  );
+}
+
+/*** Checks that no comparable viewport paints the border differently or binds it to a scheme. */
+function sharesBorderColor(observations: readonly WebsiteNodeObservation[]): boolean {
+  return (
+    new Set(observations.map((item) => item.css?.borderColor)).size < 2 &&
+    !websiteStructureSchemeBoundColor(observations, ({ divider }) => [
+      divider.color,
+      ...Object.values(divider.sides ?? {}).map((side) => side.color),
+    ])
   );
 }
 
