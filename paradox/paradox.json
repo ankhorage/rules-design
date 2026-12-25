@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.21.0",
+      "value": "v0.21.1",
       "color": "cb3837"
     },
     {
@@ -1141,6 +1141,7 @@
         "src/features/website-recognition/websiteResponsiveCondition.ts",
         "src/features/website-recognition/websiteStructureClassification.ts",
         "src/features/website-recognition/websiteStructureEvidence.ts",
+        "src/features/website-recognition/websiteStructureHiddenControl.ts",
         "src/features/website-recognition/websiteStructureSourceIndex.ts",
         "src/features/website-recognition/websiteStructureTreeNodes.ts"
       ],
@@ -1403,6 +1404,23 @@
       "dependencies": [],
       "exports": [
         "websiteStructureGapProps"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/recognizeWebsiteDocument.ts",
+        "test/fixtures/websiteRecognition.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureHiddenControl.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "websiteStructureHiddenControl"
       ]
     },
     {
@@ -2819,7 +2837,7 @@
       "modulePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -9688,7 +9706,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 26,
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "pageContext",
+      "description": "Derives the page-wide facts once before the source traversal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "line": 43,
         "column": 1
       }
     },
@@ -9699,7 +9728,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 37,
+        "line": 55,
         "column": 1
       }
     },
@@ -9710,7 +9739,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 88,
+        "line": 98,
         "column": 1
       }
     },
@@ -9721,7 +9750,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 93,
+        "line": 103,
         "column": 1
       }
     },
@@ -9732,7 +9761,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 98,
+        "line": 108,
         "column": 1
       }
     },
@@ -9743,7 +9772,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 135,
+        "line": 145,
         "column": 1
       }
     },
@@ -9754,7 +9783,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 183,
+        "line": 193,
         "column": 1
       }
     },
@@ -9765,7 +9794,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 206,
+        "line": 216,
         "column": 1
       }
     },
@@ -9776,7 +9805,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
-        "line": 245,
+        "line": 255,
         "column": 1
       }
     },
@@ -11174,6 +11203,61 @@
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureGapProps.ts",
         "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "control",
+      "description": "Creates one childless source control with a red surface and the given per-viewport display.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "recognize",
+      "description": "Recognizes the fixture page with the control appended below its root.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "ids",
+      "description": "Collects every emitted UI node identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "websiteStructureHiddenControl",
+      "description": "Identifies a button control which the source never renders: every captured viewport and state\ncomputes `display: none`. A button shown anywhere stays, and a missing capture proves nothing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureHiddenControl.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "isButtonControl",
+      "description": "Matches native buttons, button-like inputs, and elements which declare the button role.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureHiddenControl.ts",
+        "line": 27,
         "column": 1
       }
     },
@@ -14046,6 +14130,11 @@
       },
       {
         "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "toPath": "src/features/website-recognition/websiteStructureHiddenControl.ts",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/recognizeWebsiteStructure.ts",
         "toPath": "src/features/website-recognition/websiteStructureSourceIndex.ts",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
       },
@@ -14263,6 +14352,16 @@
         "fromPath": "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
         "toPath": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureFontGlyphProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+        "toPath": "test/fixtures/websiteRecognition.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+        "toPath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",
@@ -21130,9 +21229,21 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.test.ts"
       },
       {
-        "fromSymbol": "recognizePage",
+        "fromSymbol": "pageContext",
         "toSymbol": "websiteViewportBreakpoints",
         "callExpression": "websiteViewportBreakpoints",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructure.ts",
+        "toSymbol": "websiteStructureHiddenControl",
+        "callExpression": "websiteStructureHiddenControl",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
+      },
+      {
+        "fromSymbol": "recognizePage",
+        "toSymbol": "pageContext",
+        "callExpression": "pageContext",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructure.ts"
       },
       {
@@ -22430,6 +22541,60 @@
         "toSymbol": "isLength",
         "callExpression": "isLength",
         "sourcePath": "src/features/website-recognition/websiteStructureGapProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+        "toSymbol": "createVisibleCardAndDividerDocument",
+        "callExpression": "createVisibleCardAndDividerDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+        "toSymbol": "recognize",
+        "callExpression": "recognize",
+        "sourcePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+        "toSymbol": "control",
+        "callExpression": "control",
+        "sourcePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureHiddenControl.test.ts",
+        "toSymbol": "displayFor",
+        "callExpression": "displayFor",
+        "sourcePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts"
+      },
+      {
+        "fromSymbol": "recognize",
+        "toSymbol": "recognizeWebsiteDocument",
+        "callExpression": "recognizeWebsiteDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts"
+      },
+      {
+        "fromSymbol": "recognize",
+        "toSymbol": "ids",
+        "callExpression": "ids",
+        "sourcePath": "src/features/website-recognition/websiteStructureHiddenControl.test.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureHiddenControl",
+        "toSymbol": "isButtonControl",
+        "callExpression": "isButtonControl",
+        "sourcePath": "src/features/website-recognition/websiteStructureHiddenControl.ts"
       },
       {
         "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.test.ts",

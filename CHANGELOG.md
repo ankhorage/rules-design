@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.1
+
+### Patch Changes
+
+- 8d7a4c7: A button hidden by `display: none` in every captured viewport and state no longer appears as a visible empty View. It stays as source evidence; buttons shown anywhere are unchanged.
+
 ## 0.21.0
 
 ### Minor Changes
