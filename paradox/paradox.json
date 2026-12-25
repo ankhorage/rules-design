@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.20.0",
+      "value": "v0.20.2",
       "color": "cb3837"
     },
     {
@@ -1161,7 +1161,10 @@
     {
       "path": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/website-recognition/websiteAuthoredLiteral.ts",
+        "src/features/website-recognition/websiteStructureDividerProps.ts"
+      ],
       "exports": [
         "recognizeWebsiteStructureProps"
       ]
@@ -9755,13 +9758,57 @@
       }
     },
     {
+      "name": "bordered",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts",
+        "line": 44,
+        "column": 9
+      }
+    },
+    {
+      "name": "values",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts",
+        "line": 57,
+        "column": 9
+      }
+    },
+    {
       "name": "recognizeWebsiteStructureProps",
       "description": "Retains source-linked structural and computed design evidence for later canonical projection.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 8,
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "topBorderProps",
+      "description": "Retains a border the source paints on the top edge only, which no all-sides border prop can state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "withPaintedSides",
+      "description": "Drops the sides authored with a zero width, which paint nothing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
+        "line": 62,
         "column": 1
       }
     },
@@ -9772,7 +9819,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 55,
+        "line": 91,
         "column": 1
       }
     },
@@ -9783,7 +9830,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 65,
+        "line": 101,
         "column": 1
       }
     },
@@ -9794,7 +9841,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 98,
+        "line": 134,
         "column": 1
       }
     },
@@ -9805,7 +9852,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
-        "line": 106,
+        "line": 142,
         "column": 1
       }
     },
@@ -11438,13 +11485,46 @@
       }
     },
     {
+      "name": "animatedProgress",
+      "description": "Recognizes a progressbar captured before its fill animation, with states observing only the bar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "line": 117,
+        "column": 1
+      }
+    },
+    {
+      "name": "dropped",
+      "description": "Moves every captured box below the progressbar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "line": 152,
+        "column": 1
+      }
+    },
+    {
+      "name": "styled",
+      "description": "Overrides computed style in every capture.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "line": 164,
+        "column": 1
+      }
+    },
+    {
       "name": "progressSiblings",
       "description": "Recognizes the progress fixture with one source node replaced.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
-        "line": 65,
+        "line": 175,
         "column": 1
       }
     },
@@ -11455,7 +11535,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
-        "line": 87,
+        "line": 197,
         "column": 1
       }
     },
@@ -11466,7 +11546,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
-        "line": 99,
+        "line": 209,
         "column": 1
       }
     },
@@ -11477,13 +11557,13 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
-        "line": 110,
+        "line": 220,
         "column": 1
       }
     },
     {
       "name": "websiteStructureProgressLabel",
-      "description": "Selects the one text node whose measured boxes prove it is rendered inside its progressbar.",
+      "description": "Selects the one text node proven to be the label rendered inside its progressbar.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -11499,7 +11579,62 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 34,
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAnnouncedFillLabel",
+      "description": "Accepts a label which the progressbar announces in `aria-valuetext` and which its fill structure wraps.\nA fill that is still animating may measure zero wide, so the fill's own box is not evidence here.\nWherever the label itself was measured it must still render within the progressbar's line.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "announces",
+      "description": "Matches the label against the value text the source exposes for the progressbar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "collapseWhitespace",
+      "description": "Compares announced and rendered text independently of source indentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 90,
+        "column": 1
+      }
+    },
+    {
+      "name": "isHidden",
+      "description": "Identifies a fill that suppresses its content rather than merely measuring narrow.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "startsWithin",
+      "description": "Requires the label to begin inside the progressbar and not leave its line.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 106,
         "column": 1
       }
     },
@@ -11510,7 +11645,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 47,
+        "line": 121,
         "column": 1
       }
     },
@@ -11521,7 +11656,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 74,
+        "line": 148,
         "column": 1
       }
     },
@@ -11532,7 +11667,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 85,
+        "line": 159,
         "column": 1
       }
     },
@@ -11543,7 +11678,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 96,
+        "line": 170,
         "column": 1
       }
     },
@@ -12016,7 +12151,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 68,
+        "line": 71,
         "column": 1
       }
     },
@@ -12027,7 +12162,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 80,
+        "line": 83,
         "column": 1
       }
     },
@@ -12038,7 +12173,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 128,
+        "line": 131,
         "column": 1
       }
     },
@@ -12049,7 +12184,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 154,
+        "line": 157,
         "column": 1
       }
     },
@@ -12060,7 +12195,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 167,
+        "line": 170,
         "column": 1
       }
     },
@@ -12071,7 +12206,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 181,
+        "line": 184,
         "column": 1
       }
     },
@@ -12082,7 +12217,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 190,
+        "line": 193,
+        "column": 1
+      }
+    },
+    {
+      "name": "widthSize",
+      "description": "Reads an authored width, folding a constant `calc((a - b) * p%)` into the percentage it states.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 201,
+        "column": 1
+      }
+    },
+    {
+      "name": "maxSize",
+      "description": "Reads an authored width bound. `min(100%, x)` states the bound `x`, since a box never needs more than its container.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "line": 209,
         "column": 1
       }
     },
@@ -12093,7 +12250,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 198,
+        "line": 214,
         "column": 1
       }
     },
@@ -12104,7 +12261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 203,
+        "line": 219,
         "column": 1
       }
     },
@@ -12115,7 +12272,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 208,
+        "line": 224,
         "column": 1
       }
     },
@@ -12126,7 +12283,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 213,
+        "line": 229,
         "column": 1
       }
     },
@@ -12137,7 +12294,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 218,
+        "line": 234,
         "column": 1
       }
     },
@@ -12148,7 +12305,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 237,
+        "line": 253,
         "column": 1
       }
     },
@@ -12159,7 +12316,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 243,
+        "line": 259,
         "column": 1
       }
     },
@@ -12170,7 +12327,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 255,
+        "line": 271,
         "column": 1
       }
     },
@@ -12181,7 +12338,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 264,
+        "line": 280,
         "column": 1
       }
     },
@@ -12192,7 +12349,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 289,
+        "line": 305,
         "column": 1
       }
     },
@@ -12203,7 +12360,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 296,
+        "line": 312,
         "column": 9
       }
     },
@@ -12214,7 +12371,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 312,
+        "line": 328,
         "column": 1
       }
     },
@@ -13850,6 +14007,16 @@
         "fromPath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts",
         "toPath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
+        "toPath": "src/features/website-recognition/websiteAuthoredLiteral.ts",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureDividerProps.ts",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
@@ -21022,6 +21189,36 @@
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts",
+        "toSymbol": "authoredValue",
+        "callExpression": "authoredValue",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts"
+      },
+      {
+        "fromSymbol": "bordered",
+        "toSymbol": "authoredNode",
+        "callExpression": "authoredNode",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts"
+      },
+      {
+        "fromSymbol": "values",
+        "toSymbol": "recognizeWebsiteStructureProps",
+        "callExpression": "recognizeWebsiteStructureProps",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts",
+        "toSymbol": "values",
+        "callExpression": "values",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts",
+        "toSymbol": "bordered",
+        "callExpression": "bordered",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.test.ts"
+      },
+      {
         "fromSymbol": "recognizeWebsiteStructureProps",
         "toSymbol": "headingLevelFor",
         "callExpression": "headingLevelFor",
@@ -21037,6 +21234,30 @@
         "fromSymbol": "recognizeWebsiteStructureProps",
         "toSymbol": "computedDesignProps",
         "callExpression": "computedDesignProps",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
+      },
+      {
+        "fromSymbol": "recognizeWebsiteStructureProps",
+        "toSymbol": "topBorderProps",
+        "callExpression": "topBorderProps",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
+      },
+      {
+        "fromSymbol": "topBorderProps",
+        "toSymbol": "websiteStructureDividerProps",
+        "callExpression": "websiteStructureDividerProps",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
+      },
+      {
+        "fromSymbol": "topBorderProps",
+        "toSymbol": "recognizedProp",
+        "callExpression": "recognizedProp",
+        "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/recognizeWebsiteStructureProps.ts",
+        "toSymbol": "websiteAuthoredLiteral",
+        "callExpression": "websiteAuthoredLiteral",
         "sourcePath": "src/features/website-recognition/recognizeWebsiteStructureProps.ts"
       },
       {
@@ -22432,6 +22653,54 @@
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "animatedProgress",
+        "callExpression": "animatedProgress",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "label",
+        "toSymbol": "dropped",
+        "callExpression": "dropped",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "fill",
+        "toSymbol": "styled",
+        "callExpression": "styled",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "animatedProgress",
+        "toSymbol": "websiteRecognitionProgressLinksDocument",
+        "callExpression": "websiteRecognitionProgressLinksDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "(change.fill ?? ((item) => item))",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "(change.label ?? ((item) => item))",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "animatedProgress",
+        "toSymbol": "recognizeWebsiteDocument",
+        "callExpression": "recognizeWebsiteDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "animatedProgress",
+        "toSymbol": "find",
+        "callExpression": "find",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
         "fromSymbol": "progressSiblings",
         "toSymbol": "websiteRecognitionProgressLinksDocument",
         "callExpression": "websiteRecognitionProgressLinksDocument",
@@ -22469,14 +22738,20 @@
       },
       {
         "fromSymbol": "websiteStructureProgressLabel",
-        "toSymbol": "isRenderedInside",
-        "callExpression": "isRenderedInside",
+        "toSymbol": "websiteStructureMixedContent",
+        "callExpression": "websiteStructureMixedContent",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
       },
       {
         "fromSymbol": "websiteStructureProgressLabel",
-        "toSymbol": "websiteStructureMixedContent",
-        "callExpression": "websiteStructureMixedContent",
+        "toSymbol": "isAnnouncedFillLabel",
+        "callExpression": "isAnnouncedFillLabel",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureProgressLabel",
+        "toSymbol": "isRenderedInside",
+        "callExpression": "isRenderedInside",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
       },
       {
@@ -22486,9 +22761,39 @@
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
       },
       {
+        "fromSymbol": "isAnnouncedFillLabel",
+        "toSymbol": "announces",
+        "callExpression": "announces",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
         "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
         "toSymbol": "matching",
         "callExpression": "matching",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toSymbol": "startsWithin",
+        "callExpression": "startsWithin",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toSymbol": "isHidden",
+        "callExpression": "isHidden",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "announces",
+        "toSymbol": "collapseWhitespace",
+        "callExpression": "collapseWhitespace",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toSymbol": "collapseWhitespace",
+        "callExpression": "collapseWhitespace",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
       },
       {
@@ -23131,6 +23436,18 @@
         "fromSymbol": "single",
         "toSymbol": "parse",
         "callExpression": "parse",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "widthSize",
+        "toSymbol": "inlineSize",
+        "callExpression": "inlineSize",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
+      },
+      {
+        "fromSymbol": "maxSize",
+        "toSymbol": "inlineSize",
+        "callExpression": "inlineSize",
         "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
       },
       {
