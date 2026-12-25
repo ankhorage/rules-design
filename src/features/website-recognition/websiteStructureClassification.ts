@@ -59,13 +59,26 @@ function recognizeMeasuredComponentType(
   if (isMetricCard(node, parent, childNodesByParent, descendants))
     return canonicalComponentType('MetricCard');
   if (isHero(node, children)) return canonicalComponentType('Hero');
+  return recognizeBoxComponentType(node, parent, childNodesByParent, display);
+}
+
+/*** Separates a Card surface from section headers, grids and plain Views. */
+function recognizeBoxComponentType(
+  node: WebsiteObservedNode,
+  parent: null | WebsiteObservedNode,
+  childNodesByParent: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
+  display: string,
+): string {
   // Only View publishes background layers, so a proven background image is never projected as a Card.
   const hasBackgroundImage = websiteStructureBackgroundImage(node) !== null;
   if (!hasBackgroundImage && isCard(node, parent, childNodesByParent))
     return canonicalComponentType('Card');
-  if (isSectionHeader(children)) return canonicalComponentType('SectionHeader');
+  if (isSectionHeader(childNodesByParent.get(node.sourceRef) ?? []))
+    return canonicalComponentType('SectionHeader');
   if (display.includes('grid')) return canonicalComponentType('Grid');
-  return evidence.hasVisualRole || hasBackgroundImage ? canonicalComponentType('View') : 'Unknown';
+  return hasBackgroundImage || websiteStructureEvidence(node).hasVisualRole
+    ? canonicalComponentType('View')
+    : 'Unknown';
 }
 
 /*** Limits emitted identities to the requested published ZORA metadata entries. */
