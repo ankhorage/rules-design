@@ -54,8 +54,9 @@ const COMPUTED_CSS_BASES = new Map<string, (css: WebsiteComputedCss) => unknown>
 /*** Projects directly compatible measured layout evidence without translating it into design tokens.
  *
  * Width bounds, flex share and gaps are authored evidence of every observed viewport of the primary
- * state, placed on the Surface breakpoint of that viewport's width. Colors have no per-viewport
- * form: `bg` and `borderColor` are projected only when every comparable viewport proves the same one.
+ * state, placed on the Surface breakpoint of that viewport's width. Colors have no per-viewport or
+ * per-scheme form: `bg` and `borderColor` are projected only when every viewport and color scheme of
+ * that state proves the same one.
  */
 export function websiteStructureLayoutProps(
   node: WebsiteObservedNode,

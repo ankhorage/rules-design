@@ -76,8 +76,34 @@ test('does not turn conditional, theme-dependent, transparent, or container-bord
     top: border('#d9333a', '2px', 'solid'),
   });
 
-  for (const node of [conditional, themed, transparent, container]) {
-    expect(websiteStructureDividerProps(node)).toEqual({});
+  for (const node of [conditional, themed, transparent]) {
+    expect(websiteStructureDividerProps(node)).toEqual({
+      orientation: 'horizontal',
+      thickness: 2,
+    });
+  }
+  expect(websiteStructureDividerProps(container)).toEqual({});
+});
+
+test('keeps each side property that every observation proves when others differ', () => {
+  const red = border('#d9333a', '2px', 'solid');
+  const cases = [
+    [{ top: border('#000000', '2px', 'solid') }, { orientation: 'horizontal', thickness: 2 }],
+    [{ top: border('#d9333a', '4px', 'solid') }, { color: '#d9333a', orientation: 'horizontal' }],
+    [{ left: red }, { color: '#d9333a', thickness: 2 }],
+    [{ bottom: red }, { color: '#d9333a', orientation: 'horizontal', thickness: 2 }],
+    [{ top: border('#d9333a', '2px', 'dashed') }, {}],
+  ] as const;
+
+  for (const [other, expected] of cases) {
+    const first = withSides(authoredNode({}, {}), { top: red });
+    const [second] = withSides(authoredNode({}, {}), other).observations;
+    const node = {
+      ...first,
+      observations: [...first.observations, { ...second, viewportId: 'other' }],
+    };
+
+    expect(websiteStructureDividerProps(node)).toEqual(expected);
   }
 });
 

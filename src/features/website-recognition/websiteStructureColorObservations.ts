@@ -1,31 +1,22 @@
 import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
-/*** Selects the observations whose colors may be compared across viewports.
+/*** Selects the observations whose colors must agree before one component color is projected.
  *
- * These are the available observations of the reference observation's state. A viewport proven to
- * emulate the other color scheme is left out, so a light/dark difference is never read as a viewport
- * difference. An unrecorded scheme proves no other situation and therefore stays comparable.
+ * These are all available observations of the reference observation's state, across viewports and
+ * emulated color schemes. Component props state one color for every one of those situations, so a
+ * color proven by only some of them is never projected.
  */
 export function websiteStructureColorObservations(
   node: WebsiteObservedNode,
   reference: undefined | WebsiteNodeObservation = node.observations.find(isCaptured),
 ): readonly WebsiteNodeObservation[] {
   if (reference === undefined) return [];
-  const scheme = emulatedScheme(reference);
   return node.observations.filter(
-    (observation) =>
-      isCaptured(observation) &&
-      observation.stateId === reference.stateId &&
-      (scheme === 'unknown' || [scheme, 'unknown'].includes(emulatedScheme(observation))),
+    (observation) => isCaptured(observation) && observation.stateId === reference.stateId,
   );
 }
 
 /*** Recognizes an observation that carries rendered evidence. */
 function isCaptured(observation: WebsiteNodeObservation): boolean {
   return observation.availability.status === 'available' && observation.css !== null;
-}
-
-/*** Reads the color scheme the browser emulated, when it was recorded. */
-function emulatedScheme(observation: WebsiteNodeObservation): 'dark' | 'light' | 'unknown' {
-  return observation.authored?.colorScheme.emulated ?? 'unknown';
 }

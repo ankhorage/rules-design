@@ -23,11 +23,13 @@ type ColorReader = (
 
 const PAINTED_WIDTH = /^(?:0*[1-9]\d*(?:\.\d+)?|0*\.\d*[1-9]\d*)px$/u;
 
-/*** Keeps every viewport's evidence for a component color that no single value can state.
+/*** Keeps every observation's evidence for a component color that no single value can state.
  *
- * Component colors have no per-viewport form, so differing viewports leave the prop absent. Each
- * compared viewport is then recorded as unresolved evidence of that prop, including viewports that
- * prove no paint; nothing is chosen or reconstructed here.
+ * Component colors have no per-viewport or per-scheme form, so differing observations leave the prop
+ * absent. Each compared observation is then recorded as unresolved evidence of that prop, with its
+ * emulated color scheme and color origin, including observations that prove no paint; nothing is
+ * chosen or reconstructed here. A difference is attributed to the color scheme only when every
+ * observation records its scheme and all viewports of each scheme agree.
  */
 export function websiteStructureViewportColorProps(
   node: WebsiteObservedNode,
@@ -39,20 +41,37 @@ export function websiteStructureViewportColorProps(
       observation,
       ...read(node, observation),
     }));
-    const colors = new Set(readings.map((reading) => reading.color));
-    if (colors.size < 2) return [];
+    if (new Set(readings.map((reading) => reading.color)).size < 2) return [];
+    const difference = differsOnlyByScheme(readings) ? 'scheme' : 'viewport';
     return readings.map(({ evidence, observation }) => {
       const value = {
-        code: 'viewport-color-difference',
-        message: `Component prop ${name} has no per-viewport color form.`,
+        code: `${difference}-color-difference`,
+        colorScheme: { ...observation.authored?.colorScheme },
+        message: `Component prop ${name} has no per-${difference} color form.`,
         observed: evidence,
       };
       return {
-        name: `unresolved:${observation.stateId}:${observation.viewportId}:viewport-color:${name}`,
+        name: `unresolved:${observation.stateId}:${observation.viewportId}:${difference}-color:${name}`,
         originalValues: [value],
         value,
       };
     });
+  });
+}
+
+/*** Recognizes a difference that recorded color schemes explain without any viewport difference. */
+function differsOnlyByScheme(
+  readings: readonly (ViewportColor & { readonly observation: WebsiteNodeObservation })[],
+): boolean {
+  return readings.every(({ color, observation }) => {
+    const scheme = observation.authored?.colorScheme.emulated ?? 'unknown';
+    return (
+      scheme !== 'unknown' &&
+      readings.every(
+        (other) =>
+          other.observation.authored?.colorScheme.emulated !== scheme || other.color === color,
+      )
+    );
   });
 }
 
@@ -112,13 +131,17 @@ function readDividerColor(
   };
 }
 
-/*** Reads the computed foreground paint an image-backed icon projects. */
+/*** Reads the computed foreground paint an image-backed icon projects, with its authored origin. */
 function readForegroundColor(
   _node: WebsiteObservedNode,
   observation: WebsiteNodeObservation,
 ): ViewportColor {
   const color = observation.css?.color ?? '';
-  return { color: color === '' || isTransparent(color) ? null : color, evidence: color };
+  const origin = observation.authored?.foreground;
+  return {
+    color: color === '' || isTransparent(color) ? null : color,
+    evidence: { color, ...(origin === undefined ? {} : { origin: { ...origin } }) },
+  };
 }
 
 /*** Recognizes the browser's transparent color literals without tokenizing colors. */

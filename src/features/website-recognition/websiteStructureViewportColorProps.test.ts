@@ -1,8 +1,14 @@
 import { expect, test } from 'bun:test';
 
-import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
+import type {
+  WebsiteNodeObservation,
+  WebsiteObservationDocument,
+  WebsiteObservedNode,
+} from '@ankhorage/contracts/website';
 
 import { authoredNode, authoredValue } from '../../../test/fixtures/websiteAuthoredLayout';
+import { createDocument } from '../../../test/fixtures/websiteRecognition';
+import { recognizeWebsiteDesignProperties } from '../recognition/recognizeWebsiteDesignProperties.ts';
 
 import { componentCandidates } from './websiteStructureCompositeProps.ts';
 import { websiteStructureDividerProps } from './websiteStructureDividerProps.ts';
@@ -51,6 +57,12 @@ function painted(viewports: readonly Viewport[]): WebsiteObservedNode {
   return { ...node, observations };
 }
 
+function documentOf(node: WebsiteObservedNode): WebsiteObservationDocument {
+  const document = createDocument('static');
+  const [page] = document.pages;
+  return { ...document, pages: [{ ...page, nodes: [node] }] };
+}
+
 const breakpoints = new Map([
   ['viewport-0', 'base'],
   ['viewport-1', 'lg'],
@@ -81,7 +93,7 @@ test('chooses no viewport color and keeps every observation when colors differ',
   expect(box).not.toHaveProperty('bg');
   expect(box).not.toHaveProperty('borderColor');
   expect(box).toMatchObject({ borderWidth: 1 });
-  expect(divider).toEqual({});
+  expect(divider).toEqual({ thickness: 1 });
   expect(icon).not.toHaveProperty('color');
   expect(websiteStructureViewportColorProps(node, 'View').map(({ name }) => name)).toEqual([
     'unresolved:default:viewport-0:viewport-color:bg',
@@ -97,16 +109,66 @@ test('chooses no viewport color and keeps every observation when colors differ',
   );
 });
 
-test('never reads another color scheme or state as a viewport difference', () => {
-  for (const other of [{ scheme: 'dark' as const }, { state: 'hover' }]) {
-    const node = painted([{ color: RED }, { color: BLUE, ...other }]);
-    const { box, divider, icon } = projected(node);
+test('never reads another state as a viewport difference', () => {
+  const node = painted([{ color: RED }, { color: BLUE, state: 'hover' }]);
+  const { box, divider, icon } = projected(node);
 
-    expect(box).toMatchObject({ bg: RED, borderColor: RED });
-    expect(divider).toMatchObject({ color: RED });
-    expect(icon).toMatchObject({ color: RED });
-    expect(websiteStructureViewportColorProps(node, 'View')).toEqual([]);
-  }
+  expect(box).toMatchObject({ bg: RED, borderColor: RED });
+  expect(divider).toMatchObject({ color: RED });
+  expect(icon).toMatchObject({ color: RED });
+  expect(websiteStructureViewportColorProps(node, 'View')).toEqual([]);
+});
+
+test('keeps the exact literal when both color schemes prove it', () => {
+  const node = painted([{ color: RED }, { color: RED, scheme: 'dark' }]);
+  const { box, divider, icon } = projected(node);
+
+  expect(box).toMatchObject({ bg: RED, borderColor: RED });
+  expect(divider).toEqual({ color: RED, thickness: 1 });
+  expect(icon).toMatchObject({ color: RED });
+});
+
+test('promotes no color of one scheme and reports a scheme difference as such', () => {
+  const node = painted([
+    { color: RED },
+    { color: RED },
+    { color: BLUE, scheme: 'dark' },
+    { color: BLUE, scheme: 'dark' },
+  ]);
+  const { box, divider, icon } = projected(node);
+  const records = websiteStructureViewportColorProps(node, 'View');
+
+  expect(box).not.toHaveProperty('bg');
+  expect(box).not.toHaveProperty('borderColor');
+  expect(divider).toEqual({ thickness: 1 });
+  expect(icon).not.toHaveProperty('color');
+  expect(records.map(({ name }) => name)).toContain(
+    'unresolved:default:viewport-2:scheme-color:bg',
+  );
+  expect(records[2]?.value).toMatchObject({
+    code: 'scheme-color-difference',
+    colorScheme: { emulated: 'dark' },
+    observed: { kind: 'explicit', value: BLUE },
+  });
+  expect(
+    recognizeWebsiteDesignProperties(documentOf(node))
+      .nodes.flatMap(({ colors }) => colors)
+      .filter(({ name }) => name === 'color')
+      .map(({ value, viewportId }) => [viewportId, value]),
+  ).toEqual([
+    ['viewport-0', RED],
+    ['viewport-1', RED],
+    ['viewport-2', BLUE],
+    ['viewport-3', BLUE],
+  ]);
+});
+
+test('reports a viewport difference within one scheme as a viewport difference', () => {
+  const node = painted([{ color: RED }, { color: BLUE }, { color: BLUE, scheme: 'dark' }]);
+
+  expect(websiteStructureViewportColorProps(node, 'View')[0]?.value).toMatchObject({
+    code: 'viewport-color-difference',
+  });
 });
 
 test('leaves responsive layout evidence unchanged beside differing colors', () => {
