@@ -15,4 +15,4 @@ literally instead of being dropped.
 A computed `borderColor` or `Icon` `color` observed under only one color scheme is not projected when
 its own authored declaration depends on the scheme (`prefers-color-scheme` or `light-dark()`).
 
-Consume ZORA 35.1.0 component metadata and Contracts 30.3.0.
+Consume ZORA 36.0.0 component metadata and Contracts 31.0.0.
