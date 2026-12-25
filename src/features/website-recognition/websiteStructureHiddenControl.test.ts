@@ -17,8 +17,9 @@ const [page] = document.pages;
 const [template] = page.nodes;
 const [observation] = template.observations;
 const viewportIds = page.viewports.map(({ id }) => id);
-const { css } = observation;
-if (css === null) throw new Error('Fixture node must carry computed CSS.');
+const { css: capturedCss } = observation;
+if (capturedCss === null) throw new Error('Fixture node must carry computed CSS.');
+const css = capturedCss;
 
 type Display = 'block' | 'none';
 

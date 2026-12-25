@@ -30,6 +30,6 @@ function isButtonControl(node: WebsiteObservedNode): boolean {
   return (
     tagName === 'button' ||
     role === 'button' ||
-    (tagName === 'input' && BUTTON_INPUT_TYPES.has(type?.toLowerCase() ?? ''))
+    (tagName === 'input' && BUTTON_INPUT_TYPES.has(String(type).toLowerCase()))
   );
 }
