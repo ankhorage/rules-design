@@ -557,9 +557,14 @@
       <small>9 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/website-recognition/recognizeWebsiteStructureProps.test.ts">
+      src/features/website-recognition/recognizeWebsiteStructureProps.test.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/recognizeWebsiteStructureProps.ts">
       src/features/website-recognition/recognizeWebsiteStructureProps.ts
-      <small>5 functions</small>
+      <small>7 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteAuthoredLiteral.ts">
@@ -724,7 +729,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureResponsiveProps.ts">
       src/features/website-recognition/websiteStructureResponsiveProps.ts
-      <small>19 functions</small>
+      <small>21 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureSchemeBoundColor.ts">
@@ -1313,10 +1318,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/website-recognition/recognizeWebsiteStructureProps.ts</code>, <code>test/fixtures/websiteAuthoredLayout.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/features/website-recognition/recognizeWebsiteStructureProps.ts recognizeWebsiteStructureProps">
+  </article><article class="item" data-search="src/features/website-recognition/recognizeWebsiteStructureProps.ts src/features/website-recognition/websiteAuthoredLiteral.ts src/features/website-recognition/websiteStructureDividerProps.ts recognizeWebsiteStructureProps">
     <h3>src/features/website-recognition/recognizeWebsiteStructureProps.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Dependencies:</strong> <code>src/features/website-recognition/websiteAuthoredLiteral.ts</code>, <code>src/features/website-recognition/websiteStructureDividerProps.ts</code></p>
     <p><strong>Exports:</strong> <code>recognizeWebsiteStructureProps</code></p>
   </article><article class="item" data-search="src/features/website-recognition/websiteAuthoredLiteral.ts websiteAuthoredLiteral">
     <h3>src/features/website-recognition/websiteAuthoredLiteral.ts</h3>
@@ -3150,6 +3155,8 @@
   module_src_features_website_recognition_recognizeWebsiteStructureProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_recognizeWebsiteStructureProps_ts[&quot;src/features/website-recognition/recognizeWebsiteStructureProps.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_recognizeWebsiteStructureProps_ts
+  module_src_features_website_recognition_recognizeWebsiteStructureProps_ts --&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
+  module_src_features_website_recognition_recognizeWebsiteStructureProps_ts --&gt; module_src_features_website_recognition_websiteStructureDividerProps_ts
   module_src_features_website_recognition_websiteAuthoredLiteral_ts[&quot;src/features/website-recognition/websiteAuthoredLiteral.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
   module_src_features_website_recognition_websiteContainerKind_ts[&quot;src/features/website-recognition/websiteContainerKind.ts&quot;]
@@ -3816,6 +3823,8 @@
   module_src_features_website_recognition_recognizeWebsiteStructureProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
   module_src_features_website_recognition_recognizeWebsiteStructureProps_ts[&quot;src/features/website-recognition/recognizeWebsiteStructureProps.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_recognizeWebsiteStructureProps_ts
+  module_src_features_website_recognition_recognizeWebsiteStructureProps_ts --&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
+  module_src_features_website_recognition_recognizeWebsiteStructureProps_ts --&gt; module_src_features_website_recognition_websiteStructureDividerProps_ts
   module_src_features_website_recognition_websiteAuthoredLiteral_ts[&quot;src/features/website-recognition/websiteAuthoredLiteral.ts&quot;]
   package__ankhorage_rules_design -.-&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
   module_src_features_website_recognition_websiteContainerKind_ts[&quot;src/features/website-recognition/websiteContainerKind.ts&quot;]
@@ -4443,6 +4452,8 @@
   module_src_features_website_recognition_recognizeWebsiteStructure_ts --&gt; module_src_features_website_recognition_websiteStructureTreeNodes_ts
   module_src_features_website_recognition_recognizeWebsiteStructureProps_test_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructureProps_ts
   module_src_features_website_recognition_recognizeWebsiteStructureProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
+  module_src_features_website_recognition_recognizeWebsiteStructureProps_ts --&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
+  module_src_features_website_recognition_recognizeWebsiteStructureProps_ts --&gt; module_src_features_website_recognition_websiteStructureDividerProps_ts
   module_src_features_website_recognition_websiteFontGlyphEvidence_test_ts --&gt; module_src_features_website_recognition_websiteFontGlyphEvidence_ts
   module_src_features_website_recognition_websiteFontGlyphEvidence_test_ts --&gt; module_src_features_website_recognition_websiteStructureClassification_ts
   module_src_features_website_recognition_websiteFontGlyphEvidence_test_ts --&gt; module_src_features_website_recognition_websiteStructureFontGlyphProps_ts
@@ -4937,6 +4948,8 @@
   module_src_features_website_recognition_recognizeWebsiteStructure_ts --&gt; module_src_features_website_recognition_websiteStructureTreeNodes_ts
   module_src_features_website_recognition_recognizeWebsiteStructureProps_test_ts --&gt; module_src_features_website_recognition_recognizeWebsiteStructureProps_ts
   module_src_features_website_recognition_recognizeWebsiteStructureProps_test_ts --&gt; module_test_fixtures_websiteAuthoredLayout_ts
+  module_src_features_website_recognition_recognizeWebsiteStructureProps_ts --&gt; module_src_features_website_recognition_websiteAuthoredLiteral_ts
+  module_src_features_website_recognition_recognizeWebsiteStructureProps_ts --&gt; module_src_features_website_recognition_websiteStructureDividerProps_ts
   module_src_features_website_recognition_websiteFontGlyphEvidence_test_ts --&gt; module_src_features_website_recognition_websiteFontGlyphEvidence_ts
   module_src_features_website_recognition_websiteFontGlyphEvidence_test_ts --&gt; module_src_features_website_recognition_websiteStructureClassification_ts
   module_src_features_website_recognition_websiteFontGlyphEvidence_test_ts --&gt; module_src_features_website_recognition_websiteStructureFontGlyphProps_ts
@@ -8940,32 +8953,57 @@ Theme, explicit, inherited and unknown origins stay distinct; absent evidence re
     
   </article>
     </section>
+  </section><section id="view-src-features-website-recognition-recognizewebsitestructureprops-test-ts" class="view" data-view="src/features/website-recognition/recognizeWebsiteStructureProps.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/website-recognition/recognizeWebsiteStructureProps.test.ts</h2>
+      <article class="item" data-search="bordered src/features/website-recognition/recognizeWebsiteStructureProps.test.ts ">
+    <h3>bordered</h3>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.test.ts:44:9</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article><article class="item" data-search="values src/features/website-recognition/recognizeWebsiteStructureProps.test.ts ">
+    <h3>values</h3>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.test.ts:57:9</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article>
+    </section>
   </section><section id="view-src-features-website-recognition-recognizewebsitestructureprops-ts" class="view" data-view="src/features/website-recognition/recognizeWebsiteStructureProps.ts" hidden>
     <section class="panel">
       <h2>src/features/website-recognition/recognizeWebsiteStructureProps.ts</h2>
       <article class="item" data-search="recognizeWebsiteStructureProps src/features/website-recognition/recognizeWebsiteStructureProps.ts Retains source-linked structural and computed design evidence for later canonical projection.">
     <h3>recognizeWebsiteStructureProps</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:8:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:11:1</code></p>
     <p>Retains source-linked structural and computed design evidence for later canonical projection.</p>
+    
+  </article><article class="item" data-search="topBorderProps src/features/website-recognition/recognizeWebsiteStructureProps.ts Retains a border the source paints on the top edge only, which no all-sides border prop can state.">
+    <h3>topBorderProps</h3>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:44:1</code></p>
+    <p>Retains a border the source paints on the top edge only, which no all-sides border prop can state.</p>
+    
+  </article><article class="item" data-search="withPaintedSides src/features/website-recognition/recognizeWebsiteStructureProps.ts Drops the sides authored with a zero width, which paint nothing.">
+    <h3>withPaintedSides</h3>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:62:1</code></p>
+    <p>Drops the sides authored with a zero width, which paint nothing.</p>
     
   </article><article class="item" data-search="computedDesignProps src/features/website-recognition/recognizeWebsiteStructureProps.ts Retains complete available computed declarations instead of reducing design evidence to text alone.">
     <h3>computedDesignProps</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:55:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:91:1</code></p>
     <p>Retains complete available computed declarations instead of reducing design evidence to text alone.</p>
     
   </article><article class="item" data-search="computedValue src/features/website-recognition/recognizeWebsiteStructureProps.ts Converts the contract&#39;s structured CSS edges to a serializable recognition value.">
     <h3>computedValue</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:65:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:101:1</code></p>
     <p>Converts the contract&#39;s structured CSS edges to a serializable recognition value.</p>
     
   </article><article class="item" data-search="recognizedProp src/features/website-recognition/recognizeWebsiteStructureProps.ts Creates one serializable recognition prop while retaining the exact source value.">
     <h3>recognizedProp</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:98:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:134:1</code></p>
     <p>Creates one serializable recognition prop while retaining the exact source value.</p>
     
   </article><article class="item" data-search="headingLevelFor src/features/website-recognition/recognizeWebsiteStructureProps.ts Extracts an explicit heading level only from an observed heading tag.">
     <h3>headingLevelFor</h3>
-    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:106:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/recognizeWebsiteStructureProps.ts:142:1</code></p>
     <p>Extracts an explicit heading level only from an observed heading tag.</p>
     
   </article>
@@ -10194,7 +10232,7 @@ holds no theme and therefore no definition of that name, so no structured color 
       <h2>src/features/website-recognition/websiteStructureResponsiveProps.ts</h2>
       <article class="item" data-search="websiteStructureResponsiveProps src/features/website-recognition/websiteStructureResponsiveProps.ts Projects authored width bounds, flex-item values, containers, grid columns and gaps as scalars or per-Surface-breakpoint values.&#10;&#10;Every observed viewport contributes its authored declaration together with the media condition it&#10;applies under, including the conditions of the custom properties a `var()` was resolved through. A&#10;value that is identical for every breakpoint stays a scalar. Conditions that Surface breakpoints&#10;cannot express leave the prop absent instead of being reinterpreted. Container controls are only&#10;stated for viewports where the node is such a container; other layout modes stay unset.">
     <h3>websiteStructureResponsiveProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:68:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:71:1</code></p>
     <p>Projects authored width bounds, flex-item values, containers, grid columns and gaps as scalars or per-Surface-breakpoint values.
 
 Every observed viewport contributes its authored declaration together with the media condition it
@@ -10205,92 +10243,102 @@ stated for viewports where the node is such a container; other layout modes stay
     
   </article><article class="item" data-search="responsiveLayoutEntries src/features/website-recognition/websiteStructureResponsiveProps.ts Collects the direct width and flex-container layout projections.">
     <h3>responsiveLayoutEntries</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:80:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:83:1</code></p>
     <p>Collects the direct width and flex-container layout projections.</p>
     
   </article><article class="item" data-search="flexLayout src/features/website-recognition/websiteStructureResponsiveProps.ts Folds flex-container controls over the viewports where the node is a flex container.">
     <h3>flexLayout</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:128:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:131:1</code></p>
     <p>Folds flex-container controls over the viewports where the node is a flex container.</p>
     
   </article><article class="item" data-search="fold src/features/website-recognition/websiteStructureResponsiveProps.ts Folds one authored reader over every observed viewport.">
     <h3>fold</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:154:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:157:1</code></p>
     <p>Folds one authored reader over every observed viewport.</p>
     
   </article><article class="item" data-search="reading src/features/website-recognition/websiteStructureResponsiveProps.ts Reads an authored declaration&#39;s literal and the width range of its own and its substituted conditions, or null when unproven.">
     <h3>reading</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:167:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:170:1</code></p>
     <p>Reads an authored declaration&#39;s literal and the width range of its own and its substituted conditions, or null when unproven.</p>
     
   </article><article class="item" data-search="single src/features/website-recognition/websiteStructureResponsiveProps.ts Maps one authored declaration through a literal parser into a measure.">
     <h3>single</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:181:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:184:1</code></p>
     <p>Maps one authored declaration through a literal parser into a measure.</p>
     
   </article><article class="item" data-search="inlineSize src/features/website-recognition/websiteStructureResponsiveProps.ts Reads an authored size: a pixel number or zero, or `auto` or a percentage in the canonical string form the published `spacing` size type accepts.">
     <h3>inlineSize</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:190:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:193:1</code></p>
     <p>Reads an authored size: a pixel number or zero, or `auto` or a percentage in the canonical string form the published `spacing` size type accepts.</p>
+    
+  </article><article class="item" data-search="widthSize src/features/website-recognition/websiteStructureResponsiveProps.ts Reads an authored width, folding a constant `calc((a - b) * p%)` into the percentage it states.">
+    <h3>widthSize</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:201:1</code></p>
+    <p>Reads an authored width, folding a constant `calc((a - b) * p%)` into the percentage it states.</p>
+    
+  </article><article class="item" data-search="maxSize src/features/website-recognition/websiteStructureResponsiveProps.ts Reads an authored width bound. `min(100%, x)` states the bound `x`, since a box never needs more than its container.">
+    <h3>maxSize</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:209:1</code></p>
+    <p>Reads an authored width bound. `min(100%, x)` states the bound `x`, since a box never needs more than its container.</p>
     
   </article><article class="item" data-search="direction src/features/website-recognition/websiteStructureResponsiveProps.ts Maps the authored flex directions accepted by the canonical View contract.">
     <h3>direction</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:198:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:214:1</code></p>
     <p>Maps the authored flex directions accepted by the canonical View contract.</p>
     
   </article><article class="item" data-search="wrap src/features/website-recognition/websiteStructureResponsiveProps.ts Maps the authored wrapping modes accepted by the canonical View contract.">
     <h3>wrap</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:203:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:219:1</code></p>
     <p>Maps the authored wrapping modes accepted by the canonical View contract.</p>
     
   </article><article class="item" data-search="align src/features/website-recognition/websiteStructureResponsiveProps.ts Maps authored cross-axis alignment without reinterpreting unsupported CSS values.">
     <h3>align</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:208:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:224:1</code></p>
     <p>Maps authored cross-axis alignment without reinterpreting unsupported CSS values.</p>
     
   </article><article class="item" data-search="justify src/features/website-recognition/websiteStructureResponsiveProps.ts Maps authored main-axis justification without reinterpreting unsupported CSS values.">
     <h3>justify</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:213:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:229:1</code></p>
     <p>Maps authored main-axis justification without reinterpreting unsupported CSS values.</p>
     
   </article><article class="item" data-search="flexItemProps src/features/website-recognition/websiteStructureResponsiveProps.ts Projects the flex share shorthand when it is exact everywhere, otherwise each authored flex-item value on its own.">
     <h3>flexItemProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:218:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:234:1</code></p>
     <p>Projects the flex share shorthand when it is exact everywhere, otherwise each authored flex-item value on its own.</p>
     
   </article><article class="item" data-search="factor src/features/website-recognition/websiteStructureResponsiveProps.ts Reads a non-negative authored flex factor, keeping an explicit zero.">
     <h3>factor</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:237:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:253:1</code></p>
     <p>Reads a non-negative authored flex factor, keeping an explicit zero.</p>
     
   </article><article class="item" data-search="gridColumnProps src/features/website-recognition/websiteStructureResponsiveProps.ts Projects authored equal-width grid columns over the viewports where the node is a grid.">
     <h3>gridColumnProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:243:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:259:1</code></p>
     <p>Projects authored equal-width grid columns over the viewports where the node is a grid.</p>
     
   </article><article class="item" data-search="equalColumns src/features/website-recognition/websiteStructureResponsiveProps.ts Counts authored equal fraction tracks, the only column templates the published `cols` count states exactly.">
     <h3>equalColumns</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:255:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:271:1</code></p>
     <p>Counts authored equal fraction tracks, the only column templates the published `cols` count states exactly.</p>
     
   </article><article class="item" data-search="flexShare src/features/website-recognition/websiteStructureResponsiveProps.ts Maps the flex share that an authored `flex: &lt;n&gt;` states exactly: grow n, shrink 1, zero basis.">
     <h3>flexShare</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:264:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:280:1</code></p>
     <p>Maps the flex share that an authored `flex: &lt;n&gt;` states exactly: grow n, shrink 1, zero basis.</p>
     
   </article><article class="item" data-search="gapProps src/features/website-recognition/websiteStructureResponsiveProps.ts Projects authored gaps of flex and grid containers; equal axes stay `gap`, differing axes become per-axis props.">
     <h3>gapProps</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:289:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:305:1</code></p>
     <p>Projects authored gaps of flex and grid containers; equal axes stay `gap`, differing axes become per-axis props.</p>
     
   </article><article class="item" data-search="axis src/features/website-recognition/websiteStructureResponsiveProps.ts ">
     <h3>axis</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:296:9</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:312:9</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="axisGap src/features/website-recognition/websiteStructureResponsiveProps.ts Reads one axis of an authored gap through the canonical gap projection.">
     <h3>axisGap</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:312:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureResponsiveProps.ts:328:1</code></p>
     <p>Reads one axis of an authored gap through the canonical gap projection.</p>
     
   </article>

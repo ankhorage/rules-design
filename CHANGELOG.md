@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.1
+
+### Patch Changes
+
+- 8505cbf: Keep authored layout bounds of migrated sources: `max-width: min(100%, x)`, a constant `calc((a - b) * p%)` width, and a border authored on the top edge only (`borderTopColor`, `borderTopWidth`).
+
 ## 0.20.0
 
 ### Minor Changes
