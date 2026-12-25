@@ -25,12 +25,12 @@ export function websiteStructureAuthoredProps(
   authored: undefined | WebsiteAuthoredStyle,
 ): Readonly<Record<string, SerializableValue>> {
   if (authored === undefined) return {};
-  const { background, colorScheme, layout } = authored;
+  const { background, layout } = authored;
   const height = pixels(layout.height);
   const fit = OBJECT_FIT.get(websiteAuthoredLiteral(layout.objectFit) ?? '');
   const aspectRatio = ratio(websiteAuthoredLiteral(layout.aspectRatio));
   return {
-    ...backgroundProps(background, colorScheme.variants),
+    ...backgroundProps(background),
     ...(height === null ? {} : { height }),
     ...(fit === undefined ? {} : { fit }),
     ...(aspectRatio === null ? {} : { aspectRatio }),
@@ -40,13 +40,12 @@ export function websiteStructureAuthoredProps(
 /*** Projects a source-authored surface without turning an unverified theme value into a capture color. */
 function backgroundProps(
   background: WebsiteAuthoredStyle['background'],
-  colorSchemeVariants: WebsiteAuthoredStyle['colorScheme']['variants'],
 ): Readonly<Record<string, SerializableValue>> {
   if (background.kind === 'explicit') return { bg: background.value };
-  // A resolved theme declaration represents a stable instance color only after source inspection
-  // proved that no alternate scheme can replace it.
+  // A theme declaration states one instance color only when its own verdict proves that no color
+  // scheme replaces it; a missing verdict proves nothing.
   const value =
-    background.kind === 'theme' && colorSchemeVariants?.length === 0
+    background.kind === 'theme' && background.scheme?.status === 'invariant'
       ? websiteAuthoredLiteral(background.declaration)
       : null;
   return value === null ? {} : { bg: value };
