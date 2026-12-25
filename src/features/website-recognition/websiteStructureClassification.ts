@@ -4,6 +4,7 @@ import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
 import { createWebsiteRecognitionRuleSet } from './createWebsiteRecognitionRuleSet.js';
 import { websiteFontGlyphEvidence } from './websiteFontGlyphEvidence.js';
+import { websiteStructureBackgroundImage } from './websiteStructureBackgroundImage.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 import { recognizeWebsiteStructureSemanticComponentType } from './websiteStructureSemantics.js';
 
@@ -58,10 +59,13 @@ function recognizeMeasuredComponentType(
   if (isMetricCard(node, parent, childNodesByParent, descendants))
     return canonicalComponentType('MetricCard');
   if (isHero(node, children)) return canonicalComponentType('Hero');
-  if (isCard(node, parent, childNodesByParent)) return canonicalComponentType('Card');
+  // Only View publishes background layers, so a proven background image is never projected as a Card.
+  const hasBackgroundImage = websiteStructureBackgroundImage(node) !== null;
+  if (!hasBackgroundImage && isCard(node, parent, childNodesByParent))
+    return canonicalComponentType('Card');
   if (isSectionHeader(children)) return canonicalComponentType('SectionHeader');
   if (display.includes('grid')) return canonicalComponentType('Grid');
-  return evidence.hasVisualRole ? canonicalComponentType('View') : 'Unknown';
+  return evidence.hasVisualRole || hasBackgroundImage ? canonicalComponentType('View') : 'Unknown';
 }
 
 /*** Limits emitted identities to the requested published ZORA metadata entries. */

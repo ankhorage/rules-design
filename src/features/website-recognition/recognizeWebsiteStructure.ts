@@ -12,6 +12,7 @@ import {
   type SurfaceBreakpoint,
   websiteViewportBreakpoints,
 } from './websiteResponsiveCondition.js';
+import { websiteStructureBackgroundImageProjection } from './websiteStructureBackgroundImageProjection.js';
 import { recognizeWebsiteStructureComponentType } from './websiteStructureClassification.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 import {
@@ -76,7 +77,9 @@ function recognizePage(page: WebsitePageObservation): WebsitePageRecognition {
     nodes: allRecognitions.flatMap((recognition) => recognition.nodes),
     path: page.path,
     root: {
-      children: pageRootChildren(allRecognitions),
+      children: pageRootChildren(allRecognitions).map((child) =>
+        websiteStructureBackgroundImageProjection(child, nodesBySourceRef, page.assets),
+      ),
       id: `${page.id}:root`,
       type: 'View',
     },
