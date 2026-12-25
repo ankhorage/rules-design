@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.19.0",
+      "value": "v0.20.0",
       "color": "cb3837"
     },
     {
@@ -1187,6 +1187,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-recognition/websiteFontGlyphEvidence.ts",
+        "src/features/website-recognition/websiteStructureClassification.ts",
         "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
         "test/fixtures/websiteAuthoredLayout.ts"
       ],
@@ -1262,6 +1263,14 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/websiteStructureColorObservations.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "websiteStructureColorObservations"
+      ]
+    },
+    {
       "path": "src/features/website-recognition/websiteStructureComponentLayoutProps.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1284,8 +1293,10 @@
       "path": "src/features/website-recognition/websiteStructureCompositeProps.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/website-recognition/websiteStructureColorObservations.ts",
         "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "src/features/website-recognition/websiteStructureMixedContent.ts"
+        "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "src/features/website-recognition/websiteStructureSchemeBoundColor.ts"
       ],
       "exports": [
         "componentCandidates",
@@ -1316,7 +1327,8 @@
       "path": "src/features/website-recognition/websiteStructureDividerProps.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/website-recognition/websiteAuthoredLiteral.ts"
+        "src/features/website-recognition/websiteAuthoredLiteral.ts",
+        "src/features/website-recognition/websiteStructureColorObservations.ts"
       ],
       "exports": [
         "websiteStructureDividerProps"
@@ -1385,7 +1397,9 @@
         "src/features/website-recognition/websiteContainerKind.ts",
         "src/features/website-recognition/websiteResponsiveCondition.ts",
         "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+        "src/features/website-recognition/websiteStructureColorObservations.ts",
         "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "src/features/website-recognition/websiteStructureSchemeBoundColor.ts",
         "src/features/website-recognition/websiteStructureSpansContentWidth.ts"
       ],
       "exports": [
@@ -1515,6 +1529,14 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/websiteStructureSchemeBoundColor.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "websiteStructureSchemeBoundColor"
+      ]
+    },
+    {
       "path": "src/features/website-recognition/websiteStructureSemantics.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1554,10 +1576,38 @@
         "src/features/website-recognition/websiteResponsiveCondition.ts",
         "src/features/website-recognition/websiteStructureCompositeProps.ts",
         "src/features/website-recognition/websiteStructureMixedContent.ts",
-        "src/features/website-recognition/websiteStructureProjection.ts"
+        "src/features/website-recognition/websiteStructureProjection.ts",
+        "src/features/website-recognition/websiteStructureViewportColorProps.ts"
       ],
       "exports": [
         "createWebsiteStructureTreeNode"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/recognizeWebsiteDesignProperties.ts",
+        "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "src/features/website-recognition/websiteStructureDividerProps.ts",
+        "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "test/fixtures/websiteAuthoredLayout.ts",
+        "test/fixtures/websiteRecognition.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+        "src/features/website-recognition/websiteStructureColorObservations.ts",
+        "src/features/website-recognition/websiteStructureDividerProps.ts"
+      ],
+      "exports": [
+        "websiteStructureViewportColorProps"
       ]
     },
     {
@@ -9782,6 +9832,17 @@
       }
     },
     {
+      "name": "painted",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "line": 53,
+        "column": 9
+      }
+    },
+    {
       "name": "websiteFontGlyphEvidence",
       "description": "Retains only visible glyph evidence whose font association was explicitly verified by the producer.",
       "see": [],
@@ -10233,6 +10294,28 @@
       }
     },
     {
+      "name": "websiteStructureColorObservations",
+      "description": "Selects the observations whose colors must agree before one component color is projected.\n\nThese are all available observations of the reference observation's state, across viewports and\nemulated color schemes. Component props state one color for every one of those situations, so a\ncolor proven by only some of them is never projected.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureColorObservations.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCaptured",
+      "description": "Recognizes an observation that carries rendered evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureColorObservations.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
       "name": "websiteStructureComponentLayoutProps",
       "description": "Maps authored divider dimensions to its canonical bounds without freezing one capture rectangle.\nThe measured border of a divider is its line, which `color` and `thickness` already state, so it\nis not painted a second time as a box border.",
       "see": [],
@@ -10261,7 +10344,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 8,
+        "line": 10,
         "column": 1
       }
     },
@@ -10272,7 +10355,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 27,
+        "line": 29,
         "column": 1
       }
     },
@@ -10283,7 +10366,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 33,
+        "line": 35,
         "column": 1
       }
     },
@@ -10294,7 +10377,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 51,
+        "line": 53,
         "column": 1
       }
     },
@@ -10305,7 +10388,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 61,
+        "line": 63,
         "column": 1
       }
     },
@@ -10316,7 +10399,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 71,
+        "line": 73,
         "column": 1
       }
     },
@@ -10327,18 +10410,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 83,
+        "line": 85,
         "column": 1
       }
     },
     {
       "name": "iconProps",
-      "description": "Retains image-backed icon appearance only when its square measured size is exact evidence.",
+      "description": "Retains image-backed icon appearance: a color every comparable viewport shares, and an exact square size.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 98,
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "sharesForeground",
+      "description": "Checks that no comparable viewport paints the foreground differently or binds it to a scheme.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 113,
         "column": 1
       }
     },
@@ -10349,7 +10443,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 111,
+        "line": 124,
         "column": 1
       }
     },
@@ -10360,7 +10454,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 116,
+        "line": 129,
         "column": 1
       }
     },
@@ -10371,7 +10465,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 122,
+        "line": 135,
         "column": 1
       }
     },
@@ -10382,7 +10476,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 131,
+        "line": 144,
         "column": 1
       }
     },
@@ -10393,7 +10487,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 140,
+        "line": 153,
         "column": 1
       }
     },
@@ -10404,7 +10498,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 158,
+        "line": 171,
         "column": 1
       }
     },
@@ -10415,7 +10509,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 166,
+        "line": 179,
         "column": 1
       }
     },
@@ -10426,7 +10520,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 186,
+        "line": 199,
         "column": 1
       }
     },
@@ -10437,7 +10531,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 203,
+        "line": 216,
         "column": 1
       }
     },
@@ -10448,7 +10542,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 213,
+        "line": 226,
         "column": 1
       }
     },
@@ -10459,7 +10553,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 229,
+        "line": 242,
         "column": 1
       }
     },
@@ -10470,7 +10564,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 247,
+        "line": 260,
         "column": 1
       }
     },
@@ -10481,7 +10575,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 257,
+        "line": 270,
         "column": 1
       }
     },
@@ -10492,7 +10586,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 271,
+        "line": 284,
         "column": 1
       }
     },
@@ -10503,7 +10597,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 279,
+        "line": 292,
         "column": 1
       }
     },
@@ -10514,7 +10608,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 295,
+        "line": 308,
         "column": 1
       }
     },
@@ -10602,7 +10696,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.test.ts",
-        "line": 84,
+        "line": 149,
         "column": 1
       }
     },
@@ -10613,7 +10707,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.test.ts",
-        "line": 104,
+        "line": 169,
         "column": 1
       }
     },
@@ -10624,18 +10718,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.test.ts",
-        "line": 113,
+        "line": 178,
         "column": 1
       }
     },
     {
       "name": "websiteStructureDividerProps",
-      "description": "Projects one consistently authored physical divider border through published ZORA Divider props.",
+      "description": "Projects one consistently authored physical divider border through published ZORA Divider props.\nViewports and color schemes are compared within one observed state. Color, thickness and\norientation are separate published props, so each is projected when every observation proves it.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 29,
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "sharedDividerProps",
+      "description": "Keeps each prop only when every observation proves that same value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
+        "line": 46,
         "column": 1
       }
     },
@@ -10646,51 +10751,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 45,
-        "column": 1
-      }
-    },
-    {
-      "name": "projectedSideProps",
-      "description": "Requires every captured authored state to prove the same physical divider side and visual values.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 55,
+        "line": 62,
         "column": 1
       }
     },
     {
       "name": "sideProjection",
-      "description": "Converts exactly one physical side into the color, thickness, and orientation ZORA publishes.",
+      "description": "Converts exactly one solid physical side into the color, thickness, and orientation it proves.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 69,
+        "line": 73,
         "column": 1
       }
     },
     {
       "name": "borderColor",
-      "description": "Reads a proven border color without treating an unresolved or alternate theme value as a literal.",
+      "description": "Reads a proven border color, transparency included, without treating an unresolved or alternate theme value as a literal.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 92,
-        "column": 1
-      }
-    },
-    {
-      "name": "equalDividerProps",
-      "description": "Compares complete projected facts so responsive source differences never become a fabricated scalar.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 107,
+        "line": 93,
         "column": 1
       }
     },
@@ -10701,18 +10784,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 119,
-        "column": 1
-      }
-    },
-    {
-      "name": "isTransparent",
-      "description": "Rejects transparent colors instead of allowing a renderer default to invent a visible divider.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "line": 126,
+        "line": 104,
         "column": 1
       }
     },
@@ -10982,12 +11054,12 @@
     },
     {
       "name": "websiteStructureFontGlyphProps",
-      "description": "Projects the uniquely selected verified font glyph without inferring an icon name, SVG, or font URL.",
+      "description": "Projects the uniquely selected verified font glyph without inferring an icon name, SVG, or font URL.\n`observation` is one selected observation with a required color, not a responsive color prop. A\nnode is classified as `FontGlyph` only when all its glyph evidence is identical apart from the\nviewport, so a glyph whose color, typography or state differs is not projected as one.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
-        "line": 7,
+        "line": 11,
         "column": 1
       }
     },
@@ -11026,12 +11098,23 @@
     },
     {
       "name": "websiteStructureLayoutProps",
-      "description": "Projects directly compatible measured layout evidence without translating it into design tokens.\n\nWidth bounds, flex share and gaps are authored evidence of every observed viewport of the primary\nstate, placed on the Surface breakpoint of that viewport's width.",
+      "description": "Projects directly compatible measured layout evidence without translating it into design tokens.\n\nWidth bounds, flex share and gaps are authored evidence of every observed viewport of the primary\nstate, placed on the Surface breakpoint of that viewport's width. Colors have no per-viewport or\nper-scheme form: `bg` and `borderColor` are projected only when every viewport and color scheme of\nthat state proves the same one.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 58,
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "stableAuthoredProps",
+      "description": "Keeps an authored background only when every comparable viewport proves that exact color.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "line": 114,
         "column": 1
       }
     },
@@ -11042,7 +11125,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 112,
+        "line": 130,
+        "column": 1
+      }
+    },
+    {
+      "name": "sharesBorderColor",
+      "description": "Checks that no comparable viewport paints the border differently or binds it to a scheme.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "line": 150,
         "column": 1
       }
     },
@@ -11053,7 +11147,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 127,
+        "line": 161,
         "column": 1
       }
     },
@@ -11064,7 +11158,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 144,
+        "line": 178,
         "column": 1
       }
     },
@@ -11075,7 +11169,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 155,
+        "line": 189,
         "column": 1
       }
     },
@@ -11086,7 +11180,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 166,
+        "line": 200,
         "column": 1
       }
     },
@@ -11097,7 +11191,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 183,
+        "line": 217,
         "column": 1
       }
     },
@@ -11108,7 +11202,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 189,
+        "line": 223,
         "column": 1
       }
     },
@@ -11119,7 +11213,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 207,
+        "line": 241,
         "column": 1
       }
     },
@@ -11130,7 +11224,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 231,
+        "line": 265,
         "column": 1
       }
     },
@@ -11141,7 +11235,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 242,
+        "line": 276,
         "column": 1
       }
     },
@@ -11152,7 +11246,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 250,
+        "line": 284,
         "column": 1
       }
     },
@@ -11163,7 +11257,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 260,
+        "line": 294,
         "column": 1
       }
     },
@@ -11174,7 +11268,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 266,
+        "line": 300,
         "column": 1
       }
     },
@@ -11185,7 +11279,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 272,
+        "line": 306,
         "column": 1
       }
     },
@@ -11196,7 +11290,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 277,
+        "line": 311,
         "column": 1
       }
     },
@@ -11702,7 +11796,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 34,
+        "line": 35,
         "column": 1
       }
     },
@@ -11713,7 +11807,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -11724,7 +11818,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 67,
+        "line": 68,
         "column": 1
       }
     },
@@ -11735,7 +11829,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 81,
+        "line": 82,
         "column": 1
       }
     },
@@ -11746,7 +11840,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 97,
+        "line": 98,
         "column": 1
       }
     },
@@ -11757,7 +11851,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 112,
+        "line": 113,
         "column": 1
       }
     },
@@ -11768,7 +11862,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 128,
+        "line": 129,
         "column": 1
       }
     },
@@ -11779,7 +11873,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 133,
+        "line": 134,
         "column": 1
       }
     },
@@ -11790,7 +11884,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 147,
+        "line": 148,
         "column": 1
       }
     },
@@ -11801,7 +11895,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 158,
+        "line": 159,
         "column": 1
       }
     },
@@ -11812,7 +11906,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
-        "line": 169,
+        "line": 170,
         "column": 1
       }
     },
@@ -12125,6 +12219,28 @@
       }
     },
     {
+      "name": "websiteStructureSchemeBoundColor",
+      "description": "Recognizes a color whose own authored evidence binds it to a color scheme that was not fully observed.\n\nOnly the declarations of the projected property count: a media condition or `light-dark()` on the\ndeclaration or on its `var()` resolution. Dark rules elsewhere in the source prove nothing about\nit. Observations of both schemes prove or disprove the value themselves.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureSchemeBoundColor.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "dependsOnColorScheme",
+      "description": "Reads scheme dependence from one authored declaration and its substituted form.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureSchemeBoundColor.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
       "name": "recognizeWebsiteStructureSemanticComponentType",
       "description": "Identifies canonical components proven by HTML semantics or an explicit ARIA role.",
       "see": [],
@@ -12285,7 +12401,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
@@ -12296,7 +12412,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 55,
+        "line": 59,
         "column": 1
       }
     },
@@ -12307,7 +12423,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 85,
+        "line": 89,
         "column": 1
       }
     },
@@ -12318,7 +12434,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 90,
+        "line": 94,
         "column": 1
       }
     },
@@ -12329,7 +12445,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 103,
+        "line": 107,
         "column": 1
       }
     },
@@ -12340,7 +12456,139 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 123,
+        "line": 127,
+        "column": 1
+      }
+    },
+    {
+      "name": "painted",
+      "description": "Observes one node per entry, painting foreground, background, border and divider alike.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "documentOf",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "projected",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "declared",
+      "description": "Adds authored border and foreground declarations to every observation of one painted color.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "line": 168,
+        "column": 1
+      }
+    },
+    {
+      "name": "websiteStructureViewportColorProps",
+      "description": "Keeps every observation's evidence for a component color that no single value can state.\n\nComponent colors have no per-viewport or per-scheme form, so differing observations leave the prop\nabsent. Each compared observation is then recorded as unresolved evidence of that prop, with its\nemulated color scheme and color origin, including observations that prove no paint; nothing is\nchosen or reconstructed here. A difference is attributed to the color scheme only when every\nobservation records its scheme and all viewports of each scheme agree.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "differsOnlyByScheme",
+      "description": "Recognizes a difference that recorded color schemes explain without any viewport difference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "colorReaders",
+      "description": "Lists the color props that factual recognition projects for one published component.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBackground",
+      "description": "Reads the authored surface color the background projection accepts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBorderColor",
+      "description": "Reads the computed color of a border that is actually painted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "readDividerColor",
+      "description": "Reads the line color one viewport's authored divider evidence proves.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "readForegroundColor",
+      "description": "Reads the computed foreground paint an image-backed icon projects, with its authored origin.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "line": 135,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTransparent",
+      "description": "Recognizes the browser's transparent color literals without tokenizing colors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "line": 148,
         "column": 1
       }
     }
@@ -13615,6 +13863,11 @@
       },
       {
         "fromPath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureClassification.ts",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
         "toPath": "src/features/website-recognition/websiteStructureFontGlyphProps.ts",
         "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
       },
@@ -13690,12 +13943,22 @@
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureColorObservations.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
         "toPath": "src/features/website-recognition/websiteStructureDividerProps.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
         "toPath": "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureSchemeBoundColor.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
       },
       {
@@ -13721,6 +13984,11 @@
       {
         "fromPath": "src/features/website-recognition/websiteStructureDividerProps.ts",
         "toPath": "src/features/website-recognition/websiteAuthoredLiteral.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureDividerProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureColorObservations.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
       },
       {
@@ -13775,7 +14043,17 @@
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureColorObservations.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
         "toPath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureSchemeBoundColor.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
@@ -13987,6 +14265,66 @@
         "fromPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
         "toPath": "src/features/website-recognition/websiteStructureProjection.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
+        "toPath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toPath": "test/fixtures/websiteAuthoredLayout.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toPath": "test/fixtures/websiteRecognition.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toPath": "src/features/recognition/recognizeWebsiteDesignProperties.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureDividerProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toPath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureAuthoredProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureColorObservations.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "toPath": "src/features/website-recognition/websiteStructureDividerProps.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
       },
       {
         "fromPath": "src/features/catalog/fixtures/designRuleCatalogManifest.ts",
@@ -20744,6 +21082,18 @@
         "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "toSymbol": "painted",
+        "callExpression": "painted",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts",
+        "toSymbol": "recognizeWebsiteStructureComponentType",
+        "callExpression": "recognizeWebsiteStructureComponentType",
+        "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.test.ts"
+      },
+      {
         "fromSymbol": "src/features/website-recognition/websiteFontGlyphEvidence.ts",
         "toSymbol": "fontGlyphKey",
         "callExpression": "fontGlyphKey",
@@ -21086,6 +21436,12 @@
         "sourcePath": "src/features/website-recognition/websiteStructureClassification.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteStructureColorObservations.ts",
+        "toSymbol": "isCaptured",
+        "callExpression": "isCaptured",
+        "sourcePath": "src/features/website-recognition/websiteStructureColorObservations.ts"
+      },
+      {
         "fromSymbol": "src/features/website-recognition/websiteStructureCompositeProps.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -21254,6 +21610,24 @@
         "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
       },
       {
+        "fromSymbol": "iconProps",
+        "toSymbol": "sharesForeground",
+        "callExpression": "sharesForeground",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "sharesForeground",
+        "toSymbol": "websiteStructureColorObservations",
+        "callExpression": "websiteStructureColorObservations",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "sharesForeground",
+        "toSymbol": "websiteStructureSchemeBoundColor",
+        "callExpression": "websiteStructureSchemeBoundColor",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
         "fromSymbol": "componentCandidatesForObservation",
         "toSymbol": "gridProps",
         "callExpression": "gridProps",
@@ -21411,14 +21785,26 @@
       },
       {
         "fromSymbol": "websiteStructureDividerProps",
+        "toSymbol": "websiteStructureColorObservations",
+        "callExpression": "websiteStructureColorObservations",
+        "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureDividerProps",
+        "toSymbol": "sharedDividerProps",
+        "callExpression": "sharedDividerProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureDividerProps.ts",
         "toSymbol": "legacyDividerProps",
         "callExpression": "legacyDividerProps",
         "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
       },
       {
-        "fromSymbol": "websiteStructureDividerProps",
-        "toSymbol": "projectedSideProps",
-        "callExpression": "projectedSideProps",
+        "fromSymbol": "src/features/website-recognition/websiteStructureDividerProps.ts",
+        "toSymbol": "sideProjection",
+        "callExpression": "sideProjection",
         "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
       },
       {
@@ -21434,21 +21820,9 @@
         "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
       },
       {
-        "fromSymbol": "legacyDividerProps",
-        "toSymbol": "isTransparent",
-        "callExpression": "isTransparent",
-        "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
-      },
-      {
-        "fromSymbol": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "toSymbol": "sideProjection",
-        "callExpression": "sideProjection",
-        "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
-      },
-      {
-        "fromSymbol": "src/features/website-recognition/websiteStructureDividerProps.ts",
-        "toSymbol": "equalDividerProps",
-        "callExpression": "equalDividerProps",
+        "fromSymbol": "sideProjection",
+        "toSymbol": "websiteAuthoredLiteral",
+        "callExpression": "websiteAuthoredLiteral",
         "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
       },
       {
@@ -21464,21 +21838,9 @@
         "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
       },
       {
-        "fromSymbol": "sideProjection",
-        "toSymbol": "websiteAuthoredLiteral",
-        "callExpression": "websiteAuthoredLiteral",
-        "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
-      },
-      {
         "fromSymbol": "borderColor",
         "toSymbol": "websiteAuthoredLiteral",
         "callExpression": "websiteAuthoredLiteral",
-        "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
-      },
-      {
-        "fromSymbol": "borderColor",
-        "toSymbol": "isTransparent",
-        "callExpression": "isTransparent",
         "sourcePath": "src/features/website-recognition/websiteStructureDividerProps.ts"
       },
       {
@@ -21759,8 +22121,14 @@
       },
       {
         "fromSymbol": "websiteStructureLayoutProps",
-        "toSymbol": "websiteStructureAuthoredProps",
-        "callExpression": "websiteStructureAuthoredProps",
+        "toSymbol": "websiteStructureColorObservations",
+        "callExpression": "websiteStructureColorObservations",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureLayoutProps",
+        "toSymbol": "stableAuthoredProps",
+        "callExpression": "stableAuthoredProps",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
@@ -21812,9 +22180,33 @@
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
+        "fromSymbol": "stableAuthoredProps",
+        "toSymbol": "websiteStructureAuthoredProps",
+        "callExpression": "websiteStructureAuthoredProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toSymbol": "websiteStructureAuthoredProps",
+        "callExpression": "websiteStructureAuthoredProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toSymbol": "sharesBorderColor",
+        "callExpression": "sharesBorderColor",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
         "fromSymbol": "src/features/website-recognition/websiteStructureLayoutProps.ts",
         "toSymbol": "hasStableComputedValue",
         "callExpression": "hasStableComputedValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromSymbol": "sharesBorderColor",
+        "toSymbol": "websiteStructureSchemeBoundColor",
+        "callExpression": "websiteStructureSchemeBoundColor",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
       {
@@ -22796,6 +23188,12 @@
         "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteStructureSchemeBoundColor.ts",
+        "toSymbol": "declarations",
+        "callExpression": "declarations",
+        "sourcePath": "src/features/website-recognition/websiteStructureSchemeBoundColor.ts"
+      },
+      {
         "fromSymbol": "recognizeWebsiteStructureSemanticComponentType",
         "toSymbol": "websiteStructureEvidence",
         "callExpression": "websiteStructureEvidence",
@@ -22856,6 +23254,12 @@
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteStructureTreeNodes.ts",
+        "toSymbol": "websiteStructureViewportColorProps",
+        "callExpression": "websiteStructureViewportColorProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
+      },
+      {
         "fromSymbol": "createWebsiteStructureTreeNode",
         "toSymbol": "confidenceFor",
         "callExpression": "confidenceFor",
@@ -22890,6 +23294,144 @@
         "toSymbol": "componentCandidatesForObservation",
         "callExpression": "componentCandidatesForObservation",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
+      },
+      {
+        "fromSymbol": "painted",
+        "toSymbol": "authoredNode",
+        "callExpression": "authoredNode",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toSymbol": "authoredValue",
+        "callExpression": "authoredValue",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "documentOf",
+        "toSymbol": "createDocument",
+        "callExpression": "createDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "projected",
+        "toSymbol": "websiteStructureLayoutProps",
+        "callExpression": "websiteStructureLayoutProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "projected",
+        "toSymbol": "websiteStructureDividerProps",
+        "callExpression": "websiteStructureDividerProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "projected",
+        "toSymbol": "componentCandidates",
+        "callExpression": "componentCandidates",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toSymbol": "painted",
+        "callExpression": "painted",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toSymbol": "projected",
+        "callExpression": "projected",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toSymbol": "websiteStructureViewportColorProps",
+        "callExpression": "websiteStructureViewportColorProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toSymbol": "recognizeWebsiteDesignProperties",
+        "callExpression": "recognizeWebsiteDesignProperties",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toSymbol": "documentOf",
+        "callExpression": "documentOf",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toSymbol": "declared",
+        "callExpression": "declared",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts",
+        "toSymbol": "matchesCanonicalPropSchema",
+        "callExpression": "matchesCanonicalPropSchema",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.test.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureViewportColorProps",
+        "toSymbol": "websiteStructureColorObservations",
+        "callExpression": "websiteStructureColorObservations",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureViewportColorProps",
+        "toSymbol": "colorReaders",
+        "callExpression": "colorReaders",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "toSymbol": "read",
+        "callExpression": "read",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureViewportColorProps.ts",
+        "toSymbol": "differsOnlyByScheme",
+        "callExpression": "differsOnlyByScheme",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
+      },
+      {
+        "fromSymbol": "readBackground",
+        "toSymbol": "websiteStructureAuthoredProps",
+        "callExpression": "websiteStructureAuthoredProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
+      },
+      {
+        "fromSymbol": "readBorderColor",
+        "toSymbol": "isTransparent",
+        "callExpression": "isTransparent",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
+      },
+      {
+        "fromSymbol": "readDividerColor",
+        "toSymbol": "websiteStructureDividerProps",
+        "callExpression": "websiteStructureDividerProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
+      },
+      {
+        "fromSymbol": "readForegroundColor",
+        "toSymbol": "isTransparent",
+        "callExpression": "isTransparent",
+        "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
       }
     ],
     "typeReferences": [
