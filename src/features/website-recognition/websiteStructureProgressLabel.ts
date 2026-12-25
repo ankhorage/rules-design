@@ -7,7 +7,7 @@ import type {
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 
-/*** Selects the one text node whose measured boxes prove it is rendered inside its progressbar. */
+/*** Selects the one text node proven to be the label rendered inside its progressbar. */
 export function websiteStructureProgressLabel(
   progress: WebsiteObservedNode,
   sourceChildren: readonly WebsiteObservedNode[],
@@ -20,8 +20,12 @@ export function websiteStructureProgressLabel(
   const [label] = textOwners;
   if (textOwners.length !== 1) return null;
   const containers = containersOf(label, progress, sourceChildren);
-  if (containers === null || !isRenderedInside(label, progress, containers)) return null;
-  return { node: label, text: websiteStructureMixedContent(label, sourceChildren).text.trim() };
+  if (containers === null) return null;
+  const text = websiteStructureMixedContent(label, sourceChildren).text.trim();
+  return isAnnouncedFillLabel(label, text, progress, containers) ||
+    isRenderedInside(label, progress, containers)
+    ? { node: label, text }
+    : null;
 }
 
 /*** Pairs the consumed source node with the text emitted through the canonical label property. */
@@ -41,6 +45,76 @@ function containersOf(
   if (parent === undefined) return null;
   const ancestors = containersOf(parent, progress, sourceChildren);
   return ancestors === null ? null : [parent, ...ancestors];
+}
+
+/***
+ * Accepts a label which the progressbar announces in `aria-valuetext` and which its fill structure wraps.
+ * A fill that is still animating may measure zero wide, so the fill's own box is not evidence here.
+ * Wherever the label itself was measured it must still render within the progressbar's line.
+ */
+function isAnnouncedFillLabel(
+  label: WebsiteObservedNode,
+  text: string,
+  progress: WebsiteObservedNode,
+  containers: readonly WebsiteObservedNode[],
+): boolean {
+  const fills = containers.filter((container) => container !== progress);
+  if (fills.length === 0 || !announces(progress, text)) return false;
+  const captures = label.observations.filter((capture) =>
+    isRendered(progress, matching(progress, capture)),
+  );
+  return (
+    captures.length > 0 &&
+    captures.every(
+      (capture) =>
+        isRendered(label, capture) &&
+        startsWithin(matching(progress, capture)?.rect ?? null, capture.rect) &&
+        fills.every((fill) => !isHidden(matching(fill, capture))),
+    )
+  );
+}
+
+/*** Matches the label against the value text the source exposes for the progressbar. */
+function announces(progress: WebsiteObservedNode, text: string): boolean {
+  const values = [
+    progress.dom.attributes['aria-valuetext'],
+    ...progress.observations.map((item) => item.semanticAttributes?.['aria-valuetext']),
+  ];
+  const label = collapseWhitespace(text);
+  return values.some(
+    (value) => typeof value === 'string' && collapseWhitespace(value).includes(label),
+  );
+}
+
+/*** Compares announced and rendered text independently of source indentation. */
+function collapseWhitespace(value: string): string {
+  return value.replace(/\s+/gu, ' ').trim();
+}
+
+/*** Identifies a fill that suppresses its content rather than merely measuring narrow. */
+function isHidden(observation: undefined | WebsiteNodeObservation): boolean {
+  const css = observation?.css;
+  return (
+    css?.display === 'none' ||
+    css?.visibility === 'hidden' ||
+    css?.visibility === 'collapse' ||
+    css?.opacity === '0'
+  );
+}
+
+/*** Requires the label to begin inside the progressbar and not leave its line. */
+function startsWithin(
+  outer: null | WebsiteBoundingRect,
+  inner: null | WebsiteBoundingRect,
+): boolean {
+  return (
+    outer !== null &&
+    inner !== null &&
+    inner.x >= outer.x - 1 &&
+    inner.x <= outer.x + outer.width + 1 &&
+    inner.y >= outer.y - 1 &&
+    inner.y + inner.height <= outer.y + outer.height + 1
+  );
 }
 
 /*** Requires containment in every viewport and state that renders either the label or the progressbar. */
