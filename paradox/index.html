@@ -689,12 +689,12 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureProgressLabel.test.ts">
       src/features/website-recognition/websiteStructureProgressLabel.test.ts
-      <small>4 functions</small>
+      <small>7 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureProgressLabel.ts">
       src/features/website-recognition/websiteStructureProgressLabel.ts
-      <small>6 functions</small>
+      <small>11 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-recognition/websiteStructureProgressValues.ts">
@@ -9927,24 +9927,39 @@ stretch would size the height independently of the width.</p>
   </section><section id="view-src-features-website-recognition-websitestructureprogresslabel-test-ts" class="view" data-view="src/features/website-recognition/websiteStructureProgressLabel.test.ts" hidden>
     <section class="panel">
       <h2>src/features/website-recognition/websiteStructureProgressLabel.test.ts</h2>
-      <article class="item" data-search="progressSiblings src/features/website-recognition/websiteStructureProgressLabel.test.ts Recognizes the progress fixture with one source node replaced.">
+      <article class="item" data-search="animatedProgress src/features/website-recognition/websiteStructureProgressLabel.test.ts Recognizes a progressbar captured before its fill animation, with states observing only the bar.">
+    <h3>animatedProgress</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.test.ts:117:1</code></p>
+    <p>Recognizes a progressbar captured before its fill animation, with states observing only the bar.</p>
+    
+  </article><article class="item" data-search="dropped src/features/website-recognition/websiteStructureProgressLabel.test.ts Moves every captured box below the progressbar.">
+    <h3>dropped</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.test.ts:152:1</code></p>
+    <p>Moves every captured box below the progressbar.</p>
+    
+  </article><article class="item" data-search="styled src/features/website-recognition/websiteStructureProgressLabel.test.ts Overrides computed style in every capture.">
+    <h3>styled</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.test.ts:164:1</code></p>
+    <p>Overrides computed style in every capture.</p>
+    
+  </article><article class="item" data-search="progressSiblings src/features/website-recognition/websiteStructureProgressLabel.test.ts Recognizes the progress fixture with one source node replaced.">
     <h3>progressSiblings</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.test.ts:65:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.test.ts:175:1</code></p>
     <p>Recognizes the progress fixture with one source node replaced.</p>
     
   </article><article class="item" data-search="moved src/features/website-recognition/websiteStructureProgressLabel.test.ts Shifts every captured box horizontally.">
     <h3>moved</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.test.ts:87:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.test.ts:197:1</code></p>
     <p>Shifts every captured box horizontally.</p>
     
   </article><article class="item" data-search="resized src/features/website-recognition/websiteStructureProgressLabel.test.ts Replaces every captured width.">
     <h3>resized</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.test.ts:99:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.test.ts:209:1</code></p>
     <p>Replaces every captured width.</p>
     
   </article><article class="item" data-search="find src/features/website-recognition/websiteStructureProgressLabel.test.ts Finds a renderable node by source identity.">
     <h3>find</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.test.ts:110:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.test.ts:220:1</code></p>
     <p>Finds a renderable node by source identity.</p>
     
   </article>
@@ -9952,34 +9967,61 @@ stretch would size the height independently of the width.</p>
   </section><section id="view-src-features-website-recognition-websitestructureprogresslabel-ts" class="view" data-view="src/features/website-recognition/websiteStructureProgressLabel.ts" hidden>
     <section class="panel">
       <h2>src/features/website-recognition/websiteStructureProgressLabel.ts</h2>
-      <article class="item" data-search="websiteStructureProgressLabel src/features/website-recognition/websiteStructureProgressLabel.ts Selects the one text node whose measured boxes prove it is rendered inside its progressbar.">
+      <article class="item" data-search="websiteStructureProgressLabel src/features/website-recognition/websiteStructureProgressLabel.ts Selects the one text node proven to be the label rendered inside its progressbar.">
     <h3>websiteStructureProgressLabel</h3>
     <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:11:1</code></p>
-    <p>Selects the one text node whose measured boxes prove it is rendered inside its progressbar.</p>
+    <p>Selects the one text node proven to be the label rendered inside its progressbar.</p>
     
   </article><article class="item" data-search="containersOf src/features/website-recognition/websiteStructureProgressLabel.ts Lists the elements from the label&#39;s parent through the progressbar, or null for broken lineage.">
     <h3>containersOf</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:34:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:38:1</code></p>
     <p>Lists the elements from the label&#39;s parent through the progressbar, or null for broken lineage.</p>
+    
+  </article><article class="item" data-search="isAnnouncedFillLabel src/features/website-recognition/websiteStructureProgressLabel.ts Accepts a label which the progressbar announces in `aria-valuetext` and which its fill structure wraps.&#10;A fill that is still animating may measure zero wide, so the fill&#39;s own box is not evidence here.&#10;Wherever the label itself was measured it must still render within the progressbar&#39;s line.">
+    <h3>isAnnouncedFillLabel</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:55:1</code></p>
+    <p>Accepts a label which the progressbar announces in `aria-valuetext` and which its fill structure wraps.
+A fill that is still animating may measure zero wide, so the fill&#39;s own box is not evidence here.
+Wherever the label itself was measured it must still render within the progressbar&#39;s line.</p>
+    
+  </article><article class="item" data-search="announces src/features/website-recognition/websiteStructureProgressLabel.ts Matches the label against the value text the source exposes for the progressbar.">
+    <h3>announces</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:78:1</code></p>
+    <p>Matches the label against the value text the source exposes for the progressbar.</p>
+    
+  </article><article class="item" data-search="collapseWhitespace src/features/website-recognition/websiteStructureProgressLabel.ts Compares announced and rendered text independently of source indentation.">
+    <h3>collapseWhitespace</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:90:1</code></p>
+    <p>Compares announced and rendered text independently of source indentation.</p>
+    
+  </article><article class="item" data-search="isHidden src/features/website-recognition/websiteStructureProgressLabel.ts Identifies a fill that suppresses its content rather than merely measuring narrow.">
+    <h3>isHidden</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:95:1</code></p>
+    <p>Identifies a fill that suppresses its content rather than merely measuring narrow.</p>
+    
+  </article><article class="item" data-search="startsWithin src/features/website-recognition/websiteStructureProgressLabel.ts Requires the label to begin inside the progressbar and not leave its line.">
+    <h3>startsWithin</h3>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:106:1</code></p>
+    <p>Requires the label to begin inside the progressbar and not leave its line.</p>
     
   </article><article class="item" data-search="isRenderedInside src/features/website-recognition/websiteStructureProgressLabel.ts Requires containment in every viewport and state that renders either the label or the progressbar.">
     <h3>isRenderedInside</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:47:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:121:1</code></p>
     <p>Requires containment in every viewport and state that renders either the label or the progressbar.</p>
     
   </article><article class="item" data-search="matching src/features/website-recognition/websiteStructureProgressLabel.ts Finds the same viewport and state so responsive captures are never mixed.">
     <h3>matching</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:74:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:148:1</code></p>
     <p>Finds the same viewport and state so responsive captures are never mixed.</p>
     
   </article><article class="item" data-search="isRendered src/features/website-recognition/websiteStructureProgressLabel.ts Applies the shared visibility evidence to one capture of a node.">
     <h3>isRendered</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:85:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:159:1</code></p>
     <p>Applies the shared visibility evidence to one capture of a node.</p>
     
   </article><article class="item" data-search="contains src/features/website-recognition/websiteStructureProgressLabel.ts Compares measured boxes with a one-pixel allowance for subpixel layout rounding.">
     <h3>contains</h3>
-    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:96:1</code></p>
+    <p class="muted"><code>src/features/website-recognition/websiteStructureProgressLabel.ts:170:1</code></p>
     <p>Compares measured boxes with a one-pixel allowance for subpixel layout rounding.</p>
     
   </article>

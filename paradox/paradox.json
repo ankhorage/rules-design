@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.20.1",
+      "value": "v0.20.2",
       "color": "cb3837"
     },
     {
@@ -11485,13 +11485,46 @@
       }
     },
     {
+      "name": "animatedProgress",
+      "description": "Recognizes a progressbar captured before its fill animation, with states observing only the bar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "line": 117,
+        "column": 1
+      }
+    },
+    {
+      "name": "dropped",
+      "description": "Moves every captured box below the progressbar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "line": 152,
+        "column": 1
+      }
+    },
+    {
+      "name": "styled",
+      "description": "Overrides computed style in every capture.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "line": 164,
+        "column": 1
+      }
+    },
+    {
       "name": "progressSiblings",
       "description": "Recognizes the progress fixture with one source node replaced.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
-        "line": 65,
+        "line": 175,
         "column": 1
       }
     },
@@ -11502,7 +11535,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
-        "line": 87,
+        "line": 197,
         "column": 1
       }
     },
@@ -11513,7 +11546,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
-        "line": 99,
+        "line": 209,
         "column": 1
       }
     },
@@ -11524,13 +11557,13 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
-        "line": 110,
+        "line": 220,
         "column": 1
       }
     },
     {
       "name": "websiteStructureProgressLabel",
-      "description": "Selects the one text node whose measured boxes prove it is rendered inside its progressbar.",
+      "description": "Selects the one text node proven to be the label rendered inside its progressbar.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -11546,7 +11579,62 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 34,
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAnnouncedFillLabel",
+      "description": "Accepts a label which the progressbar announces in `aria-valuetext` and which its fill structure wraps.\nA fill that is still animating may measure zero wide, so the fill's own box is not evidence here.\nWherever the label itself was measured it must still render within the progressbar's line.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "announces",
+      "description": "Matches the label against the value text the source exposes for the progressbar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "collapseWhitespace",
+      "description": "Compares announced and rendered text independently of source indentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 90,
+        "column": 1
+      }
+    },
+    {
+      "name": "isHidden",
+      "description": "Identifies a fill that suppresses its content rather than merely measuring narrow.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "startsWithin",
+      "description": "Requires the label to begin inside the progressbar and not leave its line.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "line": 106,
         "column": 1
       }
     },
@@ -11557,7 +11645,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 47,
+        "line": 121,
         "column": 1
       }
     },
@@ -11568,7 +11656,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 74,
+        "line": 148,
         "column": 1
       }
     },
@@ -11579,7 +11667,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 85,
+        "line": 159,
         "column": 1
       }
     },
@@ -11590,7 +11678,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 96,
+        "line": 170,
         "column": 1
       }
     },
@@ -22565,6 +22653,54 @@
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "animatedProgress",
+        "callExpression": "animatedProgress",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "label",
+        "toSymbol": "dropped",
+        "callExpression": "dropped",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "fill",
+        "toSymbol": "styled",
+        "callExpression": "styled",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "animatedProgress",
+        "toSymbol": "websiteRecognitionProgressLinksDocument",
+        "callExpression": "websiteRecognitionProgressLinksDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "(change.fill ?? ((item) => item))",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "(change.label ?? ((item) => item))",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "animatedProgress",
+        "toSymbol": "recognizeWebsiteDocument",
+        "callExpression": "recognizeWebsiteDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromSymbol": "animatedProgress",
+        "toSymbol": "find",
+        "callExpression": "find",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
         "fromSymbol": "progressSiblings",
         "toSymbol": "websiteRecognitionProgressLinksDocument",
         "callExpression": "websiteRecognitionProgressLinksDocument",
@@ -22602,14 +22738,20 @@
       },
       {
         "fromSymbol": "websiteStructureProgressLabel",
-        "toSymbol": "isRenderedInside",
-        "callExpression": "isRenderedInside",
+        "toSymbol": "websiteStructureMixedContent",
+        "callExpression": "websiteStructureMixedContent",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
       },
       {
         "fromSymbol": "websiteStructureProgressLabel",
-        "toSymbol": "websiteStructureMixedContent",
-        "callExpression": "websiteStructureMixedContent",
+        "toSymbol": "isAnnouncedFillLabel",
+        "callExpression": "isAnnouncedFillLabel",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "websiteStructureProgressLabel",
+        "toSymbol": "isRenderedInside",
+        "callExpression": "isRenderedInside",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
       },
       {
@@ -22619,9 +22761,39 @@
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
       },
       {
+        "fromSymbol": "isAnnouncedFillLabel",
+        "toSymbol": "announces",
+        "callExpression": "announces",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
         "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
         "toSymbol": "matching",
         "callExpression": "matching",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toSymbol": "startsWithin",
+        "callExpression": "startsWithin",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toSymbol": "isHidden",
+        "callExpression": "isHidden",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "announces",
+        "toSymbol": "collapseWhitespace",
+        "callExpression": "collapseWhitespace",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toSymbol": "collapseWhitespace",
+        "callExpression": "collapseWhitespace",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
       },
       {
