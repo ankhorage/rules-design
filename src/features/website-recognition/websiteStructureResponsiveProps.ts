@@ -30,6 +30,9 @@ interface Reading {
 }
 
 const PIXEL_LENGTH = /^(\d+(?:\.\d+)?)px$/u;
+const CAPPED_LENGTH = /^min\(\s*100%\s*,\s*((?:\d+(?:\.\d+)?)(?:px|%))\s*\)$/u;
+const SCALED_PERCENT =
+  /^calc\(\s*\(\s*(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*\)\s*\*\s*(\d+(?:\.\d+)?)%\s*\)$/u;
 const PERCENT_LENGTH = /^(?:\d+(?:\.\d+)?|\.\d+)%$/u;
 const ZERO_BASIS = /^0(?:px|%)?$/u;
 const UNPROVEN: Measure = { range: null, value: null };
@@ -81,9 +84,9 @@ function responsiveLayoutEntries(
   observations: readonly ResponsiveObservation[],
 ): readonly (readonly [string, SerializableValue])[] {
   const folded: readonly (readonly [string, SerializableValue | undefined])[] = [
-    ['width', fold(observations, (item) => single(item.authored?.layout.width, inlineSize))],
+    ['width', fold(observations, (item) => single(item.authored?.layout.width, widthSize))],
     ['minWidth', fold(observations, (item) => single(item.authored?.layout.minWidth, inlineSize))],
-    ['maxWidth', fold(observations, (item) => single(item.authored?.layout.maxWidth, inlineSize))],
+    ['maxWidth', fold(observations, (item) => single(item.authored?.layout.maxWidth, maxSize))],
     [
       'direction',
       flexLayout(
@@ -192,6 +195,19 @@ function inlineSize(literal: string): null | number | string {
   if (literal === '0') return 0;
   const pixels = PIXEL_LENGTH.exec(literal)?.[1];
   return pixels === undefined ? null : Number(pixels);
+}
+
+/*** Reads an authored width, folding a constant `calc((a - b) * p%)` into the percentage it states. */
+function widthSize(literal: string): null | number | string {
+  const match = SCALED_PERCENT.exec(literal);
+  if (match === null) return inlineSize(literal);
+  const percent = (Number(match.at(1)) - Number(match.at(2))) * Number(match.at(3));
+  return percent >= 0 && percent <= 100 ? `${percent}%` : null;
+}
+
+/*** Reads an authored width bound. `min(100%, x)` states the bound `x`, since a box never needs more than its container. */
+function maxSize(literal: string): null | number | string {
+  return inlineSize(CAPPED_LENGTH.exec(literal)?.[1] ?? literal);
 }
 
 /*** Maps the authored flex directions accepted by the canonical View contract. */

@@ -308,3 +308,23 @@ test('accepts per-breakpoint values only for the published responsive View, Card
     false,
   );
 });
+
+test('states the bound of a container capped with min() per breakpoint', () => {
+  const container = viewportNode(
+    [
+      ['desktop', authoredValue('100%')],
+      ['mobile', authoredValue('100%')],
+    ],
+    { maxWidth: authoredValue('min(100%,1200px)') },
+  );
+
+  expect(websiteStructureLayoutProps(container, [], BREAKPOINTS).maxWidth).toBe(1200);
+});
+
+test('folds a constant calc() percentage into the authored width it states', () => {
+  const widget = viewportNode([['desktop', authoredValue('calc( ( 1 - 0 ) * 100% )')]]);
+  const unsupported = viewportNode([['desktop', authoredValue('calc(100% - 20px)')]]);
+
+  expect(websiteStructureLayoutProps(widget, [], BREAKPOINTS).width).toBe('100%');
+  expect(websiteStructureLayoutProps(unsupported, [], BREAKPOINTS).width).toBeUndefined();
+});

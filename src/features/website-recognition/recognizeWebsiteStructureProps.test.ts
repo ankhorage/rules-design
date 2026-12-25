@@ -1,6 +1,10 @@
 import { expect, test } from 'bun:test';
 
-import { layoutNode } from '../../../test/fixtures/websiteAuthoredLayout';
+import {
+  authoredNode,
+  authoredValue,
+  layoutNode,
+} from '../../../test/fixtures/websiteAuthoredLayout';
 
 import { recognizeWebsiteStructureProps } from './recognizeWebsiteStructureProps.ts';
 
@@ -27,4 +31,43 @@ test('retains source-backed typography and spacing evidence with structural prop
   expect(properties.get('lineHeight')).toMatchObject({ value: '24px' });
   expect(properties.get('textAlign')).toMatchObject({ value: 'center' });
   expect(properties.get('borderRadius')).toMatchObject({ value: '7px' });
+});
+
+test('retains a border authored on the top edge only, and nothing for other sides', () => {
+  const side = {
+    color: authoredValue('rgb(62, 72, 88)'),
+    style: authoredValue('solid'),
+    width: authoredValue('1px'),
+  };
+  const unpainted = { ...side, width: authoredValue('0px') };
+  type Sides = Partial<Record<'bottom' | 'left' | 'right' | 'top', typeof side>>;
+  const bordered = (sides: Sides) => {
+    const node = authoredNode({}, {});
+    return {
+      ...node,
+      observations: node.observations.map((observation) => ({
+        ...observation,
+        authored: observation.authored && {
+          ...observation.authored,
+          divider: { ...observation.authored.divider, sides },
+        },
+      })),
+    };
+  };
+  const values = (node: ReturnType<typeof bordered>) =>
+    Object.fromEntries(
+      recognizeWebsiteStructureProps(node)
+        .filter(({ name }) => name.startsWith('borderTop'))
+        .map(({ name, value }) => [name, value]),
+    );
+
+  expect(values(bordered({ top: side }))).toEqual({
+    borderTopColor: 'rgb(62, 72, 88)',
+    borderTopWidth: '1px',
+  });
+  expect(
+    values(bordered({ bottom: unpainted, left: unpainted, right: unpainted, top: side })),
+  ).toEqual({ borderTopColor: 'rgb(62, 72, 88)', borderTopWidth: '1px' });
+  expect(values(bordered({ bottom: side }))).toEqual({});
+  expect(values(bordered({ bottom: side, top: side }))).toEqual({});
 });
