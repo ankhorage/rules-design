@@ -62,18 +62,69 @@ test('keeps an element when a viewport was not captured', () => {
 });
 
 test.each([
-  ['a tab panel', { role: 'tabpanel' }],
-  ['a menu', { role: 'menu' }],
-  ['a controlled element', { id: 'answer' }],
-] as const)('keeps the hidden content of %s', (_case, attributes) => {
-  const { nodeIds } = recognize([
-    node('toggle', 'button', { 'aria-controls': 'answer' }, shown),
-    node('panel', 'div', attributes, hidden),
-    node('control', 'button', {}, shown, 'panel'),
+  ['unmarked script content', 'div', {}, 'RichText', { html: 'Opening hours' }],
+  ['a menu', 'div', { role: 'menu' }, 'RichText', { html: 'Opening hours' }],
+  ['a heading', 'h2', {}, 'Heading', { level: 2, text: 'Opening hours' }],
+] as const)('keeps %s concealed, not dropped', (_case, tagName, attributes, type, props) => {
+  const { find, recognized } = recognize([
+    node('panel', 'div', {}, hidden),
+    written(node('text', tagName, attributes, shown, 'panel'), 'Opening hours'),
   ]);
 
-  expect(nodeIds).toContain(id('panel'));
-  expect(nodeIds).toContain(id('control'));
+  expect(find('panel')).toMatchObject({ props: { when: false }, type: 'View' });
+  expect(find('text')).toMatchObject({ props, type });
+  expect(find('text')?.props?.when).toBeUndefined();
+  expect(recognized('panel')?.props.map((prop) => prop.name)).toContain('unresolved:visibility');
+});
+
+test('keeps the destination of a concealed link behind a gate', () => {
+  const { find } = recognize([linked(node('menu', 'a', {}, hidden), 'Prices')]);
+
+  expect(find('menu#concealed')).toMatchObject({ props: { when: false }, type: 'View' });
+  expect(find('menu')).toMatchObject({
+    props: { children: 'Prices', href: 'https://example.test/prices' },
+    type: 'Link',
+  });
+});
+
+test('keeps a visible link when concealed content sits inside it', () => {
+  const { find } = recognize([
+    linked(node('link', 'a', {}, shown), 'Prices'),
+    {
+      ...node('preview', 'img', {}, hidden, 'link'),
+      media: [
+        {
+          alt: null,
+          assetId: null,
+          kind: 'image',
+          sourceRef: 'surface:preview',
+          url: 'https://example.test/preview.png',
+        },
+      ],
+    },
+  ]);
+
+  expect(find('link')).toMatchObject({
+    props: { href: 'https://example.test/prices' },
+    type: 'Link',
+  });
+});
+
+test('leaves the visibility of tab panels to Tabs', () => {
+  const { find, recognized } = recognize([
+    node('tabs', 'div', {}, shown),
+    node('list', 'div', { role: 'tablist' }, shown, 'tabs'),
+    node('panel', 'div', { role: 'tabpanel' }, hidden, 'tabs'),
+    written(node('text', 'p', {}, shown, 'panel'), 'Opening hours'),
+  ]);
+
+  expect(find('tabs')?.type).toBe('Tabs');
+  expect(find('panel')).toMatchObject({ type: 'TabPanel' });
+  expect(find('panel')?.props?.when).toBeUndefined();
+  expect(find('text')).toMatchObject({ props: { html: 'Opening hours' }, type: 'RichText' });
+  expect(recognized('panel')?.props.map((prop) => prop.name)).not.toContain(
+    'unresolved:visibility',
+  );
 });
 
 /*** Names the canonical identity of one test node. */
@@ -107,6 +158,22 @@ function node(
   };
 }
 
+/*** Adds one direct text run to a test node. */
+function written(source: WebsiteObservedNode, text: string): WebsiteObservedNode {
+  return {
+    ...source,
+    textRuns: [{ end: text.length, sourceRef: source.sourceRef, start: 0, text }],
+  };
+}
+
+/*** Adds a label and an observed destination to a test node. */
+function linked(source: WebsiteObservedNode, label: string): WebsiteObservedNode {
+  return {
+    ...written(source, label),
+    links: [{ label, sourceRef: source.sourceRef, url: 'https://example.test/prices' }],
+  };
+}
+
 /*** Recognizes the nodes and returns the emitted UI identities and the recognition records. */
 function recognize(nodes: readonly WebsiteObservedNode[]) {
   const source: WebsiteObservationDocument = {
@@ -115,12 +182,13 @@ function recognize(nodes: readonly WebsiteObservedNode[]) {
   };
   const [result] = recognizeWebsiteDocument(source).pages;
   return {
-    nodeIds: uiIds(result.root),
+    find: (name: string) => uiNodes(result.root).find((item) => item.id === id(name)),
+    nodeIds: uiNodes(result.root).map((item) => item.id),
     recognized: (name: string) => result.nodes.find((item) => item.id === id(name)),
   };
 }
 
-/*** Collects every identity of an emitted UI tree. */
-function uiIds(root: UiNode): readonly string[] {
-  return [root.id, ...(root.children ?? []).flatMap(uiIds)];
+/*** Collects every node of an emitted UI tree. */
+function uiNodes(root: UiNode): readonly UiNode[] {
+  return [root, ...(root.children ?? []).flatMap(uiNodes)];
 }
