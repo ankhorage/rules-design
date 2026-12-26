@@ -12,6 +12,13 @@ interface WebsiteStructureMixedContent {
   readonly exact: boolean;
   readonly html: string;
   readonly inlineLinks: readonly WebsiteStructureInlineLink[];
+  readonly segments: readonly WebsiteStructureTextSegment[];
+  readonly text: string;
+}
+
+interface WebsiteStructureTextSegment {
+  readonly id: string;
+  readonly node: WebsiteObservedNode;
   readonly text: string;
 }
 
@@ -23,11 +30,13 @@ interface WebsiteStructureInlineLink {
 
 type MixedContentPart =
   | {
+      readonly id: string;
       readonly kind: 'element';
       readonly node: WebsiteObservedNode;
       readonly position: number | undefined;
     }
   | {
+      readonly id: string;
       readonly kind: 'text';
       readonly position: number | undefined;
       readonly text: string;
@@ -59,12 +68,14 @@ function mixedContentFor(
     node: child,
   }));
   const parts = [
-    ...node.textRuns.map((run) => ({
+    ...node.textRuns.map((run, index) => ({
+      id: `${node.sourceRef}:text:${index}`,
       kind: 'text' as const,
       position: run.domChildIndex,
       text: run.text,
     })),
     ...childContent.map(({ node: child }) => ({
+      id: child.sourceRef,
       kind: 'element' as const,
       node: child,
       position: child.dom.domChildIndex,
@@ -79,6 +90,7 @@ function mixedContentFor(
     exact,
     html: ordered.map((part) => htmlFor(part, childContent)).join(''),
     inlineLinks: ordered.flatMap((part) => inlineLinksFor(part, childContent)),
+    segments: ordered.flatMap((part) => segmentsFor(part, childContent, node)),
     text: ordered.map((part) => textFor(part, childContent)).join(''),
   };
 }
@@ -120,7 +132,8 @@ function fallbackParts(
   }[],
 ): readonly MixedContentPart[] {
   return [
-    ...node.textRuns.map((run) => ({
+    ...node.textRuns.map((run, index) => ({
+      id: `${node.sourceRef}:text:${index}`,
       kind: 'text' as const,
       position: run.domChildIndex,
       text: run.text,
@@ -128,6 +141,7 @@ function fallbackParts(
     ...childContent
       .toSorted((left, right) => left.node.dom.childIndex - right.node.dom.childIndex)
       .map(({ node: child }) => ({
+        id: child.sourceRef,
         kind: 'element' as const,
         node: child,
         position: child.dom.domChildIndex,
@@ -146,6 +160,21 @@ function textFor(
   if (part.kind === 'text') return part.text;
   if (part.node.dom.tagName.toLowerCase() === 'br') return '\n';
   return childContent.find(({ node }) => node === part.node)?.content.text ?? '';
+}
+
+/*** Retains each source-backed text portion so Heading can render formatted Text children in order. */
+function segmentsFor(
+  part: MixedContentPart,
+  childContent: readonly {
+    readonly content: WebsiteStructureMixedContent;
+    readonly node: WebsiteObservedNode;
+  }[],
+  owner: WebsiteObservedNode,
+): readonly WebsiteStructureTextSegment[] {
+  if (part.kind === 'text') return [{ id: part.id, node: owner, text: part.text }];
+  if (part.node.dom.tagName.toLowerCase() === 'br')
+    return [{ id: `${part.node.sourceRef}:break`, node: part.node, text: '\n' }];
+  return childContent.find(({ node }) => node === part.node)?.content.segments ?? [];
 }
 
 /*** Reads the supported portable HTML for one direct mixed-content part. */

@@ -11,7 +11,9 @@ import { consumesDescendantContent } from './websiteStructureContentConsumption.
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 import { websiteStructureFlexFill } from './websiteStructureFlexFill.js';
 import { websiteStructureFontGlyphProps } from './websiteStructureFontGlyphProps.js';
+import { websiteStructureHeadingProjection } from './websiteStructureHeadingProjection.js';
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
+import { websiteStructureLinkProjection } from './websiteStructureLinkProjection.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { websiteStructureProgressAnimation } from './websiteStructureProgressAnimation.js';
 import { websiteStructureProgressLabel } from './websiteStructureProgressLabel.js';
@@ -58,6 +60,10 @@ export function assembleWebsiteStructureUiNode(
 ): readonly UiNode[] {
   if (componentType === 'ProgressBar') return progressUiNodes(node, sourceChildren, breakpoints);
   const canonicalType = canonicalComponentType(node, componentType);
+  if (canonicalType === 'Heading')
+    return websiteStructureHeadingProjection(node, sourceChildren, breakpoints, canonicalProps);
+  if (canonicalType === 'Link')
+    return websiteStructureLinkProjection(node, sourceChildren, breakpoints, canonicalProps);
   const filled = websiteStructureFlexFill(
     node,
     sourceChildren,

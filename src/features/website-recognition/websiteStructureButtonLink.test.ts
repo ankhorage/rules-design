@@ -16,7 +16,7 @@ const [template] = page.nodes;
 const [observation] = template.observations;
 const TARGET = 'https://example.test/contact';
 
-test('keeps the destination of a button-styled link with a responsive icon glyph', () => {
+test('keeps the footer contact destination with its responsive leading glyph', () => {
   const result = recognize([
     anchor({ href: '/contact' }),
     child('icon', 'i', 'anchor', { 'aria-hidden': 'true' }, '', ['16px', '14px']),
@@ -25,7 +25,45 @@ test('keeps the destination of a button-styled link with a responsive icon glyph
 
   expect(result).toMatchObject({
     props: { children: 'Get in touch', href: TARGET },
+    slots: { leading: [{ type: 'FontGlyph' }] },
     type: 'Link',
+  });
+});
+
+test('projects SVG and image link visuals into their source-proven leading and trailing slots', () => {
+  const result = recognize([
+    anchor({ href: '/contact' }),
+    {
+      ...child('icon', 'svg', 'anchor', { 'aria-hidden': 'true' }),
+      media: [
+        {
+          alt: null,
+          assetId: 'asset:contact-icon',
+          kind: 'image',
+          sourceRef: 'surface:icon',
+          url: 'https://example.test/contact.svg',
+        },
+      ],
+    },
+    child('label', 'span', 'anchor', {}, 'Get in touch'),
+    {
+      ...child('image', 'img', 'anchor', {}),
+      dom: { attributes: {}, childIndex: 2, domChildIndex: 2, tagName: 'img' },
+      media: [
+        {
+          alt: 'Contact portrait',
+          assetId: 'asset:contact-image',
+          kind: 'image',
+          sourceRef: 'surface:image',
+          url: 'https://example.test/contact.png',
+        },
+      ],
+    },
+  ]);
+
+  expect(result?.slots).toMatchObject({
+    leading: [{ type: 'Icon' }],
+    trailing: [{ props: { alt: 'Contact portrait' }, type: 'Image' }],
   });
 });
 
@@ -36,7 +74,9 @@ test('keeps a drawable icon glyph instead of dropping it for the link', () => {
     child('label', 'span', 'anchor', {}, 'Get in touch'),
   ]);
 
-  expect(result?.children?.map((node) => node.type)).toContain('FontGlyph');
+  if (result === undefined) throw new TypeError('Expected the source link to be recognized.');
+  if (result.slots === undefined) throw new TypeError('Expected the source link slots.');
+  expect(result.slots.leading.map((node) => node.type)).toContain('FontGlyph');
 });
 
 test.each([

@@ -13,6 +13,7 @@ export function componentCandidates(
   children: readonly WebsiteObservedNode[],
 ): Readonly<Record<string, SerializableValue>> {
   if (type === 'Heading') return headingProps(node);
+  if (type === 'Text') return textStyleProps(node);
   if (type === 'Link') return linkTextStyleProps(node);
   if (type === 'Divider') return dividerProps(node);
   if (type === 'Icon') return iconProps(node);

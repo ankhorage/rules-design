@@ -40,8 +40,7 @@ test('projects fixed responsive grids and consumes leaf descendants into canonic
     radius: '12px',
   });
   expect(emptyImage?.type).toBe('View');
-  expect(heading?.type).toBe('Heading');
-  expect(heading?.props).toEqual({ level: 2, text: 'HeadingChild', weight: 'regular' });
+  expectHeadingSegments(heading);
   expect(
     page.nodes.find((node) => node.id === '["home","#heading-with-child"]')?.componentType,
   ).toBe('Heading');
@@ -64,6 +63,24 @@ test('projects fixed responsive grids and consumes leaf descendants into canonic
     value: '1fr',
   });
 });
+
+/*** Asserts the canonical Heading representation retains each source-backed text segment. */
+function expectHeadingSegments(heading: UiNode | undefined): void {
+  expect(heading?.type).toBe('Heading');
+  expect(heading?.props).toEqual({ level: 2, weight: 'regular' });
+  expect(heading?.children).toEqual([
+    {
+      id: '["home","#heading-with-child:text:0"]',
+      props: { text: 'Heading', weight: 'regular' },
+      type: 'Text',
+    },
+    {
+      id: '["home","#heading-with-child > p:text:0"]',
+      props: { text: 'Child', weight: 'regular' },
+      type: 'Text',
+    },
+  ]);
+}
 
 test('retains canonical progress, nested link labels, and uncertain inline-link evidence', () => {
   const recognition = recognizeWebsiteDocument(websiteRecognitionProgressLinksDocument());

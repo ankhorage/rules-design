@@ -64,7 +64,7 @@ test('keeps an element when a viewport was not captured', () => {
 test.each([
   ['unmarked script content', 'div', {}, 'RichText', { html: 'Opening hours' }],
   ['a menu', 'div', { role: 'menu' }, 'RichText', { html: 'Opening hours' }],
-  ['a heading', 'h2', {}, 'Heading', { level: 2, text: 'Opening hours' }],
+  ['a heading', 'h2', {}, 'Heading', { level: 2, weight: 'regular' }],
 ] as const)('keeps %s concealed, not dropped', (_case, tagName, attributes, type, props) => {
   const { find, recognized } = recognize([
     node('panel', 'div', {}, hidden),
@@ -73,6 +73,10 @@ test.each([
 
   expect(find('panel')).toMatchObject({ props: { when: false }, type: 'View' });
   expect(find('text')).toMatchObject({ props, type });
+  if (type === 'Heading')
+    expect(find('text')?.children).toMatchObject([
+      { props: { text: 'Opening hours', weight: 'regular' }, type: 'Text' },
+    ]);
   expect(find('text')?.props?.when).toBeUndefined();
   expect(recognized('panel')?.props.map((prop) => prop.name)).toContain('unresolved:visibility');
 });
