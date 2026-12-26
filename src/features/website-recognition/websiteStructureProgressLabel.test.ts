@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { UiNode } from '@ankhorage/contracts';
-import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
+import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
 import { websiteRecognitionProgressLinksDocument } from '../../../test/fixtures/websiteRecognitionProgressLinks';
 import { recognizeWebsiteDocument } from '../recognition/recognizeWebsiteDocument';
@@ -195,7 +195,10 @@ function dropped(node: WebsiteObservedNode): WebsiteObservedNode {
 }
 
 /*** Overrides computed style in every capture. */
-function styled(node: WebsiteObservedNode, css: { readonly opacity: string }): WebsiteObservedNode {
+function styled(
+  node: WebsiteObservedNode,
+  css: Partial<NonNullable<WebsiteNodeObservation['css']>>,
+): WebsiteObservedNode {
   return {
     ...node,
     observations: node.observations.map((observation) => ({
