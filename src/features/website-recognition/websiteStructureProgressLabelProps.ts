@@ -29,8 +29,8 @@ export function websiteStructureProgressLabelProps(
         message:
           'ProgressBar has no label alignment prop; the source position is kept as observed.',
         observed: {
-          paddingLeft: css?.padding?.left ?? '',
-          paddingRight: css?.padding?.right ?? '',
+          paddingLeft: css?.padding.left ?? '',
+          paddingRight: css?.padding.right ?? '',
           textAlign: css?.textAlign ?? '',
         },
       };
