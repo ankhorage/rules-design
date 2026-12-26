@@ -15,7 +15,6 @@ import {
 import { websiteStructureBackgroundImageProjection } from './websiteStructureBackgroundImageProjection.js';
 import { recognizeWebsiteStructureComponentType } from './websiteStructureClassification.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
-import { websiteStructureHiddenControl } from './websiteStructureHiddenControl.js';
 import {
   containsSourceRef,
   createChildNodesByParent,
@@ -24,6 +23,7 @@ import {
   sourceDescendants,
 } from './websiteStructureSourceIndex.js';
 import { createWebsiteStructureTreeNode } from './websiteStructureTreeNodes.js';
+import { websiteStructureUnrenderedNodes } from './websiteStructureUnrenderedNodes.js';
 /*** Recognizes source-linked canonical component trees from validated website observations. */
 export function recognizeWebsiteStructure(
   document: WebsiteObservationDocument,
@@ -38,17 +38,13 @@ export interface RecognizedTreeNode {
 /*** Page-wide facts shared by every step of the source traversal. */
 interface PageContext {
   readonly breakpoints: ReadonlyMap<string, SurfaceBreakpoint>;
-  readonly hiddenControls: ReadonlySet<string>;
+  readonly unrendered: ReadonlySet<string>;
 }
 /*** Derives the page-wide facts once before the source traversal. */
 function pageContext(page: WebsitePageObservation): PageContext {
   return {
     breakpoints: websiteViewportBreakpoints(page.viewports),
-    hiddenControls: new Set(
-      page.nodes
-        .filter((node) => websiteStructureHiddenControl(node, page.viewports))
-        .map((node) => node.sourceRef),
-    ),
+    unrendered: websiteStructureUnrenderedNodes(page),
   };
 }
 
@@ -282,12 +278,12 @@ function createRecognizedTreeNode(
     reason ??
       (cyclic
         ? 'Source hierarchy contains a cycle.'
-        : context.hiddenControls.has(node.sourceRef)
-          ? 'Button control is hidden by display: none in every captured viewport and state.'
+        : context.unrendered.has(node.sourceRef)
+          ? 'Source node is never rendered: display: none on it or an ancestor in every capture.'
           : websiteStructureEvidence(node).availableObservation === null
             ? 'No available rendered observation exists for this source node.'
             : 'Visible source node has no canonical component mapping.'),
     context.breakpoints,
-    renderable && !context.hiddenControls.has(node.sourceRef),
+    renderable && !context.unrendered.has(node.sourceRef),
   );
 }
