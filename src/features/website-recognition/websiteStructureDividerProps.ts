@@ -90,10 +90,11 @@ function sideProjection(authored: undefined | WebsiteAuthoredStyle): DividerProp
   };
 }
 
-/*** Reads a proven line color, transparency included; a theme color needs its own invariant verdict. */
+/*** Reads an authored line color, transparency included. Only a proven scheme-dependent color follows
+ * the theme; an invariant, unproven, or absent verdict keeps the source color.
+ */
 function dividerColor(color: undefined | WebsiteAuthoredColor): null | string {
-  if (color?.status !== 'authored') return null;
-  if (color.value.includes('var(') && color.scheme?.status !== 'invariant') return null;
+  if (color?.status !== 'authored' || color.scheme?.status === 'dependent') return null;
   return websiteAuthoredLiteral(color);
 }
 
