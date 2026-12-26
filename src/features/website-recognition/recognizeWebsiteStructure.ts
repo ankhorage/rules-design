@@ -14,8 +14,9 @@ import {
 } from './websiteResponsiveCondition.js';
 import { websiteStructureBackgroundImageProjection } from './websiteStructureBackgroundImageProjection.js';
 import { recognizeWebsiteStructureComponentType } from './websiteStructureClassification.js';
+import { websiteStructureConcealedChildren } from './websiteStructureConcealedChildren.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
-import { websiteStructureHiddenControl } from './websiteStructureHiddenControl.js';
+import { websiteStructureNotDisplayedType } from './websiteStructureNotDisplayedType.js';
 import {
   containsSourceRef,
   createChildNodesByParent,
@@ -24,6 +25,7 @@ import {
   sourceDescendants,
 } from './websiteStructureSourceIndex.js';
 import { createWebsiteStructureTreeNode } from './websiteStructureTreeNodes.js';
+import { websiteStructureUnrenderedNodes } from './websiteStructureUnrenderedNodes.js';
 /*** Recognizes source-linked canonical component trees from validated website observations. */
 export function recognizeWebsiteStructure(
   document: WebsiteObservationDocument,
@@ -38,17 +40,24 @@ export interface RecognizedTreeNode {
 /*** Page-wide facts shared by every step of the source traversal. */
 interface PageContext {
   readonly breakpoints: ReadonlyMap<string, SurfaceBreakpoint>;
-  readonly hiddenControls: ReadonlySet<string>;
+  readonly unrendered: ReturnType<typeof websiteStructureUnrenderedNodes>;
 }
+/*** Records the state which the UI tree can only state as a fixed gate. */
+const concealedState = {
+  name: 'unresolved:visibility',
+  originalValues: ['none'],
+  value: {
+    code: 'not-displayed-in-any-capture',
+    message:
+      'display: none in every captured viewport and state. A script may display it; the UI tree cannot express when, so View.when keeps it concealed.',
+  },
+};
+
 /*** Derives the page-wide facts once before the source traversal. */
 function pageContext(page: WebsitePageObservation): PageContext {
   return {
     breakpoints: websiteViewportBreakpoints(page.viewports),
-    hiddenControls: new Set(
-      page.nodes
-        .filter((node) => websiteStructureHiddenControl(node, page.viewports))
-        .map((node) => node.sourceRef),
-    ),
+    unrendered: websiteStructureUnrenderedNodes(page),
   };
 }
 
@@ -87,7 +96,7 @@ function recognizePage(page: WebsitePageObservation): WebsitePageRecognition {
     nodes: allRecognitions.flatMap((recognition) => recognition.nodes),
     path: page.path,
     root: {
-      children: pageRootChildren(allRecognitions).map((child) =>
+      children: pageRootChildren(allRecognitions, context.unrendered.concealed).map((child) =>
         websiteStructureBackgroundImageProjection(child, nodesBySourceRef, page.assets),
       ),
       id: `${page.id}:root`,
@@ -98,8 +107,17 @@ function recognizePage(page: WebsitePageObservation): WebsitePageRecognition {
 }
 
 /*** Adds one renderable View grouping without projecting observed landmarks as components. */
-function pageRootChildren(recognitions: readonly RecognizedTreeNode[]): UiNode[] {
-  return groupPageContentAsView(recognitions.flatMap((recognition) => recognition.uiNodes));
+function pageRootChildren(
+  recognitions: readonly RecognizedTreeNode[],
+  concealed: ReadonlySet<string>,
+): UiNode[] {
+  return groupPageContentAsView(
+    websiteStructureConcealedChildren(
+      'View',
+      recognitions.flatMap((recognition) => recognition.uiNodes),
+      concealed,
+    ),
+  );
 }
 
 /*** Preserves root DOM order in one generic renderable container. */
@@ -268,10 +286,17 @@ function createRecognizedTreeNode(
   renderable = true,
 ): RecognizedTreeNode {
   const cyclic = isCyclicSourceRef(node, nodesBySourceRef);
-  const componentType = cyclic
-    ? 'Unknown'
-    : recognizeWebsiteStructureComponentType(node, parent, childNodesByParent);
-  const props = recognizeWebsiteStructureProps(node);
+  const { concealed, notDisplayed, omitted, tabPanels } = context.unrendered;
+  const componentType =
+    cyclic || omitted.has(node.sourceRef)
+      ? 'Unknown'
+      : notDisplayed.has(node.sourceRef)
+        ? websiteStructureNotDisplayedType(node, parent, tabPanels.has(node.sourceRef))
+        : recognizeWebsiteStructureComponentType(node, parent, childNodesByParent);
+  const props = [
+    ...recognizeWebsiteStructureProps(node),
+    ...(concealed.has(node.sourceRef) ? [concealedState] : []),
+  ];
   return createWebsiteStructureTreeNode(
     node,
     componentType,
@@ -282,12 +307,12 @@ function createRecognizedTreeNode(
     reason ??
       (cyclic
         ? 'Source hierarchy contains a cycle.'
-        : context.hiddenControls.has(node.sourceRef)
-          ? 'Button control is hidden by display: none in every captured viewport and state.'
+        : notDisplayed.has(node.sourceRef)
+          ? 'Source node is never displayed in the captures: display: none on it or an ancestor.'
           : websiteStructureEvidence(node).availableObservation === null
             ? 'No available rendered observation exists for this source node.'
             : 'Visible source node has no canonical component mapping.'),
-    context.breakpoints,
-    renderable && !context.hiddenControls.has(node.sourceRef),
+    { breakpoints: context.breakpoints, concealed },
+    renderable && !omitted.has(node.sourceRef),
   );
 }

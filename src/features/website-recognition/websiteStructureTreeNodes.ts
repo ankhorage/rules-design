@@ -1,4 +1,4 @@
-import type { SerializableValue } from '@ankhorage/contracts';
+import type { SerializableValue, UiNode } from '@ankhorage/contracts';
 import type {
   WebsiteObservedNode,
   WebsiteRecognizedNode,
@@ -10,8 +10,15 @@ import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { componentCandidatesForObservation } from './websiteStructureCompositeProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { websiteStructureProgressColorProps } from './websiteStructureProgressColorProps.js';
+import { websiteStructureProgressLabelProps } from './websiteStructureProgressLabelProps.js';
 import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.js';
 import { websiteStructureViewportColorProps } from './websiteStructureViewportColorProps.js';
+
+/*** Page-wide facts which shape the emitted UI nodes. */
+interface PageFacts {
+  readonly breakpoints: ReadonlyMap<string, SurfaceBreakpoint>;
+  readonly concealed: ReadonlySet<string>;
+}
 
 /*** Creates a recognized tree node and retains all descendant source mappings. */
 export function createWebsiteStructureTreeNode(
@@ -22,24 +29,24 @@ export function createWebsiteStructureTreeNode(
   children: readonly RecognizedTreeNode[],
   sourceChildren: readonly WebsiteObservedNode[],
   unresolvedReason: string,
-  breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
+  page: PageFacts,
   renderable = true,
 ): RecognizedTreeNode {
   const unresolved = componentType === 'Unknown';
   const uiNodes = renderable
-    ? assembleWebsiteStructureUiNode(node, componentType, sourceChildren, children, breakpoints)
+    ? assembleWebsiteStructureUiNode(
+        node,
+        componentType,
+        sourceChildren,
+        children,
+        page.breakpoints,
+        page.concealed,
+      )
     : [];
   const ownsInlineLinks = uiNodes.some(
     (uiNode) => uiNode.id === node.sourceRef && uiNode.type === 'RichText',
   );
-  const colorProps = uiNodes
-    .filter((uiNode) => uiNode.id === node.sourceRef)
-    .flatMap((uiNode) => [
-      ...websiteStructureViewportColorProps(node, uiNode.type),
-      ...(uiNode.type === 'ProgressBar'
-        ? websiteStructureProgressColorProps(node, sourceChildren)
-        : []),
-    ]);
+  const colorProps = ownColorProps(node, sourceChildren, uiNodes);
   const recognizedNode = {
     componentType,
     confidence: confidenceFor(componentType),
@@ -59,6 +66,25 @@ export function createWebsiteStructureTreeNode(
     ],
     uiNodes,
   };
+}
+
+/*** Reads the viewport colors of the UI node which the source node itself emitted. */
+function ownColorProps(
+  node: WebsiteObservedNode,
+  sourceChildren: readonly WebsiteObservedNode[],
+  uiNodes: readonly UiNode[],
+): readonly WebsiteRecognizedProp[] {
+  return uiNodes
+    .filter((uiNode) => uiNode.id === node.sourceRef)
+    .flatMap((uiNode) => [
+      ...websiteStructureViewportColorProps(node, uiNode.type),
+      ...(uiNode.type === 'ProgressBar'
+        ? websiteStructureProgressColorProps(node, sourceChildren)
+        : []),
+      ...(uiNode.type === 'ProgressBar' && uiNode.props?.labelPlacement === 'inside'
+        ? websiteStructureProgressLabelProps(node, sourceChildren)
+        : []),
+    ]);
 }
 
 /*** Retains mixed-content ordering, and inline-link evidence only on the RichText that renders the links. */

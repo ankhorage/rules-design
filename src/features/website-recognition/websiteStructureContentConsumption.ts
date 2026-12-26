@@ -17,13 +17,33 @@ export function consumesDescendantContent(
     return (
       typeof props.children === 'string' &&
       typeof props.href === 'string' &&
-      plainTextPreservesDescendants(sourceChildren)
+      plainTextPreservesDescendants(
+        props.children.trim() === '' ? sourceChildren : withoutUndrawableGlyphs(sourceChildren),
+      )
     );
   if (componentType === 'ProgressBar')
     return typeof props.label === 'string' && plainTextPreservesDescendants(sourceChildren);
   if (componentType === 'Hero' || componentType === 'SectionHeader')
     return typeof props.title === 'string' && compositeTextPreservesDescendants(sourceChildren);
   return false;
+}
+
+/***
+ * Releases `aria-hidden` icon glyphs which no published component can draw, because their evidence
+ * differs between captures. A glyph which projects as `FontGlyph` keeps its node, and Link publishes
+ * neither children nor an icon to hold it.
+ */
+function withoutUndrawableGlyphs(
+  descendants: readonly WebsiteObservedNode[],
+): readonly WebsiteObservedNode[] {
+  return descendants.filter(
+    (descendant) =>
+      descendant.dom.attributes['aria-hidden'] !== 'true' ||
+      websiteFontGlyphEvidence(descendant).length < 2 ||
+      descendant.links.length > 0 ||
+      descendant.media.length > 0 ||
+      descendant.textRuns.some((run) => run.text.trim() !== ''),
+  );
 }
 
 /*** Confirms that composite text props retain all descendant text without suppressing interaction or media. */

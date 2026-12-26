@@ -6,11 +6,14 @@ import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
 import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { websiteStructureComponentLayoutProps } from './websiteStructureComponentLayoutProps.js';
 import { componentCandidates } from './websiteStructureCompositeProps.js';
+import { websiteStructureConcealedChildren } from './websiteStructureConcealedChildren.js';
 import { consumesDescendantContent } from './websiteStructureContentConsumption.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 import { websiteStructureFlexFill } from './websiteStructureFlexFill.js';
 import { websiteStructureFontGlyphProps } from './websiteStructureFontGlyphProps.js';
+import { websiteStructureHeadingProjection } from './websiteStructureHeadingProjection.js';
 import { websiteStructureLayoutProps } from './websiteStructureLayoutProps.js';
+import { websiteStructureLinkProjection } from './websiteStructureLinkProjection.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { websiteStructureProgressAnimation } from './websiteStructureProgressAnimation.js';
 import { websiteStructureProgressLabel } from './websiteStructureProgressLabel.js';
@@ -53,14 +56,23 @@ export function assembleWebsiteStructureUiNode(
   sourceChildren: readonly WebsiteObservedNode[],
   children: readonly RecognizedTreeNode[],
   breakpoints: ReadonlyMap<string, SurfaceBreakpoint>,
+  concealed: ReadonlySet<string> = new Set(),
 ): readonly UiNode[] {
   if (componentType === 'ProgressBar') return progressUiNodes(node, sourceChildren, breakpoints);
-  const childNodes = websiteStructureFlexFill(
+  const canonicalType = canonicalComponentType(node, componentType);
+  if (canonicalType === 'Heading')
+    return websiteStructureHeadingProjection(node, sourceChildren, breakpoints, canonicalProps);
+  if (canonicalType === 'Link')
+    return websiteStructureLinkProjection(node, sourceChildren, breakpoints, canonicalProps);
+  const filled = websiteStructureFlexFill(
     node,
     sourceChildren,
     children.flatMap((child) => child.uiNodes),
   );
-  const canonicalType = canonicalComponentType(node, componentType);
+  // Below an already concealed node nothing needs a second gate.
+  const childNodes = concealed.has(node.sourceRef)
+    ? filled
+    : websiteStructureConcealedChildren(canonicalType, filled, concealed);
   const canonicalPropsForNode = canonicalProps(node, canonicalType, sourceChildren, breakpoints);
   const consumesChildren = consumesDescendantContent(
     canonicalType,

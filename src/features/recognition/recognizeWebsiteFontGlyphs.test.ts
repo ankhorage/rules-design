@@ -307,7 +307,7 @@ function contactGlyphNode(
 function findUiNode(node: UiNode | undefined, id: string): UiNode | undefined {
   if (node === undefined) return undefined;
   if (node.id === id) return node;
-  return (node.children ?? [])
+  return [...(node.children ?? []), ...Object.values(node.slots ?? {}).flat()]
     .map((child) => findUiNode(child, id))
     .find((child) => child !== undefined);
 }

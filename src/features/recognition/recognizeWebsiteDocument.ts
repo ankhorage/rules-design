@@ -1,4 +1,4 @@
-import type { SerializableValue, UiNode } from '@ankhorage/contracts';
+import type { SerializableValue } from '@ankhorage/contracts';
 import type {
   WebsiteAsset,
   WebsiteDesignToken,
@@ -23,6 +23,7 @@ import { recognizeWebsiteStructure } from '../website-recognition/recognizeWebsi
 import { collectWebsiteDesignProperties } from './collectWebsiteDesignProperties.js';
 import { createWebsiteAssetIndex } from './createWebsiteAssetIndex.js';
 import { qualifyWebsiteRecognitionProps } from './qualifyWebsiteRecognitionProps.js';
+import { qualifyWebsiteUiNode } from './qualifyWebsiteUiNode.js';
 import { recognizeWebsiteDesignProperties } from './recognizeWebsiteDesignProperties.js';
 import { recognizeWebsiteFontGlyphs } from './recognizeWebsiteFontGlyphs.js';
 import { validateWebsiteObservationDocument } from './validateWebsiteObservationDocument.js';
@@ -106,7 +107,7 @@ function assemblePage(
   return {
     ...page,
     nodes,
-    root: assembleUiNode(page.root, page.id),
+    root: qualifyWebsiteUiNode(page.root, page.id, sourceIdentity),
   };
 }
 
@@ -214,42 +215,6 @@ function uniqueSerializableValues(
   values: readonly SerializableValue[],
 ): readonly SerializableValue[] {
   return [...new Map(values.map((value) => [JSON.stringify(value), value] as const)).values()];
-}
-
-/*** Rebuilds the canonical tree so node IDs and props agree with the assembled node mapping. */
-function assembleUiNode(node: UiNode, pageId: string): UiNode {
-  const props = qualifyFontGlyphSource(node, pageId);
-  return {
-    ...(node.children === undefined
-      ? {}
-      : { children: node.children.map((child) => assembleUiNode(child, pageId)) }),
-    id: sourceIdentity(pageId, node.id),
-    ...(props === undefined ? {} : { props }),
-    type: node.type,
-  };
-}
-
-/*** Qualifies the explicit FontGlyph observation source without changing its verified font identity. */
-function qualifyFontGlyphSource(node: UiNode, pageId: string): Record<string, unknown> | undefined {
-  if (node.type !== 'FontGlyph' || node.props === undefined) return node.props;
-  const { observation } = node.props;
-  return isSourceObservation(observation)
-    ? {
-        ...node.props,
-        observation: { ...observation, sourceRef: sourceIdentity(pageId, observation.sourceRef) },
-      }
-    : node.props;
-}
-
-/*** Narrows only the source field required to qualify a public FontGlyph observation. */
-function isSourceObservation(value: unknown): value is { readonly sourceRef: string } {
-  return (
-    value !== null &&
-    typeof value === 'object' &&
-    !Array.isArray(value) &&
-    'sourceRef' in value &&
-    typeof value.sourceRef === 'string'
-  );
 }
 
 /*** Converts role-free factual token candidates to the published, source-qualified token contract. */

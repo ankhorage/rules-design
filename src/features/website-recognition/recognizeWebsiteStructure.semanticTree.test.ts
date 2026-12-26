@@ -52,7 +52,8 @@ const expectedSemanticTree: unknown = {
                 {
                   children: [
                     {
-                      props: { level: 2, text: 'Welcome', weight: 'regular' },
+                      children: [{ props: { text: 'Welcome', weight: 'regular' }, type: 'Text' }],
+                      props: { level: 2, weight: 'regular' },
                       type: 'Heading',
                     },
                     {

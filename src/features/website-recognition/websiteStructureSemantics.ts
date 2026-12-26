@@ -15,6 +15,8 @@ export function recognizeWebsiteStructureSemanticComponentType(
   if (role === 'tab' && parent !== null && websiteStructureEvidence(parent).role === 'tablist')
     return 'Tab';
   if (isThemeModeControl(node, role)) return 'ThemeModeToggle';
+  // Only Link publishes a destination, so a button-styled anchor which navigates stays a Link.
+  if (isNavigatingAnchor(node, tagName)) return 'Link';
   if (role === 'button' || tagName === 'button' || node.dom.attributes.type === 'button')
     return 'Button';
   const tagType = tagComponentType(node, tagName);
@@ -28,12 +30,20 @@ function tagComponentType(
   node: WebsiteObservedNode,
   tagName: string,
 ): CanonicalSemanticComponentType | null {
-  if (tagName === 'a' && node.links.length > 0) return 'Link';
   if (/^h[1-6]$/u.test(tagName)) return 'Heading';
   return tagComponentTypes.get(tagName) ?? (textElements.has(tagName) ? 'RichText' : null);
 }
 
 type CanonicalSemanticComponentType = string;
+
+/*** Requires an observed link whose authored destination is not a script or same-page placeholder. */
+function isNavigatingAnchor(node: WebsiteObservedNode, tagName: string): boolean {
+  if (tagName !== 'a' || node.links.length === 0) return false;
+  const attributes = Object.entries(node.dom.attributes);
+  const href = String(attributes.find(([name]) => name === 'href')?.[1] ?? '').trim();
+  const isControl = node.dom.attributes.role === 'button';
+  return !isControl || !(href === '' || href.startsWith('#') || /^javascript:/iu.test(href));
+}
 
 /*** Recognizes a textless control whose observed accessible name names a color-scheme action. */
 function isThemeModeControl(node: WebsiteObservedNode, role: null | string): boolean {

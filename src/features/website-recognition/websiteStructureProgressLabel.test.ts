@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { UiNode } from '@ankhorage/contracts';
-import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
+import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
 import { websiteRecognitionProgressLinksDocument } from '../../../test/fixtures/websiteRecognitionProgressLinks';
 import { recognizeWebsiteDocument } from '../recognition/recognizeWebsiteDocument';
@@ -72,6 +72,40 @@ test('consumes the announced label while its animated fill still measures zero w
   });
   expect(children.label).toBeUndefined();
 });
+
+test('keeps the source position of a label which fills its flex container', () => {
+  const evidence = labelPositionEvidence({ flexGrow: '1' });
+
+  expect(evidence.map((prop) => prop.name)).toContain(
+    'unresolved:default:desktop:label-presentation',
+  );
+  expect(evidence[0]?.value).toMatchObject({
+    observed: { paddingLeft: '15px', paddingRight: '0px', textAlign: 'start' },
+  });
+});
+
+test('states no label position for a box which does not fill its container', () => {
+  expect(labelPositionEvidence({ flexGrow: '0' })).toEqual([]);
+});
+
+/*** Recognizes the consumed label of a flex fill and returns its position evidence. */
+function labelPositionEvidence({ flexGrow }: { readonly flexGrow: string }) {
+  const document = websiteRecognitionProgressLinksDocument();
+  const [page] = document.pages;
+  const padding = { bottom: '0px', left: '15px', right: '0px', top: '0px' };
+  const nodes = page.nodes.map((node) => {
+    if (node.sourceRef === fill) return styled(node, { display: 'flex' });
+    return node.sourceRef === label
+      ? styled(node, { flexGrow, padding, textAlign: 'start' })
+      : node;
+  });
+  const [recognized] = recognizeWebsiteDocument({ ...document, pages: [{ ...page, nodes }] }).pages;
+  return (
+    recognized.nodes
+      .find((node) => node.id === `["home","${bar}"]`)
+      ?.props.filter((prop) => prop.name.endsWith(':label-presentation')) ?? []
+  );
+}
 
 test.each([
   ['the progressbar does not announce', { valueText: '70% (Something else)' }],
@@ -161,7 +195,10 @@ function dropped(node: WebsiteObservedNode): WebsiteObservedNode {
 }
 
 /*** Overrides computed style in every capture. */
-function styled(node: WebsiteObservedNode, css: { readonly opacity: string }): WebsiteObservedNode {
+function styled(
+  node: WebsiteObservedNode,
+  css: Partial<NonNullable<WebsiteNodeObservation['css']>>,
+): WebsiteObservedNode {
   return {
     ...node,
     observations: node.observations.map((observation) => ({

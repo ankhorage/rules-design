@@ -21,13 +21,17 @@ const withoutProof: readonly (undefined | WebsiteSchemeDependence)[] = [
   { reason: 'unresolved', status: 'unproven' },
 ];
 
-test.each(withoutProof)(
-  'projects no theme background or line color under the verdict %o',
-  (verdict) => {
-    expect(background(verdict)).not.toHaveProperty('bg');
-    expect(line(verdict)).toEqual({ orientation: 'horizontal', thickness: 1 });
-  },
-);
+test.each(withoutProof)('projects no theme background under the verdict %o', (verdict) => {
+  expect(background(verdict)).not.toHaveProperty('bg');
+});
+
+test.each(withoutProof)('keeps the source line color unless dependent: %o', (verdict) => {
+  expect(line(verdict)).toEqual({
+    ...(verdict?.status === 'dependent' ? {} : { color: '#ffffff' }),
+    orientation: 'horizontal',
+    thickness: 1,
+  });
+});
 
 test('projects a theme background and line color proven invariant', () => {
   expect(background({ status: 'invariant' })).toMatchObject({ bg: '#ffffff' });

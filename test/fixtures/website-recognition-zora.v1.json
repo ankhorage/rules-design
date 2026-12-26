@@ -9,9 +9,17 @@
                 {
                   "children": [
                     {
+                      "children": [
+                        {
+                          "props": {
+                            "text": "Welcome",
+                            "weight": "regular"
+                          },
+                          "type": "Text"
+                        }
+                      ],
                       "props": {
                         "level": 2,
-                        "text": "Welcome",
                         "weight": "regular"
                       },
                       "type": "Heading"
