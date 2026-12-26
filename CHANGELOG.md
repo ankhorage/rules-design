@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.1
+
+### Patch Changes
+
+- 7a0a0ae: Align the published Recognition owner contract with ZORA 36.9.2.
+
 ## 0.25.0
 
 ### Minor Changes
