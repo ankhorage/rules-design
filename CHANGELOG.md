@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.25.0
+
+### Minor Changes
+
+- 7bba3b4: Project formatted heading text as ordered `Text` children, and preserve visual link children in
+  their source-proven leading or trailing slots.
+- 8d1888c: Identify the painted fill of a full progressbar, and keep the source position of an inside progressbar label as evidence.
+
+### Patch Changes
+
+- da7dcfa: Keep an authored divider color, including a resolved `var()` color, unless it is proven to depend on the color scheme.
+- 2513c8c: Recognition no longer draws source subtrees which no capture displays, including elements hidden
+  through an ancestor. Their text, links and media stay in the UI tree behind `View.when: false`; only
+  subtrees without any of these are omitted. Tab panels stay under the control of `Tabs`, and
+  button-styled links keep their destination.
+
 ## 0.24.0
 
 ### Minor Changes
