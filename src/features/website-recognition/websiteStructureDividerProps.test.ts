@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test';
 
+import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
+
 import { authoredNode, authoredValue } from '../../../test/fixtures/websiteAuthoredLayout';
 
 import { websiteStructureDividerProps } from './websiteStructureDividerProps.ts';
@@ -154,6 +156,36 @@ test('keeps explicit transparency literally, apart from unknown and differing co
   ).toEqual({ orientation: 'horizontal', thickness: 2 });
 });
 
+test('keeps a source divider color unless the color is proven scheme-dependent', () => {
+  const unproven = { reason: 'redefinition', status: 'unproven' } as const;
+  const cases = [
+    [undefined, '#d9333a'],
+    [unproven, '#d9333a'],
+    [{ status: 'invariant' } as const, '#d9333a'],
+    [{ status: 'dependent' } as const, undefined],
+  ] as const;
+
+  for (const [scheme, color] of cases) {
+    for (const declared of ['var(--pixel-red)', '#d9333a']) {
+      const { scheme: _scheme, ...authored } = {
+        scheme: undefined,
+        ...border(declared, '2px', 'solid').color,
+      };
+      const side = {
+        ...border(declared, '2px', 'solid'),
+        color: { ...authored, ...(scheme === undefined ? {} : { scheme }) },
+      };
+      const divider = withSide(authoredNode({}, {}), 'top', side, []);
+
+      expect(websiteStructureDividerProps(divider)).toEqual({
+        ...(color === undefined ? {} : { color }),
+        orientation: 'horizontal',
+        thickness: 2,
+      });
+    }
+  }
+});
+
 function border(color: string, width: string, style: string) {
   const declared = authoredValue(
     color,
@@ -180,7 +212,10 @@ function border(color: string, width: string, style: string) {
 function withSide(
   node: ReturnType<typeof authoredNode>,
   side: 'bottom' | 'left' | 'right' | 'top',
-  value: ReturnType<typeof border>,
+  value: NonNullable<
+    NonNullable<WebsiteObservedNode['observations'][number]['authored']>['divider']['sides']
+  >['top'] &
+    object,
   variants: readonly ('dark' | 'light')[],
 ) {
   return withSides(node, { [side]: value }, variants);
