@@ -10,6 +10,8 @@ import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { componentCandidatesForObservation } from './websiteStructureCompositeProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { websiteStructureProgressColorProps } from './websiteStructureProgressColorProps.js';
+import { websiteStructureProgressLabelProps } from './websiteStructureProgressLabelProps.js';
+import { websiteStructureProgressLabelProps } from './websiteStructureProgressLabelProps.js';
 import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.js';
 import { websiteStructureViewportColorProps } from './websiteStructureViewportColorProps.js';
 
@@ -79,6 +81,9 @@ function ownColorProps(
       ...websiteStructureViewportColorProps(node, uiNode.type),
       ...(uiNode.type === 'ProgressBar'
         ? websiteStructureProgressColorProps(node, sourceChildren)
+        : []),
+      ...(uiNode.type === 'ProgressBar' && uiNode.props?.labelPlacement === 'inside'
+        ? websiteStructureProgressLabelProps(node, sourceChildren)
         : []),
     ]);
 }
