@@ -4,26 +4,71 @@ import type {
   WebsitePageObservation,
 } from '@ankhorage/contracts/website';
 
-const REVEALABLE_ROLES: ReadonlySet<string> = new Set(['menu', 'tabpanel']);
+import { websiteStructureEvidence } from './websiteStructureEvidence.js';
+import {
+  createChildNodesByParent,
+  isNonRenderableTechnicalElement,
+  sourceDescendants,
+} from './websiteStructureSourceIndex.js';
 
 /***
- * Identifies every source node which is never rendered: each captured viewport and state computes
- * `display: none` on the node or on an ancestor. A subtree which the source declares revealable, as a
- * tab panel, a menu or an `aria-controls` target, stays, and a missing capture proves nothing.
+ * Sorts the source nodes which no capture displays: every captured viewport and state computes
+ * `display: none` on the node or on an ancestor, and a missing capture proves nothing. This does not
+ * prove that a script never displays them, so a subtree holding text, a link or media is concealed
+ * rather than dropped. Only a subtree with nothing to keep is omitted. A tab panel beside its tab list
+ * is shown and hidden by Tabs, so its own display conceals nothing.
  */
-export function websiteStructureUnrenderedNodes(page: WebsitePageObservation): ReadonlySet<string> {
+export function websiteStructureUnrenderedNodes(
+  page: WebsitePageObservation,
+): WebsiteStructureUnrenderedNodes {
   const nodesBySourceRef = new Map(page.nodes.map((node) => [node.sourceRef, node]));
-  const controlledIds = controlledElementIds(page.nodes);
-  return new Set(
-    page.nodes
-      .filter((node) => {
-        const lineage = lineageOf(node, nodesBySourceRef);
-        return (
-          isNeverDisplayed(node, lineage, page.viewports) &&
-          !lineage.some((member) => isRevealable(member, controlledIds))
-        );
-      })
-      .map((member) => member.sourceRef),
+  const childNodesByParent = createChildNodesByParent(page.nodes);
+  const tabPanels = new Set(
+    [...childNodesByParent.values()].flatMap(tabOwnedPanels).map((node) => node.sourceRef),
+  );
+  const facts = page.nodes.map((node) => {
+    const lineage = lineageOf(node, nodesBySourceRef);
+    const gating = lineage.filter((member) => !tabPanels.has(member.sourceRef));
+    return {
+      concealable: isNeverDisplayed(node, gating, page.viewports),
+      holdsContent: [node, ...sourceDescendants(node, childNodesByParent)].some(holdsContent),
+      notDisplayed: isNeverDisplayed(node, lineage, page.viewports),
+      sourceRef: node.sourceRef,
+    };
+  });
+  const sourceRefs = (matches: (fact: (typeof facts)[number]) => boolean): ReadonlySet<string> =>
+    new Set(facts.filter(matches).map((fact) => fact.sourceRef));
+  return {
+    concealed: sourceRefs((fact) => fact.concealable && fact.holdsContent),
+    notDisplayed: sourceRefs((fact) => fact.notDisplayed),
+    omitted: sourceRefs((fact) => fact.concealable && !fact.holdsContent),
+    tabPanels,
+  };
+}
+
+/*** Page-wide visibility facts, each a set of source references. */
+interface WebsiteStructureUnrenderedNodes {
+  readonly concealed: ReadonlySet<string>;
+  readonly notDisplayed: ReadonlySet<string>;
+  readonly omitted: ReadonlySet<string>;
+  readonly tabPanels: ReadonlySet<string>;
+}
+
+/*** Selects the panels among siblings which also include their tab list. */
+function tabOwnedPanels(siblings: readonly WebsiteObservedNode[]): readonly WebsiteObservedNode[] {
+  const roleOf = (node: WebsiteObservedNode) => websiteStructureEvidence(node).role;
+  return siblings.some((node) => roleOf(node) === 'tablist')
+    ? siblings.filter((node) => roleOf(node) === 'tabpanel')
+    : [];
+}
+
+/*** Recognizes source content which an emitted node can carry: text, a destination or media. */
+function holdsContent(node: WebsiteObservedNode): boolean {
+  return (
+    !isNonRenderableTechnicalElement(node) &&
+    (node.links.length > 0 ||
+      node.media.length > 0 ||
+      node.textRuns.some((run) => run.text.trim() !== ''))
   );
 }
 
@@ -68,29 +113,4 @@ function isDisplayNone(node: WebsiteObservedNode, at: WebsiteNodeObservation): b
       observation.availability.status === 'available' &&
       observation.css?.display === 'none',
   );
-}
-
-/*** Collects the element ids which a control of the page declares that it shows or hides. */
-function controlledElementIds(nodes: readonly WebsiteObservedNode[]): ReadonlySet<string> {
-  return new Set(
-    nodes.flatMap((node) => attributeOf(node, 'aria-controls').split(/\s+/u).filter(Boolean)),
-  );
-}
-
-/*** Recognizes a source element whose markup says that an interaction can show it. */
-function isRevealable(node: WebsiteObservedNode, controlledIds: ReadonlySet<string>): boolean {
-  const roles = [
-    attributeOf(node, 'role'),
-    ...node.observations.map((observation) => observation.semanticAttributes?.role),
-  ];
-  return (
-    controlledIds.has(attributeOf(node, 'id')) ||
-    roles.some((role) => typeof role === 'string' && REVEALABLE_ROLES.has(role))
-  );
-}
-
-/*** Reads one authored DOM attribute, or the empty string when the source omits it. */
-function attributeOf(node: WebsiteObservedNode, name: string): string {
-  const entry = Object.entries(node.dom.attributes).find(([key]) => key === name);
-  return String(entry?.[1] ?? '');
 }
