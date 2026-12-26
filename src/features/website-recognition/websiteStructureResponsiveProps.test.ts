@@ -291,7 +291,7 @@ function schemaOf(type: string, prop: string) {
   return Object.entries(component?.props ?? {}).find(([name]) => name === prop)?.[1];
 }
 
-test('accepts per-breakpoint values only for the published responsive View, Card and Image props', () => {
+test('accepts per-breakpoint values only for the published responsive View, Card, Grid and Image props', () => {
   const value = { base: '100%', lg: '29.74%' };
   const accepts = (type: string, prop: string) => {
     const schema = schemaOf(type, prop);
@@ -303,7 +303,7 @@ test('accepts per-breakpoint values only for the published responsive View, Card
   expect(accepts('Card', 'maxWidth')).toBe(true);
   expect(accepts('Image', 'width')).toBe(true);
   expect(accepts('Image', 'minWidth')).toBe(false);
-  expect(accepts('Grid', 'width')).toBe(false);
+  expect(['width', 'minWidth', 'maxWidth'].every((prop) => accepts('Grid', prop))).toBe(true);
   expect(width !== undefined && matchesCanonicalPropSchema([], { phone: '50%' }, width)).toBe(
     false,
   );

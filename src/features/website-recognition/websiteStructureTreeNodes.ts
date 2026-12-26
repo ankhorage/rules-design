@@ -11,7 +11,6 @@ import { componentCandidatesForObservation } from './websiteStructureCompositePr
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 import { websiteStructureProgressColorProps } from './websiteStructureProgressColorProps.js';
 import { websiteStructureProgressLabelProps } from './websiteStructureProgressLabelProps.js';
-import { websiteStructureProgressLabelProps } from './websiteStructureProgressLabelProps.js';
 import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.js';
 import { websiteStructureViewportColorProps } from './websiteStructureViewportColorProps.js';
 
