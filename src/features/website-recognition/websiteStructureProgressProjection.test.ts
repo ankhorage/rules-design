@@ -38,12 +38,25 @@ test('keeps fill and track paints as evidence instead of choosing a theme color'
   expect(progress.ui?.props).not.toHaveProperty('trackColor');
 });
 
+test('identifies the painted fill of a full bar', () => {
+  const progress = recognizeProgress(transition, [0, 100], '10');
+  const color = progress.recognized?.props.find((prop) => prop.name.endsWith(':theme-color:color'));
+
+  expect(progress.ui?.props).toMatchObject({ animated: true, max: 10, value: 10 });
+  expect(color?.value).toMatchObject({ observed: { color: 'rgb(217, 51, 58)' } });
+});
+
 /*** Recognizes the progress fixture with painted boxes and two captured fill widths. */
-function recognizeProgress(declared: string, [before, after]: readonly [number, number]) {
+function recognizeProgress(
+  declared: string,
+  [before, after]: readonly [number, number],
+  value?: string,
+) {
   const document = websiteRecognitionProgressLinksDocument();
   const [page] = document.pages;
   const nodes = page.nodes.map((node) => {
-    if (node.sourceRef === bar) return captured(node, 'rgb(238, 238, 238)', [100, 100]);
+    if (node.sourceRef === bar)
+      return captured(announcing(node, value), 'rgb(238, 238, 238)', [100, 100]);
     return node.sourceRef === fill
       ? captured(node, 'rgb(217, 51, 58)', [before, after], declared)
       : node;
@@ -57,6 +70,19 @@ function recognizeProgress(declared: string, [before, after]: readonly [number, 
   return {
     recognized: recognized.nodes.find((node) => node.id === bar || node.id === id),
     ui: find(recognized.root, id),
+  };
+}
+
+/*** Replaces the announced value of the fixture progressbar. */
+function announcing(node: WebsiteObservedNode, value: string | undefined): WebsiteObservedNode {
+  if (value === undefined) return node;
+  return {
+    ...node,
+    dom: { ...node.dom, attributes: { ...node.dom.attributes, 'aria-valuenow': value } },
+    observations: node.observations.map((observation) => ({
+      ...observation,
+      semanticAttributes: { ...observation.semanticAttributes, 'aria-valuenow': value },
+    })),
   };
 }
 
