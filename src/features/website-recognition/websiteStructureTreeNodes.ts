@@ -9,6 +9,7 @@ import type { RecognizedTreeNode } from './recognizeWebsiteStructure.js';
 import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
 import { componentCandidatesForObservation } from './websiteStructureCompositeProps.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
+import { websiteStructureProgressBoxProps } from './websiteStructureProgressBoxProps.js';
 import { websiteStructureProgressColorProps } from './websiteStructureProgressColorProps.js';
 import { websiteStructureProgressLabelProps } from './websiteStructureProgressLabelProps.js';
 import { assembleWebsiteStructureUiNode } from './websiteStructureProjection.js';
@@ -79,7 +80,10 @@ function ownColorProps(
     .flatMap((uiNode) => [
       ...websiteStructureViewportColorProps(node, uiNode.type),
       ...(uiNode.type === 'ProgressBar'
-        ? websiteStructureProgressColorProps(node, sourceChildren)
+        ? [
+            ...websiteStructureProgressColorProps(node, sourceChildren),
+            ...websiteStructureProgressBoxProps(node),
+          ]
         : []),
       ...(uiNode.type === 'ProgressBar' && uiNode.props?.labelPlacement === 'inside'
         ? websiteStructureProgressLabelProps(node, sourceChildren)
