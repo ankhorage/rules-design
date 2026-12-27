@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.2
+
+### Patch Changes
+
+- fd4f401: Keep the observed ProgressBar height, track border width and inside-label typography as recognition evidence.
+
 ## 0.25.1
 
 ### Patch Changes

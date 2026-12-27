@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.25.1",
+      "value": "v0.25.2",
       "color": "cb3837"
     },
     {
@@ -1566,6 +1566,23 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/recognizeWebsiteDocument.ts",
+        "test/fixtures/websiteRecognitionProgressLinks.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-recognition/websiteStructureProgressBoxProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "websiteStructureProgressBoxProps"
+      ]
+    },
+    {
       "path": "src/features/website-recognition/websiteStructureProgressColorProps.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1772,6 +1789,7 @@
         "src/features/website-recognition/websiteResponsiveCondition.ts",
         "src/features/website-recognition/websiteStructureCompositeProps.ts",
         "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "src/features/website-recognition/websiteStructureProgressBoxProps.ts",
         "src/features/website-recognition/websiteStructureProgressColorProps.ts",
         "src/features/website-recognition/websiteStructureProgressLabelProps.ts",
         "src/features/website-recognition/websiteStructureProjection.ts",
@@ -12151,6 +12169,28 @@
       }
     },
     {
+      "name": "evidence",
+      "description": "Recognizes the progress fixture with the given computed bar or label declarations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "websiteStructureProgressBoxProps",
+      "description": "Keeps the source box of a progressbar as evidence of its height and track border.\n\nThe published ProgressBar has no height or border width property, so no prop value is chosen. Each\nrendered capture records its border box height and computed border width; a zero width states that\nthe source track has no border.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressBoxProps.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
       "name": "websiteStructureProgressColorProps",
       "description": "Keeps the source fill and track colors of a progressbar as evidence of its two color props.\n\nThe published ProgressBar colors name a semantic role or a theme swatch. A captured paint proves\nneither, so no prop value is chosen: each proven paint is recorded with its origin for a consumer\nthat owns theme definitions.",
       "see": [],
@@ -12460,12 +12500,34 @@
     },
     {
       "name": "websiteStructureProgressLabelProps",
-      "description": "Keeps the source position of an inside progressbar label as evidence.\n\nThe published ProgressBar has no label alignment property, so no prop value is chosen. Position is\nrecorded only for a label box which fills its container by layout: there its text alignment and\nhorizontal padding state where the text stands.",
+      "description": "Keeps the source position and typography of an inside progressbar label as evidence.\n\nThe published ProgressBar has no label alignment or typography property, so no prop value is\nchosen. Typography is computed on the label itself and recorded for every captured box. Position is\nrecorded only for a label box which fills its container by layout: there its text alignment and\nhorizontal padding state where the text stands.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabelProps.ts",
-        "line": 15,
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "positionEvidence",
+      "description": "States the text alignment and horizontal padding of one captured label box.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabelProps.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "typographyEvidence",
+      "description": "States the computed typography of one captured label box; a box without CSS states none.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureProgressLabelProps.ts",
+        "line": 52,
         "column": 1
       }
     },
@@ -12476,7 +12538,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabelProps.ts",
-        "line": 46,
+        "line": 80,
         "column": 1
       }
     },
@@ -13455,7 +13517,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       }
     },
@@ -13466,7 +13528,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 72,
+        "line": 73,
         "column": 1
       }
     },
@@ -13477,7 +13539,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 91,
+        "line": 95,
         "column": 1
       }
     },
@@ -13488,7 +13550,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 121,
+        "line": 125,
         "column": 1
       }
     },
@@ -13499,7 +13561,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 126,
+        "line": 130,
         "column": 1
       }
     },
@@ -13510,7 +13572,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 139,
+        "line": 143,
         "column": 1
       }
     },
@@ -13521,7 +13583,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
-        "line": 159,
+        "line": 163,
         "column": 1
       }
     },
@@ -15478,6 +15540,16 @@
         "sourcePath": "src/features/website-recognition/websiteStructureProgressAnimation.ts"
       },
       {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts",
+        "toPath": "test/fixtures/websiteRecognitionProgressLinks.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts",
+        "toPath": "src/features/recognition/recognizeWebsiteDocument.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts"
+      },
+      {
         "fromPath": "src/features/website-recognition/websiteStructureProgressColorProps.ts",
         "toPath": "src/features/website-recognition/websiteStructureColorObservations.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressColorProps.ts"
@@ -15730,6 +15802,11 @@
       {
         "fromPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
         "toPath": "src/features/website-recognition/websiteStructureMixedContent.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureTreeNodes.ts",
+        "toPath": "src/features/website-recognition/websiteStructureProgressBoxProps.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {
@@ -24437,6 +24514,36 @@
         "sourcePath": "src/features/website-recognition/websiteStructureProgressAnimation.ts"
       },
       {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts",
+        "toSymbol": "evidence",
+        "callExpression": "evidence",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts"
+      },
+      {
+        "fromSymbol": "evidence",
+        "toSymbol": "websiteRecognitionProgressLinksDocument",
+        "callExpression": "websiteRecognitionProgressLinksDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts"
+      },
+      {
+        "fromSymbol": "evidence",
+        "toSymbol": "recognizeWebsiteDocument",
+        "callExpression": "recognizeWebsiteDocument",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressBoxProps.test.ts"
+      },
+      {
         "fromSymbol": "websiteStructureProgressColorProps",
         "toSymbol": "websiteStructureProgressFill",
         "callExpression": "websiteStructureProgressFill",
@@ -25682,6 +25789,12 @@
         "fromSymbol": "src/features/website-recognition/websiteStructureTreeNodes.ts",
         "toSymbol": "websiteStructureProgressColorProps",
         "callExpression": "websiteStructureProgressColorProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-recognition/websiteStructureTreeNodes.ts",
+        "toSymbol": "websiteStructureProgressBoxProps",
+        "callExpression": "websiteStructureProgressBoxProps",
         "sourcePath": "src/features/website-recognition/websiteStructureTreeNodes.ts"
       },
       {
