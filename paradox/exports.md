@@ -258,7 +258,7 @@ Selects planned catalog entries matching every supplied controlled facet.
 
 Kind: `function`
 Module: `src/features/recognition/recognizeWebsiteDesignProperties.ts`
-Source: `src/features/recognition/recognizeWebsiteDesignProperties.ts:20:1`
+Source: `src/features/recognition/recognizeWebsiteDesignProperties.ts:22:1`
 
 Recognizes exact design properties from validated website observations without evaluating them.
 

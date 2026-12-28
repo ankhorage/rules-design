@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.3
+
+### Patch Changes
+
+- 4c7ce0c: Retain observed light and dark source color evidence and render source-proven heading links through canonical ZORA children.
+
 ## 0.25.2
 
 ### Patch Changes
