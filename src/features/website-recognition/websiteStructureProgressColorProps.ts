@@ -4,6 +4,8 @@ import type {
   WebsiteRecognizedProp,
 } from '@ankhorage/contracts/website';
 
+import { websiteAuthoredStyleValue } from '../../utils/websiteAuthoredStyleValue.js';
+
 import { websiteStructureColorObservations } from './websiteStructureColorObservations.js';
 import { websiteStructureProgressFill } from './websiteStructureProgressFill.js';
 
@@ -35,11 +37,15 @@ function paintEvidence(
       const { authored, css, stateId, viewportId } = observation;
       const value = {
         code: 'color-without-theme-definition',
-        colorScheme: { ...authored?.colorScheme },
+        ...(authored === undefined
+          ? {}
+          : { colorScheme: websiteAuthoredStyleValue(authored.colorScheme) }),
         message: `Component prop ${name} needs a theme color; the source paint is kept as observed.`,
         observed: {
           color: css?.backgroundColor ?? '',
-          ...(authored === undefined ? {} : { origin: { ...authored.background } }),
+          ...(authored === undefined
+            ? {}
+            : { origin: websiteAuthoredStyleValue(authored.background) }),
         },
       };
       return {

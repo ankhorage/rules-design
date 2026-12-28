@@ -1,4 +1,4 @@
-import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
+import type { WebsiteLink, WebsiteObservedNode } from '@ankhorage/contracts/website';
 
 /*** Reconstructs captured direct text and inline elements in one DOM child sequence without using node-local offsets globally. */
 export function websiteStructureMixedContent(
@@ -18,6 +18,8 @@ interface WebsiteStructureMixedContent {
 
 interface WebsiteStructureTextSegment {
   readonly id: string;
+  readonly link: undefined | WebsiteLink;
+  readonly linkNode: undefined | WebsiteObservedNode;
   readonly node: WebsiteObservedNode;
   readonly text: string;
 }
@@ -62,9 +64,14 @@ function childrenByParent(
 function mixedContentFor(
   node: WebsiteObservedNode,
   children: ReadonlyMap<string, readonly WebsiteObservedNode[]>,
+  inheritedLink: undefined | WebsiteLink = undefined,
+  inheritedLinkNode: undefined | WebsiteObservedNode = undefined,
 ): WebsiteStructureMixedContent {
+  const link = node.dom.tagName.toLowerCase() === 'a' ? node.links.at(0) : inheritedLink;
+  const linkNode =
+    node.dom.tagName.toLowerCase() === 'a' && link !== undefined ? node : inheritedLinkNode;
   const childContent = (children.get(node.sourceRef) ?? []).map((child) => ({
-    content: mixedContentFor(child, children),
+    content: mixedContentFor(child, children, link, linkNode),
     node: child,
   }));
   const parts = [
@@ -90,7 +97,7 @@ function mixedContentFor(
     exact,
     html: ordered.map((part) => htmlFor(part, childContent)).join(''),
     inlineLinks: ordered.flatMap((part) => inlineLinksFor(part, childContent)),
-    segments: ordered.flatMap((part) => segmentsFor(part, childContent, node)),
+    segments: ordered.flatMap((part) => segmentsFor(part, childContent, node, link, linkNode)),
     text: ordered.map((part) => textFor(part, childContent)).join(''),
   };
 }
@@ -170,10 +177,12 @@ function segmentsFor(
     readonly node: WebsiteObservedNode;
   }[],
   owner: WebsiteObservedNode,
+  link: undefined | WebsiteLink,
+  linkNode: undefined | WebsiteObservedNode,
 ): readonly WebsiteStructureTextSegment[] {
-  if (part.kind === 'text') return [{ id: part.id, node: owner, text: part.text }];
+  if (part.kind === 'text') return [{ id: part.id, link, linkNode, node: owner, text: part.text }];
   if (part.node.dom.tagName.toLowerCase() === 'br')
-    return [{ id: `${part.node.sourceRef}:break`, node: part.node, text: '\n' }];
+    return [{ id: `${part.node.sourceRef}:break`, link, linkNode, node: part.node, text: '\n' }];
   return childContent.find(({ node }) => node === part.node)?.content.segments ?? [];
 }
 
