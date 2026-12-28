@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/rules-design",
-  "version": "0.25.3",
+  "version": "0.25.4",
   "description": "Declarative catalog for reusable design rules.",
   "keywords": [
     "ankhorage",

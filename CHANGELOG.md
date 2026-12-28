@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.4
+
+### Patch Changes
+
+- ae51820: Update the exact ZORA dependency to the verified 36.10.7 release.
+
 ## 0.25.3
 
 ### Patch Changes
