@@ -55,6 +55,50 @@ test('projects formatted heading segments in source order while retaining their 
   ).toBe(true);
 });
 
+test('projects source-proven heading links as canonical Link children without losing their labels', () => {
+  const heading = node('heading', 'h2', null, [
+    { domChildIndex: 0, text: 'Read ' },
+    { domChildIndex: 2, text: ' now' },
+  ]);
+  const anchor = {
+    ...node('anchor', 'a', 'heading', [{ domChildIndex: 0, text: 'the guide' }], {
+      fontWeight: '700',
+    }),
+    dom: { attributes: { target: '_blank' }, childIndex: 1, domChildIndex: 1, tagName: 'a' },
+    links: [
+      {
+        label: 'the guide',
+        sourceRef: 'surface:anchor',
+        url: 'https://example.test/guide',
+      },
+    ],
+  };
+  const result = recognize([heading, anchor]);
+
+  expect(result.heading?.children).toEqual([
+    {
+      id: sourceId('heading:text:0'),
+      props: { text: 'Read ', weight: 'regular' },
+      type: 'Text',
+    },
+    {
+      id: sourceId('anchor:text:0'),
+      props: {
+        children: 'the guide',
+        href: 'https://example.test/guide',
+        target: '_blank',
+        weight: 'bold',
+      },
+      type: 'Link',
+    },
+    {
+      id: sourceId('heading:text:1'),
+      props: { text: ' now', weight: 'regular' },
+      type: 'Text',
+    },
+  ]);
+});
+
 /*** Creates one source node with optional source-backed text and exact computed typography. */
 function node(
   name: string,

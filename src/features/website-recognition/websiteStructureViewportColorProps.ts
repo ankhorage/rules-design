@@ -6,6 +6,8 @@ import type {
 } from '@ankhorage/contracts/website';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 
+import { websiteAuthoredStyleValue } from '../../utils/websiteAuthoredStyleValue.js';
+
 import { websiteStructureAuthoredProps } from './websiteStructureAuthoredProps.js';
 import { websiteStructureColorObservations } from './websiteStructureColorObservations.js';
 import { websiteStructureDividerProps } from './websiteStructureDividerProps.js';
@@ -46,7 +48,9 @@ export function websiteStructureViewportColorProps(
     return readings.map(({ evidence, observation }) => {
       const value = {
         code: `${difference}-color-difference`,
-        colorScheme: { ...observation.authored?.colorScheme },
+        ...(observation.authored === undefined
+          ? {}
+          : { colorScheme: websiteAuthoredStyleValue(observation.authored.colorScheme) }),
         message: `Component prop ${name} has no per-${difference} color form.`,
         observed: evidence,
       };
@@ -102,7 +106,7 @@ function readBackground(
   const background = observation.authored?.background;
   return {
     color: typeof bg === 'string' ? bg : null,
-    evidence: background === undefined ? null : { ...background },
+    evidence: background === undefined ? null : websiteAuthoredStyleValue(background),
   };
 }
 
@@ -140,7 +144,10 @@ function readForegroundColor(
   const origin = observation.authored?.foreground;
   return {
     color: color === '' || isTransparent(color) ? null : color,
-    evidence: { color, ...(origin === undefined ? {} : { origin: { ...origin } }) },
+    evidence: {
+      color,
+      ...(origin === undefined ? {} : { origin: websiteAuthoredStyleValue(origin) }),
+    },
   };
 }
 

@@ -4,6 +4,7 @@ import type { WebsiteForegroundOrigin, WebsiteNodeObservation } from '@ankhorage
 
 import { websiteObservationDocumentFixture } from '../../../test/fixtures/websiteObservationDocument';
 import type { WebsiteDesignRecognition } from '../../types/websiteDesignRecognition';
+import { websiteAuthoredStyleValue } from '../../utils/websiteAuthoredStyleValue';
 
 import { recognizeWebsiteDesignProperties } from './recognizeWebsiteDesignProperties';
 import { recognizeWebsiteDocument } from './recognizeWebsiteDocument';
@@ -32,7 +33,12 @@ test.each(origins)('retains $kind foreground origin without touching computed pa
   const retained = node?.colors.filter((property) => property.name === 'foregroundOrigin');
 
   expect(retained?.length).toBeGreaterThan(0);
-  expect(retained?.every((property) => property.value === origin)).toBe(true);
+  expect(
+    retained?.every(
+      (property) =>
+        JSON.stringify(property.value) === JSON.stringify(websiteAuthoredStyleValue(origin)),
+    ),
+  ).toBe(true);
   const otherEvidence: WebsiteDesignRecognition['nodes'] = recognition.nodes.map((candidate) => ({
     ...candidate,
     colors: candidate.colors.filter((property) => property.name !== 'foregroundOrigin'),
@@ -54,7 +60,7 @@ test('carries foreground origin into assembled node properties', () => {
     .find((candidate) => candidate.id === JSON.stringify(['home', '#inherited']));
 
   expect(node?.props.find((property) => property.name === 'foregroundOrigin')?.value).toEqual(
-    theme,
+    websiteAuthoredStyleValue(theme),
   );
 });
 
@@ -109,8 +115,8 @@ test('keeps samples that differ only in their scheme verdict', () => {
     ?.colors.filter((property) => property.name === 'foregroundOrigin')
     .map((property) => property.value);
 
-  expect(retained).toContainEqual(dependent);
-  expect(retained).toContainEqual(invariant);
+  expect(retained).toContainEqual(websiteAuthoredStyleValue(dependent));
+  expect(retained).toContainEqual(websiteAuthoredStyleValue(invariant));
 });
 
 test('keeps the scheme verdict of a folded wrapper beside its owner', () => {
@@ -125,6 +131,47 @@ test('keeps the scheme verdict of a folded wrapper beside its owner', () => {
 
   expect(JSON.stringify(origin)).toContain('"scheme":{"status":"dependent"}');
   expect(JSON.stringify(origin?.originalValues)).toContain('{"kind":"explicit","value":"red"}');
+});
+
+test('retains observed scheme colors for inherited foregrounds and authored surfaces', () => {
+  const scheme = {
+    observed: {
+      context: 'computed' as const,
+      dark: 'rgb(240, 240, 240)',
+      light: 'rgb(16, 16, 16)',
+    },
+    status: 'dependent' as const,
+  };
+  const document = websiteObservationDocumentFixture();
+  const [page] = document.pages;
+  const nodes = page.nodes.map((node) => {
+    if (node.sourceRef !== '#inherited') return node;
+    const background = {
+      declaration: { condition: null, status: 'authored' as const, value: 'var(--surface)' },
+      kind: 'theme' as const,
+      reference: '--surface',
+      scheme,
+    };
+    const foreground = { kind: 'inherited' as const, scheme };
+    return {
+      ...node,
+      observations: node.observations.map((observation) => ({
+        ...observation,
+        authored: { ...authored(foreground), background },
+      })),
+    };
+  });
+  const recognition = recognizeWebsiteDocument({ ...document, pages: [{ ...page, nodes }] });
+  const properties = recognition.pages[0]?.nodes.flatMap((node) => node.props) ?? [];
+
+  expect(properties.find((property) => property.name === 'backgroundOrigin')?.value).toMatchObject({
+    kind: 'theme',
+    scheme,
+  });
+  expect(properties.find((property) => property.name === 'foregroundOrigin')?.value).toEqual({
+    kind: 'inherited',
+    scheme,
+  });
 });
 
 /*** Assembles a heading that absorbs its explicitly colored transparent wrapper. */

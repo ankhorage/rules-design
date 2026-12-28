@@ -1,4 +1,5 @@
 import type {
+  WebsiteBackgroundOrigin,
   WebsiteComputedCss,
   WebsiteNodeObservation,
   WebsiteObservationDocument,
@@ -12,6 +13,7 @@ import type {
   WebsiteDesignRecognition,
   WebsiteDesignUnresolvedObservation,
 } from '../../types/websiteDesignRecognition.js';
+import { websiteAuthoredStyleValue } from '../../utils/websiteAuthoredStyleValue.js';
 
 import { recognizeWebsiteAnimationEvidence } from './recognizeWebsiteAnimationEvidence.js';
 import { tokenCandidates } from './tokenCandidates.js';
@@ -92,6 +94,7 @@ function recognizeNode(pageId: string, node: WebsiteObservedNode): WebsiteDesign
     pageId,
     colors: [
       ...cssObservations(pageId, node, colorProperties),
+      ...backgroundOriginObservations(pageId, node),
       ...foregroundOriginObservations(pageId, node),
     ],
     typography: cssObservations(pageId, node, typographyProperties),
@@ -102,6 +105,29 @@ function recognizeNode(pageId: string, node: WebsiteObservedNode): WebsiteDesign
     media: node.media,
     unresolved: [...unresolvedObservations(pageId, node), ...animation.unresolved],
   };
+}
+
+/*** Retains authored surface evidence only when it carries observed scheme colors. */
+function backgroundOriginObservations(
+  pageId: string,
+  node: WebsiteObservedNode,
+): readonly WebsiteDesignPropertyObservation[] {
+  return node.observations.flatMap((observation) => {
+    const background = observation.authored?.background;
+    return background === undefined || !hasObservedScheme(background)
+      ? []
+      : [
+          {
+            name: 'backgroundOrigin',
+            value: websiteAuthoredStyleValue(background),
+            viewportId: observation.viewportId,
+            stateId: observation.stateId,
+            sourceRef: node.sourceRef,
+            pageId,
+            provenance: observation.provenance,
+          },
+        ];
+  });
 }
 
 /*** Retains each authored foreground origin verbatim beside, never derived from, the computed paint.
@@ -118,7 +144,7 @@ function foregroundOriginObservations(
       : [
           {
             name: 'foregroundOrigin',
-            value: foreground,
+            value: websiteAuthoredStyleValue(foreground),
             viewportId: observation.viewportId,
             stateId: observation.stateId,
             sourceRef: node.sourceRef,
@@ -127,6 +153,13 @@ function foregroundOriginObservations(
           },
         ];
   });
+}
+
+/*** Checks whether one authored color origin carries both browser-observed scheme values. */
+function hasObservedScheme(value: WebsiteBackgroundOrigin): boolean {
+  return (
+    (value.kind === 'theme' || value.kind === 'explicit') && value.scheme?.observed !== undefined
+  );
 }
 
 /*** Projects exact available computed CSS values while retaining viewport, state, and provenance. */

@@ -19,11 +19,24 @@ export function websiteStructureHeadingProjection(
   canonicalProps: CanonicalProps,
 ): readonly UiNode[] {
   const { segments } = websiteStructureMixedContent(node, sourceChildren);
-  const children = segments.map(({ id, node: segment, text }) => ({
-    id,
-    props: { ...canonicalProps(segment, 'Text', [], breakpoints), text },
-    type: 'Text' as const,
-  }));
+  const children = segments.map(({ id, link, linkNode, node: segment, text }) =>
+    link === undefined
+      ? {
+          id,
+          props: { ...canonicalProps(segment, 'Text', [], breakpoints), text },
+          type: 'Text' as const,
+        }
+      : {
+          id,
+          props: {
+            ...canonicalProps(linkNode ?? segment, 'Link', [], breakpoints),
+            ...canonicalProps(segment, 'Link', [], breakpoints),
+            children: text,
+            href: link.url,
+          },
+          type: 'Link' as const,
+        },
+  );
   const props = canonicalProps(node, 'Heading', sourceChildren, breakpoints);
   const headingProps =
     children.length === 0
