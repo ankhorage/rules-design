@@ -124,11 +124,11 @@ function validateMobileNavigation(
   (page.mobileNavigation ?? []).forEach((evidence) => {
     if (!viewportIds.has(evidence.viewportId))
       throw new TypeError(`Unknown mobile navigation viewport on page ${page.id}.`);
+    // The CSS containing block may be body or html, which the body-descendant sweep does not list.
     for (const sourceRef of [
       evidence.triggerSourceRef,
       evidence.headerSourceRef,
       evidence.panelSourceRef,
-      evidence.containingBlockSourceRef,
     ]) {
       if (sourceRef !== null && !sourceRefs.has(sourceRef))
         throw new TypeError(`Unknown mobile navigation source reference on page ${page.id}.`);

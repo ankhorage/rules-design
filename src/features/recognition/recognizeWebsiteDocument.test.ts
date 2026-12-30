@@ -25,7 +25,7 @@ test('retains measured opened mobile navigation evidence without changing geomet
   const evidence = {
     availability: { missing: null, status: 'available' as const },
     containingBlock: { height: 64, width: 390, x: 0, y: 0 },
-    containingBlockSourceRef: '#layout',
+    containingBlockSourceRef: 'html:0/body:0',
     direction: 'ltr',
     headerSourceRef: '#layout',
     linkTextAlign: 'right',
