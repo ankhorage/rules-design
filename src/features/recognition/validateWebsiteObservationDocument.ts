@@ -108,6 +108,40 @@ function validatePage(page: WebsitePageObservation): void {
         throw new TypeError(`Unknown state ${observation.stateId} on page ${page.id}.`);
     });
   });
+  validateMobileNavigation(page, viewportIds);
+}
+
+/*** Reject unbound or closed menu measurements before they enter recognition. */
+function validateMobileNavigation(
+  page: WebsitePageObservation,
+  viewportIds: ReadonlySet<string>,
+): void {
+  unique(
+    (page.mobileNavigation ?? []).map((evidence) => evidence.viewportId),
+    `mobile navigation viewport on page ${page.id}`,
+  );
+  const sourceRefs = new Set(page.nodes.map((node) => node.sourceRef));
+  (page.mobileNavigation ?? []).forEach((evidence) => {
+    if (!viewportIds.has(evidence.viewportId))
+      throw new TypeError(`Unknown mobile navigation viewport on page ${page.id}.`);
+    for (const sourceRef of [
+      evidence.triggerSourceRef,
+      evidence.headerSourceRef,
+      evidence.panelSourceRef,
+      evidence.containingBlockSourceRef,
+    ]) {
+      if (sourceRef !== null && !sourceRefs.has(sourceRef))
+        throw new TypeError(`Unknown mobile navigation source reference on page ${page.id}.`);
+    }
+    if (
+      evidence.availability.status === 'available' &&
+      (evidence.panel === null ||
+        evidence.panel.width <= 0 ||
+        evidence.panel.height <= 0 ||
+        evidence.containingBlock === null)
+    )
+      throw new TypeError(`Opened mobile navigation geometry is incomplete on page ${page.id}.`);
+  });
 }
 
 /*** Rejects ambiguous identities before a Map could silently overwrite an observation. */

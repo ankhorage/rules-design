@@ -19,6 +19,31 @@ const expectedRecognitionSha256 =
   '2bf47aca86764d0927e4cee4854f1599f8ff0589fc2c16f120a5c20fc806e5b9';
 const canonicalObservation = observationDocument as unknown as WebsiteObservationDocument;
 
+test('retains measured opened mobile navigation evidence without changing geometry', () => {
+  const document = websiteObservationDocumentFixture();
+  const [home, ...otherPages] = document.pages;
+  const evidence = {
+    availability: { missing: null, status: 'available' as const },
+    containingBlock: { height: 64, width: 390, x: 0, y: 0 },
+    containingBlockSourceRef: '#layout',
+    direction: 'ltr',
+    headerSourceRef: '#layout',
+    linkTextAlign: 'right',
+    panel: { height: 220, width: 190, x: 184, y: 64 },
+    panelSourceRef: '#layout',
+    position: 'absolute',
+    textAlign: 'right',
+    triggerSourceRef: '#layout',
+    viewport: { height: 844, width: 390, x: 0, y: 0 },
+    viewportId: 'mobile',
+  };
+  const recognized = recognizeWebsiteDocument({
+    ...document,
+    pages: [{ ...home, mobileNavigation: [evidence] }, ...otherPages],
+  });
+  expect(recognized.pages[0]?.mobileNavigation).toEqual([evidence]);
+});
+
 test('matches the immutable canonical two-page website recognition JSON acceptance fixture', async () => {
   const recognition = recognizeWebsiteDocument(canonicalObservation);
   const serialized = JSON.stringify(recognition);
