@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.0
+
+### Minor Changes
+
+- 570b8d0: Retain verified opened mobile navigation measurements in page recognition results.
+
 ## 0.25.4
 
 ### Patch Changes
