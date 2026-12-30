@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.1
+
+### Patch Changes
+
+- 357272d: Accept viewport containing blocks outside the captured body descendant node collection.
+
 ## 0.26.0
 
 ### Minor Changes
