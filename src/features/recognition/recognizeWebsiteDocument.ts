@@ -43,7 +43,13 @@ export function recognizeWebsiteDocument(
     const observedPage = observedPageFor(document, page.id);
     const assembled = assemblePage(page, observedPage, design.nodes);
     const skipLinks = recognizeWebsiteSkipLinks(observedPage, assembled);
-    return { ...assembled, ...(skipLinks.length === 0 ? {} : { skipLinks }) };
+    return {
+      ...assembled,
+      ...(skipLinks.length === 0 ? {} : { skipLinks }),
+      ...(observedPage.mobileNavigation === undefined
+        ? {}
+        : { mobileNavigation: observedPage.mobileNavigation }),
+    };
   });
   return {
     designTokens: design.tokenCandidates.map(assembleDesignToken),
