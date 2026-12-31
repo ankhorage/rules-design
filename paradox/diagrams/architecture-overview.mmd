@@ -1,5 +1,5 @@
 graph TD
-  package__ankhorage_rules_design["@ankhorage/rules-design"]
+  package__ankhorage_rules_design["Ankhorage Design Rules"]
   entrypoint_src_index_ts["src/index.ts"]
   package__ankhorage_rules_design --> entrypoint_src_index_ts
   module_package_json["package.json"]
@@ -28,6 +28,8 @@ graph TD
   module_src_cli_index_ts --> module_src_capabilities_index_ts
   module_src_cli_index_ts --> module_src_cli_commands_inspect_ts
   module_src_cli_index_ts --> module_src_cli_commands_recognize_ts
+  module_src_constants_geometry_ts["src/constants/geometry.ts"]
+  package__ankhorage_rules_design -.-> module_src_constants_geometry_ts
   module_src_constants_repetition_ts["src/constants/repetition.ts"]
   package__ankhorage_rules_design -.-> module_src_constants_repetition_ts
   module_src_features_accessibility_createAccessibilityRules_test_ts["src/features/accessibility/createAccessibilityRules.test.ts"]
@@ -187,6 +189,14 @@ graph TD
   package__ankhorage_rules_design -.-> module_src_features_geometry_parseDesignGeometryMeasurements_ts
   module_src_features_geometry_parseDesignGeometryMeasurements_ts --> module_src_features_geometry_utils_isMeasurement_ts
   module_src_features_geometry_parseDesignGeometryMeasurements_ts --> module_src_types_geometry_ts
+  module_src_features_geometry_resolveDesignGeometryPolicy_test_ts["src/features/geometry/resolveDesignGeometryPolicy.test.ts"]
+  package__ankhorage_rules_design -.-> module_src_features_geometry_resolveDesignGeometryPolicy_test_ts
+  module_src_features_geometry_resolveDesignGeometryPolicy_test_ts --> module_src_features_geometry_createDesignGeometryRules_ts
+  module_src_features_geometry_resolveDesignGeometryPolicy_test_ts --> module_src_features_geometry_resolveDesignGeometryPolicy_ts
+  module_src_features_geometry_resolveDesignGeometryPolicy_ts["src/features/geometry/resolveDesignGeometryPolicy.ts"]
+  package__ankhorage_rules_design -.-> module_src_features_geometry_resolveDesignGeometryPolicy_ts
+  module_src_features_geometry_resolveDesignGeometryPolicy_ts --> module_src_constants_geometry_ts
+  module_src_features_geometry_resolveDesignGeometryPolicy_ts --> module_src_types_geometry_ts
   module_src_features_geometry_utils_incompleteAssessment_ts["src/features/geometry/utils/incompleteAssessment.ts"]
   package__ankhorage_rules_design -.-> module_src_features_geometry_utils_incompleteAssessment_ts
   module_src_features_geometry_utils_incompleteAssessment_ts --> module_src_types_geometry_ts
@@ -849,6 +859,8 @@ graph TD
   module_src_features_website_recognition_websiteStructureViewportColorProps_ts --> module_src_features_website_recognition_websiteStructureColorObservations_ts
   module_src_features_website_recognition_websiteStructureViewportColorProps_ts --> module_src_features_website_recognition_websiteStructureDividerProps_ts
   module_src_features_website_recognition_websiteStructureViewportColorProps_ts --> module_src_utils_websiteAuthoredStyleValue_ts
+  module_src_geometry_index_ts["src/geometry/index.ts"]
+  package__ankhorage_rules_design -.-> module_src_geometry_index_ts
   module_src_index_ts["src/index.ts"]
   module_src_types_color_ts["src/types/color.ts"]
   package__ankhorage_rules_design -.-> module_src_types_color_ts

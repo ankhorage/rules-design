@@ -1,9 +1,13 @@
 {
-  "packageName": "@ankhorage/rules-design",
+  "packageName": "Ankhorage Design Rules",
   "packageId": "@ankhorage/rules-design",
-  "description": "Declarative catalog for reusable design rules.",
-  "collaborators": null,
-  "donation": null,
+  "description": "Provides reusable design rules and evidence-backed website design recognition.",
+  "purpose": "Centralize declarative design policy and recognition logic without coupling capture, rendering, or migration tools to duplicated design rules.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
   "badges": [
     {
       "id": "license",
@@ -14,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.27.0",
+      "value": "v0.28.0",
       "color": "cb3837"
     },
     {
@@ -149,6 +153,14 @@
       ],
       "exports": [
         "default"
+      ]
+    },
+    {
+      "path": "src/constants/geometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "DESIGN_GEOMETRY_TOLERANCE"
       ]
     },
     {
@@ -557,6 +569,26 @@
       ],
       "exports": [
         "parseDesignGeometryMeasurements"
+      ]
+    },
+    {
+      "path": "src/features/geometry/resolveDesignGeometryPolicy.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/createDesignGeometryRules.ts",
+        "src/features/geometry/resolveDesignGeometryPolicy.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/geometry/resolveDesignGeometryPolicy.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/geometry.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "resolveDesignGeometryPolicy"
       ]
     },
     {
@@ -2192,6 +2224,14 @@
       ],
       "exports": [
         "websiteStructureViewportColorProps"
+      ]
+    },
+    {
+      "path": "src/geometry/index.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveDesignGeometryPolicy"
       ]
     },
     {
@@ -6364,6 +6404,28 @@
       "sourceLocation": {
         "filePath": "src/features/geometry/parseDesignGeometryMeasurements.ts",
         "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "status",
+      "description": "Evaluates one measured button against the resolved policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDesignGeometryPolicy",
+      "description": "Resolves the trusted geometry policy of one theme. ZORA owns every design value; Rules-Design\nowns only the measurement tolerance.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/resolveDesignGeometryPolicy.ts",
+        "line": 10,
         "column": 1
       }
     },
@@ -15319,6 +15381,11 @@
         "sourcePath": "src/cli/index.ts"
       },
       {
+        "fromPath": "src/geometry/index.ts",
+        "toPath": "src/features/geometry/resolveDesignGeometryPolicy.ts",
+        "sourcePath": "src/geometry/index.ts"
+      },
+      {
         "fromPath": "src/types/designRuleProvider.ts",
         "toPath": "src/features/alignment/createAlignmentRules.ts",
         "sourcePath": "src/types/designRuleProvider.ts"
@@ -15792,6 +15859,26 @@
         "fromPath": "src/features/geometry/parseDesignGeometryMeasurements.ts",
         "toPath": "src/features/geometry/utils/isMeasurement.ts",
         "sourcePath": "src/features/geometry/parseDesignGeometryMeasurements.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts",
+        "toPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts",
+        "toPath": "src/features/geometry/resolveDesignGeometryPolicy.ts",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/resolveDesignGeometryPolicy.ts",
+        "toPath": "src/constants/geometry.ts",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/resolveDesignGeometryPolicy.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.ts"
       },
       {
         "fromPath": "src/features/geometry/validateDesignGeometryPolicy.ts",
@@ -20167,6 +20254,66 @@
         "toSymbol": "isMeasurement",
         "callExpression": "isMeasurement",
         "sourcePath": "src/features/geometry/parseDesignGeometryMeasurements.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/resolveDesignGeometryPolicy.test.ts",
+        "toSymbol": "compileZoraTheme",
+        "callExpression": "compileZoraTheme",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/resolveDesignGeometryPolicy.test.ts",
+        "toSymbol": "createZoraThemeConfig",
+        "callExpression": "createZoraThemeConfig",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/resolveDesignGeometryPolicy.test.ts",
+        "toSymbol": "resolveDesignGeometryPolicy",
+        "callExpression": "resolveDesignGeometryPolicy",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/resolveDesignGeometryPolicy.test.ts",
+        "toSymbol": "resolveZoraGeometryPolicy",
+        "callExpression": "resolveZoraGeometryPolicy",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts"
+      },
+      {
+        "fromSymbol": "status",
+        "toSymbol": "evaluateRules",
+        "callExpression": "evaluateRules",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts"
+      },
+      {
+        "fromSymbol": "status",
+        "toSymbol": "createDesignGeometryRules",
+        "callExpression": "createDesignGeometryRules",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/resolveDesignGeometryPolicy.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/resolveDesignGeometryPolicy.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/resolveDesignGeometryPolicy.test.ts",
+        "toSymbol": "status",
+        "callExpression": "status",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.test.ts"
+      },
+      {
+        "fromSymbol": "resolveDesignGeometryPolicy",
+        "toSymbol": "resolveZoraGeometryPolicy",
+        "callExpression": "resolveZoraGeometryPolicy",
+        "sourcePath": "src/features/geometry/resolveDesignGeometryPolicy.ts"
       },
       {
         "fromSymbol": "src/features/geometry/validateDesignGeometryPolicy.ts",
