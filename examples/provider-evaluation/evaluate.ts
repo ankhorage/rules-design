@@ -8,11 +8,16 @@
 import { createRuleRegistry, evaluateRules } from '@ankhorage/rules';
 import {
   createDesignRuleProvider,
+  resolveDesignGeometryPolicy,
   selectDesignRuleProfile,
   type DesignRuleProviderOptions,
 } from '@ankhorage/rules-design';
+import { compileZoraTheme, createZoraThemeConfig, zoraDefaultTheme } from '@ankhorage/zora/theme';
+
+const theme = compileZoraTheme(createZoraThemeConfig(zoraDefaultTheme)).light.surfaceTheme;
 
 const options: DesignRuleProviderOptions = {
+  geometry: resolveDesignGeometryPolicy(theme),
   color: {
     alphaCompositions: {},
     allowedColorSyntaxes: ['hex', 'token'],
