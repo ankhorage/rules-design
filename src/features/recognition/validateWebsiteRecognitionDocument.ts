@@ -1,6 +1,8 @@
 import type { WebsiteRecognitionDocument } from '@ankhorage/contracts/website';
 import { isRecord } from '@ankhorage/utility/object';
 
+import { hasCompleteWebsiteSource } from './utils/hasCompleteWebsiteSource.js';
+
 /*** Validates the canonical recognition envelope before a delivery adapter reads its derived data. */
 export function validateWebsiteRecognitionDocument(
   document: unknown,
@@ -23,13 +25,7 @@ export function validateWebsiteRecognitionDocument(
 
 /*** Validates complete source metadata shared by every canonical website document. */
 function assertSource(value: unknown): void {
-  if (
-    !isRecord(value) ||
-    !isNonEmptyString(value.crawlerId) ||
-    !isNonEmptyString(value.crawlerVersion) ||
-    !isNonEmptyString(value.crawlId) ||
-    (value.revision !== null && typeof value.revision !== 'string')
-  ) {
+  if (!hasCompleteWebsiteSource(value)) {
     throw new TypeError('Website recognition source metadata is incomplete.');
   }
 }

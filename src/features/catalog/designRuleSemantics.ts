@@ -15,6 +15,12 @@ interface EvidenceDefinition {
 
 const evidenceDefinitions: readonly EvidenceDefinition[] = [
   {
+    capabilities: ['dom.layout'],
+    observations: ['subject bounds', 'effective hit bounds', 'available container width'],
+    source: 'design-geometry-measurements',
+    terms: ['design.geometry', 'design.density', 'design.interaction', 'container-fit'],
+  },
+  {
     capabilities: ['source.style-tokens'],
     observations: ['declared token name', 'token value', 'reference location'],
     source: 'declared-design-tokens',

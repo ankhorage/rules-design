@@ -1,16 +1,14 @@
-import type {
-  Rule,
-  RuleEvaluationOutcome,
-  RuleFinding,
-  RuleScope,
-  RuleSet,
-} from '@ankhorage/rules';
+import type { Rule, RuleScope, RuleSet } from '@ankhorage/rules';
 
 import type { DesignContext } from '../../types/designRuleProvider.js';
 import type { TypographyObservation, TypographyRulePolicy } from '../../types/typography.js';
 
+import { createTypographyIncompleteOutcome } from './createTypographyIncompleteOutcome.js';
 import { createTypographyObservationTools } from './createTypographyObservationTools.js';
+import { createTypographyViolationFinding } from './createTypographyViolationFinding.js';
+import { isMissingVisualRole } from './isMissingVisualRole.js';
 import { parseTypographyObservation } from './parseTypographyObservation.js';
+import { readVisualRolePairs } from './readVisualRolePairs.js';
 import { validateTypographyRulePolicy } from './validateTypographyRulePolicy.js';
 
 export type { TypographyRulePolicy } from '../../types/typography.js';
@@ -66,7 +64,13 @@ const ruleDefinitions: readonly RuleDefinition[] = [
   definition(
     'design.typography.scale',
     'Typography sizes use the configured scale.',
-    (facts, policy) => facts.filter((fact) => !policy.allowedFontSizes.includes(fact.fontSize)),
+    (facts, policy) =>
+      facts.filter(
+        (fact) =>
+          !policy.allowedFontSizes.includes(fact.fontSize) ||
+          readVisualRolePairs(policy, fact)?.every((pair) => pair.fontSize !== fact.fontSize) ===
+            true,
+      ),
     requiredMeasurements('fontSize'),
   ),
   definition(
@@ -78,7 +82,18 @@ const ruleDefinitions: readonly RuleDefinition[] = [
   definition(
     'design.typography.line-height',
     'Typography uses configured line heights.',
-    (facts, policy) => facts.filter((fact) => !policy.allowedLineHeights.includes(fact.lineHeight)),
+    (facts, policy) =>
+      facts.filter((fact) => {
+        const pairs = readVisualRolePairs(policy, fact)?.filter(
+          (pair) => pair.fontSize === fact.fontSize,
+        );
+        return (
+          !policy.allowedLineHeights.includes(fact.lineHeight) ||
+          (pairs !== undefined &&
+            pairs.length > 0 &&
+            pairs.every((pair) => pair.lineHeight !== fact.lineHeight))
+        );
+      }),
     requiredMeasurements('lineHeight'),
   ),
   definition(
@@ -226,13 +241,20 @@ function createRule(definition: RuleDefinition, policy: TypographyRulePolicy): R
     dependencies: [],
     evaluate: ({ context, scope }) => {
       const [complete, observations] = typographyEvidence(context, definition.capability, scope);
-      if (!complete || observations.length === 0 || !definition.measurementsComplete(observations))
-        return incomplete(definition.id);
+      if (
+        !complete ||
+        observations.length === 0 ||
+        !definition.measurementsComplete(observations) ||
+        isMissingVisualRole(definition.id, policy, observations)
+      )
+        return createTypographyIncompleteOutcome(definition.id);
       const violations = definition.evaluate(observations, policy);
       return violations.length === 0
         ? { findings: [], status: 'PASS' }
         : {
-            findings: violations.map((fact) => violationFinding(definition.id, fact)),
+            findings: violations.map((fact) =>
+              createTypographyViolationFinding(definition.id, fact, policy),
+            ),
             status: 'FAIL',
           };
     },
@@ -272,33 +294,6 @@ function typographyEvidence(
     factObservations.every((observations) => observations.length > 0),
     factObservations.flat(),
   ];
-}
-
-/*** Returns an explicit incomplete outcome when required measurements cannot support a verdict. */
-function incomplete(ruleId: TypographyRuleId): RuleEvaluationOutcome {
-  return { findings: [missingEvidenceFinding(ruleId)], status: 'INCOMPLETE' };
-}
-
-/*** Produces a serializable incomplete finding when a rule has no valid measured observation. */
-function missingEvidenceFinding(ruleId: TypographyRuleId): RuleFinding {
-  return {
-    evidence: { reason: 'No valid normalized Typography observation was supplied.' },
-    message: `Rule "${ruleId}" is incomplete because Typography evidence is missing.`,
-    ruleId,
-    severity: 'info',
-    subjects: [{ id: 'design-context', kind: 'design-context' }],
-  };
-}
-
-/*** Produces a serializable finding for one measured Typography policy violation. */
-function violationFinding(ruleId: TypographyRuleId, fact: TypographyObservation): RuleFinding {
-  return {
-    evidence: { observationId: fact.id, viewport: fact.viewport },
-    message: `Rule "${ruleId}" is violated by Typography observation "${fact.id}".`,
-    ruleId,
-    severity: 'error',
-    subjects: [{ id: fact.id, kind: 'typography-observation' }],
-  };
 }
 
 /*** Reads a configured allow-list without treating an unknown role as allowed. */

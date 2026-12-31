@@ -70,11 +70,16 @@ function canonicalFontWeight(value: string): string | undefined {
   ]).get(value);
 }
 
-/*** Maps Divider placement and authored border facts only through published canonical props. */
-function dividerProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
-  const observation = node.observations.find(
+/*** Selects the first capture that carries computed CSS. */
+function firstRenderedObservation(node: WebsiteObservedNode) {
+  return node.observations.find(
     (candidate) => candidate.availability.status === 'available' && candidate.css !== null,
   );
+}
+
+/*** Maps Divider placement and authored border facts only through published canonical props. */
+function dividerProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
+  const observation = firstRenderedObservation(node);
   if (observation?.css === null || observation === undefined) return {};
   return {
     ...dividerPosition(node),
@@ -99,9 +104,7 @@ function dividerPosition(node: WebsiteObservedNode): Readonly<Record<string, Ser
 
 /*** Retains image-backed icon appearance: a color every comparable viewport shares, and an exact square size. */
 function iconProps(node: WebsiteObservedNode): Readonly<Record<string, SerializableValue>> {
-  const observation = node.observations.find(
-    (candidate) => candidate.availability.status === 'available' && candidate.css !== null,
-  );
+  const observation = firstRenderedObservation(node);
   if (observation?.css === null || observation === undefined) return {};
   const { css, rect } = observation;
   return {

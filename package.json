@@ -81,35 +81,36 @@
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo && bun x tsc -p tsconfig.build.json",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
     "check-types": "bun x tsc --noEmit -p tsconfig.json",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "paradox",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "test": "bun test",
     "test:packed-consumer": "bun test/packed-consumer.ts",
     "test:packed-node-consumer": "bun test/packedNodeConsumer.ts",
     "test:php-consumer": "bun test/php-consumer.ts",
-    "typecheck": "bun run check-types",
-    "version-packages": "ankhorage-changeset version"
+    "typecheck": "bun run check-types"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.25",
-    "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "31.13.0",
+    "@ankhorage/ankh": "^0.13.68",
+    "@ankhorage/capability": "^0.2.4",
+    "@ankhorage/contracts": "31.16.1",
     "@ankhorage/rules": "^0.7.0",
-    "@ankhorage/utility": "^1.14.0",
-    "@ankhorage/zora": "36.10.7"
+    "@ankhorage/utility": "^1.15.2",
+    "@ankhorage/zora": "36.14.4"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.12.20",
-    "@ankhorage/paradox": "^0.3.6",
+    "@ankhorage/devtools": "^4.0.64",
+    "@ankhorage/paradox": "^0.3.7",
     "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "typescript": "~6.0.3"
   }
 }

@@ -64,7 +64,12 @@ export function parseWidthCondition(condition: null | string): null | WidthRange
     .map((rule) => rule.trim())
     .filter((rule) => rule !== '');
   const ranges = rules.map(parseMediaRule);
-  return rules.length === 0 || ranges.some((range) => range === null)
+  return rules.length === 0 ? null : mergeRanges(ranges);
+}
+
+/*** Intersects every parsed range; one unrepresentable range makes the whole condition unknown. */
+function mergeRanges(ranges: readonly (null | WidthRange)[]): null | WidthRange {
+  return ranges.some((range) => range === null)
     ? null
     : ranges.reduce<WidthRange>(
         (merged, range) => (range === null ? merged : intersectRanges(merged, range)),
@@ -87,12 +92,7 @@ function parseMediaRule(rule: string): null | WidthRange {
     .filter((part) => !/^(?:only\s+)?(?:all|screen)$/iu.test(part))
     .map((feature) => WIDTH_FEATURE.exec(feature));
   const ranges = bounds.map((bound) => (bound === null ? null : boundRange(bound)));
-  return ranges.some((range) => range === null)
-    ? null
-    : ranges.reduce<WidthRange>(
-        (merged, range) => (range === null ? merged : intersectRanges(merged, range)),
-        UNCONDITIONAL,
-      );
+  return mergeRanges(ranges);
 }
 
 /*** Reads one `min-width` or `max-width` feature as a range, aligning the Elementor split to Surface `lg`. */

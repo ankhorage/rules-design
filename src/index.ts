@@ -26,6 +26,15 @@ export type {
   DesignRuleProvider,
   DesignRuleProviderOptions,
 } from './types/designRuleProvider.js';
+export type {
+  DesignComponentRecipe,
+  DesignDimensionExpectation,
+  DesignDimensions,
+  DesignGeometryContext,
+  DesignGeometryObservation,
+  DesignGeometryPolicy,
+  DesignGeometryRuleId,
+} from './types/geometry.js';
 export type { WebsiteAssessmentRuleOptions } from './types/websiteAssessment.js';
 export type {
   WebsiteDesignNodeRecognition,

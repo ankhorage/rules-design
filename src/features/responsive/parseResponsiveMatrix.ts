@@ -8,6 +8,8 @@ import type {
   ResponsiveViewport,
 } from '../../types/responsive.js';
 
+import { parseTargetEvidence } from './parseTargetEvidence.js';
+
 /*** Parses the serializable responsive fact payload without assuming host runtime objects. */
 export function parseResponsiveMatrix(value: unknown): null | ResponsiveMatrix {
   if (!isRecord(value)) return null;
@@ -76,6 +78,7 @@ function isElement(value: null | ResponsiveElement): value is ResponsiveElement 
 function parseElement(value: unknown): null | ResponsiveElement {
   if (!isRecord(value) || !isRecord(value.bounds)) return null;
   const { fixedSize, focalPointBounds, id, kind, readingOrder, textLineCount, visualOrder } = value;
+  const target = parseTargetEvidence(value);
   return typeof id !== 'string' ||
     !isElementKind(kind) ||
     !isBounds(value.bounds) ||
@@ -84,7 +87,8 @@ function parseElement(value: unknown): null | ResponsiveElement {
     !isNullableFiniteNumber(readingOrder) ||
     !isNullablePositiveInteger(textLineCount) ||
     !isNullablePositiveFiniteNumber(value.textUnwrappedWidth) ||
-    !isNullableFiniteNumber(visualOrder)
+    !isNullableFiniteNumber(visualOrder) ||
+    target === null
     ? null
     : {
         bounds: value.bounds,
@@ -96,6 +100,7 @@ function parseElement(value: unknown): null | ResponsiveElement {
         textLineCount,
         textUnwrappedWidth: value.textUnwrappedWidth,
         visualOrder,
+        ...target,
       };
 }
 

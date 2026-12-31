@@ -5,6 +5,10 @@ interface Failure {
   readonly values: readonly number[];
 }
 
+const relatedKeys = ['groups', 'relatedDistances', 'nearestUnrelatedDistance'] as const;
+const unrelatedKeys = ['groups', 'internalDistances', 'unrelatedDistance'] as const;
+const cardKeys = ['cards', 'internalDistances', 'nearestOutsideDistance'] as const;
+
 /*** Applies the frozen rule-specific policy to complete normalized adapter evidence. */
 export function assessSpacingProximityObservation(
   observation: SpacingProximityObservation,
@@ -98,7 +102,7 @@ function padding(value: unknown): Failure | null | undefined {
 
 /*** Confirms related members are no farther apart than their nearest unrelated group. */
 function related(value: unknown): Failure | null | undefined {
-  const groups = relatedGroups(value);
+  const groups = distanceGroups(value, relatedKeys);
   if (groups === undefined) return undefined;
   const invalid = groups.find((group) =>
     group.distances.some((distance) => distance > group.reference),
@@ -113,7 +117,7 @@ function related(value: unknown): Failure | null | undefined {
 
 /*** Confirms unrelated groups exceed every internal grouping distance. */
 function unrelated(value: unknown): Failure | null | undefined {
-  const groups = unrelatedGroups(value);
+  const groups = distanceGroups(value, unrelatedKeys);
   if (groups === undefined) return undefined;
   const invalid = groups.find((group) =>
     group.distances.some((distance) => distance >= group.reference),
@@ -128,7 +132,7 @@ function unrelated(value: unknown): Failure | null | undefined {
 
 /*** Confirms each label-control or heading-content pair beats its unrelated distance. */
 function pairs(value: unknown, message: string): Failure | null | undefined {
-  const groups = relatedGroups(value);
+  const groups = distanceGroups(value, relatedKeys);
   if (groups === undefined || groups.some((group) => group.distances.length !== 1))
     return undefined;
   const invalid = groups.find((group) => (group.distances[0] ?? 0) > group.reference);
@@ -139,7 +143,7 @@ function pairs(value: unknown, message: string): Failure | null | undefined {
 
 /*** Confirms card internals remain closer than outside content. */
 function card(value: unknown): Failure | null | undefined {
-  const cards = cardGroups(value);
+  const cards = distanceGroups(value, cardKeys);
   if (cards === undefined) return undefined;
   const invalid = cards.find((item) =>
     item.distances.some((distance) => distance > item.reference),
@@ -203,56 +207,25 @@ function edges(value: unknown): readonly number[] {
     ? [value.top, value.right, value.bottom, value.left]
     : [];
 }
-/*** Parses groups of related distances and their nearest unrelated distance. */
-function relatedGroups(
+/*** Parses named groups of distances and the reference distance each group is compared with. */
+function distanceGroups(
   value: unknown,
+  [collectionKey, distancesKey, referenceKey]: readonly [string, string, string],
 ): readonly { readonly distances: readonly number[]; readonly reference: number }[] | undefined {
-  const source = record(value);
-  const collection = source?.groups;
+  const collection = field(record(value), collectionKey);
   if (!Array.isArray(collection) || collection.length === 0) return undefined;
   const groups = collection.map((item) => {
-    const itemRecord = record(item);
-    const distances = itemRecord === undefined ? undefined : numbers(itemRecord.relatedDistances);
-    const reference = itemRecord?.nearestUnrelatedDistance;
+    const distances = numbers(field(record(item), distancesKey));
+    const reference = field(record(item), referenceKey);
     return distances === undefined || !measurement(reference)
       ? undefined
       : { distances, reference };
   });
   return groups.every(group) ? groups : undefined;
 }
-/*** Parses groups of internal distances and their unrelated-group distance. */
-function unrelatedGroups(
-  value: unknown,
-): readonly { readonly distances: readonly number[]; readonly reference: number }[] | undefined {
-  const source = record(value);
-  const collection = source?.groups;
-  if (!Array.isArray(collection) || collection.length === 0) return undefined;
-  const groups = collection.map((item) => {
-    const itemRecord = record(item);
-    const distances = itemRecord === undefined ? undefined : numbers(itemRecord.internalDistances);
-    const reference = itemRecord?.unrelatedDistance;
-    return distances === undefined || !measurement(reference)
-      ? undefined
-      : { distances, reference };
-  });
-  return groups.every(group) ? groups : undefined;
-}
-/*** Parses card-internal distances and their nearest outside-content distance. */
-function cardGroups(
-  value: unknown,
-): readonly { readonly distances: readonly number[]; readonly reference: number }[] | undefined {
-  const source = record(value);
-  const collection = source?.cards;
-  if (!Array.isArray(collection) || collection.length === 0) return undefined;
-  const groups = collection.map((item) => {
-    const itemRecord = record(item);
-    const distances = itemRecord === undefined ? undefined : numbers(itemRecord.internalDistances);
-    const reference = itemRecord?.nearestOutsideDistance;
-    return distances === undefined || !measurement(reference)
-      ? undefined
-      : { distances, reference };
-  });
-  return groups.every(group) ? groups : undefined;
+/*** Reads one named field without resolving prototype members. */
+function field(source: Readonly<Record<string, unknown>> | undefined, key: string): unknown {
+  return Object.entries(source ?? {}).find(([name]) => name === key)?.[1];
 }
 /*** Parses raw parent, child, and rendered spacing measurements. */
 function spacingTriples(

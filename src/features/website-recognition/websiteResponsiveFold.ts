@@ -56,7 +56,7 @@ export function foldResponsiveMeasures(
   if (first < 0 || values.length !== known.length || splitsDisagree(usable, resolved))
     return undefined;
   const [lowest] = values;
-  if (first === 0 && values.every((value) => same(value, lowest ?? null))) return lowest;
+  if (first === 0 && values.every((value) => same(value, lowest))) return lowest;
   return Object.fromEntries(
     known.flatMap((entry, index) =>
       entry.value !== undefined && (index === 0 || !same(entry.value, values.at(index - 1) ?? null))

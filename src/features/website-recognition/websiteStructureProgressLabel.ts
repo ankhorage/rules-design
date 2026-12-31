@@ -4,6 +4,7 @@ import type {
   WebsiteObservedNode,
 } from '@ankhorage/contracts/website';
 
+import { findMatchingObservation } from './utils/findMatchingObservation.js';
 import { websiteStructureEvidence } from './websiteStructureEvidence.js';
 import { websiteStructureMixedContent } from './websiteStructureMixedContent.js';
 
@@ -61,15 +62,15 @@ function isAnnouncedFillLabel(
   const fills = containers.filter((container) => container !== progress);
   if (fills.length === 0 || !announces(progress, text)) return false;
   const captures = label.observations.filter((capture) =>
-    isRendered(progress, matching(progress, capture)),
+    isRendered(progress, findMatchingObservation(progress, capture)),
   );
   return (
     captures.length > 0 &&
     captures.every(
       (capture) =>
         isRendered(label, capture) &&
-        startsWithin(matching(progress, capture)?.rect ?? null, capture.rect) &&
-        fills.every((fill) => !isHidden(matching(fill, capture))),
+        startsWithin(findMatchingObservation(progress, capture)?.rect ?? null, capture.rect) &&
+        fills.every((fill) => !isHidden(findMatchingObservation(fill, capture))),
     )
   );
 }
@@ -125,15 +126,15 @@ function isRenderedInside(
 ): boolean {
   const captures = [...progress.observations, ...label.observations].filter(
     (observation) =>
-      isRendered(progress, matching(progress, observation)) ||
-      isRendered(label, matching(label, observation)),
+      isRendered(progress, findMatchingObservation(progress, observation)) ||
+      isRendered(label, findMatchingObservation(label, observation)),
   );
   return (
     captures.length > 0 &&
     captures.every((capture) => {
-      const inner = matching(label, capture);
+      const inner = findMatchingObservation(label, capture);
       return containers.every((container) => {
-        const outer = matching(container, capture);
+        const outer = findMatchingObservation(container, capture);
         return (
           isRendered(label, inner) &&
           isRendered(container, outer) &&
@@ -141,17 +142,6 @@ function isRenderedInside(
         );
       });
     })
-  );
-}
-
-/*** Finds the same viewport and state so responsive captures are never mixed. */
-function matching(
-  node: WebsiteObservedNode,
-  observation: WebsiteNodeObservation,
-): undefined | WebsiteNodeObservation {
-  return node.observations.find(
-    (candidate) =>
-      candidate.viewportId === observation.viewportId && candidate.stateId === observation.stateId,
   );
 }
 
