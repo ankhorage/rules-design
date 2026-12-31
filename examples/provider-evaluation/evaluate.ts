@@ -8,10 +8,10 @@
 import { createRuleRegistry, evaluateRules } from '@ankhorage/rules';
 import {
   createDesignRuleProvider,
-  resolveDesignGeometryPolicy,
   selectDesignRuleProfile,
   type DesignRuleProviderOptions,
 } from '@ankhorage/rules-design';
+import { resolveDesignGeometryPolicy } from '@ankhorage/rules-design/geometry';
 import { compileZoraTheme, createZoraThemeConfig, zoraDefaultTheme } from '@ankhorage/zora/theme';
 
 const theme = compileZoraTheme(createZoraThemeConfig(zoraDefaultTheme)).light.surfaceTheme;
