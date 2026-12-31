@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.26.1",
+      "value": "v0.27.0",
       "color": "cb3837"
     },
     {
@@ -32,14 +32,14 @@
     {
       "id": "eslint",
       "label": "eslint",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "prettier",
       "label": "prettier",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "build",
@@ -152,6 +152,14 @@
       ]
     },
     {
+      "path": "src/constants/repetition.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "repetitionRuleDefinitions"
+      ]
+    },
+    {
       "path": "src/features/accessibility/createAccessibilityRules.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -213,6 +221,7 @@
       "path": "src/features/catalog/designRuleCatalog.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/repetition.ts",
         "src/features/catalog/designRuleComposites.ts",
         "src/features/catalog/designRuleSemantics.ts",
         "src/types/designRuleCatalog.ts"
@@ -394,6 +403,192 @@
       ]
     },
     {
+      "path": "src/features/geometry/assessComponentRecipe.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/compareRecipeDimensions.ts",
+        "src/features/geometry/utils/incompleteAssessment.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "assessComponentRecipe"
+      ]
+    },
+    {
+      "path": "src/features/geometry/assessContainerFit.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/assessPageGutters.ts",
+        "src/features/geometry/utils/incompleteAssessment.ts",
+        "src/features/geometry/utils/isMeasurement.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "assessContainerFit"
+      ]
+    },
+    {
+      "path": "src/features/geometry/assessDensitySelection.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/utils/incompleteAssessment.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "assessDensitySelection"
+      ]
+    },
+    {
+      "path": "src/features/geometry/assessNestedRadius.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/utils/incompleteAssessment.ts",
+        "src/features/geometry/utils/isMeasurement.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "assessNestedRadius"
+      ]
+    },
+    {
+      "path": "src/features/geometry/assessPageGutters.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/utils/incompleteAssessment.ts",
+        "src/features/geometry/utils/isMeasurement.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "assessPageGutters"
+      ]
+    },
+    {
+      "path": "src/features/geometry/assessStateStability.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/utils/incompleteAssessment.ts",
+        "src/features/geometry/utils/isMeasurement.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "assessStateStability"
+      ]
+    },
+    {
+      "path": "src/features/geometry/assessTargetComfort.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/utils/incompleteAssessment.ts",
+        "src/features/geometry/utils/isMeasurement.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "assessTargetComfort"
+      ]
+    },
+    {
+      "path": "src/features/geometry/assessTargetSeparation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/utils/incompleteAssessment.ts",
+        "src/features/geometry/utils/isMeasurement.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "assessTargetSeparation"
+      ]
+    },
+    {
+      "path": "src/features/geometry/compareRecipeDimensions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/utils/isMeasurement.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "compareRecipeDimensions"
+      ]
+    },
+    {
+      "path": "src/features/geometry/createDesignGeometryRules.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/createDesignGeometryRules.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/geometry/createDesignGeometryRules.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/assessComponentRecipe.ts",
+        "src/features/geometry/assessContainerFit.ts",
+        "src/features/geometry/assessDensitySelection.ts",
+        "src/features/geometry/assessNestedRadius.ts",
+        "src/features/geometry/assessStateStability.ts",
+        "src/features/geometry/assessTargetComfort.ts",
+        "src/features/geometry/assessTargetSeparation.ts",
+        "src/features/geometry/parseDesignGeometryMeasurements.ts",
+        "src/features/geometry/validateDesignGeometryPolicy.ts",
+        "src/types/designRuleProvider.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "createDesignGeometryRules"
+      ]
+    },
+    {
+      "path": "src/features/geometry/geometryPolicyIntegration.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
+        "src/features/typography/createTypographyRuleSet.ts",
+        "test/fixtures/typographyRuleFacts.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/geometry/parseDesignGeometryMeasurements.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/utils/isMeasurement.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "parseDesignGeometryMeasurements"
+      ]
+    },
+    {
+      "path": "src/features/geometry/utils/incompleteAssessment.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "incompleteAssessment"
+      ]
+    },
+    {
+      "path": "src/features/geometry/utils/isMeasurement.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isMeasurement"
+      ]
+    },
+    {
+      "path": "src/features/geometry/validateDesignGeometryPolicy.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/utils/isMeasurement.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "validateDesignGeometryPolicy"
+      ]
+    },
+    {
       "path": "src/features/media/createMediaRuleSet.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -487,6 +682,7 @@
         "src/features/alignment/createAlignmentRules.ts",
         "src/features/color/createColorRuleSet.ts",
         "src/features/contrast/createContrastRules.ts",
+        "src/features/geometry/createDesignGeometryRules.ts",
         "src/features/media/createMediaRuleSet.ts",
         "src/features/provider/createDesignCrapRules.ts",
         "src/features/repetition/createRepetitionRules.ts",
@@ -681,9 +877,19 @@
       ]
     },
     {
-      "path": "src/features/recognition/validateWebsiteObservationDocument.ts",
+      "path": "src/features/recognition/utils/hasCompleteWebsiteSource.ts",
       "isEntrypoint": false,
       "dependencies": [],
+      "exports": [
+        "hasCompleteWebsiteSource"
+      ]
+    },
+    {
+      "path": "src/features/recognition/validateWebsiteObservationDocument.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/utils/hasCompleteWebsiteSource.ts"
+      ],
       "exports": [
         "validateWebsiteObservationDocument"
       ]
@@ -691,7 +897,9 @@
     {
       "path": "src/features/recognition/validateWebsiteRecognitionDocument.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/recognition/utils/hasCompleteWebsiteSource.ts"
+      ],
       "exports": [
         "validateWebsiteRecognitionDocument"
       ]
@@ -720,7 +928,9 @@
     {
       "path": "src/features/repetition/createRepetitionRules.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/constants/repetition.ts"
+      ],
       "exports": [
         "createRepetitionRules",
         "RepetitionRuleContext"
@@ -744,6 +954,9 @@
         "src/features/responsive/parseResponsiveMatrix.ts",
         "src/features/responsive/responsiveElementsOfKind.ts",
         "src/features/responsive/selectResponsiveFact.ts",
+        "src/features/responsive/utils/failEvaluation.ts",
+        "src/features/responsive/utils/incompleteEvaluation.ts",
+        "src/features/responsive/utils/passEvaluation.ts",
         "src/types/responsive.ts"
       ],
       "exports": [
@@ -755,6 +968,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/responsive/responsiveElementsOfKind.ts",
+        "src/features/responsive/utils/failEvaluation.ts",
+        "src/features/responsive/utils/incompleteEvaluation.ts",
+        "src/features/responsive/utils/passEvaluation.ts",
         "src/types/responsive.ts"
       ],
       "exports": [
@@ -775,10 +991,21 @@
       "path": "src/features/responsive/parseResponsiveMatrix.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/responsive/parseTargetEvidence.ts",
         "src/types/responsive.ts"
       ],
       "exports": [
         "parseResponsiveMatrix"
+      ]
+    },
+    {
+      "path": "src/features/responsive/parseTargetEvidence.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/responsive.ts"
+      ],
+      "exports": [
+        "parseTargetEvidence"
       ]
     },
     {
@@ -809,6 +1036,56 @@
       ]
     },
     {
+      "path": "src/features/responsive/touchTargetHitBounds.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/responsive/createResponsiveRules.ts",
+        "test/fixtures/responsiveFact.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/responsive/utils/failEvaluation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/responsive.ts"
+      ],
+      "exports": [
+        "failEvaluation"
+      ]
+    },
+    {
+      "path": "src/features/responsive/utils/incompleteEvaluation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/responsive.ts"
+      ],
+      "exports": [
+        "incompleteEvaluation"
+      ]
+    },
+    {
+      "path": "src/features/responsive/utils/passEvaluation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/responsive.ts"
+      ],
+      "exports": [
+        "passEvaluation"
+      ]
+    },
+    {
+      "path": "src/features/spacing-proximity/applyTrustedSpacingPolicy.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/geometry.ts",
+        "src/types/spacingProximity.ts"
+      ],
+      "exports": [
+        "applyTrustedSpacingPolicy"
+      ]
+    },
+    {
       "path": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -830,9 +1107,11 @@
       "path": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/spacing-proximity/applyTrustedSpacingPolicy.ts",
         "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
         "src/features/spacing-proximity/parseSpacingProximityMeasurements.ts",
         "src/types/designRuleProvider.ts",
+        "src/types/geometry.ts",
         "src/types/spacingProximity.ts"
       ],
       "exports": [
@@ -847,6 +1126,14 @@
       ],
       "exports": [
         "parseSpacingProximityMeasurements"
+      ]
+    },
+    {
+      "path": "src/features/typography/createTypographyIncompleteOutcome.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createTypographyIncompleteOutcome"
       ]
     },
     {
@@ -872,8 +1159,12 @@
       "path": "src/features/typography/createTypographyRuleSet.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/typography/createTypographyIncompleteOutcome.ts",
         "src/features/typography/createTypographyObservationTools.ts",
+        "src/features/typography/createTypographyViolationFinding.ts",
+        "src/features/typography/isMissingVisualRole.ts",
         "src/features/typography/parseTypographyObservation.ts",
+        "src/features/typography/readVisualRolePairs.ts",
         "src/features/typography/validateTypographyRulePolicy.ts",
         "src/types/designRuleProvider.ts",
         "src/types/typography.ts"
@@ -884,6 +1175,28 @@
       ]
     },
     {
+      "path": "src/features/typography/createTypographyViolationFinding.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/typography/readVisualRolePairs.ts",
+        "src/types/typography.ts"
+      ],
+      "exports": [
+        "createTypographyViolationFinding"
+      ]
+    },
+    {
+      "path": "src/features/typography/isMissingVisualRole.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/typography/readVisualRolePairs.ts",
+        "src/types/typography.ts"
+      ],
+      "exports": [
+        "isMissingVisualRole"
+      ]
+    },
+    {
       "path": "src/features/typography/parseTypographyObservation.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -891,6 +1204,16 @@
       ],
       "exports": [
         "parseTypographyObservation"
+      ]
+    },
+    {
+      "path": "src/features/typography/readVisualRolePairs.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/typography.ts"
+      ],
+      "exports": [
+        "readVisualRolePairs"
       ]
     },
     {
@@ -1062,6 +1385,15 @@
       ]
     },
     {
+      "path": "src/features/website-recognition/constants/flexAlignment.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ALIGN_ITEMS",
+        "JUSTIFY_CONTENT"
+      ]
+    },
+    {
       "path": "src/features/website-recognition/createWebsiteRecognitionRuleSet.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1183,6 +1515,14 @@
       ],
       "exports": [
         "recognizeWebsiteStructureProps"
+      ]
+    },
+    {
+      "path": "src/features/website-recognition/utils/findMatchingObservation.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "findMatchingObservation"
       ]
     },
     {
@@ -1504,6 +1844,7 @@
       "path": "src/features/website-recognition/websiteStructureLayoutProps.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/website-recognition/constants/flexAlignment.ts",
         "src/features/website-recognition/websiteAuthoredLiteral.ts",
         "src/features/website-recognition/websiteContainerKind.ts",
         "src/features/website-recognition/websiteResponsiveCondition.ts",
@@ -1600,6 +1941,7 @@
       "path": "src/features/website-recognition/websiteStructureProgressFill.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/website-recognition/utils/findMatchingObservation.ts",
         "src/features/website-recognition/websiteStructureProgressValues.ts"
       ],
       "exports": [
@@ -1619,6 +1961,7 @@
       "path": "src/features/website-recognition/websiteStructureProgressLabel.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/website-recognition/utils/findMatchingObservation.ts",
         "src/features/website-recognition/websiteStructureEvidence.ts",
         "src/features/website-recognition/websiteStructureMixedContent.ts"
       ],
@@ -1724,6 +2067,7 @@
       "path": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/website-recognition/constants/flexAlignment.ts",
         "src/features/website-recognition/websiteContainerKind.ts",
         "src/features/website-recognition/websiteResponsiveCondition.ts",
         "src/features/website-recognition/websiteResponsiveFold.ts",
@@ -1859,7 +2203,14 @@
         "createWebsiteAssessmentRuleSet",
         "createWebsiteRecognitionRuleSet",
         "DesignAssessmentKind",
+        "DesignComponentRecipe",
         "DesignContext",
+        "DesignDimensionExpectation",
+        "DesignDimensions",
+        "DesignGeometryContext",
+        "DesignGeometryObservation",
+        "DesignGeometryPolicy",
+        "DesignGeometryRuleId",
         "designRuleCatalog",
         "DesignRuleCatalogEntry",
         "DesignRuleCatalogFilter",
@@ -1921,6 +2272,7 @@
         "src/features/alignment/createAlignmentRules.ts",
         "src/features/color/createColorRuleSet.ts",
         "src/features/media/createMediaRuleSet.ts",
+        "src/types/geometry.ts",
         "src/types/typography.ts"
       ],
       "exports": [
@@ -1928,6 +2280,22 @@
         "DesignRuleProfileSelection",
         "DesignRuleProvider",
         "DesignRuleProviderOptions"
+      ]
+    },
+    {
+      "path": "src/types/geometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "DesignComponentRecipe",
+        "DesignDimensionExpectation",
+        "DesignDimensions",
+        "DesignGeometryAssessment",
+        "DesignGeometryContext",
+        "DesignGeometryObservation",
+        "DesignGeometryPolicy",
+        "DesignGeometryRuleId",
+        "DesignGeometryViolation"
       ]
     },
     {
@@ -2165,7 +2533,7 @@
       "modulePath": "src/features/provider/designRuleProvider.ts",
       "sourceLocation": {
         "filePath": "src/features/provider/designRuleProvider.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -2285,6 +2653,60 @@
       "structuredRows": []
     },
     {
+      "name": "DesignComponentRecipe",
+      "title": null,
+      "description": "Trusted recipe of one semantic component role.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "DesignDimensionExpectation",
+        "DesignDimensions"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "defaultSize",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "densities",
+          "kind": "property",
+          "type": "Readonly<Record<string, { readonly dimensions?: DesignDimensions; readonly size?: string; }>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "dimensions",
+          "kind": "property",
+          "type": "Readonly<Record<string, DesignDimensionExpectation>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "sizes",
+          "kind": "property",
+          "type": "Readonly<Record<string, Readonly<Record<string, DesignDimensionExpectation>>>> | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "DesignContext",
       "title": null,
       "description": "The minimal context shared by Design rules without prescribing its source.",
@@ -2295,7 +2717,7 @@
       "modulePath": "src/types/designRuleProvider.ts",
       "sourceLocation": {
         "filePath": "src/types/designRuleProvider.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -2315,6 +2737,252 @@
       "structuredRows": []
     },
     {
+      "name": "DesignDimensionExpectation",
+      "title": null,
+      "description": "A measured dimension must equal `equals` or reach at least `min`, in logical units.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "equals",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "min",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DesignDimensions",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "DesignGeometryContext",
+      "title": null,
+      "description": "Conditions under which one subject was measured.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 43,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "availableWidth",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "density",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inputMethod",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DesignGeometryObservation",
+      "title": null,
+      "description": "One raw measured or declared observation. It carries no expected values or verdicts.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 50,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "DesignGeometryContext",
+        "DesignGeometryRuleId"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "context",
+          "kind": "property",
+          "type": "DesignGeometryContext",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "DesignGeometryRuleId",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "subjectId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "Readonly<Record<string, unknown>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DesignGeometryPolicy",
+      "title": null,
+      "description": "Trusted, explicitly resolved geometry policy supplied by the policy owner, never by evidence.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "DesignComponentRecipe"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "components",
+          "kind": "property",
+          "type": "Readonly<Record<string, DesignComponentRecipe>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "gutters",
+          "kind": "property",
+          "type": "readonly { readonly inline: number; readonly minWidth: number; }[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "spacing",
+          "kind": "property",
+          "type": "Readonly<Record<string, number>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "targets",
+          "kind": "property",
+          "type": "{ readonly comfort: number; readonly fineComfort: number; readonly floor: number; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "tolerance",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "version",
+          "kind": "property",
+          "type": "1",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DesignGeometryRuleId",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 33,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "designRuleCatalog",
       "title": null,
       "description": "Exposes the complete planned atomic and composite design rule catalog.",
@@ -2325,7 +2993,7 @@
       "modulePath": "src/features/catalog/designRuleCatalog.ts",
       "sourceLocation": {
         "filePath": "src/features/catalog/designRuleCatalog.ts",
-        "line": 224,
+        "line": 236,
         "column": 14
       },
       "exportPaths": [
@@ -2671,7 +3339,7 @@
       "modulePath": "src/types/designRuleProvider.ts",
       "sourceLocation": {
         "filePath": "src/types/designRuleProvider.ts",
-        "line": 31,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -2708,7 +3376,7 @@
       "modulePath": "src/types/designRuleProvider.ts",
       "sourceLocation": {
         "filePath": "src/types/designRuleProvider.ts",
-        "line": 24,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -2827,13 +3495,15 @@
       "modulePath": "src/types/designRuleProvider.ts",
       "sourceLocation": {
         "filePath": "src/types/designRuleProvider.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "DesignGeometryPolicy"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2848,6 +3518,13 @@
           "kind": "property",
           "type": "ColorRulePolicy",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "geometry",
+          "kind": "property",
+          "type": "DesignGeometryPolicy | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -3607,7 +4284,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/documentValidation.test.ts",
-        "line": 95,
+        "line": 94,
         "column": 1
       }
     },
@@ -4245,7 +4922,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/designRuleCatalog.ts",
-        "line": 230,
+        "line": 242,
         "column": 1
       }
     },
@@ -4256,7 +4933,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/designRuleCatalog.ts",
-        "line": 262,
+        "line": 274,
         "column": 1
       }
     },
@@ -4300,7 +4977,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/designRuleSemantics.ts",
-        "line": 107,
+        "line": 113,
         "column": 1
       }
     },
@@ -4311,7 +4988,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/designRuleSemantics.ts",
-        "line": 126,
+        "line": 132,
         "column": 1
       }
     },
@@ -4322,7 +4999,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/catalog/designRuleSemantics.ts",
-        "line": 138,
+        "line": 144,
         "column": 1
       }
     },
@@ -5328,6 +6005,413 @@
       }
     },
     {
+      "name": "assessComponentRecipe",
+      "description": "Compares a measured component with the trusted recipe for its role, size, and density.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessComponentRecipe.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "withDefaultSize",
+      "description": "Adds the wrong-default violation when a defaulted size departs from the semantic default.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessComponentRecipe.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "wrongSize",
+      "description": "Describes a size that is neither the semantic default nor a declared size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessComponentRecipe.ts",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "sizeNames",
+      "description": "Lists the declared size names of one recipe.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessComponentRecipe.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "violated",
+      "description": "Wraps one conclusive violation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessComponentRecipe.ts",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSizeSource",
+      "description": "Narrows the declared origin of a component size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessComponentRecipe.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "ownValue",
+      "description": "Reads an own entry without resolving prototype members as policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessComponentRecipe.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "unresolvedDensity",
+      "description": "Reports whether a density-dependent recipe cannot be selected from the measured context.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessComponentRecipe.ts",
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Narrows a serializable record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessComponentRecipe.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "assessContainerFit",
+      "description": "Checks composition against the actual available container width, never the viewport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessContainerFit.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "assessDensitySelection",
+      "description": "Checks that density is selected explicitly and resolves consistently across one peer group.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessDensitySelection.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "assessNestedRadius",
+      "description": "Checks that a painted child corner accounts for the measured inset inside its painted parent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessNestedRadius.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "assessPageGutters",
+      "description": "Checks both page gutters against the band of the actual available width.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessPageGutters.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "assessStateStability",
+      "description": "Detects layout shifts between measured states, for example an unreserved selection border.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessStateStability.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "isState",
+      "description": "Narrows one measured state box.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessStateStability.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "assessTargetComfort",
+      "description": "Advises when the effective hit region is below the approved target for the input method.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessTargetComfort.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "assessTargetSeparation",
+      "description": "Detects overlapping independent hit regions and regions clipped below the general floor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessTargetSeparation.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseTarget",
+      "description": "Parses one target; clipping must be declared, with null meaning not clipped.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessTargetSeparation.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "intersect",
+      "description": "Intersects two rectangles into a non-negative region.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessTargetSeparation.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRect",
+      "description": "Narrows a measured rectangle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/assessTargetSeparation.ts",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareRecipeDimensions",
+      "description": "Checks every expected dimension; an unmeasured dimension keeps the result incomplete.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/compareRecipeDimensions.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "violation",
+      "description": "Describes one dimension that departs from its recipe.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/compareRecipeDimensions.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "run",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "button",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "line": 74,
+        "column": 7
+      }
+    },
+    {
+      "name": "status",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "line": 80,
+        "column": 7
+      }
+    },
+    {
+      "name": "states",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "line": 115,
+        "column": 9
+      }
+    },
+    {
+      "name": "target",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "line": 151,
+        "column": 9
+      }
+    },
+    {
+      "name": "createDesignGeometryRules",
+      "description": "Creates the geometry rules; without a trusted policy every rule stays incomplete.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/createDesignGeometryRules.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "evaluate",
+      "description": "Fails on any proven violation and passes only when every observation is complete.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/createDesignGeometryRules.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "evaluate",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/geometryPolicyIntegration.test.ts",
+        "line": 52,
+        "column": 9
+      }
+    },
+    {
+      "name": "parseDesignGeometryMeasurements",
+      "description": "Parses a complete versioned sequence of raw geometry observations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/parseDesignGeometryMeasurements.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseObservation",
+      "description": "Parses one observation without accepting adapter-owned expectations or verdicts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/parseDesignGeometryMeasurements.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseContext",
+      "description": "Parses the optional measurement conditions, rejecting malformed ones.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/parseDesignGeometryMeasurements.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "incompleteAssessment",
+      "description": "Represents evidence that cannot support any verdict.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/utils/incompleteAssessment.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMeasurement",
+      "description": "Narrows a finite non-negative logical-unit measurement.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/utils/isMeasurement.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateDesignGeometryPolicy",
+      "description": "Rejects a malformed trusted policy before it can produce ambiguous verdicts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/validateDesignGeometryPolicy.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "validDimensions",
+      "description": "Requires every expectation to state at least one finite bound.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/validateDesignGeometryPolicy.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
       "name": "mediaRule",
       "description": null,
       "see": [],
@@ -5829,7 +6913,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/provider/designRuleProvider.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       }
     },
@@ -5840,7 +6924,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/provider/designRuleProvider.ts",
-        "line": 34,
+        "line": 35,
         "column": 1
       }
     },
@@ -6434,7 +7518,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.test.ts",
-        "line": 202,
+        "line": 201,
         "column": 1
       }
     },
@@ -6445,7 +7529,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.test.ts",
-        "line": 209,
+        "line": 208,
         "column": 1
       }
     },
@@ -6456,7 +7540,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.test.ts",
-        "line": 217,
+        "line": 216,
         "column": 1
       }
     },
@@ -6467,7 +7551,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.test.ts",
-        "line": 223,
+        "line": 222,
         "column": 1
       }
     },
@@ -6478,7 +7562,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.test.ts",
-        "line": 232,
+        "line": 231,
         "column": 1
       }
     },
@@ -6489,7 +7573,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.test.ts",
-        "line": 242,
+        "line": 241,
         "column": 1
       }
     },
@@ -6500,7 +7584,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.test.ts",
-        "line": 248,
+        "line": 247,
         "column": 1
       }
     },
@@ -6511,7 +7595,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.test.ts",
-        "line": 259,
+        "line": 258,
         "column": 1
       }
     },
@@ -6522,7 +7606,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.test.ts",
-        "line": 277,
+        "line": 276,
         "column": 1
       }
     },
@@ -6533,7 +7617,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.test.ts",
-        "line": 285,
+        "line": 284,
         "column": 1
       }
     },
@@ -6544,7 +7628,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/recognizeWebsiteDocument.test.ts",
-        "line": 313,
+        "line": 312,
         "column": 1
       }
     },
@@ -7000,13 +8084,24 @@
       }
     },
     {
+      "name": "hasCompleteWebsiteSource",
+      "description": "Checks the producer metadata every canonical website document must carry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/utils/hasCompleteWebsiteSource.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "validateWebsiteObservationDocument",
       "description": "Validates the identity and reference invariants required for deterministic recognition assembly.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteObservationDocument.ts",
-        "line": 8,
+        "line": 10,
         "column": 1
       }
     },
@@ -7017,7 +8112,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteObservationDocument.ts",
-        "line": 22,
+        "line": 24,
         "column": 1
       }
     },
@@ -7028,7 +8123,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteObservationDocument.ts",
-        "line": 35,
+        "line": 37,
         "column": 1
       }
     },
@@ -7039,7 +8134,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteObservationDocument.ts",
-        "line": 48,
+        "line": 44,
         "column": 1
       }
     },
@@ -7050,7 +8145,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteObservationDocument.ts",
-        "line": 54,
+        "line": 50,
         "column": 1
       }
     },
@@ -7061,7 +8156,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteObservationDocument.ts",
-        "line": 62,
+        "line": 58,
         "column": 1
       }
     },
@@ -7072,7 +8167,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteObservationDocument.ts",
-        "line": 77,
+        "line": 73,
         "column": 1
       }
     },
@@ -7083,7 +8178,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteObservationDocument.ts",
-        "line": 82,
+        "line": 78,
         "column": 1
       }
     },
@@ -7094,7 +8189,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteObservationDocument.ts",
-        "line": 115,
+        "line": 111,
         "column": 1
       }
     },
@@ -7105,7 +8200,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteObservationDocument.ts",
-        "line": 148,
+        "line": 144,
         "column": 1
       }
     },
@@ -7116,7 +8211,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts",
-        "line": 5,
+        "line": 7,
         "column": 1
       }
     },
@@ -7127,7 +8222,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts",
-        "line": 25,
+        "line": 27,
         "column": 1
       }
     },
@@ -7138,7 +8233,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts",
-        "line": 38,
+        "line": 34,
         "column": 1
       }
     },
@@ -7149,7 +8244,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts",
-        "line": 44,
+        "line": 40,
         "column": 1
       }
     },
@@ -7160,7 +8255,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts",
-        "line": 63,
+        "line": 59,
         "column": 1
       }
     },
@@ -7171,7 +8266,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts",
-        "line": 84,
+        "line": 80,
         "column": 1
       }
     },
@@ -7182,7 +8277,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts",
-        "line": 93,
+        "line": 89,
         "column": 1
       }
     },
@@ -7237,7 +8332,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 27,
+        "line": 13,
         "column": 1
       }
     },
@@ -7248,7 +8343,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 44,
+        "line": 30,
         "column": 1
       }
     },
@@ -7259,7 +8354,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 57,
+        "line": 43,
         "column": 1
       }
     },
@@ -7270,7 +8365,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 96,
+        "line": 82,
         "column": 1
       }
     },
@@ -7281,7 +8376,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 110,
+        "line": 96,
         "column": 1
       }
     },
@@ -7292,7 +8387,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 124,
+        "line": 110,
         "column": 1
       }
     },
@@ -7303,7 +8398,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 134,
+        "line": 120,
         "column": 1
       }
     },
@@ -7314,7 +8409,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 139,
+        "line": 125,
         "column": 1
       }
     },
@@ -7325,7 +8420,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 151,
+        "line": 137,
         "column": 1
       }
     },
@@ -7336,7 +8431,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 162,
+        "line": 148,
         "column": 1
       }
     },
@@ -7347,7 +8442,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 169,
+        "line": 155,
         "column": 1
       }
     },
@@ -7358,7 +8453,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 174,
+        "line": 160,
         "column": 1
       }
     },
@@ -7369,7 +8464,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 179,
+        "line": 165,
         "column": 1
       }
     },
@@ -7380,7 +8475,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 190,
+        "line": 176,
         "column": 1
       }
     },
@@ -7391,7 +8486,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 195,
+        "line": 181,
         "column": 1
       }
     },
@@ -7402,7 +8497,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 221,
+        "line": 207,
         "column": 1
       }
     },
@@ -7413,7 +8508,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repetition/createRepetitionRules.ts",
-        "line": 226,
+        "line": 212,
         "column": 1
       }
     },
@@ -7424,7 +8519,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/createResponsiveRules.ts",
-        "line": 26,
+        "line": 29,
         "column": 1
       }
     },
@@ -7435,7 +8530,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/createResponsiveRules.ts",
-        "line": 179,
+        "line": 194,
         "column": 1
       }
     },
@@ -7446,7 +8541,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/createResponsiveRules.ts",
-        "line": 191,
+        "line": 206,
         "column": 1
       }
     },
@@ -7457,7 +8552,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/createResponsiveRules.ts",
-        "line": 237,
+        "line": 252,
         "column": 1
       }
     },
@@ -7468,40 +8563,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/createResponsiveRules.ts",
-        "line": 243,
-        "column": 1
-      }
-    },
-    {
-      "name": "pass",
-      "description": "Returns a passing responsive policy evaluation.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/responsive/createResponsiveRules.ts",
-        "line": 267,
-        "column": 1
-      }
-    },
-    {
-      "name": "fail",
-      "description": "Returns a failed responsive policy evaluation with its measured subjects.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/responsive/createResponsiveRules.ts",
-        "line": 272,
-        "column": 1
-      }
-    },
-    {
-      "name": "incomplete",
-      "description": "Returns an incomplete responsive policy evaluation when measurements are absent.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/responsive/createResponsiveRules.ts",
-        "line": 277,
+        "line": 258,
         "column": 1
       }
     },
@@ -7534,7 +8596,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/evaluateResponsiveOrder.ts",
-        "line": 10,
+        "line": 13,
         "column": 1
       }
     },
@@ -7545,40 +8607,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/evaluateResponsiveOrder.ts",
-        "line": 35,
-        "column": 1
-      }
-    },
-    {
-      "name": "pass",
-      "description": "Returns a passing order assessment.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/responsive/evaluateResponsiveOrder.ts",
-        "line": 42,
-        "column": 1
-      }
-    },
-    {
-      "name": "fail",
-      "description": "Returns a failed or incomplete order assessment with affected text identities.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/responsive/evaluateResponsiveOrder.ts",
-        "line": 47,
-        "column": 1
-      }
-    },
-    {
-      "name": "incomplete",
-      "description": "Returns an incomplete order assessment when measurements are absent.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/responsive/evaluateResponsiveOrder.ts",
-        "line": 52,
+        "line": 38,
         "column": 1
       }
     },
@@ -7600,7 +8629,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 12,
+        "line": 14,
         "column": 1
       }
     },
@@ -7611,7 +8640,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 28,
+        "line": 30,
         "column": 1
       }
     },
@@ -7622,7 +8651,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 35,
+        "line": 37,
         "column": 1
       }
     },
@@ -7633,7 +8662,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 40,
+        "line": 42,
         "column": 1
       }
     },
@@ -7644,7 +8673,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 64,
+        "line": 66,
         "column": 1
       }
     },
@@ -7655,7 +8684,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 71,
+        "line": 73,
         "column": 1
       }
     },
@@ -7666,7 +8695,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 76,
+        "line": 78,
         "column": 1
       }
     },
@@ -7677,7 +8706,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 103,
+        "line": 108,
         "column": 1
       }
     },
@@ -7688,7 +8717,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 108,
+        "line": 113,
         "column": 1
       }
     },
@@ -7699,7 +8728,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 113,
+        "line": 118,
         "column": 1
       }
     },
@@ -7710,7 +8739,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 118,
+        "line": 123,
         "column": 1
       }
     },
@@ -7721,7 +8750,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 123,
+        "line": 128,
         "column": 1
       }
     },
@@ -7732,7 +8761,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 128,
+        "line": 133,
         "column": 1
       }
     },
@@ -7743,7 +8772,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 135,
+        "line": 140,
         "column": 1
       }
     },
@@ -7754,7 +8783,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 142,
+        "line": 147,
         "column": 1
       }
     },
@@ -7765,7 +8794,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 147,
+        "line": 152,
         "column": 1
       }
     },
@@ -7776,7 +8805,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 152,
+        "line": 157,
         "column": 1
       }
     },
@@ -7787,7 +8816,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 157,
+        "line": 162,
         "column": 1
       }
     },
@@ -7798,7 +8827,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 162,
+        "line": 167,
         "column": 1
       }
     },
@@ -7809,7 +8838,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 167,
+        "line": 172,
         "column": 1
       }
     },
@@ -7820,7 +8849,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/responsive/parseResponsiveMatrix.ts",
-        "line": 172,
+        "line": 177,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseTargetEvidence",
+      "description": "Parses optional effective-target evidence; malformed evidence rejects the measurement.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/responsive/parseTargetEvidence.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSize",
+      "description": "Checks finite positive hit dimensions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/responsive/parseTargetEvidence.ts",
+        "line": 17,
         "column": 1
       }
     },
@@ -7869,13 +8920,68 @@
       }
     },
     {
+      "name": "statusWith",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/responsive/touchTargetHitBounds.test.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "failEvaluation",
+      "description": "Returns a failed responsive policy evaluation with its measured subjects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/responsive/utils/failEvaluation.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "incompleteEvaluation",
+      "description": "Returns an incomplete responsive policy evaluation when measurements are absent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/responsive/utils/incompleteEvaluation.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "passEvaluation",
+      "description": "Returns a passing responsive policy evaluation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/responsive/utils/passEvaluation.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "applyTrustedSpacingPolicy",
+      "description": "Overrides adapter-supplied permitted spacing with the trusted spacing scale.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spacing-proximity/applyTrustedSpacingPolicy.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "assessSpacingProximityObservation",
       "description": "Applies the frozen rule-specific policy to complete normalized adapter evidence.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 9,
+        "line": 13,
         "column": 1
       }
     },
@@ -7886,7 +8992,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 40,
+        "line": 44,
         "column": 1
       }
     },
@@ -7897,7 +9003,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 57,
+        "line": 61,
         "column": 1
       }
     },
@@ -7908,7 +9014,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 72,
+        "line": 76,
         "column": 1
       }
     },
@@ -7919,7 +9025,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 82,
+        "line": 86,
         "column": 1
       }
     },
@@ -7930,7 +9036,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 100,
+        "line": 104,
         "column": 1
       }
     },
@@ -7941,7 +9047,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 115,
+        "line": 119,
         "column": 1
       }
     },
@@ -7952,7 +9058,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 130,
+        "line": 134,
         "column": 1
       }
     },
@@ -7963,7 +9069,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 141,
+        "line": 145,
         "column": 1
       }
     },
@@ -7974,7 +9080,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 156,
+        "line": 160,
         "column": 1
       }
     },
@@ -7985,7 +9091,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 169,
+        "line": 173,
         "column": 1
       }
     },
@@ -7996,7 +9102,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 187,
+        "line": 191,
         "column": 1
       }
     },
@@ -8007,7 +9113,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 191,
+        "line": 195,
         "column": 1
       }
     },
@@ -8018,40 +9124,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 197,
+        "line": 201,
         "column": 1
       }
     },
     {
-      "name": "relatedGroups",
-      "description": "Parses groups of related distances and their nearest unrelated distance.",
+      "name": "distanceGroups",
+      "description": "Parses named groups of distances and the reference distance each group is compared with.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 207,
+        "line": 211,
         "column": 1
       }
     },
     {
-      "name": "unrelatedGroups",
-      "description": "Parses groups of internal distances and their unrelated-group distance.",
+      "name": "field",
+      "description": "Reads one named field without resolving prototype members.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 224,
-        "column": 1
-      }
-    },
-    {
-      "name": "cardGroups",
-      "description": "Parses card-internal distances and their nearest outside-content distance.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 241,
+        "line": 227,
         "column": 1
       }
     },
@@ -8062,7 +9157,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 258,
+        "line": 231,
         "column": 1
       }
     },
@@ -8073,7 +9168,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 278,
+        "line": 251,
         "column": 1
       }
     },
@@ -8084,7 +9179,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 293,
+        "line": 266,
         "column": 1
       }
     },
@@ -8095,7 +9190,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 297,
+        "line": 270,
         "column": 1
       }
     },
@@ -8106,7 +9201,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 306,
+        "line": 279,
         "column": 1
       }
     },
@@ -8117,7 +9212,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 312,
+        "line": 285,
         "column": 1
       }
     },
@@ -8128,7 +9223,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 318,
+        "line": 291,
         "column": 1
       }
     },
@@ -8139,7 +9234,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 322,
+        "line": 295,
         "column": 1
       }
     },
@@ -8150,7 +9245,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
-        "line": 326,
+        "line": 299,
         "column": 1
       }
     },
@@ -8222,12 +9317,12 @@
     },
     {
       "name": "createSpacingProximityRuleSet",
-      "description": "Creates the independently owned Spacing and Proximity Rules contribution.",
+      "description": "Creates Spacing and Proximity rules; a trusted policy replaces adapter-supplied spacing values.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
-        "line": 11,
+        "line": 13,
         "column": 1
       }
     },
@@ -8238,7 +9333,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
-        "line": 54,
+        "line": 61,
         "column": 1
       }
     },
@@ -8249,7 +9344,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
-        "line": 67,
+        "line": 77,
         "column": 1
       }
     },
@@ -8260,7 +9355,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
-        "line": 90,
+        "line": 103,
         "column": 1
       }
     },
@@ -8271,7 +9366,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
-        "line": 99,
+        "line": 112,
         "column": 1
       }
     },
@@ -8282,7 +9377,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
-        "line": 118,
+        "line": 137,
         "column": 1
       }
     },
@@ -8293,7 +9388,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
-        "line": 123,
+        "line": 142,
         "column": 1
       }
     },
@@ -8349,6 +9444,28 @@
       "sourceLocation": {
         "filePath": "src/features/spacing-proximity/parseSpacingProximityMeasurements.ts",
         "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTypographyIncompleteOutcome",
+      "description": "Returns an explicit incomplete outcome when required measurements cannot support a verdict.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/createTypographyIncompleteOutcome.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "missingEvidenceFinding",
+      "description": "Produces a serializable incomplete finding when a rule has no valid measured observation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/createTypographyIncompleteOutcome.ts",
+        "line": 9,
         "column": 1
       }
     },
@@ -8447,7 +9564,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/createTypographyRuleSet.ts",
-        "line": 21,
+        "line": 19,
         "column": 1
       }
     },
@@ -8458,7 +9575,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/createTypographyRuleSet.ts",
-        "line": 223,
+        "line": 238,
         "column": 1
       }
     },
@@ -8469,7 +9586,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/createTypographyRuleSet.ts",
-        "line": 246,
+        "line": 268,
         "column": 1
       }
     },
@@ -8480,40 +9597,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/createTypographyRuleSet.ts",
-        "line": 258,
-        "column": 1
-      }
-    },
-    {
-      "name": "incomplete",
-      "description": "Returns an explicit incomplete outcome when required measurements cannot support a verdict.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/typography/createTypographyRuleSet.ts",
-        "line": 278,
-        "column": 1
-      }
-    },
-    {
-      "name": "missingEvidenceFinding",
-      "description": "Produces a serializable incomplete finding when a rule has no valid measured observation.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/typography/createTypographyRuleSet.ts",
-        "line": 283,
-        "column": 1
-      }
-    },
-    {
-      "name": "violationFinding",
-      "description": "Produces a serializable finding for one measured Typography policy violation.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/typography/createTypographyRuleSet.ts",
-        "line": 294,
+        "line": 280,
         "column": 1
       }
     },
@@ -8524,7 +9608,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/createTypographyRuleSet.ts",
-        "line": 305,
+        "line": 300,
         "column": 1
       }
     },
@@ -8535,7 +9619,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/createTypographyRuleSet.ts",
-        "line": 313,
+        "line": 308,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTypographyViolationFinding",
+      "description": "Produces a serializable finding for one measured Typography policy violation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/createTypographyViolationFinding.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMissingVisualRole",
+      "description": "Keeps size verdicts incomplete when a configured role policy cannot be applied.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/isMissingVisualRole.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -8617,6 +9723,17 @@
       }
     },
     {
+      "name": "readVisualRolePairs",
+      "description": "Reads the approved pairs of one observation's visual role, when roles are configured.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/readVisualRolePairs.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "validateTypographyRulePolicy",
       "description": "Rejects malformed policy before rule construction can produce ambiguous verdicts.",
       "see": [],
@@ -8639,13 +9756,24 @@
       }
     },
     {
+      "name": "hasValidVisualRoles",
+      "description": "Checks that optional visual roles state positive size and line-height pairs.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/validateTypographyRulePolicy.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
       "name": "hasValidH1Counts",
       "description": "Checks that H1 count bounds are non-negative integers in ascending order.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/validateTypographyRulePolicy.ts",
-        "line": 30,
+        "line": 42,
         "column": 1
       }
     },
@@ -8656,7 +9784,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/validateTypographyRulePolicy.ts",
-        "line": 40,
+        "line": 52,
         "column": 1
       }
     },
@@ -8667,7 +9795,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/validateTypographyRulePolicy.ts",
-        "line": 50,
+        "line": 62,
         "column": 1
       }
     },
@@ -8678,7 +9806,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/validateTypographyRulePolicy.ts",
-        "line": 59,
+        "line": 71,
         "column": 1
       }
     },
@@ -8689,7 +9817,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/validateTypographyRulePolicy.ts",
-        "line": 64,
+        "line": 76,
         "column": 1
       }
     },
@@ -8700,7 +9828,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/validateTypographyRulePolicy.ts",
-        "line": 73,
+        "line": 85,
         "column": 1
       }
     },
@@ -8711,7 +9839,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/validateTypographyRulePolicy.ts",
-        "line": 82,
+        "line": 94,
         "column": 1
       }
     },
@@ -8722,7 +9850,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/validateTypographyRulePolicy.ts",
-        "line": 87,
+        "line": 99,
         "column": 1
       }
     },
@@ -10157,6 +11285,17 @@
       }
     },
     {
+      "name": "findMatchingObservation",
+      "description": "Finds the same viewport and state so responsive captures are never mixed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/utils/findMatchingObservation.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "websiteAuthoredLiteral",
       "description": "Reads the literal an authored declaration states for every viewport, or null when it is conditional or unproven.\n\nA declaration that references custom properties carries a `resolved` substitution; that proven\nvalue is read instead of the `var()` expression, and it applies only when neither the\ndeclaration nor the substituted custom properties depend on a media or container condition. The\nauthor's original literal stays untouched on the contract; no value is derived from measured or\ncomputed capture pixels.",
       "see": [],
@@ -10234,13 +11373,24 @@
       }
     },
     {
+      "name": "mergeRanges",
+      "description": "Intersects every parsed range; one unrepresentable range makes the whole condition unknown.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteResponsiveCondition.ts",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
       "name": "intersectRanges",
       "description": "Intersects two width ranges.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteResponsiveCondition.ts",
-        "line": 76,
+        "line": 81,
         "column": 1
       }
     },
@@ -10251,7 +11401,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteResponsiveCondition.ts",
-        "line": 81,
+        "line": 86,
         "column": 1
       }
     },
@@ -10916,13 +12066,24 @@
       }
     },
     {
+      "name": "firstRenderedObservation",
+      "description": "Selects the first capture that carries computed CSS.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
       "name": "dividerProps",
       "description": "Maps Divider placement and authored border facts only through published canonical props.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 74,
+        "line": 81,
         "column": 1
       }
     },
@@ -10933,7 +12094,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 86,
+        "line": 91,
         "column": 1
       }
     },
@@ -10944,7 +12105,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 101,
+        "line": 106,
         "column": 1
       }
     },
@@ -10955,7 +12116,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 114,
+        "line": 117,
         "column": 1
       }
     },
@@ -10966,7 +12127,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 125,
+        "line": 128,
         "column": 1
       }
     },
@@ -10977,7 +12138,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 130,
+        "line": 133,
         "column": 1
       }
     },
@@ -10988,7 +12149,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 136,
+        "line": 139,
         "column": 1
       }
     },
@@ -10999,7 +12160,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 145,
+        "line": 148,
         "column": 1
       }
     },
@@ -11010,7 +12171,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 154,
+        "line": 157,
         "column": 1
       }
     },
@@ -11021,7 +12182,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 172,
+        "line": 175,
         "column": 1
       }
     },
@@ -11032,7 +12193,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 180,
+        "line": 183,
         "column": 1
       }
     },
@@ -11043,7 +12204,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 200,
+        "line": 203,
         "column": 1
       }
     },
@@ -11054,7 +12215,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 217,
+        "line": 220,
         "column": 1
       }
     },
@@ -11065,7 +12226,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 227,
+        "line": 230,
         "column": 1
       }
     },
@@ -11076,7 +12237,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 243,
+        "line": 246,
         "column": 1
       }
     },
@@ -11087,7 +12248,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 261,
+        "line": 264,
         "column": 1
       }
     },
@@ -11098,7 +12259,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 271,
+        "line": 274,
         "column": 1
       }
     },
@@ -11109,7 +12270,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 285,
+        "line": 288,
         "column": 1
       }
     },
@@ -11120,7 +12281,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 293,
+        "line": 296,
         "column": 1
       }
     },
@@ -11131,7 +12292,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureCompositeProps.ts",
-        "line": 309,
+        "line": 312,
         "column": 1
       }
     },
@@ -11736,7 +12897,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 63,
+        "line": 45,
         "column": 1
       }
     },
@@ -11747,7 +12908,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 116,
+        "line": 98,
         "column": 1
       }
     },
@@ -11758,7 +12919,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 129,
+        "line": 111,
         "column": 1
       }
     },
@@ -11769,7 +12930,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 145,
+        "line": 127,
         "column": 1
       }
     },
@@ -11780,7 +12941,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 165,
+        "line": 147,
         "column": 1
       }
     },
@@ -11791,7 +12952,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 176,
+        "line": 158,
         "column": 1
       }
     },
@@ -11802,7 +12963,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 193,
+        "line": 175,
         "column": 1
       }
     },
@@ -11813,7 +12974,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 204,
+        "line": 186,
         "column": 1
       }
     },
@@ -11824,7 +12985,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 215,
+        "line": 197,
         "column": 1
       }
     },
@@ -11835,7 +12996,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 232,
+        "line": 214,
         "column": 1
       }
     },
@@ -11846,7 +13007,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 238,
+        "line": 220,
         "column": 1
       }
     },
@@ -11857,7 +13018,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 256,
+        "line": 238,
         "column": 1
       }
     },
@@ -11868,7 +13029,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 280,
+        "line": 262,
         "column": 1
       }
     },
@@ -11879,7 +13040,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 291,
+        "line": 273,
         "column": 1
       }
     },
@@ -11890,7 +13051,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 299,
+        "line": 281,
         "column": 1
       }
     },
@@ -11901,7 +13062,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 309,
+        "line": 291,
         "column": 1
       }
     },
@@ -11912,7 +13073,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 315,
+        "line": 297,
         "column": 1
       }
     },
@@ -11923,7 +13084,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 321,
+        "line": 303,
         "column": 1
       }
     },
@@ -11934,7 +13095,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
-        "line": 326,
+        "line": 308,
         "column": 1
       }
     },
@@ -12275,7 +13436,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressFill.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       }
     },
@@ -12286,7 +13447,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressFill.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -12297,7 +13458,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressFill.ts",
-        "line": 41,
+        "line": 42,
         "column": 1
       }
     },
@@ -12308,7 +13469,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressFill.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -12319,18 +13480,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressFill.ts",
-        "line": 60,
-        "column": 1
-      }
-    },
-    {
-      "name": "matching",
-      "description": "Finds the same viewport and state so responsive captures are never mixed.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureProgressFill.ts",
-        "line": 74,
+        "line": 61,
         "column": 1
       }
     },
@@ -12429,7 +13579,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -12440,7 +13590,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       }
     },
@@ -12451,7 +13601,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 55,
+        "line": 56,
         "column": 1
       }
     },
@@ -12462,7 +13612,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 78,
+        "line": 79,
         "column": 1
       }
     },
@@ -12473,7 +13623,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 90,
+        "line": 91,
         "column": 1
       }
     },
@@ -12484,7 +13634,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 95,
+        "line": 96,
         "column": 1
       }
     },
@@ -12495,7 +13645,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 106,
+        "line": 107,
         "column": 1
       }
     },
@@ -12506,18 +13656,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 121,
-        "column": 1
-      }
-    },
-    {
-      "name": "matching",
-      "description": "Finds the same viewport and state so responsive captures are never mixed.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 148,
+        "line": 122,
         "column": 1
       }
     },
@@ -12528,7 +13667,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 159,
+        "line": 149,
         "column": 1
       }
     },
@@ -12539,7 +13678,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "line": 170,
+        "line": 160,
         "column": 1
       }
     },
@@ -13122,7 +14261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 71,
+        "line": 53,
         "column": 1
       }
     },
@@ -13133,7 +14272,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 83,
+        "line": 65,
         "column": 1
       }
     },
@@ -13144,7 +14283,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 131,
+        "line": 113,
         "column": 1
       }
     },
@@ -13155,7 +14294,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 157,
+        "line": 139,
         "column": 1
       }
     },
@@ -13166,7 +14305,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 170,
+        "line": 152,
         "column": 1
       }
     },
@@ -13177,7 +14316,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 184,
+        "line": 166,
         "column": 1
       }
     },
@@ -13188,7 +14327,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 193,
+        "line": 175,
         "column": 1
       }
     },
@@ -13199,7 +14338,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 201,
+        "line": 183,
         "column": 1
       }
     },
@@ -13210,7 +14349,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 209,
+        "line": 191,
         "column": 1
       }
     },
@@ -13221,7 +14360,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 214,
+        "line": 196,
         "column": 1
       }
     },
@@ -13232,7 +14371,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 219,
+        "line": 201,
         "column": 1
       }
     },
@@ -13243,7 +14382,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 224,
+        "line": 206,
         "column": 1
       }
     },
@@ -13254,7 +14393,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 229,
+        "line": 211,
         "column": 1
       }
     },
@@ -13265,7 +14404,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 234,
+        "line": 216,
         "column": 1
       }
     },
@@ -13276,7 +14415,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 253,
+        "line": 235,
         "column": 1
       }
     },
@@ -13287,7 +14426,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 259,
+        "line": 241,
         "column": 1
       }
     },
@@ -13298,7 +14437,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 271,
+        "line": 253,
         "column": 1
       }
     },
@@ -13309,7 +14448,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 280,
+        "line": 262,
         "column": 1
       }
     },
@@ -13320,7 +14459,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 305,
+        "line": 287,
         "column": 1
       }
     },
@@ -13331,7 +14470,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 312,
+        "line": 294,
         "column": 9
       }
     },
@@ -13342,7 +14481,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
-        "line": 328,
+        "line": 310,
         "column": 1
       }
     },
@@ -14131,6 +15270,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/websiteAssessment.ts",
         "sourcePath": "src/index.ts"
       },
@@ -14187,6 +15331,11 @@
       {
         "fromPath": "src/types/designRuleProvider.ts",
         "toPath": "src/features/media/createMediaRuleSet.ts",
+        "sourcePath": "src/types/designRuleProvider.ts"
+      },
+      {
+        "fromPath": "src/types/designRuleProvider.ts",
+        "toPath": "src/types/geometry.ts",
         "sourcePath": "src/types/designRuleProvider.ts"
       },
       {
@@ -14293,6 +15442,11 @@
         "fromPath": "src/features/catalog/designRuleCatalog.test.ts",
         "toPath": "src/features/catalog/fixtures/designRuleCatalogManifest.ts",
         "sourcePath": "src/features/catalog/designRuleCatalog.test.ts"
+      },
+      {
+        "fromPath": "src/features/catalog/designRuleCatalog.ts",
+        "toPath": "src/constants/repetition.ts",
+        "sourcePath": "src/features/catalog/designRuleCatalog.ts"
       },
       {
         "fromPath": "src/features/catalog/designRuleCatalog.ts",
@@ -14420,6 +15574,236 @@
         "sourcePath": "src/features/contrast/createContrastRules.ts"
       },
       {
+        "fromPath": "src/features/geometry/assessComponentRecipe.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessComponentRecipe.ts",
+        "toPath": "src/features/geometry/compareRecipeDimensions.ts",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessComponentRecipe.ts",
+        "toPath": "src/features/geometry/utils/incompleteAssessment.ts",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessContainerFit.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/assessContainerFit.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessContainerFit.ts",
+        "toPath": "src/features/geometry/assessPageGutters.ts",
+        "sourcePath": "src/features/geometry/assessContainerFit.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessContainerFit.ts",
+        "toPath": "src/features/geometry/utils/incompleteAssessment.ts",
+        "sourcePath": "src/features/geometry/assessContainerFit.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessContainerFit.ts",
+        "toPath": "src/features/geometry/utils/isMeasurement.ts",
+        "sourcePath": "src/features/geometry/assessContainerFit.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessDensitySelection.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/assessDensitySelection.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessDensitySelection.ts",
+        "toPath": "src/features/geometry/utils/incompleteAssessment.ts",
+        "sourcePath": "src/features/geometry/assessDensitySelection.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessNestedRadius.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/assessNestedRadius.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessNestedRadius.ts",
+        "toPath": "src/features/geometry/utils/incompleteAssessment.ts",
+        "sourcePath": "src/features/geometry/assessNestedRadius.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessNestedRadius.ts",
+        "toPath": "src/features/geometry/utils/isMeasurement.ts",
+        "sourcePath": "src/features/geometry/assessNestedRadius.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessPageGutters.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/assessPageGutters.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessPageGutters.ts",
+        "toPath": "src/features/geometry/utils/incompleteAssessment.ts",
+        "sourcePath": "src/features/geometry/assessPageGutters.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessPageGutters.ts",
+        "toPath": "src/features/geometry/utils/isMeasurement.ts",
+        "sourcePath": "src/features/geometry/assessPageGutters.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessStateStability.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/assessStateStability.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessStateStability.ts",
+        "toPath": "src/features/geometry/utils/incompleteAssessment.ts",
+        "sourcePath": "src/features/geometry/assessStateStability.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessStateStability.ts",
+        "toPath": "src/features/geometry/utils/isMeasurement.ts",
+        "sourcePath": "src/features/geometry/assessStateStability.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessTargetComfort.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/assessTargetComfort.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessTargetComfort.ts",
+        "toPath": "src/features/geometry/utils/incompleteAssessment.ts",
+        "sourcePath": "src/features/geometry/assessTargetComfort.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessTargetComfort.ts",
+        "toPath": "src/features/geometry/utils/isMeasurement.ts",
+        "sourcePath": "src/features/geometry/assessTargetComfort.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessTargetSeparation.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/assessTargetSeparation.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessTargetSeparation.ts",
+        "toPath": "src/features/geometry/utils/incompleteAssessment.ts",
+        "sourcePath": "src/features/geometry/assessTargetSeparation.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/assessTargetSeparation.ts",
+        "toPath": "src/features/geometry/utils/isMeasurement.ts",
+        "sourcePath": "src/features/geometry/assessTargetSeparation.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/compareRecipeDimensions.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/compareRecipeDimensions.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/compareRecipeDimensions.ts",
+        "toPath": "src/features/geometry/utils/isMeasurement.ts",
+        "sourcePath": "src/features/geometry/compareRecipeDimensions.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "toPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "toPath": "src/types/designRuleProvider.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "toPath": "src/features/geometry/assessComponentRecipe.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "toPath": "src/features/geometry/assessContainerFit.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "toPath": "src/features/geometry/assessDensitySelection.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "toPath": "src/features/geometry/assessNestedRadius.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "toPath": "src/features/geometry/assessStateStability.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "toPath": "src/features/geometry/assessTargetComfort.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "toPath": "src/features/geometry/assessTargetSeparation.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "toPath": "src/features/geometry/parseDesignGeometryMeasurements.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/createDesignGeometryRules.ts",
+        "toPath": "src/features/geometry/validateDesignGeometryPolicy.ts",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/geometryPolicyIntegration.test.ts",
+        "toPath": "test/fixtures/typographyRuleFacts.ts",
+        "sourcePath": "src/features/geometry/geometryPolicyIntegration.test.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/geometryPolicyIntegration.test.ts",
+        "toPath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
+        "sourcePath": "src/features/geometry/geometryPolicyIntegration.test.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/geometryPolicyIntegration.test.ts",
+        "toPath": "src/features/typography/createTypographyRuleSet.ts",
+        "sourcePath": "src/features/geometry/geometryPolicyIntegration.test.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/parseDesignGeometryMeasurements.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/parseDesignGeometryMeasurements.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/parseDesignGeometryMeasurements.ts",
+        "toPath": "src/features/geometry/utils/isMeasurement.ts",
+        "sourcePath": "src/features/geometry/parseDesignGeometryMeasurements.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/validateDesignGeometryPolicy.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/validateDesignGeometryPolicy.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/validateDesignGeometryPolicy.ts",
+        "toPath": "src/features/geometry/utils/isMeasurement.ts",
+        "sourcePath": "src/features/geometry/validateDesignGeometryPolicy.ts"
+      },
+      {
         "fromPath": "src/features/media/createMediaRuleSet.test.ts",
         "toPath": "src/features/media/createMediaRuleSet.ts",
         "sourcePath": "src/features/media/createMediaRuleSet.test.ts"
@@ -14527,6 +15911,11 @@
       {
         "fromPath": "src/features/provider/designRuleProvider.ts",
         "toPath": "src/features/contrast/createContrastRules.ts",
+        "sourcePath": "src/features/provider/designRuleProvider.ts"
+      },
+      {
+        "fromPath": "src/features/provider/designRuleProvider.ts",
+        "toPath": "src/features/geometry/createDesignGeometryRules.ts",
         "sourcePath": "src/features/provider/designRuleProvider.ts"
       },
       {
@@ -14785,6 +16174,16 @@
         "sourcePath": "src/features/recognition/tokenCandidates.ts"
       },
       {
+        "fromPath": "src/features/recognition/validateWebsiteObservationDocument.ts",
+        "toPath": "src/features/recognition/utils/hasCompleteWebsiteSource.ts",
+        "sourcePath": "src/features/recognition/validateWebsiteObservationDocument.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/validateWebsiteRecognitionDocument.ts",
+        "toPath": "src/features/recognition/utils/hasCompleteWebsiteSource.ts",
+        "sourcePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts"
+      },
+      {
         "fromPath": "src/features/recognition/websiteDesignPropertyVariants.ts",
         "toPath": "src/types/websiteDesignRecognition.ts",
         "sourcePath": "src/features/recognition/websiteDesignPropertyVariants.ts"
@@ -14803,6 +16202,11 @@
         "fromPath": "src/features/repetition/createRepetitionRules.test.ts",
         "toPath": "src/features/repetition/createRepetitionRules.ts",
         "sourcePath": "src/features/repetition/createRepetitionRules.test.ts"
+      },
+      {
+        "fromPath": "src/features/repetition/createRepetitionRules.ts",
+        "toPath": "src/constants/repetition.ts",
+        "sourcePath": "src/features/repetition/createRepetitionRules.ts"
       },
       {
         "fromPath": "src/features/responsive/createResponsiveRules.test.ts",
@@ -14845,6 +16249,21 @@
         "sourcePath": "src/features/responsive/createResponsiveRules.ts"
       },
       {
+        "fromPath": "src/features/responsive/createResponsiveRules.ts",
+        "toPath": "src/features/responsive/utils/failEvaluation.ts",
+        "sourcePath": "src/features/responsive/createResponsiveRules.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/createResponsiveRules.ts",
+        "toPath": "src/features/responsive/utils/incompleteEvaluation.ts",
+        "sourcePath": "src/features/responsive/createResponsiveRules.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/createResponsiveRules.ts",
+        "toPath": "src/features/responsive/utils/passEvaluation.ts",
+        "sourcePath": "src/features/responsive/createResponsiveRules.ts"
+      },
+      {
         "fromPath": "src/features/responsive/evaluateResponsiveOrder.ts",
         "toPath": "src/types/responsive.ts",
         "sourcePath": "src/features/responsive/evaluateResponsiveOrder.ts"
@@ -14852,6 +16271,21 @@
       {
         "fromPath": "src/features/responsive/evaluateResponsiveOrder.ts",
         "toPath": "src/features/responsive/responsiveElementsOfKind.ts",
+        "sourcePath": "src/features/responsive/evaluateResponsiveOrder.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/evaluateResponsiveOrder.ts",
+        "toPath": "src/features/responsive/utils/failEvaluation.ts",
+        "sourcePath": "src/features/responsive/evaluateResponsiveOrder.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/evaluateResponsiveOrder.ts",
+        "toPath": "src/features/responsive/utils/incompleteEvaluation.ts",
+        "sourcePath": "src/features/responsive/evaluateResponsiveOrder.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/evaluateResponsiveOrder.ts",
+        "toPath": "src/features/responsive/utils/passEvaluation.ts",
         "sourcePath": "src/features/responsive/evaluateResponsiveOrder.ts"
       },
       {
@@ -14863,6 +16297,16 @@
         "fromPath": "src/features/responsive/parseResponsiveMatrix.ts",
         "toPath": "src/types/responsive.ts",
         "sourcePath": "src/features/responsive/parseResponsiveMatrix.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/parseResponsiveMatrix.ts",
+        "toPath": "src/features/responsive/parseTargetEvidence.ts",
+        "sourcePath": "src/features/responsive/parseResponsiveMatrix.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/parseTargetEvidence.ts",
+        "toPath": "src/types/responsive.ts",
+        "sourcePath": "src/features/responsive/parseTargetEvidence.ts"
       },
       {
         "fromPath": "src/features/responsive/responsiveElementsOfKind.ts",
@@ -14878,6 +16322,26 @@
         "fromPath": "src/features/responsive/responsiveRuleOwnership.test.ts",
         "toPath": "src/features/responsive/createResponsiveRules.ts",
         "sourcePath": "src/features/responsive/responsiveRuleOwnership.test.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/touchTargetHitBounds.test.ts",
+        "toPath": "test/fixtures/responsiveFact.ts",
+        "sourcePath": "src/features/responsive/touchTargetHitBounds.test.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/touchTargetHitBounds.test.ts",
+        "toPath": "src/features/responsive/createResponsiveRules.ts",
+        "sourcePath": "src/features/responsive/touchTargetHitBounds.test.ts"
+      },
+      {
+        "fromPath": "src/features/spacing-proximity/applyTrustedSpacingPolicy.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/spacing-proximity/applyTrustedSpacingPolicy.ts"
+      },
+      {
+        "fromPath": "src/features/spacing-proximity/applyTrustedSpacingPolicy.ts",
+        "toPath": "src/types/spacingProximity.ts",
+        "sourcePath": "src/features/spacing-proximity/applyTrustedSpacingPolicy.ts"
       },
       {
         "fromPath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
@@ -14896,7 +16360,17 @@
       },
       {
         "fromPath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts"
+      },
+      {
+        "fromPath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
         "toPath": "src/types/spacingProximity.ts",
+        "sourcePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts"
+      },
+      {
+        "fromPath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
+        "toPath": "src/features/spacing-proximity/applyTrustedSpacingPolicy.ts",
         "sourcePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts"
       },
       {
@@ -14941,7 +16415,22 @@
       },
       {
         "fromPath": "src/features/typography/createTypographyRuleSet.ts",
+        "toPath": "src/features/typography/createTypographyIncompleteOutcome.ts",
+        "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
+      },
+      {
+        "fromPath": "src/features/typography/createTypographyRuleSet.ts",
         "toPath": "src/features/typography/createTypographyObservationTools.ts",
+        "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
+      },
+      {
+        "fromPath": "src/features/typography/createTypographyRuleSet.ts",
+        "toPath": "src/features/typography/createTypographyViolationFinding.ts",
+        "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
+      },
+      {
+        "fromPath": "src/features/typography/createTypographyRuleSet.ts",
+        "toPath": "src/features/typography/isMissingVisualRole.ts",
         "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
       },
       {
@@ -14951,13 +16440,43 @@
       },
       {
         "fromPath": "src/features/typography/createTypographyRuleSet.ts",
+        "toPath": "src/features/typography/readVisualRolePairs.ts",
+        "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
+      },
+      {
+        "fromPath": "src/features/typography/createTypographyRuleSet.ts",
         "toPath": "src/features/typography/validateTypographyRulePolicy.ts",
         "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
+      },
+      {
+        "fromPath": "src/features/typography/createTypographyViolationFinding.ts",
+        "toPath": "src/types/typography.ts",
+        "sourcePath": "src/features/typography/createTypographyViolationFinding.ts"
+      },
+      {
+        "fromPath": "src/features/typography/createTypographyViolationFinding.ts",
+        "toPath": "src/features/typography/readVisualRolePairs.ts",
+        "sourcePath": "src/features/typography/createTypographyViolationFinding.ts"
+      },
+      {
+        "fromPath": "src/features/typography/isMissingVisualRole.ts",
+        "toPath": "src/types/typography.ts",
+        "sourcePath": "src/features/typography/isMissingVisualRole.ts"
+      },
+      {
+        "fromPath": "src/features/typography/isMissingVisualRole.ts",
+        "toPath": "src/features/typography/readVisualRolePairs.ts",
+        "sourcePath": "src/features/typography/isMissingVisualRole.ts"
       },
       {
         "fromPath": "src/features/typography/parseTypographyObservation.ts",
         "toPath": "src/types/typography.ts",
         "sourcePath": "src/features/typography/parseTypographyObservation.ts"
+      },
+      {
+        "fromPath": "src/features/typography/readVisualRolePairs.ts",
+        "toPath": "src/types/typography.ts",
+        "sourcePath": "src/features/typography/readVisualRolePairs.ts"
       },
       {
         "fromPath": "src/features/typography/validateTypographyRulePolicy.ts",
@@ -15571,6 +17090,11 @@
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
+        "toPath": "src/features/website-recognition/constants/flexAlignment.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureLayoutProps.ts",
         "toPath": "src/features/website-recognition/websiteAuthoredLiteral.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureLayoutProps.ts"
       },
@@ -15676,6 +17200,11 @@
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureProgressFill.ts",
+        "toPath": "src/features/website-recognition/utils/findMatchingObservation.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressFill.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressFill.ts",
         "toPath": "src/features/website-recognition/websiteStructureProgressValues.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressFill.ts"
       },
@@ -15688,6 +17217,11 @@
         "fromPath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts",
         "toPath": "src/features/recognition/recognizeWebsiteDocument.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
+        "toPath": "src/features/website-recognition/utils/findMatchingObservation.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureProgressLabel.ts",
@@ -15853,6 +17387,11 @@
         "fromPath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts",
         "toPath": "src/features/website-recognition/websiteStructureProjectionValidation.ts",
         "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
+        "toPath": "src/features/website-recognition/constants/flexAlignment.ts",
+        "sourcePath": "src/features/website-recognition/websiteStructureResponsiveProps.ts"
       },
       {
         "fromPath": "src/features/website-recognition/websiteStructureResponsiveProps.ts",
@@ -16038,6 +17577,26 @@
         "fromPath": "src/features/catalog/fixtures/designRuleCatalogManifest.ts",
         "toPath": "src/features/catalog/designRuleProfiles.ts",
         "sourcePath": "src/features/catalog/fixtures/designRuleCatalogManifest.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/utils/incompleteAssessment.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/utils/incompleteAssessment.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/utils/failEvaluation.ts",
+        "toPath": "src/types/responsive.ts",
+        "sourcePath": "src/features/responsive/utils/failEvaluation.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/utils/incompleteEvaluation.ts",
+        "toPath": "src/types/responsive.ts",
+        "sourcePath": "src/features/responsive/utils/incompleteEvaluation.ts"
+      },
+      {
+        "fromPath": "src/features/responsive/utils/passEvaluation.ts",
+        "toPath": "src/types/responsive.ts",
+        "sourcePath": "src/features/responsive/utils/passEvaluation.ts"
       }
     ],
     "calls": [
@@ -18262,6 +19821,360 @@
         "sourcePath": "src/features/contrast/hasValidContrastMeasurement.ts"
       },
       {
+        "fromSymbol": "assessComponentRecipe",
+        "toSymbol": "ownValue",
+        "callExpression": "ownValue",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromSymbol": "assessComponentRecipe",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromSymbol": "assessComponentRecipe",
+        "toSymbol": "incompleteAssessment",
+        "callExpression": "incompleteAssessment",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromSymbol": "assessComponentRecipe",
+        "toSymbol": "unresolvedDensity",
+        "callExpression": "unresolvedDensity",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromSymbol": "assessComponentRecipe",
+        "toSymbol": "compareRecipeDimensions",
+        "callExpression": "compareRecipeDimensions",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromSymbol": "assessComponentRecipe",
+        "toSymbol": "isSizeSource",
+        "callExpression": "isSizeSource",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromSymbol": "assessComponentRecipe",
+        "toSymbol": "violated",
+        "callExpression": "violated",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromSymbol": "assessComponentRecipe",
+        "toSymbol": "wrongSize",
+        "callExpression": "wrongSize",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromSymbol": "assessComponentRecipe",
+        "toSymbol": "sizeNames",
+        "callExpression": "sizeNames",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromSymbol": "assessComponentRecipe",
+        "toSymbol": "withDefaultSize",
+        "callExpression": "withDefaultSize",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromSymbol": "withDefaultSize",
+        "toSymbol": "wrongSize",
+        "callExpression": "wrongSize",
+        "sourcePath": "src/features/geometry/assessComponentRecipe.ts"
+      },
+      {
+        "fromSymbol": "assessContainerFit",
+        "toSymbol": "isMeasurement",
+        "callExpression": "isMeasurement",
+        "sourcePath": "src/features/geometry/assessContainerFit.ts"
+      },
+      {
+        "fromSymbol": "assessContainerFit",
+        "toSymbol": "incompleteAssessment",
+        "callExpression": "incompleteAssessment",
+        "sourcePath": "src/features/geometry/assessContainerFit.ts"
+      },
+      {
+        "fromSymbol": "assessContainerFit",
+        "toSymbol": "assessPageGutters",
+        "callExpression": "assessPageGutters",
+        "sourcePath": "src/features/geometry/assessContainerFit.ts"
+      },
+      {
+        "fromSymbol": "assessDensitySelection",
+        "toSymbol": "incompleteAssessment",
+        "callExpression": "incompleteAssessment",
+        "sourcePath": "src/features/geometry/assessDensitySelection.ts"
+      },
+      {
+        "fromSymbol": "assessNestedRadius",
+        "toSymbol": "isMeasurement",
+        "callExpression": "isMeasurement",
+        "sourcePath": "src/features/geometry/assessNestedRadius.ts"
+      },
+      {
+        "fromSymbol": "assessNestedRadius",
+        "toSymbol": "incompleteAssessment",
+        "callExpression": "incompleteAssessment",
+        "sourcePath": "src/features/geometry/assessNestedRadius.ts"
+      },
+      {
+        "fromSymbol": "assessPageGutters",
+        "toSymbol": "incompleteAssessment",
+        "callExpression": "incompleteAssessment",
+        "sourcePath": "src/features/geometry/assessPageGutters.ts"
+      },
+      {
+        "fromSymbol": "assessStateStability",
+        "toSymbol": "incompleteAssessment",
+        "callExpression": "incompleteAssessment",
+        "sourcePath": "src/features/geometry/assessStateStability.ts"
+      },
+      {
+        "fromSymbol": "isState",
+        "toSymbol": "isMeasurement",
+        "callExpression": "isMeasurement",
+        "sourcePath": "src/features/geometry/assessStateStability.ts"
+      },
+      {
+        "fromSymbol": "assessTargetComfort",
+        "toSymbol": "incompleteAssessment",
+        "callExpression": "incompleteAssessment",
+        "sourcePath": "src/features/geometry/assessTargetComfort.ts"
+      },
+      {
+        "fromSymbol": "assessTargetComfort",
+        "toSymbol": "isMeasurement",
+        "callExpression": "isMeasurement",
+        "sourcePath": "src/features/geometry/assessTargetComfort.ts"
+      },
+      {
+        "fromSymbol": "assessTargetSeparation",
+        "toSymbol": "incompleteAssessment",
+        "callExpression": "incompleteAssessment",
+        "sourcePath": "src/features/geometry/assessTargetSeparation.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/assessTargetSeparation.ts",
+        "toSymbol": "intersect",
+        "callExpression": "intersect",
+        "sourcePath": "src/features/geometry/assessTargetSeparation.ts"
+      },
+      {
+        "fromSymbol": "parseTarget",
+        "toSymbol": "isRect",
+        "callExpression": "isRect",
+        "sourcePath": "src/features/geometry/assessTargetSeparation.ts"
+      },
+      {
+        "fromSymbol": "parseTarget",
+        "toSymbol": "intersect",
+        "callExpression": "intersect",
+        "sourcePath": "src/features/geometry/assessTargetSeparation.ts"
+      },
+      {
+        "fromSymbol": "isRect",
+        "toSymbol": "isMeasurement",
+        "callExpression": "isMeasurement",
+        "sourcePath": "src/features/geometry/assessTargetSeparation.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/compareRecipeDimensions.ts",
+        "toSymbol": "isMeasurement",
+        "callExpression": "isMeasurement",
+        "sourcePath": "src/features/geometry/compareRecipeDimensions.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/compareRecipeDimensions.ts",
+        "toSymbol": "violation",
+        "callExpression": "violation",
+        "sourcePath": "src/features/geometry/compareRecipeDimensions.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "evaluateRules",
+        "callExpression": "evaluateRules",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "createDesignGeometryRules",
+        "callExpression": "createDesignGeometryRules",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "status",
+        "toSymbol": "run",
+        "callExpression": "run",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "toSymbol": "status",
+        "callExpression": "status",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "toSymbol": "button",
+        "callExpression": "button",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "toSymbol": "run",
+        "callExpression": "run",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "toSymbol": "createDesignGeometryRules",
+        "callExpression": "createDesignGeometryRules",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "toSymbol": "evaluateRules",
+        "callExpression": "evaluateRules",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "toSymbol": "states",
+        "callExpression": "states",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/createDesignGeometryRules.test.ts",
+        "toSymbol": "target",
+        "callExpression": "target",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.test.ts"
+      },
+      {
+        "fromSymbol": "createDesignGeometryRules",
+        "toSymbol": "validateDesignGeometryPolicy",
+        "callExpression": "validateDesignGeometryPolicy",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromSymbol": "evaluate",
+        "toSymbol": "evaluate",
+        "callExpression": "evaluate",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromSymbol": "evaluate",
+        "toSymbol": "parseDesignGeometryMeasurements",
+        "callExpression": "parseDesignGeometryMeasurements",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/createDesignGeometryRules.ts",
+        "toSymbol": "assess",
+        "callExpression": "definition.assess",
+        "sourcePath": "src/features/geometry/createDesignGeometryRules.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/geometryPolicyIntegration.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/geometry/geometryPolicyIntegration.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/geometryPolicyIntegration.test.ts",
+        "toSymbol": "evaluateRules",
+        "callExpression": "evaluateRules",
+        "sourcePath": "src/features/geometry/geometryPolicyIntegration.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/geometryPolicyIntegration.test.ts",
+        "toSymbol": "createSpacingProximityRuleSet",
+        "callExpression": "createSpacingProximityRuleSet",
+        "sourcePath": "src/features/geometry/geometryPolicyIntegration.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/geometryPolicyIntegration.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/geometry/geometryPolicyIntegration.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/geometryPolicyIntegration.test.ts",
+        "toSymbol": "createTypographyRuleSet",
+        "callExpression": "createTypographyRuleSet",
+        "sourcePath": "src/features/geometry/geometryPolicyIntegration.test.ts"
+      },
+      {
+        "fromSymbol": "evaluate",
+        "toSymbol": "evaluateRules",
+        "callExpression": "evaluateRules",
+        "sourcePath": "src/features/geometry/geometryPolicyIntegration.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/geometryPolicyIntegration.test.ts",
+        "toSymbol": "evaluate",
+        "callExpression": "evaluate",
+        "sourcePath": "src/features/geometry/geometryPolicyIntegration.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/geometryPolicyIntegration.test.ts",
+        "toSymbol": "observation",
+        "callExpression": "observation",
+        "sourcePath": "src/features/geometry/geometryPolicyIntegration.test.ts"
+      },
+      {
+        "fromSymbol": "parseDesignGeometryMeasurements",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/geometry/parseDesignGeometryMeasurements.ts"
+      },
+      {
+        "fromSymbol": "parseObservation",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/geometry/parseDesignGeometryMeasurements.ts"
+      },
+      {
+        "fromSymbol": "parseObservation",
+        "toSymbol": "parseContext",
+        "callExpression": "parseContext",
+        "sourcePath": "src/features/geometry/parseDesignGeometryMeasurements.ts"
+      },
+      {
+        "fromSymbol": "parseContext",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/geometry/parseDesignGeometryMeasurements.ts"
+      },
+      {
+        "fromSymbol": "parseContext",
+        "toSymbol": "isMeasurement",
+        "callExpression": "isMeasurement",
+        "sourcePath": "src/features/geometry/parseDesignGeometryMeasurements.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/validateDesignGeometryPolicy.ts",
+        "toSymbol": "isMeasurement",
+        "callExpression": "isMeasurement",
+        "sourcePath": "src/features/geometry/validateDesignGeometryPolicy.ts"
+      },
+      {
         "fromSymbol": "src/features/media/createMediaRuleSet.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -18805,6 +20718,12 @@
         "fromSymbol": "createAtomicRules",
         "toSymbol": "createSpacingProximityRuleSet",
         "callExpression": "createSpacingProximityRuleSet",
+        "sourcePath": "src/features/provider/designRuleProvider.ts"
+      },
+      {
+        "fromSymbol": "createAtomicRules",
+        "toSymbol": "createDesignGeometryRules",
+        "callExpression": "createDesignGeometryRules",
         "sourcePath": "src/features/provider/designRuleProvider.ts"
       },
       {
@@ -19955,14 +21874,8 @@
       },
       {
         "fromSymbol": "assertSource",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/recognition/validateWebsiteObservationDocument.ts"
-      },
-      {
-        "fromSymbol": "assertSource",
-        "toSymbol": "isNonEmptyString",
-        "callExpression": "isNonEmptyString",
+        "toSymbol": "hasCompleteWebsiteSource",
+        "callExpression": "hasCompleteWebsiteSource",
         "sourcePath": "src/features/recognition/validateWebsiteObservationDocument.ts"
       },
       {
@@ -20057,14 +21970,8 @@
       },
       {
         "fromSymbol": "assertSource",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts"
-      },
-      {
-        "fromSymbol": "assertSource",
-        "toSymbol": "isNonEmptyString",
-        "callExpression": "isNonEmptyString",
+        "toSymbol": "hasCompleteWebsiteSource",
+        "callExpression": "hasCompleteWebsiteSource",
         "sourcePath": "src/features/recognition/validateWebsiteRecognitionDocument.ts"
       },
       {
@@ -20333,8 +22240,8 @@
       },
       {
         "fromSymbol": "evaluate",
-        "toSymbol": "pass",
-        "callExpression": "pass",
+        "toSymbol": "passEvaluation",
+        "callExpression": "passEvaluation",
         "sourcePath": "src/features/responsive/createResponsiveRules.ts"
       },
       {
@@ -20357,14 +22264,14 @@
       },
       {
         "fromSymbol": "evaluate",
-        "toSymbol": "incomplete",
-        "callExpression": "incomplete",
+        "toSymbol": "incompleteEvaluation",
+        "callExpression": "incompleteEvaluation",
         "sourcePath": "src/features/responsive/createResponsiveRules.ts"
       },
       {
         "fromSymbol": "evaluate",
-        "toSymbol": "fail",
-        "callExpression": "fail",
+        "toSymbol": "failEvaluation",
+        "callExpression": "failEvaluation",
         "sourcePath": "src/features/responsive/createResponsiveRules.ts"
       },
       {
@@ -20411,14 +22318,14 @@
       },
       {
         "fromSymbol": "evaluateViewportBoolean",
-        "toSymbol": "pass",
-        "callExpression": "pass",
+        "toSymbol": "passEvaluation",
+        "callExpression": "passEvaluation",
         "sourcePath": "src/features/responsive/createResponsiveRules.ts"
       },
       {
         "fromSymbol": "evaluateViewportBoolean",
-        "toSymbol": "fail",
-        "callExpression": "fail",
+        "toSymbol": "failEvaluation",
+        "callExpression": "failEvaluation",
         "sourcePath": "src/features/responsive/createResponsiveRules.ts"
       },
       {
@@ -20429,8 +22336,8 @@
       },
       {
         "fromSymbol": "evaluateElementBoolean",
-        "toSymbol": "incomplete",
-        "callExpression": "incomplete",
+        "toSymbol": "incompleteEvaluation",
+        "callExpression": "incompleteEvaluation",
         "sourcePath": "src/features/responsive/createResponsiveRules.ts"
       },
       {
@@ -20441,14 +22348,14 @@
       },
       {
         "fromSymbol": "evaluateElementBoolean",
-        "toSymbol": "pass",
-        "callExpression": "pass",
+        "toSymbol": "passEvaluation",
+        "callExpression": "passEvaluation",
         "sourcePath": "src/features/responsive/createResponsiveRules.ts"
       },
       {
         "fromSymbol": "evaluateElementBoolean",
-        "toSymbol": "fail",
-        "callExpression": "fail",
+        "toSymbol": "failEvaluation",
+        "callExpression": "failEvaluation",
         "sourcePath": "src/features/responsive/createResponsiveRules.ts"
       },
       {
@@ -20459,20 +22366,20 @@
       },
       {
         "fromSymbol": "evaluateResponsiveOrder",
-        "toSymbol": "incomplete",
-        "callExpression": "incomplete",
+        "toSymbol": "incompleteEvaluation",
+        "callExpression": "incompleteEvaluation",
         "sourcePath": "src/features/responsive/evaluateResponsiveOrder.ts"
       },
       {
         "fromSymbol": "evaluateResponsiveOrder",
-        "toSymbol": "pass",
-        "callExpression": "pass",
+        "toSymbol": "passEvaluation",
+        "callExpression": "passEvaluation",
         "sourcePath": "src/features/responsive/evaluateResponsiveOrder.ts"
       },
       {
         "fromSymbol": "evaluateResponsiveOrder",
-        "toSymbol": "fail",
-        "callExpression": "fail",
+        "toSymbol": "failEvaluation",
+        "callExpression": "failEvaluation",
         "sourcePath": "src/features/responsive/evaluateResponsiveOrder.ts"
       },
       {
@@ -20539,6 +22446,12 @@
         "fromSymbol": "parseElement",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
+        "sourcePath": "src/features/responsive/parseResponsiveMatrix.ts"
+      },
+      {
+        "fromSymbol": "parseElement",
+        "toSymbol": "parseTargetEvidence",
+        "callExpression": "parseTargetEvidence",
         "sourcePath": "src/features/responsive/parseResponsiveMatrix.ts"
       },
       {
@@ -20656,6 +22569,12 @@
         "sourcePath": "src/features/responsive/parseResponsiveMatrix.ts"
       },
       {
+        "fromSymbol": "parseTargetEvidence",
+        "toSymbol": "isSize",
+        "callExpression": "isSize",
+        "sourcePath": "src/features/responsive/parseTargetEvidence.ts"
+      },
+      {
         "fromSymbol": "responsiveElementsOfKind",
         "toSymbol": "allResponsiveElements",
         "callExpression": "allResponsiveElements",
@@ -20696,6 +22615,48 @@
         "toSymbol": "isAvailableResponsiveFact",
         "callExpression": "isAvailableResponsiveFact",
         "sourcePath": "src/features/responsive/selectResponsiveFact.ts"
+      },
+      {
+        "fromSymbol": "statusWith",
+        "toSymbol": "completeResponsiveFact",
+        "callExpression": "completeResponsiveFact",
+        "sourcePath": "src/features/responsive/touchTargetHitBounds.test.ts"
+      },
+      {
+        "fromSymbol": "statusWith",
+        "toSymbol": "evaluateRules",
+        "callExpression": "evaluateRules",
+        "sourcePath": "src/features/responsive/touchTargetHitBounds.test.ts"
+      },
+      {
+        "fromSymbol": "statusWith",
+        "toSymbol": "createResponsiveRules",
+        "callExpression": "createResponsiveRules",
+        "sourcePath": "src/features/responsive/touchTargetHitBounds.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/responsive/touchTargetHitBounds.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/responsive/touchTargetHitBounds.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/responsive/touchTargetHitBounds.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/responsive/touchTargetHitBounds.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/responsive/touchTargetHitBounds.test.ts",
+        "toSymbol": "statusWith",
+        "callExpression": "statusWith",
+        "sourcePath": "src/features/responsive/touchTargetHitBounds.test.ts"
+      },
+      {
+        "fromSymbol": "applyTrustedSpacingPolicy",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/spacing-proximity/applyTrustedSpacingPolicy.ts"
       },
       {
         "fromSymbol": "assessSpacingProximityObservation",
@@ -20813,26 +22774,26 @@
       },
       {
         "fromSymbol": "related",
-        "toSymbol": "relatedGroups",
-        "callExpression": "relatedGroups",
+        "toSymbol": "distanceGroups",
+        "callExpression": "distanceGroups",
         "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
       },
       {
         "fromSymbol": "unrelated",
-        "toSymbol": "unrelatedGroups",
-        "callExpression": "unrelatedGroups",
+        "toSymbol": "distanceGroups",
+        "callExpression": "distanceGroups",
         "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
       },
       {
         "fromSymbol": "pairs",
-        "toSymbol": "relatedGroups",
-        "callExpression": "relatedGroups",
+        "toSymbol": "distanceGroups",
+        "callExpression": "distanceGroups",
         "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
       },
       {
         "fromSymbol": "card",
-        "toSymbol": "cardGroups",
-        "callExpression": "cardGroups",
+        "toSymbol": "distanceGroups",
+        "callExpression": "distanceGroups",
         "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
       },
       {
@@ -20860,13 +22821,13 @@
         "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
       },
       {
-        "fromSymbol": "relatedGroups",
-        "toSymbol": "record",
-        "callExpression": "record",
+        "fromSymbol": "distanceGroups",
+        "toSymbol": "field",
+        "callExpression": "field",
         "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
       },
       {
-        "fromSymbol": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
+        "fromSymbol": "distanceGroups",
         "toSymbol": "record",
         "callExpression": "record",
         "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
@@ -20879,20 +22840,20 @@
       },
       {
         "fromSymbol": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
+        "toSymbol": "field",
+        "callExpression": "field",
+        "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
+      },
+      {
+        "fromSymbol": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
+        "toSymbol": "record",
+        "callExpression": "record",
+        "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
+      },
+      {
+        "fromSymbol": "src/features/spacing-proximity/assessSpacingProximityObservation.ts",
         "toSymbol": "measurement",
         "callExpression": "measurement",
-        "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
-      },
-      {
-        "fromSymbol": "unrelatedGroups",
-        "toSymbol": "record",
-        "callExpression": "record",
-        "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
-      },
-      {
-        "fromSymbol": "cardGroups",
-        "toSymbol": "record",
-        "callExpression": "record",
         "sourcePath": "src/features/spacing-proximity/assessSpacingProximityObservation.ts"
       },
       {
@@ -21010,6 +22971,12 @@
         "sourcePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.test.ts"
       },
       {
+        "fromSymbol": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
+        "toSymbol": "createRule",
+        "callExpression": "createRule",
+        "sourcePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts"
+      },
+      {
         "fromSymbol": "evaluate",
         "toSymbol": "evaluate",
         "callExpression": "evaluate",
@@ -21040,6 +23007,18 @@
         "sourcePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts"
       },
       {
+        "fromSymbol": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
+        "toSymbol": "assessSpacingProximityObservation",
+        "callExpression": "assessSpacingProximityObservation",
+        "sourcePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts"
+      },
+      {
+        "fromSymbol": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts",
+        "toSymbol": "applyTrustedSpacingPolicy",
+        "callExpression": "applyTrustedSpacingPolicy",
+        "sourcePath": "src/features/spacing-proximity/createSpacingProximityRuleSet.ts"
+      },
+      {
         "fromSymbol": "evaluate",
         "toSymbol": "failed",
         "callExpression": "failed",
@@ -21062,6 +23041,12 @@
         "toSymbol": "isRuleId",
         "callExpression": "isRuleId",
         "sourcePath": "src/features/spacing-proximity/parseSpacingProximityMeasurements.ts"
+      },
+      {
+        "fromSymbol": "createTypographyIncompleteOutcome",
+        "toSymbol": "missingEvidenceFinding",
+        "callExpression": "missingEvidenceFinding",
+        "sourcePath": "src/features/typography/createTypographyIncompleteOutcome.ts"
       },
       {
         "fromSymbol": "src/features/typography/createTypographyObservationTools.ts",
@@ -21173,6 +23158,12 @@
       },
       {
         "fromSymbol": "src/features/typography/createTypographyRuleSet.ts",
+        "toSymbol": "readVisualRolePairs",
+        "callExpression": "readVisualRolePairs",
+        "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
+      },
+      {
+        "fromSymbol": "src/features/typography/createTypographyRuleSet.ts",
         "toSymbol": "configuredValues",
         "callExpression": "configuredValues",
         "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
@@ -21215,8 +23206,14 @@
       },
       {
         "fromSymbol": "evaluate",
-        "toSymbol": "incomplete",
-        "callExpression": "incomplete",
+        "toSymbol": "isMissingVisualRole",
+        "callExpression": "isMissingVisualRole",
+        "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
+      },
+      {
+        "fromSymbol": "evaluate",
+        "toSymbol": "createTypographyIncompleteOutcome",
+        "callExpression": "createTypographyIncompleteOutcome",
         "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
       },
       {
@@ -21227,8 +23224,8 @@
       },
       {
         "fromSymbol": "src/features/typography/createTypographyRuleSet.ts",
-        "toSymbol": "violationFinding",
-        "callExpression": "violationFinding",
+        "toSymbol": "createTypographyViolationFinding",
+        "callExpression": "createTypographyViolationFinding",
         "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
       },
       {
@@ -21238,16 +23235,22 @@
         "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
       },
       {
-        "fromSymbol": "incomplete",
-        "toSymbol": "missingEvidenceFinding",
-        "callExpression": "missingEvidenceFinding",
-        "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
-      },
-      {
         "fromSymbol": "src/features/typography/createTypographyRuleSet.ts",
         "toSymbol": "measurementsComplete",
         "callExpression": "typographyObservationTools.measurementsComplete",
         "sourcePath": "src/features/typography/createTypographyRuleSet.ts"
+      },
+      {
+        "fromSymbol": "createTypographyViolationFinding",
+        "toSymbol": "readVisualRolePairs",
+        "callExpression": "readVisualRolePairs",
+        "sourcePath": "src/features/typography/createTypographyViolationFinding.ts"
+      },
+      {
+        "fromSymbol": "src/features/typography/isMissingVisualRole.ts",
+        "toSymbol": "readVisualRolePairs",
+        "callExpression": "readVisualRolePairs",
+        "sourcePath": "src/features/typography/isMissingVisualRole.ts"
       },
       {
         "fromSymbol": "parseTypographyObservation",
@@ -21347,6 +23350,12 @@
       },
       {
         "fromSymbol": "invalidTypographyRulePolicy",
+        "toSymbol": "hasValidVisualRoles",
+        "callExpression": "hasValidVisualRoles",
+        "sourcePath": "src/features/typography/validateTypographyRulePolicy.ts"
+      },
+      {
+        "fromSymbol": "invalidTypographyRulePolicy",
         "toSymbol": "hasValidH1Counts",
         "callExpression": "hasValidH1Counts",
         "sourcePath": "src/features/typography/validateTypographyRulePolicy.ts"
@@ -21355,6 +23364,12 @@
         "fromSymbol": "invalidTypographyRulePolicy",
         "toSymbol": "hasValidTypographyThresholds",
         "callExpression": "hasValidTypographyThresholds",
+        "sourcePath": "src/features/typography/validateTypographyRulePolicy.ts"
+      },
+      {
+        "fromSymbol": "src/features/typography/validateTypographyRulePolicy.ts",
+        "toSymbol": "isPositiveFiniteNumber",
+        "callExpression": "isPositiveFiniteNumber",
         "sourcePath": "src/features/typography/validateTypographyRulePolicy.ts"
       },
       {
@@ -22966,6 +24981,12 @@
         "sourcePath": "src/features/website-recognition/websiteFontGlyphEvidence.ts"
       },
       {
+        "fromSymbol": "parseWidthCondition",
+        "toSymbol": "mergeRanges",
+        "callExpression": "mergeRanges",
+        "sourcePath": "src/features/website-recognition/websiteResponsiveCondition.ts"
+      },
+      {
         "fromSymbol": "src/features/website-recognition/websiteResponsiveCondition.ts",
         "toSymbol": "intersectRanges",
         "callExpression": "intersectRanges",
@@ -22975,6 +24996,12 @@
         "fromSymbol": "src/features/website-recognition/websiteResponsiveCondition.ts",
         "toSymbol": "boundRange",
         "callExpression": "boundRange",
+        "sourcePath": "src/features/website-recognition/websiteResponsiveCondition.ts"
+      },
+      {
+        "fromSymbol": "parseMediaRule",
+        "toSymbol": "mergeRanges",
+        "callExpression": "mergeRanges",
         "sourcePath": "src/features/website-recognition/websiteResponsiveCondition.ts"
       },
       {
@@ -23693,6 +25720,12 @@
       },
       {
         "fromSymbol": "dividerProps",
+        "toSymbol": "firstRenderedObservation",
+        "callExpression": "firstRenderedObservation",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "dividerProps",
         "toSymbol": "dividerPosition",
         "callExpression": "dividerPosition",
         "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
@@ -23701,6 +25734,12 @@
         "fromSymbol": "dividerProps",
         "toSymbol": "websiteStructureDividerProps",
         "callExpression": "websiteStructureDividerProps",
+        "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
+      },
+      {
+        "fromSymbol": "iconProps",
+        "toSymbol": "firstRenderedObservation",
+        "callExpression": "firstRenderedObservation",
         "sourcePath": "src/features/website-recognition/websiteStructureCompositeProps.ts"
       },
       {
@@ -24785,8 +26824,8 @@
       },
       {
         "fromSymbol": "src/features/website-recognition/websiteStructureProgressFill.ts",
-        "toSymbol": "matching",
-        "callExpression": "matching",
+        "toSymbol": "findMatchingObservation",
+        "callExpression": "findMatchingObservation",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressFill.ts"
       },
       {
@@ -24977,8 +27016,8 @@
       },
       {
         "fromSymbol": "src/features/website-recognition/websiteStructureProgressLabel.ts",
-        "toSymbol": "matching",
-        "callExpression": "matching",
+        "toSymbol": "findMatchingObservation",
+        "callExpression": "findMatchingObservation",
         "sourcePath": "src/features/website-recognition/websiteStructureProgressLabel.ts"
       },
       {
@@ -26318,6 +28357,12 @@
         "toSymbol": "websiteAuthoredStyleValue",
         "callExpression": "websiteAuthoredStyleValue",
         "sourcePath": "src/features/website-recognition/websiteStructureViewportColorProps.ts"
+      },
+      {
+        "fromSymbol": "hasCompleteWebsiteSource",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/recognition/utils/hasCompleteWebsiteSource.ts"
       }
     ],
     "typeReferences": [
@@ -26468,6 +28513,11 @@
       },
       {
         "fromSymbol": "DesignRuleProviderOptions",
+        "toType": "DesignGeometryPolicy",
+        "sourcePath": "src/types/designRuleProvider.ts"
+      },
+      {
+        "fromSymbol": "DesignRuleProviderOptions",
         "toType": "MediaRuleOptions",
         "sourcePath": "src/types/designRuleProvider.ts"
       },
@@ -26475,6 +28525,46 @@
         "fromSymbol": "DesignRuleProviderOptions",
         "toType": "TypographyRulePolicy",
         "sourcePath": "src/types/designRuleProvider.ts"
+      },
+      {
+        "fromSymbol": "DesignComponentRecipe",
+        "toType": "DesignDimensionExpectation",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "DesignComponentRecipe",
+        "toType": "DesignDimensions",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "DesignComponentRecipe",
+        "toType": "Readonly",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "DesignGeometryObservation",
+        "toType": "DesignGeometryContext",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "DesignGeometryObservation",
+        "toType": "DesignGeometryRuleId",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "DesignGeometryObservation",
+        "toType": "Readonly",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "DesignGeometryPolicy",
+        "toType": "DesignComponentRecipe",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "DesignGeometryPolicy",
+        "toType": "Readonly",
+        "sourcePath": "src/types/geometry.ts"
       },
       {
         "fromSymbol": "WebsiteDesignNodeRecognition",

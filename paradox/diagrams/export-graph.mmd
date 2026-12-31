@@ -6,6 +6,7 @@ graph LR
   module_src_cli_commands_recognize_ts["src/cli/commands/recognize.ts"]
   module_src_cli_index_test_ts["src/cli/index.test.ts"]
   module_src_cli_index_ts["src/cli/index.ts"]
+  module_src_constants_repetition_ts["src/constants/repetition.ts"]
   module_src_features_accessibility_createAccessibilityRules_test_ts["src/features/accessibility/createAccessibilityRules.test.ts"]
   module_src_features_accessibility_createAccessibilityRules_ts["src/features/accessibility/createAccessibilityRules.ts"]
   module_src_features_accessibility_evaluateAccessibilityObservation_ts["src/features/accessibility/evaluateAccessibilityObservation.ts"]
@@ -30,6 +31,22 @@ graph LR
   module_src_features_contrast_createContrastRules_test_ts["src/features/contrast/createContrastRules.test.ts"]
   module_src_features_contrast_createContrastRules_ts["src/features/contrast/createContrastRules.ts"]
   module_src_features_contrast_hasValidContrastMeasurement_ts["src/features/contrast/hasValidContrastMeasurement.ts"]
+  module_src_features_geometry_assessComponentRecipe_ts["src/features/geometry/assessComponentRecipe.ts"]
+  module_src_features_geometry_assessContainerFit_ts["src/features/geometry/assessContainerFit.ts"]
+  module_src_features_geometry_assessDensitySelection_ts["src/features/geometry/assessDensitySelection.ts"]
+  module_src_features_geometry_assessNestedRadius_ts["src/features/geometry/assessNestedRadius.ts"]
+  module_src_features_geometry_assessPageGutters_ts["src/features/geometry/assessPageGutters.ts"]
+  module_src_features_geometry_assessStateStability_ts["src/features/geometry/assessStateStability.ts"]
+  module_src_features_geometry_assessTargetComfort_ts["src/features/geometry/assessTargetComfort.ts"]
+  module_src_features_geometry_assessTargetSeparation_ts["src/features/geometry/assessTargetSeparation.ts"]
+  module_src_features_geometry_compareRecipeDimensions_ts["src/features/geometry/compareRecipeDimensions.ts"]
+  module_src_features_geometry_createDesignGeometryRules_test_ts["src/features/geometry/createDesignGeometryRules.test.ts"]
+  module_src_features_geometry_createDesignGeometryRules_ts["src/features/geometry/createDesignGeometryRules.ts"]
+  module_src_features_geometry_geometryPolicyIntegration_test_ts["src/features/geometry/geometryPolicyIntegration.test.ts"]
+  module_src_features_geometry_parseDesignGeometryMeasurements_ts["src/features/geometry/parseDesignGeometryMeasurements.ts"]
+  module_src_features_geometry_utils_incompleteAssessment_ts["src/features/geometry/utils/incompleteAssessment.ts"]
+  module_src_features_geometry_utils_isMeasurement_ts["src/features/geometry/utils/isMeasurement.ts"]
+  module_src_features_geometry_validateDesignGeometryPolicy_ts["src/features/geometry/validateDesignGeometryPolicy.ts"]
   module_src_features_media_createMediaRuleSet_test_ts["src/features/media/createMediaRuleSet.test.ts"]
   module_src_features_media_createMediaRuleSet_ts["src/features/media/createMediaRuleSet.ts"]
   module_src_features_media_evaluateMediaApplicability_test_ts["src/features/media/evaluateMediaApplicability.test.ts"]
@@ -56,6 +73,7 @@ graph LR
   module_src_features_recognition_recognizeWebsiteForegroundOrigin_test_ts["src/features/recognition/recognizeWebsiteForegroundOrigin.test.ts"]
   module_src_features_recognition_recognizeWebsiteNavigation_test_ts["src/features/recognition/recognizeWebsiteNavigation.test.ts"]
   module_src_features_recognition_tokenCandidates_ts["src/features/recognition/tokenCandidates.ts"]
+  module_src_features_recognition_utils_hasCompleteWebsiteSource_ts["src/features/recognition/utils/hasCompleteWebsiteSource.ts"]
   module_src_features_recognition_validateWebsiteObservationDocument_ts["src/features/recognition/validateWebsiteObservationDocument.ts"]
   module_src_features_recognition_validateWebsiteRecognitionDocument_ts["src/features/recognition/validateWebsiteRecognitionDocument.ts"]
   module_src_features_recognition_websiteDesignPropertyVariants_ts["src/features/recognition/websiteDesignPropertyVariants.ts"]
@@ -66,17 +84,27 @@ graph LR
   module_src_features_responsive_evaluateResponsiveOrder_ts["src/features/responsive/evaluateResponsiveOrder.ts"]
   module_src_features_responsive_isContainedInResponsiveBounds_ts["src/features/responsive/isContainedInResponsiveBounds.ts"]
   module_src_features_responsive_parseResponsiveMatrix_ts["src/features/responsive/parseResponsiveMatrix.ts"]
+  module_src_features_responsive_parseTargetEvidence_ts["src/features/responsive/parseTargetEvidence.ts"]
   module_src_features_responsive_responsiveElementsOfKind_ts["src/features/responsive/responsiveElementsOfKind.ts"]
   module_src_features_responsive_responsiveRuleOwnership_test_ts["src/features/responsive/responsiveRuleOwnership.test.ts"]
   module_src_features_responsive_selectResponsiveFact_ts["src/features/responsive/selectResponsiveFact.ts"]
+  module_src_features_responsive_touchTargetHitBounds_test_ts["src/features/responsive/touchTargetHitBounds.test.ts"]
+  module_src_features_responsive_utils_failEvaluation_ts["src/features/responsive/utils/failEvaluation.ts"]
+  module_src_features_responsive_utils_incompleteEvaluation_ts["src/features/responsive/utils/incompleteEvaluation.ts"]
+  module_src_features_responsive_utils_passEvaluation_ts["src/features/responsive/utils/passEvaluation.ts"]
+  module_src_features_spacing_proximity_applyTrustedSpacingPolicy_ts["src/features/spacing-proximity/applyTrustedSpacingPolicy.ts"]
   module_src_features_spacing_proximity_assessSpacingProximityObservation_ts["src/features/spacing-proximity/assessSpacingProximityObservation.ts"]
   module_src_features_spacing_proximity_createSpacingProximityRuleSet_test_ts["src/features/spacing-proximity/createSpacingProximityRuleSet.test.ts"]
   module_src_features_spacing_proximity_createSpacingProximityRuleSet_ts["src/features/spacing-proximity/createSpacingProximityRuleSet.ts"]
   module_src_features_spacing_proximity_parseSpacingProximityMeasurements_ts["src/features/spacing-proximity/parseSpacingProximityMeasurements.ts"]
+  module_src_features_typography_createTypographyIncompleteOutcome_ts["src/features/typography/createTypographyIncompleteOutcome.ts"]
   module_src_features_typography_createTypographyObservationTools_ts["src/features/typography/createTypographyObservationTools.ts"]
   module_src_features_typography_createTypographyRuleSet_test_ts["src/features/typography/createTypographyRuleSet.test.ts"]
   module_src_features_typography_createTypographyRuleSet_ts["src/features/typography/createTypographyRuleSet.ts"]
+  module_src_features_typography_createTypographyViolationFinding_ts["src/features/typography/createTypographyViolationFinding.ts"]
+  module_src_features_typography_isMissingVisualRole_ts["src/features/typography/isMissingVisualRole.ts"]
   module_src_features_typography_parseTypographyObservation_ts["src/features/typography/parseTypographyObservation.ts"]
+  module_src_features_typography_readVisualRolePairs_ts["src/features/typography/readVisualRolePairs.ts"]
   module_src_features_typography_validateTypographyRulePolicy_ts["src/features/typography/validateTypographyRulePolicy.ts"]
   module_src_features_website_assessment_assessContactAddressMarkup_ts["src/features/website-assessment/assessContactAddressMarkup.ts"]
   module_src_features_website_assessment_assessCopyrightNotice_ts["src/features/website-assessment/assessCopyrightNotice.ts"]
@@ -92,6 +120,7 @@ graph LR
   module_src_features_website_assessment_websiteAssessmentResult_ts["src/features/website-assessment/websiteAssessmentResult.ts"]
   module_src_features_website_assessment_websiteAssessmentTestSupport_ts["src/features/website-assessment/websiteAssessmentTestSupport.ts"]
   module_src_features_website_assessment_websiteAssessmentValues_ts["src/features/website-assessment/websiteAssessmentValues.ts"]
+  module_src_features_website_recognition_constants_flexAlignment_ts["src/features/website-recognition/constants/flexAlignment.ts"]
   module_src_features_website_recognition_createWebsiteRecognitionRuleSet_test_ts["src/features/website-recognition/createWebsiteRecognitionRuleSet.test.ts"]
   module_src_features_website_recognition_createWebsiteRecognitionRuleSet_ts["src/features/website-recognition/createWebsiteRecognitionRuleSet.ts"]
   module_src_features_website_recognition_recognizeWebsiteSiteChrome_test_ts["src/features/website-recognition/recognizeWebsiteSiteChrome.test.ts"]
@@ -104,6 +133,7 @@ graph LR
   module_src_features_website_recognition_recognizeWebsiteStructure_ts["src/features/website-recognition/recognizeWebsiteStructure.ts"]
   module_src_features_website_recognition_recognizeWebsiteStructureProps_test_ts["src/features/website-recognition/recognizeWebsiteStructureProps.test.ts"]
   module_src_features_website_recognition_recognizeWebsiteStructureProps_ts["src/features/website-recognition/recognizeWebsiteStructureProps.ts"]
+  module_src_features_website_recognition_utils_findMatchingObservation_ts["src/features/website-recognition/utils/findMatchingObservation.ts"]
   module_src_features_website_recognition_websiteAuthoredLiteral_ts["src/features/website-recognition/websiteAuthoredLiteral.ts"]
   module_src_features_website_recognition_websiteContainerKind_ts["src/features/website-recognition/websiteContainerKind.ts"]
   module_src_features_website_recognition_websiteFontGlyphEvidence_test_ts["src/features/website-recognition/websiteFontGlyphEvidence.test.ts"]
@@ -170,6 +200,7 @@ graph LR
   module_src_types_color_ts["src/types/color.ts"]
   module_src_types_designRuleCatalog_ts["src/types/designRuleCatalog.ts"]
   module_src_types_designRuleProvider_ts["src/types/designRuleProvider.ts"]
+  module_src_types_geometry_ts["src/types/geometry.ts"]
   module_src_types_responsive_ts["src/types/responsive.ts"]
   module_src_types_spacingProximity_ts["src/types/spacingProximity.ts"]
   module_src_types_typography_ts["src/types/typography.ts"]
@@ -204,8 +235,27 @@ graph LR
   export_createWebsiteRecognitionRuleSet -.-> export_WebsiteRecognitionRuleContext
   export_DesignAssessmentKind["DesignAssessmentKind"]
   module_src_types_designRuleCatalog_ts --> export_DesignAssessmentKind
+  export_DesignComponentRecipe["DesignComponentRecipe"]
+  module_src_types_geometry_ts --> export_DesignComponentRecipe
+  export_DesignComponentRecipe -.-> export_DesignDimensionExpectation
+  export_DesignComponentRecipe -.-> export_DesignDimensions
   export_DesignContext["DesignContext"]
   module_src_types_designRuleProvider_ts --> export_DesignContext
+  export_DesignDimensionExpectation["DesignDimensionExpectation"]
+  module_src_types_geometry_ts --> export_DesignDimensionExpectation
+  export_DesignDimensions["DesignDimensions"]
+  module_src_types_geometry_ts --> export_DesignDimensions
+  export_DesignGeometryContext["DesignGeometryContext"]
+  module_src_types_geometry_ts --> export_DesignGeometryContext
+  export_DesignGeometryObservation["DesignGeometryObservation"]
+  module_src_types_geometry_ts --> export_DesignGeometryObservation
+  export_DesignGeometryObservation -.-> export_DesignGeometryContext
+  export_DesignGeometryObservation -.-> export_DesignGeometryRuleId
+  export_DesignGeometryPolicy["DesignGeometryPolicy"]
+  module_src_types_geometry_ts --> export_DesignGeometryPolicy
+  export_DesignGeometryPolicy -.-> export_DesignComponentRecipe
+  export_DesignGeometryRuleId["DesignGeometryRuleId"]
+  module_src_types_geometry_ts --> export_DesignGeometryRuleId
   export_designRuleCatalog["designRuleCatalog"]
   module_src_features_catalog_designRuleCatalog_ts --> export_designRuleCatalog
   export_DesignRuleCatalogEntry["DesignRuleCatalogEntry"]
@@ -236,6 +286,7 @@ graph LR
   module_src_types_designRuleCatalog_ts --> export_DesignRuleProviderManifest
   export_DesignRuleProviderOptions["DesignRuleProviderOptions"]
   module_src_types_designRuleProvider_ts --> export_DesignRuleProviderOptions
+  export_DesignRuleProviderOptions -.-> export_DesignGeometryPolicy
   export_DesignRuleScope["DesignRuleScope"]
   module_src_types_designRuleCatalog_ts --> export_DesignRuleScope
   export_DesignRuleStatus["DesignRuleStatus"]

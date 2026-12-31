@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/features/provider/designRuleProvider.ts`
-Source: `src/features/provider/designRuleProvider.ts:21:1`
+Source: `src/features/provider/designRuleProvider.ts:22:1`
 
 Creates the complete registered Design provider from its explicit group-local policies.
 
@@ -47,11 +47,28 @@ Kind: `unknown`
 Module: `src/types/designRuleCatalog.ts`
 Source: `src/types/designRuleCatalog.ts:1:1`
 
+## DesignComponentRecipe
+
+Kind: `type`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:10:1`
+
+Trusted recipe of one semantic component role.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| defaultSize | property | `string \| undefined` | no |  |
+| densities | property | `Readonly<Record<string, { readonly dimensions?: DesignDimensions; readonly size?: string; }>> \| undefined` | no |  |
+| dimensions | property | `Readonly<Record<string, DesignDimensionExpectation>> \| undefined` | no |  |
+| sizes | property | `Readonly<Record<string, Readonly<Record<string, DesignDimensionExpectation>>>> \| undefined` | no |  |
+
 ## DesignContext
 
 Kind: `type`
 Module: `src/types/designRuleProvider.ts`
-Source: `src/types/designRuleProvider.ts:11:1`
+Source: `src/types/designRuleProvider.ts:12:1`
 
 The minimal context shared by Design rules without prescribing its source.
 
@@ -61,11 +78,90 @@ The minimal context shared by Design rules without prescribing its source.
 | --- | --- | --- | --- | --- |
 | facts | property | `readonly FactEnvelope[]` | yes |  |
 
+## DesignDimensionExpectation
+
+Kind: `type`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:2:1`
+
+A measured dimension must equal `equals` or reach at least `min`, in logical units.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| equals | property | `number \| undefined` | no |  |
+| min | property | `number \| undefined` | no |  |
+
+## DesignDimensions
+
+Kind: `unknown`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:7:1`
+
+## DesignGeometryContext
+
+Kind: `type`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:43:1`
+
+Conditions under which one subject was measured.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| availableWidth | property | `number \| undefined` | no |  |
+| density | property | `string \| undefined` | no |  |
+| inputMethod | property | `string \| undefined` | no |  |
+
+## DesignGeometryObservation
+
+Kind: `type`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:50:1`
+
+One raw measured or declared observation. It carries no expected values or verdicts.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| context | property | `DesignGeometryContext` | yes |  |
+| kind | property | `DesignGeometryRuleId` | yes |  |
+| subjectId | property | `string` | yes |  |
+| value | property | `Readonly<Record<string, unknown>>` | yes |  |
+
+## DesignGeometryPolicy
+
+Kind: `type`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:20:1`
+
+Trusted, explicitly resolved geometry policy supplied by the policy owner, never by evidence.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| components | property | `Readonly<Record<string, DesignComponentRecipe>>` | yes |  |
+| gutters | property | `readonly { readonly inline: number; readonly minWidth: number; }[]` | yes |  |
+| spacing | property | `Readonly<Record<string, number>>` | yes |  |
+| targets | property | `{ readonly comfort: number; readonly fineComfort: number; readonly floor: number; }` | yes |  |
+| tolerance | property | `number` | yes |  |
+| version | property | `1` | yes |  |
+
+## DesignGeometryRuleId
+
+Kind: `unknown`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:33:1`
+
 ## designRuleCatalog
 
 Kind: `value`
 Module: `src/features/catalog/designRuleCatalog.ts`
-Source: `src/features/catalog/designRuleCatalog.ts:224:14`
+Source: `src/features/catalog/designRuleCatalog.ts:236:14`
 
 Exposes the complete planned atomic and composite design rule catalog.
 
@@ -160,7 +256,7 @@ Declares selectable profiles without adding another executable or composite rule
 
 Kind: `type`
 Module: `src/types/designRuleProvider.ts`
-Source: `src/types/designRuleProvider.ts:31:1`
+Source: `src/types/designRuleProvider.ts:33:1`
 
 Maps a named Design profile to the generic Rules engine selection contract.
 
@@ -175,7 +271,7 @@ Maps a named Design profile to the generic Rules engine selection contract.
 
 Kind: `type`
 Module: `src/types/designRuleProvider.ts`
-Source: `src/types/designRuleProvider.ts:24:1`
+Source: `src/types/designRuleProvider.ts:26:1`
 
 The public identity and generic Rules contribution for the Design provider.
 
@@ -214,7 +310,7 @@ Source: `src/types/designRuleCatalog.ts:48:1`
 
 Kind: `type`
 Module: `src/types/designRuleProvider.ts`
-Source: `src/types/designRuleProvider.ts:16:1`
+Source: `src/types/designRuleProvider.ts:17:1`
 
 Configures the group-local policy needed to create one complete Design provider.
 
@@ -224,6 +320,7 @@ Configures the group-local policy needed to create one complete Design provider.
 | --- | --- | --- | --- | --- |
 | alignment | property | `AlignmentRuleOptions \| undefined` | no |  |
 | color | property | `ColorRulePolicy` | yes |  |
+| geometry | property | `DesignGeometryPolicy \| undefined` | no |  |
 | media | property | `MediaRuleOptions \| undefined` | no |  |
 | typography | property | `TypographyRulePolicy` | yes |  |
 

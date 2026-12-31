@@ -10,7 +10,7 @@
     "modulePath": "src/features/provider/designRuleProvider.ts",
     "sourceLocation": {
       "filePath": "src/features/provider/designRuleProvider.ts",
-      "line": 21,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -130,6 +130,60 @@
     "structuredRows": []
   },
   {
+    "name": "DesignComponentRecipe",
+    "title": null,
+    "description": "Trusted recipe of one semantic component role.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geometry.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geometry.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DesignDimensionExpectation",
+      "DesignDimensions"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "defaultSize",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "densities",
+        "kind": "property",
+        "type": "Readonly<Record<string, { readonly dimensions?: DesignDimensions; readonly size?: string; }>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "dimensions",
+        "kind": "property",
+        "type": "Readonly<Record<string, DesignDimensionExpectation>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sizes",
+        "kind": "property",
+        "type": "Readonly<Record<string, Readonly<Record<string, DesignDimensionExpectation>>>> | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "DesignContext",
     "title": null,
     "description": "The minimal context shared by Design rules without prescribing its source.",
@@ -140,7 +194,7 @@
     "modulePath": "src/types/designRuleProvider.ts",
     "sourceLocation": {
       "filePath": "src/types/designRuleProvider.ts",
-      "line": 11,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -160,6 +214,252 @@
     "structuredRows": []
   },
   {
+    "name": "DesignDimensionExpectation",
+    "title": null,
+    "description": "A measured dimension must equal `equals` or reach at least `min`, in logical units.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geometry.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geometry.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "equals",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "min",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DesignDimensions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/geometry.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geometry.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DesignGeometryContext",
+    "title": null,
+    "description": "Conditions under which one subject was measured.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geometry.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geometry.ts",
+      "line": 43,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "availableWidth",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "density",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "inputMethod",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DesignGeometryObservation",
+    "title": null,
+    "description": "One raw measured or declared observation. It carries no expected values or verdicts.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geometry.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geometry.ts",
+      "line": 50,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DesignGeometryContext",
+      "DesignGeometryRuleId"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "context",
+        "kind": "property",
+        "type": "DesignGeometryContext",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "DesignGeometryRuleId",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "subjectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "Readonly<Record<string, unknown>>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DesignGeometryPolicy",
+    "title": null,
+    "description": "Trusted, explicitly resolved geometry policy supplied by the policy owner, never by evidence.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geometry.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geometry.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DesignComponentRecipe"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "components",
+        "kind": "property",
+        "type": "Readonly<Record<string, DesignComponentRecipe>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "gutters",
+        "kind": "property",
+        "type": "readonly { readonly inline: number; readonly minWidth: number; }[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "spacing",
+        "kind": "property",
+        "type": "Readonly<Record<string, number>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targets",
+        "kind": "property",
+        "type": "{ readonly comfort: number; readonly fineComfort: number; readonly floor: number; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tolerance",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "version",
+        "kind": "property",
+        "type": "1",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DesignGeometryRuleId",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/geometry.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geometry.ts",
+      "line": 33,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "designRuleCatalog",
     "title": null,
     "description": "Exposes the complete planned atomic and composite design rule catalog.",
@@ -170,7 +470,7 @@
     "modulePath": "src/features/catalog/designRuleCatalog.ts",
     "sourceLocation": {
       "filePath": "src/features/catalog/designRuleCatalog.ts",
-      "line": 224,
+      "line": 236,
       "column": 14
     },
     "exportPaths": [
@@ -516,7 +816,7 @@
     "modulePath": "src/types/designRuleProvider.ts",
     "sourceLocation": {
       "filePath": "src/types/designRuleProvider.ts",
-      "line": 31,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -553,7 +853,7 @@
     "modulePath": "src/types/designRuleProvider.ts",
     "sourceLocation": {
       "filePath": "src/types/designRuleProvider.ts",
-      "line": 24,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -672,13 +972,15 @@
     "modulePath": "src/types/designRuleProvider.ts",
     "sourceLocation": {
       "filePath": "src/types/designRuleProvider.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "DesignGeometryPolicy"
+    ],
     "signatures": [],
     "members": [
       {
@@ -693,6 +995,13 @@
         "kind": "property",
         "type": "ColorRulePolicy",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "geometry",
+        "kind": "property",
+        "type": "DesignGeometryPolicy | undefined",
+        "required": false,
         "description": null
       },
       {
