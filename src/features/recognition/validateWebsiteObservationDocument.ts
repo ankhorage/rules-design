@@ -4,6 +4,8 @@ import type {
 } from '@ankhorage/contracts/website';
 import { isRecord } from '@ankhorage/utility/object';
 
+import { hasCompleteWebsiteSource } from './utils/hasCompleteWebsiteSource.js';
+
 /*** Validates the identity and reference invariants required for deterministic recognition assembly. */
 export function validateWebsiteObservationDocument(document: WebsiteObservationDocument): void {
   assertObservationEnvelope(document);
@@ -33,13 +35,7 @@ function assertObservationEnvelope(
 
 /*** Validates the immutable producer metadata required to attribute an observation document. */
 function assertSource(value: unknown): void {
-  if (
-    !isRecord(value) ||
-    !isNonEmptyString(value.crawlerId) ||
-    !isNonEmptyString(value.crawlerVersion) ||
-    !isNonEmptyString(value.crawlId) ||
-    (value.revision !== null && typeof value.revision !== 'string')
-  ) {
+  if (!hasCompleteWebsiteSource(value)) {
     throw new TypeError('Website observation source metadata is incomplete.');
   }
 }

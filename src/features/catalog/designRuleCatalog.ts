@@ -1,3 +1,4 @@
+import { repetitionRuleDefinitions } from '../../constants/repetition.js';
 import type {
   DesignAssessmentKind,
   DesignRuleCatalogEntry,
@@ -139,21 +140,7 @@ const atomicDesignRuleCatalog: readonly DesignRuleCatalogEntry[] = [
     'Repetition & Components',
     ['button', 'card', 'form'],
     ['typography', 'alignment'],
-    [
-      ['design.repetition.button-variants', 'Button variants are consistent.'],
-      ['design.repetition.card-variants', 'Card variants and templates are consistent.'],
-      ['design.repetition.heading-variants', 'Heading roles are consistent.'],
-      ['design.repetition.form-control-style', 'Form controls are consistently styled.'],
-      ['design.repetition.link-treatment', 'Link treatment is consistent.'],
-      ['design.repetition.navigation-treatment', 'Navigation treatment is consistent.'],
-      ['design.repetition.icons', 'Icon size and style are consistent.'],
-      ['design.repetition.border-radius', 'Border radii follow tokens and variants.'],
-      ['design.repetition.border-weight', 'Border weights are consistent.'],
-      ['design.repetition.elevation', 'Shadows and elevation are consistent.'],
-      ['design.repetition.motion', 'Motion patterns are consistent.'],
-      ['design.repetition.local-overrides', 'Unwanted local overrides are identified.'],
-      ['design.repetition.template-drift', 'Instances do not drift from their template.'],
-    ],
+    repetitionRuleDefinitions,
   ),
   group(
     'Responsive',
@@ -170,6 +157,31 @@ const atomicDesignRuleCatalog: readonly DesignRuleCatalogEntry[] = [
       ['design.responsive.fixed-dimensions', 'Problematic fixed dimensions are identified.'],
       ['design.responsive.zoom-reflow', 'Layouts reflow under zoom.'],
       ['design.responsive.orientation', 'Layouts are robust across orientation.'],
+    ],
+  ),
+  group(
+    'Geometry, Density & Interaction',
+    ['button', 'card', 'form', 'page'],
+    ['alignment', 'responsive'],
+    [
+      ['design.geometry.component-recipe', 'Components match their trusted size recipe.'],
+      ['design.geometry.state-stability', 'States do not shift component layout.'],
+      [
+        'design.geometry.nested-radius',
+        'Nested corners account for the actual inset.',
+        'heuristic',
+      ],
+      ['design.density.selection', 'Density is selected explicitly and consistently.'],
+      [
+        'design.interaction.target-comfort',
+        'Effective targets meet the approved size for the input method.',
+        'heuristic',
+      ],
+      [
+        'design.interaction.target-separation',
+        'Independent hit regions neither overlap nor clip below the floor.',
+      ],
+      ['design.responsive.container-fit', 'Composition fits its actual available container.'],
     ],
   ),
   group(

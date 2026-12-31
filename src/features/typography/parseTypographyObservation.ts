@@ -25,7 +25,7 @@ export function parseTypographyObservation(
       fontSize: value.fontSize,
       fontWeight: value.fontWeight,
       documentOrder: nullableNumber(value.documentOrder),
-      headingLevel: headingLevel ?? null,
+      headingLevel,
       id,
       letterSpacing: value.letterSpacing,
       lineHeight: value.lineHeight,

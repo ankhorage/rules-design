@@ -21,8 +21,20 @@ function invalidTypographyRulePolicy(policy: TypographyRulePolicy): boolean {
     !hasNonNegativeNumbers(policy.allowedSpacingBefore) ||
     !hasConfiguredValues(policy.allowedSemanticStyles, hasNonEmptyStrings) ||
     !hasConfiguredValues(policy.responsiveFontSizes, hasPositiveNumbers) ||
+    !hasValidVisualRoles(policy) ||
     !hasValidH1Counts(policy) ||
     !hasValidTypographyThresholds(policy)
+  );
+}
+
+/*** Checks that optional visual roles state positive size and line-height pairs. */
+function hasValidVisualRoles(policy: TypographyRulePolicy): boolean {
+  return Object.values(policy.visualRoles ?? {}).every(
+    (pairs) =>
+      pairs.length > 0 &&
+      pairs.every(
+        (pair) => isPositiveFiniteNumber(pair.fontSize) && isPositiveFiniteNumber(pair.lineHeight),
+      ),
   );
 }
 

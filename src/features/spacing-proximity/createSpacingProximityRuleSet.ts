@@ -2,14 +2,21 @@ import type { FactEnvelope } from '@ankhorage/contracts/rules';
 import type { Rule, RuleEvaluationOutcome, RuleFacet, RuleScope, RuleSet } from '@ankhorage/rules';
 
 import type { DesignContext } from '../../types/designRuleProvider.js';
+import type { DesignGeometryPolicy } from '../../types/geometry.js';
 import type { SpacingProximityRuleId } from '../../types/spacingProximity.js';
 
+import { applyTrustedSpacingPolicy } from './applyTrustedSpacingPolicy.js';
 import { assessSpacingProximityObservation } from './assessSpacingProximityObservation.js';
 import { parseSpacingProximityMeasurements } from './parseSpacingProximityMeasurements.js';
 
-/*** Creates the independently owned Spacing and Proximity Rules contribution. */
-export function createSpacingProximityRuleSet(): RuleSet<DesignContext> {
-  return { id: 'ankhorage.rules-design.spacing-proximity', rules: definitions.map(createRule) };
+/*** Creates Spacing and Proximity rules; a trusted policy replaces adapter-supplied spacing values. */
+export function createSpacingProximityRuleSet(
+  policy?: Pick<DesignGeometryPolicy, 'spacing'>,
+): RuleSet<DesignContext> {
+  return {
+    id: 'ankhorage.rules-design.spacing-proximity',
+    rules: definitions.map((definition) => createRule(definition, policy)),
+  };
 }
 
 interface Definition {
@@ -51,11 +58,14 @@ const definitions: readonly Definition[] = (
 }));
 
 /*** Creates one deterministic rule from its frozen catalog definition. */
-function createRule(definition: Definition): Rule<DesignContext> {
+function createRule(
+  definition: Definition,
+  policy: Pick<DesignGeometryPolicy, 'spacing'> | undefined,
+): Rule<DesignContext> {
   return {
     defaultSeverity: definition.severity,
     dependencies: [],
-    evaluate: ({ context, scope }) => evaluate(context.facts, definition, scope),
+    evaluate: ({ context, scope }) => evaluate(context.facts, definition, scope, policy),
     facets: facets(definition),
     identity: { id: definition.id, version: '1.0.0' },
     requiredCapabilities: [definition.capability],
@@ -68,6 +78,7 @@ function evaluate(
   facts: readonly FactEnvelope[],
   definition: Definition,
   scope: RuleScope,
+  policy: Pick<DesignGeometryPolicy, 'spacing'> | undefined,
 ): RuleEvaluationOutcome {
   const fact = matchingFact(facts, scope);
   if (fact === null || fact.status === 'missing') return incomplete();
@@ -75,14 +86,16 @@ function evaluate(
     (candidate) => candidate.kind === definition.id,
   );
   if (observations === undefined || observations.length === 0) return incomplete();
-  const assessments = observations.map(assessSpacingProximityObservation);
+  const assessments = observations.map((observation) =>
+    assessSpacingProximityObservation(applyTrustedSpacingPolicy(observation, policy)),
+  );
   if (assessments.some((assessment) => assessment === undefined)) return incomplete();
   const failures = assessments.filter(
     (assessment): assessment is NonNullable<typeof assessment> => assessment !== null,
   );
   if (failures.length === 0) return { findings: [], status: 'PASS' };
   return failures.length === assessments.length
-    ? failed(definition, fact, scope, failures)
+    ? failed(definition, fact, scope, failures, policy)
     : incomplete();
 }
 
@@ -101,10 +114,16 @@ function failed(
   fact: FactEnvelope,
   scope: RuleScope,
   failures: readonly { readonly message: string; readonly values: readonly number[] }[],
+  policy: Pick<DesignGeometryPolicy, 'spacing'> | undefined,
 ): RuleEvaluationOutcome {
   return {
     findings: failures.map((failure) => ({
-      evidence: { factId: fact.id, scopeId: scope.id, values: failure.values },
+      evidence: {
+        factId: fact.id,
+        scopeId: scope.id,
+        values: failure.values,
+        ...(policy === undefined ? {} : { trustedSpacing: { ...policy.spacing } }),
+      },
       message: failure.message,
       ruleId: definition.id,
       severity: definition.severity,

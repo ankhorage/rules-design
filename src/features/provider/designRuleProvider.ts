@@ -9,6 +9,7 @@ import { createAccessibilityRules } from '../accessibility/createAccessibilityRu
 import { createAlignmentRules } from '../alignment/createAlignmentRules.js';
 import { createColorRuleSet } from '../color/createColorRuleSet.js';
 import { createContrastRules } from '../contrast/createContrastRules.js';
+import { createDesignGeometryRules } from '../geometry/createDesignGeometryRules.js';
 import { createMediaRuleSet } from '../media/createMediaRuleSet.js';
 import { createRepetitionRules } from '../repetition/createRepetitionRules.js';
 import { createResponsiveRules } from '../responsive/createResponsiveRules.js';
@@ -36,7 +37,8 @@ function createAtomicRules(options: DesignRuleProviderOptions): readonly Rule<De
     createColorRuleSet(options.color),
     { id: 'ankhorage.rules-design.contrast', rules: createContrastRules() },
     createTypographyRuleSet(options.typography),
-    createSpacingProximityRuleSet(),
+    createSpacingProximityRuleSet(options.geometry),
+    { id: 'ankhorage.rules-design.geometry', rules: createDesignGeometryRules(options.geometry) },
     { id: 'ankhorage.rules-design.alignment', rules: createAlignmentRules(options.alignment) },
     { id: 'ankhorage.rules-design.repetition', rules: createRepetitionRules() },
     { id: 'ankhorage.rules-design.responsive', rules: createResponsiveRules() },

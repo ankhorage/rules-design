@@ -14,6 +14,9 @@ import { isContainedInResponsiveBounds } from './isContainedInResponsiveBounds.j
 import { parseResponsiveMatrix } from './parseResponsiveMatrix.js';
 import { responsiveElementsOfKind } from './responsiveElementsOfKind.js';
 import { selectResponsiveFact } from './selectResponsiveFact.js';
+import { failEvaluation } from './utils/failEvaluation.js';
+import { incompleteEvaluation } from './utils/incompleteEvaluation.js';
+import { passEvaluation } from './utils/passEvaluation.js';
 
 interface ResponsiveRuleDefinition {
   readonly id: string;
@@ -29,7 +32,7 @@ export function createResponsiveRules(): readonly Rule<ResponsiveDesignContext>[
 
 const responsiveRuleDefinitions: readonly ResponsiveRuleDefinition[] = [
   {
-    evaluate: () => pass(),
+    evaluate: () => passEvaluation(),
     id: 'design.responsive.breakpoint-coverage',
     severity: 'warning',
     summary: 'Require every declared breakpoint range to have a viewport measurement.',
@@ -74,14 +77,22 @@ const responsiveRuleDefinitions: readonly ResponsiveRuleDefinition[] = [
   {
     evaluate: (matrix) => {
       const controls = responsiveElementsOfKind(matrix, 'control');
-      if (controls.length === 0) return incomplete('No control measurements were supplied.');
-      const tooSmall = controls.filter(
-        (element) => element.bounds.width < 24 || element.bounds.height < 24,
-      );
+      if (controls.length === 0)
+        return incompleteEvaluation('No control measurements were supplied.');
+      // Effective hit evidence wins over the painted box; only an evidenced exception exempts it.
+      const tooSmall = controls.filter((element) => {
+        const target = element.hitBounds ?? element.bounds;
+        return !element.targetExceptionBasis?.trim() && (target.width < 24 || target.height < 24);
+      });
       return tooSmall.length === 0
-        ? pass()
-        : fail(
-            'Controls do not meet the 24 CSS pixel touch-target policy.',
+        ? passEvaluation()
+        : failEvaluation(
+            `Controls do not meet the 24 CSS pixel touch-target policy: ${tooSmall
+              .map(({ bounds, hitBounds, id }) => {
+                const target = hitBounds ?? bounds;
+                return `${id} is ${target.width}x${target.height}, expected at least 24x24`;
+              })
+              .join('; ')}.`,
             tooSmall.map((item) => item.id),
           );
     },
@@ -121,8 +132,8 @@ const responsiveRuleDefinitions: readonly ResponsiveRuleDefinition[] = [
         ),
       );
       return problematic.length === 0
-        ? pass()
-        : fail(
+        ? passEvaluation()
+        : failEvaluation(
             'Problematic fixed dimensions were measured.',
             problematic.map((item) => item.id),
           );
@@ -134,13 +145,14 @@ const responsiveRuleDefinitions: readonly ResponsiveRuleDefinition[] = [
   {
     evaluate: (matrix) => {
       const zoomed = matrix.viewports.filter((viewport) => viewport.zoom > 1);
-      if (zoomed.length === 0) return incomplete('No zoomed viewport measurement was supplied.');
+      if (zoomed.length === 0)
+        return incompleteEvaluation('No zoomed viewport measurement was supplied.');
       const failures = zoomed.filter(
         (viewport) => viewport.layout.renderedWidth > viewport.size.width,
       );
       return failures.length === 0
-        ? pass()
-        : fail(
+        ? passEvaluation()
+        : failEvaluation(
             'Layouts do not reflow under zoom.',
             failures.map((item) => item.id),
           );
@@ -156,15 +168,18 @@ const responsiveRuleDefinitions: readonly ResponsiveRuleDefinition[] = [
         (orientation) => !observed.has(orientation),
       );
       if (missing.length > 0)
-        return incomplete('Required orientation measurements were not supplied.', missing);
+        return incompleteEvaluation(
+          'Required orientation measurements were not supplied.',
+          missing,
+        );
       const failures = matrix.viewports.filter(
         (viewport) =>
           viewport.layout.renderedWidth > viewport.size.width ||
           viewport.layout.scrollWidth > viewport.size.width,
       );
       return failures.length === 0
-        ? pass()
-        : fail(
+        ? passEvaluation()
+        : failEvaluation(
             'Layouts are not robust across orientation.',
             failures.map((item) => item.id),
           );
@@ -263,21 +278,6 @@ function outcome(
       };
 }
 
-/*** Returns a passing responsive policy evaluation. */
-function pass(): ResponsiveEvaluation {
-  return { failingIds: [], message: '', status: 'PASS' };
-}
-
-/*** Returns a failed responsive policy evaluation with its measured subjects. */
-function fail(message: string, failingIds: readonly string[]): ResponsiveEvaluation {
-  return { failingIds, message, status: 'FAIL' };
-}
-
-/*** Returns an incomplete responsive policy evaluation when measurements are absent. */
-function incomplete(message: string, failingIds: readonly string[] = []): ResponsiveEvaluation {
-  return { failingIds, message, status: 'INCOMPLETE' };
-}
-
 /*** Evaluates a required boolean viewport measurement. */
 function evaluateViewportBoolean(
   matrix: ResponsiveMatrix,
@@ -286,8 +286,8 @@ function evaluateViewportBoolean(
 ): ResponsiveEvaluation {
   const failures = matrix.viewports.filter(isFailure);
   return failures.length === 0
-    ? pass()
-    : fail(
+    ? passEvaluation()
+    : failEvaluation(
         message,
         failures.map((item) => item.id),
       );
@@ -301,17 +301,17 @@ function evaluateElementBoolean(
   message: string,
 ): ResponsiveEvaluation {
   const elements = responsiveElementsOfKind(matrix, kind);
-  if (elements.length === 0) return incomplete(`No ${kind} measurements were supplied.`);
+  if (elements.length === 0) return incompleteEvaluation(`No ${kind} measurements were supplied.`);
   const unknown = elements.filter((element) => observed(element) === null);
   if (unknown.length > 0)
-    return incomplete(
+    return incompleteEvaluation(
       `${kind} measurements are incomplete.`,
       unknown.map((item) => item.id),
     );
   const failures = elements.filter((element) => observed(element) === false);
   return failures.length === 0
-    ? pass()
-    : fail(
+    ? passEvaluation()
+    : failEvaluation(
         message,
         failures.map((item) => item.id),
       );

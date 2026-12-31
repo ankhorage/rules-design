@@ -10,7 +10,7 @@ test('contains the frozen atomic and C.R.A.P. catalog sizes with complete planne
   const atomicRules = designRuleCatalog.filter((entry) => !entry.id.startsWith('design.crap'));
   const compositeRules = designRuleCatalog.filter((entry) => entry.id.startsWith('design.crap'));
 
-  expect(atomicRules).toHaveLength(106);
+  expect(atomicRules).toHaveLength(113);
   expect(compositeRules).toHaveLength(5);
   expect(new Set(designRuleCatalog.map((entry) => entry.id)).size).toBe(designRuleCatalog.length);
   expect(designRuleCatalog.every((entry) => entry.description.length > 0)).toBe(true);

@@ -5,6 +5,7 @@ import type {
   WebsiteComputedCss,
 } from '@ankhorage/contracts/website';
 
+import { ALIGN_ITEMS, JUSTIFY_CONTENT } from './constants/flexAlignment.js';
 import { websiteContainerKind } from './websiteContainerKind.js';
 import {
   intersectRanges,
@@ -40,25 +41,6 @@ const INACTIVE: Measure = { inactive: true, range: null, value: null };
 const EQUAL_TRACK = /^(?:1fr|minmax\(\s*0(?:px)?\s*,\s*1fr\s*\))$/u;
 const REPEATED_TRACK = /^repeat\(\s*([1-9]\d*)\s*,\s*(.+)\)$/u;
 const TRACK_SEPARATOR = /\s+(?![^(]*\))/u;
-const ALIGN_ITEMS = new Map([
-  ['baseline', 'baseline'],
-  ['center', 'center'],
-  ['end', 'flex-end'],
-  ['flex-end', 'flex-end'],
-  ['flex-start', 'flex-start'],
-  ['start', 'flex-start'],
-  ['stretch', 'stretch'],
-]);
-const JUSTIFY_CONTENT = new Map([
-  ['center', 'center'],
-  ['end', 'flex-end'],
-  ['flex-end', 'flex-end'],
-  ['flex-start', 'flex-start'],
-  ['space-around', 'space-around'],
-  ['space-between', 'space-between'],
-  ['space-evenly', 'space-evenly'],
-  ['start', 'flex-start'],
-]);
 
 /*** Projects authored width bounds, flex-item values, containers, grid columns and gaps as scalars or per-Surface-breakpoint values.
  *

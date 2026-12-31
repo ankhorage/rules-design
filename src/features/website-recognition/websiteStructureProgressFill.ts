@@ -1,5 +1,6 @@
-import type { WebsiteNodeObservation, WebsiteObservedNode } from '@ankhorage/contracts/website';
+import type { WebsiteObservedNode } from '@ankhorage/contracts/website';
 
+import { findMatchingObservation } from './utils/findMatchingObservation.js';
 import { websiteStructureProgressValues } from './websiteStructureProgressValues.js';
 
 const PERCENTAGE = /^(\d+(?:\.\d+)?)%$/u;
@@ -63,20 +64,9 @@ function measuresFraction(
   fraction: number,
 ): boolean {
   return node.observations.some((observation) => {
-    const bar = matching(progress, observation)?.rect;
+    const bar = findMatchingObservation(progress, observation)?.rect;
     const width = observation.rect?.width;
     if (width === undefined || !bar || bar.width <= 0) return false;
     return Math.abs(width - bar.width * fraction) <= Math.max(2, bar.width * 0.02);
   });
-}
-
-/*** Finds the same viewport and state so responsive captures are never mixed. */
-function matching(
-  node: WebsiteObservedNode,
-  observation: WebsiteNodeObservation,
-): undefined | WebsiteNodeObservation {
-  return node.observations.find(
-    (candidate) =>
-      candidate.viewportId === observation.viewportId && candidate.stateId === observation.stateId,
-  );
 }

@@ -7,6 +7,7 @@ import type {
   WebsiteObservedNode,
 } from '@ankhorage/contracts/website';
 
+import { ALIGN_ITEMS, JUSTIFY_CONTENT } from './constants/flexAlignment.js';
 import { websiteAuthoredLiteral } from './websiteAuthoredLiteral.js';
 import { websiteContainerKind } from './websiteContainerKind.js';
 import type { SurfaceBreakpoint } from './websiteResponsiveCondition.js';
@@ -17,25 +18,6 @@ import { websiteStructureResponsiveProps } from './websiteStructureResponsivePro
 import { websiteStructureSchemeBoundColor } from './websiteStructureSchemeBoundColor.js';
 import { websiteStructureSpansContentWidth } from './websiteStructureSpansContentWidth.js';
 
-const ALIGN_ITEMS = new Map([
-  ['baseline', 'baseline'],
-  ['center', 'center'],
-  ['end', 'flex-end'],
-  ['flex-end', 'flex-end'],
-  ['flex-start', 'flex-start'],
-  ['start', 'flex-start'],
-  ['stretch', 'stretch'],
-]);
-const JUSTIFY_CONTENT = new Map([
-  ['center', 'center'],
-  ['end', 'flex-end'],
-  ['flex-end', 'flex-end'],
-  ['flex-start', 'flex-start'],
-  ['space-around', 'space-around'],
-  ['space-between', 'space-between'],
-  ['space-evenly', 'space-evenly'],
-  ['start', 'flex-start'],
-]);
 const GRID_TRACK = /^\d+(?:\.\d+)?px$/u;
 const COMPUTED_CSS_BASES = new Map<string, (css: WebsiteComputedCss) => unknown>([
   ['align', (css) => [websiteContainerKind(css), css.alignItems]],

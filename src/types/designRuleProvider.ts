@@ -5,6 +5,7 @@ import type { AlignmentRuleOptions } from '../features/alignment/createAlignment
 import type { ColorRulePolicy } from '../features/color/createColorRuleSet.js';
 import type { MediaRuleOptions } from '../features/media/createMediaRuleSet.js';
 
+import type { DesignGeometryPolicy } from './geometry.js';
 import type { TypographyRulePolicy } from './typography.js';
 
 /*** The minimal context shared by Design rules without prescribing its source. */
@@ -17,6 +18,7 @@ export interface DesignRuleProviderOptions {
   readonly color: ColorRulePolicy;
   readonly typography: TypographyRulePolicy;
   readonly alignment?: AlignmentRuleOptions;
+  readonly geometry?: DesignGeometryPolicy;
   readonly media?: MediaRuleOptions;
 }
 

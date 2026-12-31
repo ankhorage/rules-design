@@ -33,4 +33,8 @@ export interface TypographyRulePolicy {
   readonly minimumH1Count: number;
   readonly minimumParagraphMeasure: number;
   readonly responsiveFontSizes: Readonly<Record<string, readonly number[]>>;
+  /*** Approved size and line-height pairs per visual role, keyed by `responsiveRole`. */
+  readonly visualRoles?: Readonly<
+    Record<string, readonly { readonly fontSize: number; readonly lineHeight: number }[]>
+  >;
 }

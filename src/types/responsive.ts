@@ -39,6 +39,10 @@ export interface ResponsiveElement {
   readonly textLineCount: null | number;
   readonly textUnwrappedWidth: null | number;
   readonly visualOrder: null | number;
+  /*** Measured effective hit region; absent when only the painted box was measured. */
+  readonly hitBounds?: ResponsiveDimensions;
+  /*** Evidenced basis of a general-floor exception. */
+  readonly targetExceptionBasis?: string;
 }
 
 export interface ResponsiveBounds extends ResponsiveDimensions {
