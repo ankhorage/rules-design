@@ -108,10 +108,10 @@
     "@ankhorage/contracts": "31.17.1",
     "@ankhorage/rules": "^0.7.0",
     "@ankhorage/utility": "^1.15.3",
-    "@ankhorage/zora": "36.17.1"
+    "@ankhorage/zora": "36.24.0"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^4.0.83",
+    "@ankhorage/devtools": "^4.0.91",
     "@ankhorage/paradox": "^0.7.8",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
